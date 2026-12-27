@@ -141,8 +141,8 @@
 }
 
 @media (hover: hover) {
-  .ui-input:hover,
-  .ui-textarea:hover {
+  .ui-input:where(:not(:focus-within, [data-open])):hover,
+  .ui-textarea:where(:not(:focus-within)):hover {
     background-color: var(--ui-glass-tint-hover);
   }
 }

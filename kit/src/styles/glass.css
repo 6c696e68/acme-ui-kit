@@ -63,7 +63,7 @@
   pointer-events: none;
 }
 
-/* Focus: the same glass, only deeper (tokens K1). The edge fades in over the quiet one, as thin as it is. */
+/* Focus: the body of the glass goes one step deeper (tokens K1), edge and shadow stay. The second ring is for fields that say something in colour. */
 .ui-input,
 .ui-textarea,
 .ui-composer,
