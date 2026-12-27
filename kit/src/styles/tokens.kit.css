@@ -60,8 +60,8 @@
   --ui-glass-sheen: linear-gradient(180deg, #34495705, #3449570f);
   --ui-glass-edge: linear-gradient(180deg, #34495712, #34495724);
   --ui-glass-edge-box: linear-gradient(180deg, #34495766, #344957a6);       /* an empty box or ring has to be found without its label */
-  --ui-glass-edge-focus: linear-gradient(180deg, #3449573d, #3449574d);      /* the field you are in: the same grey glass, only deeper */
-  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #3449576b, inset 0 0 5px #34495742, inset 0 3px 4px #ffffffd9, inset 0 -3px 5px -2px #34495733, 0 0 1px #3449573d, 0 2px 4px -2px #142d3d66;
+  --ui-glass-edge-focus: linear-gradient(180deg, #34495726, #34495733);      /* the field you are in: the same grey glass, only deeper */
+  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #34495742, inset 0 0 5px #34495729, inset 0 3px 4px #ffffffd9, inset 0 -3px 5px -2px #34495729, 0 0 1px #34495724, 0 2px 4px -2px #142d3d4d;
   --ui-glass-shadow: inset 0 2px 3px #ffffffd9, inset 0 -3px 5px -2px #3449571f, 0 1px 1px #142d3d0a, 0 2px 4px -2px #142d3d33;
 }
 
@@ -103,8 +103,8 @@
   --ui-glass-sheen: linear-gradient(180deg, #ffffff14, #ffffff0a);
   --ui-glass-edge: linear-gradient(180deg, #ffffff2b, #ffffff12 70%);
   --ui-glass-edge-box: linear-gradient(180deg, #ffffff80, #ffffff57);
-  --ui-glass-edge-focus: linear-gradient(180deg, #ffffff3d, #ffffff33);
-  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #ffffff47, inset 0 0 5px #ffffff24, inset 0 3px 4px #ffffff14, inset 0 -3px 5px -2px #00000059, 0 0 1px #ffffff1f, 0 2px 4px -2px #00000099;
+  --ui-glass-edge-focus: linear-gradient(180deg, #ffffff29, #ffffff24);
+  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #ffffff30, inset 0 0 5px #ffffff1a, inset 0 3px 4px #ffffff14, inset 0 -3px 5px -2px #00000059, 0 0 1px #ffffff14, 0 2px 4px -2px #00000099;
   --ui-glass-shadow: inset 0 2px 4px -1px #ffffff24, inset 0 -3px 5px -2px #00000059, 0 1px 1px #00000026, 0 2px 4px -2px #00000099;
 }
 

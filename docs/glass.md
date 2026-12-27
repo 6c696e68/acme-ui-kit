@@ -22,7 +22,7 @@ These come from faults that were visible when zooming in on a phone:
 - **Draw the ring with `border` and a `padding-box` mask, never with `padding`.** Browsers round padding to whole device pixels side by side. A .75px ring came out twice as thick at the top as at the bottom on a 2x screen. Border widths are rounded the same on all sides.
 - **No real border on a glass element.** An inset shadow stops at the border, so light inside a 1px border shows a second contour.
 - **One gradient for the whole ring.** Two colours that meet at a rounded corner show a cut.
-- **Focus is the same glass, only deeper.** The field stays grey: its line keeps its width and gets darker (lighter in the dark theme), with a little more shade that fades into the field, so the line has no hard side. The accent is kept for the main button and for what is chosen.
+- **Focus is the same glass, only deeper.** The field stays grey: its line keeps its width and gets darker (lighter in the dark theme), with a little more shade that fades into the field, so the line has no hard side. The caret says the rest; a select has none, so from the keyboard it also gets the outline of a button. The accent is kept for the main button and for what is chosen.
 - **Colour on a clear glass edge fades in.** A field with an error, a chosen card and a drop zone with a file over it use the `-lit` tokens: the line lets a third of the field through and its colour runs out over about 3px. A solid line of colour on a pale field is one hard step and looks like a wire.
 
 In forced colours a plain border takes over.

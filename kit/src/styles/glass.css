@@ -94,6 +94,12 @@
   box-shadow: var(--ui-glass-shadow-focus);
 }
 
+/* A select has no caret to show where you are: from the keyboard it gets the outline of a button. */
+.ui-select:focus-visible {
+  outline-color: var(--ui-focus);
+  outline-offset: 2px;
+}
+
 .ui-input:focus-within::after,
 .ui-textarea:focus-within::after,
 .ui-composer:focus-within::after,
