@@ -21,11 +21,13 @@
 
 .ui-dropzone[data-over] {
   --_edge: var(--ui-glass-edge-focus);
+  --ui-glass-shadow: var(--ui-glass-shadow-focus);
   background-color: var(--ui-accent-soft);
 }
 
 .ui-dropzone[data-invalid] {
   --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
   background-color: var(--ui-glass-tint-danger);
 }
 
@@ -103,6 +105,7 @@
 
 .ui-upload-item[data-error] {
   --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
   background-color: var(--ui-glass-tint-danger);
 }
 

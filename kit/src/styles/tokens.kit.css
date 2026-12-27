@@ -171,7 +171,8 @@
   --ui-glass-tint: color-mix(in srgb, var(--ui-surface) 62%, transparent);               /* under the sheen: nothing on a card, a lighter pill on the page */
   --ui-glass-tint-hover: color-mix(in srgb, var(--ui-text) 5%, var(--ui-surface));
   --ui-glass-tint-danger: color-mix(in srgb, var(--ui-danger) 6%, transparent);          /* a field with an error: small text still reads on the foot of the sheen */
-  --ui-glass-edge-danger: linear-gradient(180deg, color-mix(in srgb, var(--ui-danger) 86%, var(--ui-surface)), var(--ui-danger));
+  --ui-glass-edge-danger: linear-gradient(180deg, color-mix(in srgb, var(--ui-danger) 62%, transparent), color-mix(in srgb, var(--ui-danger) 66%, transparent));
+  --ui-glass-shadow-danger: inset 0 0 1.5px .5px color-mix(in srgb, var(--ui-danger) 38%, transparent), inset 0 0 4px color-mix(in srgb, var(--ui-danger) 26%, transparent), var(--ui-glass-shadow);   /* the red runs out into the field like the accent does on focus */
   --ui-glass-edge-soft: linear-gradient(180deg, light-dark(color-mix(in srgb, var(--ui-accent) 18%, transparent), color-mix(in srgb, var(--ui-accent) 44%, transparent)), light-dark(color-mix(in srgb, var(--ui-accent) 32%, transparent), color-mix(in srgb, var(--ui-accent) 20%, transparent)));   /* the soft button: the same glass in a wash of the accent */
   --ui-glass-shade-soft: inset 0 2px 4px -1px light-dark(#ffffff99, color-mix(in srgb, var(--ui-accent) 26%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--ui-accent) 18%, transparent);
   --ui-glass-edge-wash: linear-gradient(180deg, light-dark(color-mix(in srgb, currentColor 13%, transparent), color-mix(in srgb, currentColor 32%, transparent)), light-dark(color-mix(in srgb, currentColor 26%, transparent), color-mix(in srgb, currentColor 15%, transparent)));   /* a tag: the same edge in the colour of its text */
@@ -261,7 +262,8 @@
 }
 
 /* A field you are in: the clear glass again, with its edge, light, shade and shadow in the accent, or in --_focus.
-   Same width and same reach as at rest, so only the colour changes. */
+   The line is as thin as at rest. It is see-through and runs out into the field over 3px: a full blue line on a pale
+   field is one hard step and reads as a wire. */
 .ui-input,
 .ui-textarea,
 .ui-composer,
@@ -269,7 +271,7 @@
 .ui-select,
 .ui-choice-card,
 .ui-dropzone {
-  --ui-glass-edge-focus: linear-gradient(180deg, oklab(from var(--_focus, var(--ui-focus)) calc(l + min(.15, .35 - .39 * l)) a b), var(--_focus, var(--ui-focus)));
+  --ui-glass-edge-focus: linear-gradient(180deg, oklab(from var(--_focus, var(--ui-focus)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_focus, var(--ui-focus)) l a b / .62));
   --ui-glass-tint-focus: light-dark(color-mix(in srgb, var(--_focus, var(--ui-focus)) 4%, var(--ui-surface)), color-mix(in srgb, var(--_focus, var(--ui-focus)) 7%, var(--ui-surface)));
-  --ui-glass-shadow-focus: inset 0 2px 3px light-dark(#ffffffd9, color-mix(in srgb, var(--_focus, var(--ui-focus)) 24%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 22%, transparent), 0 1px 1px color-mix(in srgb, var(--_focus, var(--ui-focus)) 10%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 55%, transparent);
+  --ui-glass-shadow-focus: inset 0 0 1.5px .5px color-mix(in srgb, var(--_focus, var(--ui-focus)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_focus, var(--ui-focus)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_focus, var(--ui-focus)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_focus, var(--ui-focus)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 50%, transparent);
 }

@@ -103,6 +103,7 @@
 
 .ui-check[data-invalid] .ui-check-box {
   --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
   background-color: var(--ui-danger-soft);
 }
 

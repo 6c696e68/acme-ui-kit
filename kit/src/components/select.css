@@ -200,6 +200,7 @@
 
 .ui-tags[data-refused] {
   --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
   --_focus: var(--ui-danger);
   animation: ui-tags-refuse var(--duration-300) var(--ease-out);
 }

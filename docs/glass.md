@@ -22,7 +22,7 @@ These come from faults that were visible when zooming in on a phone:
 - **Draw the ring with `border` and a `padding-box` mask, never with `padding`.** Browsers round padding to whole device pixels side by side. A .75px ring came out twice as thick at the top as at the bottom on a 2x screen. Border widths are rounded the same on all sides.
 - **No real border on a glass element.** An inset shadow stops at the border, so light inside a 1px border shows a second contour.
 - **One gradient for the whole ring.** Two colours that meet at a rounded corner show a cut.
-- **Focus is the same glass in the accent.** Edge, light, shade and shadow keep their width and reach and only change colour: lighter at the top, the full accent at the foot. No thicker line and no halo.
+- **Focus is the same glass in the accent.** The line stays as thin as at rest, is lighter at the top and lets a third of the field through; the accent then fades into the field over about 3px. A solid accent line on a pale field is one hard step and looks like a wire; a thicker one looks like a box. Fields with an error do the same in red.
 
 In forced colours a plain border takes over.
 

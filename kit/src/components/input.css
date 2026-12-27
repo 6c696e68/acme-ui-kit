@@ -157,6 +157,7 @@
 .ui-input[data-invalid],
 .ui-textarea[data-invalid] {
   --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
   --_focus: var(--ui-danger);
   background-color: var(--ui-glass-tint-danger);
 }
