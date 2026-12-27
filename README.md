@@ -23,6 +23,13 @@ At run time the kit needs only `react` and `react-dom`.
 | Page templates | Landing, pricing, blog, sign in and register, dashboard, orders, reports, people, inbox, calendar, board, files, settings, error pages |
 | Foundations | Design tokens, light and dark themes, six accents, icons, hooks for forms, focus and position |
 
+## Live demo
+
+- [Components and page templates](https://6c696e68.github.io/acme-ui-kit/)
+- [Landing page](https://6c696e68.github.io/acme-ui-kit/landing/)
+
+GitHub Actions publishes both from `main` after the checks pass.
+
 ## Quick start
 
 You need Node.js 22.22.2 or later in the 22 line, 24.15 or later in the 24 line, or 26 and up.
@@ -80,4 +87,4 @@ This project is not affiliated with or endorsed by Telegram.
 
 ## License
 
-No license has been chosen yet, so the usual copyright applies: ask before you reuse the code.
+[MIT](LICENSE). Keep the copyright notice when you copy the kit into your own project.

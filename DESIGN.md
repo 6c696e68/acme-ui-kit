@@ -244,7 +244,7 @@ Mở rộng:
 - Lớp nền `.bgs i` có chỉ số nhỏ hơn hoặc bằng chương hiện tại đều bật `.on`, nên chuyển chương không lộ nền dưới.
 - Màu trang theo chương `--page-tint-1` tới `--page-tint-6`: `app.js` trỏ `--page-tint` trên `:root` vào màu của chương, `styles.css` vẽ nền `html` từ `--page-tint`.
 - Thẻ `meta theme-color` nhận cùng màu đó, để thanh trình duyệt và vùng kéo quá trang cùng màu với nền.
-- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play).
+- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play). Không có viền: sáng nhẹ bên trong bằng `--frost-gleam`, dùng chung với nút `glass` của kit. Viền cũ có cạnh trên sáng hơn nên lộ chỗ nối ở góc bo.
 - `.glass`: bề mặt kính trong cửa sổ.
 - Màu nhấn của cửa sổ: `--win-accent`; ô chọn `--win-selection`; huy hiệu `--win-badge`.
 

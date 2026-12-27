@@ -92,10 +92,8 @@ ul {
 
 /* Frosted control on the coloured backdrop: tabs, chapter dots, play button */
 .frost {
-  border: 1px solid var(--frost-border);
-  border-top-color: var(--frost-border-top);
   background: var(--frost-fill);
-  box-shadow: var(--frost-shadow);
+  box-shadow: var(--frost-shadow), var(--frost-gleam);   /* no border: its lighter top met the sides in a visible seam */
   -webkit-backdrop-filter: var(--frost-blur);
   backdrop-filter: var(--frost-blur);
 }
@@ -479,7 +477,7 @@ ul {
   flex: none;
   display: flex;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   margin-top: clamp(10px, 1.8svh, 18px);
   border-radius: var(--radius-pill);
 }
@@ -488,8 +486,8 @@ ul {
 /* from then on the pill slides when the product changes. */
 .ptab-pill {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
+  top: 4px;
+  bottom: 4px;
   left: 0;
   width: var(--tab-pill-width);
   border-radius: var(--radius-pill);

@@ -8,6 +8,11 @@ Khi chạy, kit chỉ cần `react` và `react-dom`.
 
 ![Trang tổng quan của kit](docs/images/overview.png)
 
+## Bản chạy thử
+
+- [Component và trang mẫu](https://6c696e68.github.io/acme-ui-kit/)
+- [Landing page](https://6c696e68.github.io/acme-ui-kit/landing/)
+
 ## Chạy thử
 
 Cần Node.js từ 22.22.2 (dòng 22), từ 24.15 (dòng 24), hoặc từ 26.
@@ -60,4 +65,4 @@ Tên, logo, chữ, icon và hình ảnh không lấy từ trang đó. Dự án k
 
 ## Giấy phép
 
-Chưa chọn giấy phép, nên mặc định giữ bản quyền: hãy hỏi trước khi dùng lại mã nguồn.
+[MIT](LICENSE). Khi chép kit vào dự án của bạn, giữ lại dòng bản quyền.

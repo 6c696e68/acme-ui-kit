@@ -612,12 +612,13 @@
   --frost-fill: linear-gradient(180deg, #ffffff20, #ffffff10);
   --frost-fill-hover: #ffffff29;
   --frost-shadow: 0 2px 8px #082d4612, inset 0 1px #ffffff0c;
+  --frost-gleam: inset 0 2px 4px -1px #ffffff40, inset 0 -4px 7px -5px #ffffff4d;   /* soft light inside the glass, in place of an edge line */
   --frost-blur: blur(12px);
 
   /* Tour: chapter dots and autoplay */
   --tour-step-duration: 6s;    /* time on each chapter */
   --tour-dot-step: 24px;         /* distance between two dots */
-  --tour-dot-pad: 8px;
+  --tour-dot-pad: 9px;
   --tour-dot-mark: 18px;
   --tour-dot-color: #ffffff70;
   --tour-track-color: #ffffff45;

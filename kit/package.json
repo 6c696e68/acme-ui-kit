@@ -2,6 +2,7 @@
   "name": "acme-ui-kit",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "description": "React UI kit built on the Acme design tokens",
   "repository": { "type": "git", "url": "git+https://github.com/6c696e68/acme-ui-kit.git", "directory": "kit" },
