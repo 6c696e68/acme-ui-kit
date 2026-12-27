@@ -1,0 +1,218 @@
+/* Buttons. Sizes follow the landing page: 44px is its download button, 28px the small button of the Relay window. */
+
+.ui-button {
+  --_height: var(--ui-control-medium);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  min-width: 0;
+  min-height: var(--_height);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ui-button);
+  color: var(--ui-text);
+  font-family: inherit;
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--duration-200) var(--ease-out),
+    background-color var(--duration-200),
+    border-color var(--duration-200),
+    color var(--duration-200),
+    box-shadow var(--duration-200) var(--ease-out),
+    filter var(--duration-200);
+}
+
+.ui-button-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-button .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-button[data-size=sm] {
+  --_height: var(--ui-control-small);
+  gap: 5px;
+  padding: 0 13px;
+  font-size: var(--font-size-12);
+}
+
+.ui-button[data-size=sm] .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ui-button[data-size=lg] {
+  --_height: var(--ui-control-large);
+  padding: 0 18px;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-button[data-block] {
+  display: flex;
+  width: 100%;
+}
+
+/* ----- Variants ----- */
+
+.ui-button[data-variant=primary] {
+  --_tone: var(--ui-accent-solid);
+  --_cast: var(--ui-glass-cast-accent);
+  color: var(--ui-on-accent);
+}
+
+.ui-button[data-variant=strong] {
+  --_tone: var(--ui-strong);
+  --_cast: var(--ui-glass-cast-strong);
+  color: var(--ui-on-strong);
+}
+
+.ui-button[data-variant=danger] {
+  --_tone: var(--ui-danger-solid);
+  --_cast: var(--ui-glass-cast-danger);
+  color: var(--ui-on-danger);
+}
+
+/* Secondary is the glass itself (styles/glass.css); outline is the same glass without the sheen. The filled ones are
+   coloured glass. */
+.ui-button[data-variant=outline] {
+  background: var(--ui-glass-tint);
+}
+
+.ui-button[data-variant=ghost] {
+  background: transparent;
+}
+
+.ui-button[data-variant=soft] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-text);
+}
+
+/* Frosted glass, for coloured backdrops. */
+.ui-button[data-variant=glass] {
+  background: var(--frost-fill);
+  box-shadow: var(--frost-shadow), var(--ui-glass-gleam-frost);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  color: var(--page-text);
+}
+
+/* White on a coloured or dark backdrop: the first button of the landing page. */
+.ui-button[data-variant=light] {
+  background: var(--page-text);
+  color: var(--page-text-inverse);
+}
+
+/* ----- States ----- */
+
+@media (hover: hover) {
+  .ui-button[data-variant=secondary]:hover {
+    background-color: var(--ui-glass-tint-hover);
+  }
+
+  .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):hover {
+    filter: var(--ui-button-filter-hover);
+  }
+
+  .ui-button:is([data-variant=outline], [data-variant=ghost]):hover {
+    background-color: var(--ui-hover);
+  }
+
+  .ui-button[data-variant=soft]:hover {
+    background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  }
+
+  .ui-button[data-variant=glass]:hover {
+    background: var(--frost-fill-hover);
+  }
+
+  /* The large button lifts, like the download buttons. */
+  .ui-button[data-size=lg]:hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-button[data-size=lg]:is([data-variant=primary], [data-variant=strong], [data-variant=danger]):hover {
+    box-shadow: var(--ui-glass-gleam), var(--button-shadow-hover);
+  }
+
+  .ui-button[data-size=lg][data-variant=light]:hover {
+    box-shadow: var(--button-shadow-hover);
+  }
+}
+
+.ui-button:active {
+  transform: scale(var(--ui-press-scale));
+  filter: var(--button-filter-active);
+}
+
+.ui-button:is(:disabled, [aria-disabled=true]) {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
+.ui-button[aria-busy=true] {
+  cursor: progress;
+}
+
+.ui-button:is([data-variant=glass], [data-variant=light]):focus-visible {
+  outline-color: var(--page-focus-ring);
+}
+
+/* ----- Icon button: a square with only an icon ----- */
+
+.ui-button[data-icon-only] {
+  width: var(--_height);
+  padding: 0;
+}
+
+.ui-button[data-icon-only] .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ui-button[data-icon-only][data-size=sm] .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ----- Group ----- */
+
+.ui-button-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ui-button-group[data-attached] {
+  flex-wrap: nowrap;
+  gap: 1px;
+}
+
+.ui-button-group[data-attached] > .ui-button:not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.ui-button-group[data-attached] > .ui-button:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}

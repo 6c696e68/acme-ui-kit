@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+.vite/
+.claude/settings.local.json
+# Working notes of the first build
+docs/superpowers/

@@ -1,0 +1,188 @@
+/* Floating layers: popover, menu, tooltip. */
+
+/* The wrapper of portalled content. It has no box; it only carries the theme of where the content came from. */
+.ui-portal {
+  display: contents;
+  color: var(--ui-text);
+}
+
+.ui-floating {
+  z-index: var(--layer-overlay);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  border-radius: var(--radius-14);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-shadow-pop);
+  color: var(--ui-text);
+  transform-origin: var(--_origin, top left);
+  animation: ui-floating-in var(--duration-180) var(--ease-out);
+}
+
+.ui-floating:focus {
+  outline: none;
+}
+
+.ui-floating[data-placement=bottom] { --_origin: top; }
+.ui-floating[data-placement=bottom-end] { --_origin: top right; }
+.ui-floating[data-placement=top] { --_origin: bottom; }
+.ui-floating[data-placement=top-start] { --_origin: bottom left; }
+.ui-floating[data-placement=top-end] { --_origin: bottom right; }
+.ui-floating[data-placement^=left] { --_origin: right; }
+.ui-floating[data-placement^=right] { --_origin: left; }
+
+@keyframes ui-floating-in {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+}
+
+/* ===== Popover ===== */
+
+.ui-popover {
+  width: max-content;
+  min-width: 180px;
+  padding: 14px;
+  font-size: var(--font-size-13);
+  line-height: 1.5;
+}
+
+.ui-popover[data-flush] {
+  padding: 0;
+}
+
+/* ===== Menu ===== */
+
+.ui-menu {
+  min-width: 190px;
+  padding: 5px;
+  border-radius: var(--radius-12);
+}
+
+.ui-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The focused item is the highlighted one, for the pointer and for the keyboard alike. */
+.ui-menu-item:focus,
+.ui-menu-item:focus-visible {
+  outline: none;
+  background: var(--ui-hover);
+}
+
+.ui-menu-item:active {
+  background: var(--ui-pressed);
+}
+
+.ui-menu-item .ui-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ui-text-muted);
+}
+
+.ui-menu-item[data-tone=danger],
+.ui-menu-item[data-tone=danger] .ui-icon {
+  color: var(--ui-danger-text);
+}
+
+.ui-menu-item[data-tone=danger]:focus {
+  background: var(--ui-danger-soft);
+}
+
+.ui-menu-item[aria-disabled=true] {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-menu-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-menu-item-end {
+  flex: none;
+  margin-inline-start: 12px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-regular);
+}
+
+.ui-menu-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.ui-menu-check .ui-icon {
+  color: var(--ui-accent-text);
+}
+
+.ui-menu-separator {
+  height: 1px;
+  margin: 5px 9px;
+  background: var(--ui-line);
+}
+
+.ui-menu-label {
+  padding: 7px 9px 4px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--ui-tracking-wide);
+  text-transform: uppercase;
+}
+
+/* On a touch screen the items are as tall as a finger needs. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-menu-item {
+    min-height: 40px;
+    font-size: var(--font-size-15);
+  }
+}
+
+/* ===== Tooltip ===== */
+
+.ui-tooltip {
+  z-index: var(--layer-tooltip);
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 5px 9px;
+  border-radius: var(--radius-8);
+  background: var(--ui-strong);
+  color: var(--ui-on-strong);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: ui-tooltip-in var(--duration-150) var(--ease-out);
+}
+
+@keyframes ui-tooltip-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,92 @@
+import { useCallback, useLayoutEffect, useState, type CSSProperties, type RefObject } from 'react';
+
+export type Side = 'top' | 'bottom' | 'left' | 'right';
+export type Placement = Side | `${Side}-start` | `${Side}-end`;
+
+type Box = { left: number; top: number; width: number; height: number };
+type Size = { width: number; height: number };
+
+const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+
+/**
+ * Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side
+ * when it does not fit and the other side has more room, and it is pushed back inside the viewport margin.
+ */
+export function computePosition(
+  anchor: Box,
+  floating: Size,
+  viewport: Size,
+  placement: Placement,
+  offset = 6,
+  margin = 8,
+): { left: number; top: number; placement: Placement } {
+  const [wanted, align = 'center'] = placement.split('-') as [Side, 'start' | 'end' | 'center' | undefined];
+  const room: Record<Side, number> = {
+    top: anchor.top - margin,
+    bottom: viewport.height - (anchor.top + anchor.height) - margin,
+    left: anchor.left - margin,
+    right: viewport.width - (anchor.left + anchor.width) - margin,
+  };
+  const vertical = wanted === 'top' || wanted === 'bottom';
+  const need = (vertical ? floating.height : floating.width) + offset;
+  const side: Side = room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
+
+  let left: number;
+  let top: number;
+  if (vertical) {
+    top = side === 'top' ? anchor.top - floating.height - offset : anchor.top + anchor.height + offset;
+    left = align === 'start' ? anchor.left : align === 'end' ? anchor.left + anchor.width - floating.width : anchor.left + (anchor.width - floating.width) / 2;
+  } else {
+    left = side === 'left' ? anchor.left - floating.width - offset : anchor.left + anchor.width + offset;
+    top = align === 'start' ? anchor.top : align === 'end' ? anchor.top + anchor.height - floating.height : anchor.top + (anchor.height - floating.height) / 2;
+  }
+  const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), Math.max(low, high));
+  left = clamp(left, margin, viewport.width - floating.width - margin);
+  top = clamp(top, margin, viewport.height - floating.height - margin);
+  return { left: Math.round(left), top: Math.round(top), placement: (align === 'center' ? side : `${side}-${align}`) as Placement };
+}
+
+/** Keeps a floating panel next to its anchor while it is open: on open, on scroll and on resize. */
+export function usePosition(
+  anchor: RefObject<HTMLElement | null>,
+  floating: RefObject<HTMLElement | null>,
+  options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null },
+): { style: CSSProperties; placement: Placement; ready: boolean } {
+  const { open, placement = 'bottom-start', offset = 6, matchWidth = false, point = null } = options;
+  const [state, setState] = useState<{ left: number; top: number; placement: Placement; width?: number } | null>(null);
+
+  const update = useCallback(() => {
+    const panel = floating.current;
+    const rect = point ? { left: point.x, top: point.y, width: 0, height: 0 } : anchor.current?.getBoundingClientRect();
+    if (!panel || !rect) return;
+    const width = matchWidth ? rect.width : undefined;
+    if (width !== undefined) panel.style.width = `${width}px`;
+    const size = { width: panel.offsetWidth, height: panel.offsetHeight };
+    const next = computePosition(rect, size, { width: window.innerWidth, height: window.innerHeight }, placement, offset);
+    setState((prev) => (prev && prev.left === next.left && prev.top === next.top && prev.placement === next.placement && prev.width === width ? prev : { ...next, width }));
+  }, [anchor, floating, placement, offset, matchWidth, point]);
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setState(null);
+      return undefined;
+    }
+    update();
+    window.addEventListener('scroll', update, true);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
+    };
+  }, [open, update]);
+
+  return {
+    // Until it has been measured the panel is laid out off screen, so its size is real but nothing flashes.
+    style: state
+      ? { position: 'fixed', left: state.left, top: state.top, width: state.width }
+      : { position: 'fixed', left: 0, top: 0, visibility: 'hidden' },
+    placement: state?.placement ?? placement,
+    // False until the panel has its place: it cannot take the focus while it is hidden.
+    ready: state !== null,
+  };
+}

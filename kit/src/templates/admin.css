@@ -1,0 +1,90 @@
+/* The pages behind the counter: the shop, its people, its messages. */
+
+/* The main thing, and beside it what goes with it. */
+.ui-main-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+@media (min-width: 1200px) {
+  .ui-main-aside {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.ui-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ui-filters > .ui-input {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.ui-filters-choice {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ui-filters-select {
+  flex: none;
+  width: 160px;
+}
+
+.ui-amount {
+  min-width: 68px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ui-title-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ui-sums {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ui-sums dt {
+  color: var(--ui-text-muted);
+}
+
+.ui-sums > div:last-child {
+  padding-top: 8px;
+  border-top: 1px solid var(--ui-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-sums > div:last-child dt {
+  color: inherit;
+}
+
+.ui-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ui-person > span:last-child {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,65 @@
+/* A whole form, repeated rows, password strength. */
+
+.ui-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.ui-money .ui-input-control {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-repeater {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  justify-items: start;
+}
+
+.ui-repeater-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-repeater-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 18px;
+}
+
+.ui-strength-bars {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.ui-strength-bars i {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-2);
+  background: var(--ui-track);
+  transition: background-color var(--duration-200);
+}
+
+.ui-strength[data-score="1"] i[data-on] { background: var(--ui-danger); }
+.ui-strength[data-score="2"] i[data-on] { background: var(--ui-warning); }
+.ui-strength[data-score="3"] i[data-on],
+.ui-strength[data-score="4"] i[data-on] { background: var(--ui-positive); }
+
+.ui-strength-word {
+  min-width: 84px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  text-align: end;
+}

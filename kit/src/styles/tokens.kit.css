@@ -1,0 +1,231 @@
+/* Tokens of the React kit. The scales (type, radius, motion, layers) and the page tokens come from the shared
+   tokens.css; this file adds the kit's theme and its component values. tools/check-tokens.mjs checks both files:
+   style sheets read tokens only, every token is read somewhere, names are whole words.
+
+   Sections
+     K1  Theme, light and dark: raw colours and shadows per theme
+     K2  Accent sets: data-accent on the root or on any element
+     K3  Derived colours: mixed from K1 and K2, declared on every themed element so islands recompute them
+     K4  Components: sizes, motion and values that do not change with the theme
+
+   Adding tokens
+     a colour that differs per theme        -> K1, in both blocks
+     a colour mixed from other theme tokens -> K3
+     a size, duration or constant value     -> K4, in the group of its component */
+
+@import "../../../tokens.css";
+
+/* ===== K1. Theme ===== */
+/* Neutrals follow the Relay window (--relay-*), the accent follows the app window (--win-accent).
+   "-solid" carries text of the matching --ui-on-* colour, "-text" is that colour as text on a surface;
+   both reach a contrast of 4.5. The plain name is for marks: icons, rings, bars, borders. */
+
+:root,
+[data-theme=light] {
+  color-scheme: light;
+  --ui-page: #f2f2f3;                /* behind the app */
+  --ui-surface: #fff;                /* cards, panels, fields */
+  --ui-raised: #fff;                 /* menus, popovers, dialogs */
+  --ui-box: #f5f5f6;                 /* grouped rows, wells, table heads */
+  --ui-field: #e6e6e8;               /* tracks, filled search fields */
+  --ui-button: #e8e8ea;              /* neutral button */
+  --ui-line: #e5e5e7;
+  --ui-line-strong: #d2d2d7;         /* outline buttons, guides of charts and lists */
+  --ui-track: #c8c8cc;               /* switch, checkbox or radio that is off, rail of a slider or a meter */
+  --ui-segment-on: #fff;             /* chosen option of a segmented control */
+  --ui-text: #0a0a0a;
+  --ui-text-muted: #66666b;
+  --ui-text-soft: #8e8e93;           /* placeholders, disabled text */
+  --ui-strong: #0a0a0a;              /* monochrome fill: strong button, selection, switch on */
+  --ui-on-strong: #fff;
+  --ui-tile: #1d1d1f;                /* icon tile */
+  --ui-on-tile: #fff;
+  --ui-danger: #ff3b30;
+  --ui-danger-solid: #d92d20;
+  --ui-danger-text: #bf2119;
+  --ui-on-danger: #fff;
+  --ui-positive: #28a745;
+  --ui-positive-solid: #1a7f37;
+  --ui-positive-text: #17722f;
+  --ui-on-positive: #fff;
+  --ui-warning: #c27400;
+  --ui-warning-solid: #f7b955;
+  --ui-warning-text: #8a5300;
+  --ui-on-warning: #2b1d00;
+  --ui-scrim: #07131d52;             /* behind a dialog */
+  --ui-shadow-raise: 0 1px 2px #00000026;                                   /* thumbs, chosen segments */
+  --ui-shadow-pop: 0 0 0 .5px #0000001f, 0 8px 28px -6px #00000038;         /* menus, popovers */
+  --ui-shadow-modal: 0 0 0 .5px #0000001f, 0 24px 70px -18px #00000066;     /* dialogs, drawers */
+  --ui-shadow-card: 0 1px 2px #0000000a;
+  /* Glass of the controls: light falls from above, so the sheen and the edge darken towards the foot */
+  --ui-glass-sheen: linear-gradient(180deg, #34495705, #3449570f);
+  --ui-glass-edge: linear-gradient(180deg, #34495712, #34495724);
+  --ui-glass-shadow: inset 0 2px 3px #ffffffd9, inset 0 -3px 5px -2px #3449571f, 0 1px 2px #142d3d0a, 0 6px 16px -8px #142d3d33;
+}
+
+[data-theme=dark] {
+  color-scheme: dark;
+  --ui-page: #0b0b0c;
+  --ui-surface: #18181a;
+  --ui-raised: #232326;
+  --ui-box: #1c1c1e;
+  --ui-field: #2c2c2e;
+  --ui-button: #2c2c2e;
+  --ui-line: #2a2a2d;
+  --ui-line-strong: #3a3a3c;
+  --ui-track: #48484a;
+  --ui-segment-on: #5a5a5e;
+  --ui-text: #f5f5f7;
+  --ui-text-muted: #98989d;
+  --ui-text-soft: #6e6e73;
+  --ui-strong: #f5f5f7;
+  --ui-on-strong: #0a0a0a;
+  --ui-tile: #3a3a3c;
+  --ui-on-tile: #fff;
+  --ui-danger: #ff453a;
+  --ui-danger-solid: #d92d20;
+  --ui-danger-text: #ff8a80;
+  --ui-on-danger: #fff;
+  --ui-positive: #32d158;
+  --ui-positive-solid: #1a7f37;
+  --ui-positive-text: #5fd97a;
+  --ui-on-positive: #fff;
+  --ui-warning: #ffb340;
+  --ui-warning-solid: #f7b955;
+  --ui-warning-text: #ffc266;
+  --ui-on-warning: #2b1d00;
+  --ui-scrim: #020710a6;
+  --ui-shadow-raise: 0 1px 2px #00000066;
+  --ui-shadow-pop: 0 0 0 .5px #ffffff24, 0 10px 32px -6px #000000a6;
+  --ui-shadow-modal: inset 0 0 0 .5px #ffffff24, 0 24px 70px -18px #000000cc;
+  --ui-shadow-card: 0 1px 2px #00000040;
+  --ui-glass-sheen: linear-gradient(180deg, #ffffff14, #ffffff0a);
+  --ui-glass-edge: linear-gradient(180deg, #ffffff2b, #ffffff12 70%);
+  --ui-glass-shadow: inset 0 2px 4px -1px #ffffff24, inset 0 -3px 5px -2px #00000059, 0 1px 2px #00000026, 0 6px 16px -8px #00000099;
+}
+
+/* ===== K2. Accent sets ===== */
+/* Each set gives the mark, the solid fill, the text colour and the text on the fill as light-dark(light, dark).
+   The pair is resolved where the colour is used, from the color-scheme of the nearest [data-theme], so an accent
+   island inside a theme island (and the other way round) always gets the right half. Blue is the default. */
+
+:root,
+[data-accent=blue] {
+  --ui-accent: light-dark(#2481cc, #3a96e0);
+  --ui-accent-solid: #1f78c2;
+  --ui-accent-text: light-dark(#1865a5, #6cb6f5);
+  --ui-on-accent: #fff;
+}
+
+[data-accent=violet] {
+  --ui-accent: light-dark(#8e58d6, #a678e8);
+  --ui-accent-solid: #7a45c4;
+  --ui-accent-text: light-dark(#6f3fb8, #c3a1f5);
+  --ui-on-accent: #fff;
+}
+
+[data-accent=green] {
+  --ui-accent: light-dark(#2f9a4c, #3fb562);
+  --ui-accent-solid: #1e7d3a;
+  --ui-accent-text: light-dark(#1a7334, #6fd68c);
+  --ui-on-accent: #fff;
+}
+
+[data-accent=orange] {
+  --ui-accent: light-dark(#d2691e, #f08a3c);
+  --ui-accent-solid: #b8520f;
+  --ui-accent-text: light-dark(#a3480c, #f5a467);
+  --ui-on-accent: #fff;
+}
+
+[data-accent=pink] {
+  --ui-accent: light-dark(#d1578f, #e377aa);
+  --ui-accent-solid: #b93d76;
+  --ui-accent-text: light-dark(#ad356d, #f0a1c6);
+  --ui-on-accent: #fff;
+}
+
+[data-accent=graphite] {
+  --ui-accent: light-dark(#1d1d1f, #d1d1d6);
+  --ui-accent-solid: light-dark(#1d1d1f, #e5e5ea);
+  --ui-accent-text: light-dark(#1d1d1f, #e5e5ea);
+  --ui-on-accent: light-dark(#fff, #0a0a0a);
+}
+
+/* ===== K3. Derived colours ===== */
+/* A custom property that reads another one is worked out where it is declared, so these are declared on every
+   element that may change the theme or the accent. */
+
+:root,
+[data-theme],
+[data-accent] {
+  --ui-hover: color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --ui-pressed: color-mix(in srgb, var(--ui-text) 11%, transparent);
+  --ui-button-hover: color-mix(in srgb, var(--ui-text) 9%, var(--ui-button));
+  --ui-neutral-soft: color-mix(in srgb, var(--ui-text) 7%, transparent);
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 13%, transparent);
+  --ui-danger-soft: color-mix(in srgb, var(--ui-danger) 12%, transparent);
+  --ui-positive-soft: color-mix(in srgb, var(--ui-positive) 14%, transparent);
+  --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 16%, transparent);
+  --ui-focus: var(--ui-accent);                                                          /* outline of the focused element */
+  --ui-glass-tint: color-mix(in srgb, var(--ui-surface) 62%, transparent);               /* under the sheen: nothing on a card, a lighter pill on the page */
+  --ui-glass-tint-hover: color-mix(in srgb, var(--ui-text) 5%, var(--ui-surface));
+  --ui-glass-tint-danger: color-mix(in srgb, var(--ui-danger) 6%, transparent);          /* a field with an error: small text still reads on the foot of the sheen */
+  --ui-glass-edge-focus: linear-gradient(180deg, color-mix(in srgb, var(--ui-focus) 86%, var(--ui-surface)), var(--ui-focus));
+  --ui-glass-edge-danger: linear-gradient(180deg, color-mix(in srgb, var(--ui-danger) 86%, var(--ui-surface)), var(--ui-danger));
+  --ui-glass-cast-accent: 0 6px 16px -7px color-mix(in srgb, var(--ui-accent-solid) 60%, transparent);   /* coloured glass throws its own colour */
+  --ui-glass-cast-strong: 0 6px 16px -7px color-mix(in srgb, var(--ui-strong) 60%, transparent);
+  --ui-glass-cast-danger: 0 6px 16px -7px color-mix(in srgb, var(--ui-danger-solid) 60%, transparent);
+  --ui-glass-shadow-focus: inset 0 2px 3px transparent, inset 0 -3px 5px -2px color-mix(in srgb, var(--ui-focus) 16%, transparent), 0 1px 2px transparent, 0 6px 16px -4px color-mix(in srgb, var(--ui-focus) 55%, transparent);
+  --ui-track-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-track));             /* a box or switch that is off, under the pointer */
+  --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 78%, transparent);               /* bars that blur what scrolls under them */
+
+  /* Docs site: the accent dots in its top bar */
+  --doc-accent-ring: 0 0 0 1px var(--ui-line-strong);
+  --doc-accent-ring-current: 0 0 0 2px var(--ui-text);
+}
+
+/* ===== K4. Components ===== */
+
+:root {
+  /* Controls: one height per size for buttons, fields and selects */
+  --ui-control-small: 28px;
+  --ui-control-medium: 36px;
+  --ui-control-large: 44px;
+  --ui-glass-gleam: inset 0 1px 3px #ffffff66, inset 0 -4px 7px -4px #ffffff59;   /* light caught inside coloured glass: at the top, and once more at the foot */
+  --ui-glass-gleam-frost: inset 0 2px 4px -1px #ffffff40, inset 0 -4px 7px -5px #ffffff4d;   /* the same light in clear glass on a picture */
+  --ui-glass-depth: linear-gradient(180deg, transparent, #0000001a);                /* coloured glass gets deeper downwards, so white text keeps its contrast */
+  --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */
+  --ui-glass-blur: blur(20px) saturate(1.4);
+  --ui-press-scale: .97;               /* a pressed button */
+  --ui-disabled-opacity: .45;
+
+  /* Type that grows with the viewport */
+  --ui-display-size: clamp(36px, 5vw, 60px);
+  --ui-tracking-tight: -.022em;        /* display and titles */
+  --ui-tracking-wide: .09em;           /* eyebrows */
+
+  /* App shell */
+  --ui-sidebar-width: 248px;
+  --ui-content-width: 1120px;          /* widest a page of text and cards grows */
+
+  /* Chart series, in this order: neighbours stay apart for colour-blind readers. Checked on --ui-surface in both themes. */
+  --ui-chart-1: light-dark(#257de0, #338ced);
+  --ui-chart-2: light-dark(#f47230, #e76624);
+  --ui-chart-3: light-dark(#00b894, #00a888);
+  --ui-chart-4: light-dark(#f2a600, #d28e05);
+  --ui-chart-5: light-dark(#ee7fac, #e24d8b);
+  --ui-chart-6: light-dark(#008a17, #0aac23);
+
+  /* Avatars without a picture: white initials read on each of them */
+  --ui-avatar-1: #2f6fae;
+  --ui-avatar-2: #7a55b5;
+  --ui-avatar-3: #b04a3a;
+  --ui-avatar-4: #2e7a55;
+  --ui-avatar-5: #96601a;
+  --ui-avatar-6: #a8447f;
+
+  /* Buttons */
+  --ui-button-filter-hover: brightness(1.08);
+  --ui-spinner-duration: .7s;
+}

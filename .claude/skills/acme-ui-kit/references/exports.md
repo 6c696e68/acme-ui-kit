@@ -1,0 +1,334 @@
+<!-- Written by tools/make-docs.mjs from the source. Do not edit by hand. -->
+
+# What the kit exports
+
+Props of each entry: `docs/api/<group>.md`, or the source file named here.
+
+## Components
+
+- `components/Accordion.tsx`
+  - `Accordion`: Titles that open to show their text: questions, settings, details most people skip.
+- `components/Alert.tsx`
+  - `Alert`: A message inside a page about what is next to it.
+  - `Banner`: One line across the top of an app or a site: a trial that ends, maintenance, news.
+- `components/Avatar.tsx`
+  - `Avatar`: A picture of a person or a team; without one, or when it does not load, their initials on a steady tint.
+  - `AvatarGroup`: Avatars that overlap, with a count of those left out.
+- `components/Badge.tsx`
+  - `Badge`: The state of a thing in one or two words.
+  - `Counter`: A small round count.
+- `components/Breadcrumb.tsx`
+  - `Breadcrumb`: Where this page is.
+- `components/Button.tsx`
+  - `Button`: A button, or a link that looks like one when `href` is given.
+  - `IconButton`: A button with only an icon.
+  - `ButtonGroup`: Buttons that belong together.
+- `components/Calendar.tsx`
+  - `Calendar`: A month of days.
+  - `dayLabel`: "Friday, 14 March 2025": how a day is named to assistive technology.
+- `components/CalendarMonth.tsx`
+  - `CalendarMonth`: A month with what happens on each day.
+- `components/Card.tsx`
+  - `Card`: A bordered area with a head, content and a foot; each part is optional.
+  - `Delta`: A change against an earlier period: an arrow, the size, and a colour for better or worse.
+  - `StatTile`: One figure with its name and how it changed.
+- `components/Charts.tsx`
+  - `LineChart`: Change over time, for up to about four series.
+  - `BarChart`: Amounts side by side, or stacked where the parts add up to a whole.
+  - `Sparkline`: The shape of a trend in a row or a tile.
+  - `DonutChart`: How a whole splits into a few parts.
+  - `BarList`: A ranking: names with a bar behind each figure.
+  - `CHART_COLORS`: How many series have a colour of their own: --ui-chart-1 to --ui-chart-6.
+  - `foldParts`: Parts of a whole with those that have no colour left added up as "Other".
+- `components/Choice.tsx`
+  - `Checkbox`: A box to tick.
+  - `CheckboxGroup`: Checkboxes that share one list of chosen values.
+  - `Radio`: One option of a RadioGroup.
+  - `RadioGroup`: Options of which one is chosen.
+  - `Switch`: An on/off setting that takes effect at once.
+  - `ChoiceCard`: A whole card as one option: a plan, a shipping method, a role.
+- `components/Code.tsx`
+  - `CopyButton`: Copies a text and says so for a moment.
+  - `Code`: Code to read or to copy.
+  - `Terminal`: A session in a terminal.
+- `components/ColorSwatches.tsx`
+  - `ColorSwatches`: A row of colours of which one is chosen.
+- `components/Combobox.tsx`
+  - `Combobox`: A text field that filters a list of options.
+  - `TagInput`: A field that collects short values as tags.
+- `components/CommandPalette.tsx`
+  - `CommandPalette`: A search over everything the app can do.
+  - `filterCommands`: The commands in which every word of the query appears, whatever its case and accents.
+- `components/DataTable.tsx`
+  - `DataTable`: A table with sorting, selection and pages.
+  - `sortRows`: The rows in the order of a column.
+- `components/DatePicker.tsx`
+  - `DatePicker`: A date typed as YYYY-MM-DD or picked from a calendar.
+  - `DateRangePicker`: A first and a last day, picked in a calendar of two months.
+  - `TimeInput`: A time of day.
+  - `shortDate`: "14 Mar 2025".
+  - `RANGE_PRESETS`: The usual shortcuts of a report.
+- `components/Dialog.tsx`
+  - `Modal`: The layer under dialogs, drawers, sheets and the command palette: a scrim over the page, the focus kept inside, the page behind it held still.
+  - `Dialog`: A window over the page for one short task.
+  - `Drawer`: A panel along the side of the window: the details of a row, filters, a cart.
+  - `Sheet`: A panel that comes up from the bottom edge, for phones.
+  - `ConfirmDialog`: Asks before something happens.
+- `components/EmptyState.tsx`
+  - `EmptyState`: What an area says when there is nothing in it, or when it could not be loaded.
+- `components/Field.tsx`
+  - `Field`: A label, a control, a hint and an error, wired together for assistive technology.
+  - `FormSection`: A titled group of fields: the title and its note on one side, the fields on the other.
+  - `FormRow`: Fields side by side; they wrap when they would get narrower than `minWidth`.
+  - `FormActions`: The buttons that end a form.
+  - `useFieldControl`: What a control takes from the Field around it: its id, the texts that describe it and its state.
+- `components/FileUpload.tsx`
+  - `FileUpload`: A drop area with a button, and the list of chosen files.
+  - `matchesAccept`: Whether a file fits an `accept` list: ".pdf", "image/*", "text/csv", separated by commas.
+- `components/Form.tsx`
+  - `Form`: A form with the state of `useForm`.
+  - `Repeater`: A set of fields that can be added again and again: variants, phone numbers, guests.
+- `components/Icon.tsx`
+  - `Icon`: One drawing from icons.ts.
+- `components/icons.ts`: `icons`, `iconNames`
+- `components/Input.tsx`
+  - `Input`: A one-line text field.
+  - `PasswordInput`: A password field with a button that shows what was typed.
+  - `SearchInput`: A search field: a magnifier, a clear button, Enter to search, Escape to empty.
+  - `NumberInput`: A number field.
+  - `Textarea`: A text field of several lines.
+  - `roundTo`: Rounds away the noise of binary fractions: 0.1 + 0.2 -> 0.3.
+  - `clampNumber`
+- `components/Kanban.tsx`
+  - `Kanban`: Work in columns.
+  - `moveCard`: The columns after a card moved; `index` is its place among the other cards of the column.
+- `components/List.tsx`
+  - `List`: Rows of things: people, files, settings.
+  - `ListRow`: One row.
+  - `DescriptionList`: Facts about one thing: a term and its value.
+- `components/MaskedInput.tsx`
+  - `MaskedInput`: Digits written in groups while they are typed: a card number, a date, an account.
+  - `MoneyInput`: An amount of money.
+  - `PasswordStrength`: How strong a password is, while it is being chosen.
+- `components/Menu.tsx`
+  - `Menu`: A list of actions behind a button.
+  - `MenuItem`: One action of a menu.
+  - `MenuSeparator`: A line between groups of items.
+  - `MenuLabel`: A caption over a group of items.
+  - `ContextMenu`: A menu that opens where the pointer is.
+- `components/Meter.tsx`
+  - `Meter`: How much of something is used: storage, seats, a budget.
+  - `ProgressRing`: Progress as a ring, for a tile or a row with little width.
+- `components/OtpInput.tsx`
+  - `OtpInput`: A code typed one character per cell.
+- `components/Pagination.tsx`
+  - `Pagination`: Moves through the pages of a list.
+  - `GAP`
+  - `pageRange`: The page numbers to draw: the first, the last, and `siblings` on each side of the current one.
+- `components/Popover.tsx`
+  - `FloatingPanel`: The floating layer under popovers, menus, selects and pickers: portalled, placed next to an anchor, flipped and pushed to stay on screen, closed by Escape and by a press outside.
+  - `Popover`: A small panel next to its trigger, for content that is richer than a menu: a form, details, a picker.
+- `components/Portal.tsx`
+  - `Portal`: Renders its children at the end of the body, out of every clipping and stacking context.
+- `components/Primitives.tsx`
+  - `Text`: Text in one of the type styles of the kit.
+  - `Stack`: A flex row or column with a gap.
+  - `Grid`: A grid that fills each row with as many equal columns as fit.
+  - `Divider`: A hairline; with a label, the label sits in the middle of the line.
+  - `Surface`: A bordered area: a card, a grouped box, or frosted glass for coloured backdrops.
+  - `Tile`: An icon on a rounded square.
+  - `VisuallyHidden`: Text for assistive technology only.
+  - `Kbd`: A key cap: <Kbd>⌘</Kbd><Kbd>K</Kbd>.
+  - `Spinner`: A turning ring.
+  - `Link`: A text link in the accent colour.
+- `components/Progress.tsx`
+  - `Progress`: How far a task has come.
+- `components/Rating.tsx`
+  - `Rating`: Stars to rate with, or to show a rating.
+- `components/Segmented.tsx`
+  - `Segmented`: A few options in one bar, one of them chosen; a thumb slides to the chosen one.
+- `components/Select.tsx`
+  - `NativeSelect`: The select of the platform in the frame of a field: the best choice on a phone and for long plain lists.
+  - `OptionList`: The options of a listbox.
+  - `Select`: A dropdown of options drawn by the kit.
+  - `optionId`
+  - `optionKey`: The index an arrow, Home or End leads to in a list of options; null when the key does not move.
+- `components/Shell.tsx`
+  - `AppShell`: The frame of an app: a sidebar, a top bar that stays in view, and the page.
+  - `Sidebar`: The navigation of an app.
+  - `SidebarGroup`: A titled set of sidebar items.
+  - `SidebarItem`: One destination in the sidebar.
+  - `Topbar`: The bar above the page.
+  - `PageHeader`: The title of a page, a line about it, and its main actions.
+  - `useShell`: The state of the shell: whether the screen is narrow, and whether the sidebar is open over the page.
+  - `SHELL_COMPACT_QUERY`: Below this width the sidebar leaves the layout and slides in over the page.
+- `components/Skeleton.tsx`
+  - `Skeleton`: The outline of content that is still loading.
+- `components/Slider.tsx`
+  - `Slider`: One value on a rail.
+  - `RangeSlider`: A range on a rail: two thumbs that cannot cross.
+  - `snap`: The nearest step to `raw` inside the range.
+- `components/Steps.tsx`
+  - `Steps`: The parts of a longer task, which are done and which comes next.
+  - `Stepper`: The same in one line, for phones and narrow forms: "Step 2 of 4" over a bar in parts.
+- `components/Table.tsx`
+  - `Table`: The look of a table around your own rows.
+- `components/Tabs.tsx`
+  - `Tabs`: Views of the same thing, one at a time.
+- `components/Tag.tsx`
+  - `Tag`: A small label for a value someone picked or typed: a filter, a recipient, a keyword.
+- `components/Theme.tsx`
+  - `ThemeProvider`: Owns the theme and the accent of the page: writes data-theme and data-accent on <html> and remembers the choice.
+  - `ACCENTS`: The accent sets declared in tokens.kit.css (section K2).
+  - `useTheme`: The theme of the page and the functions that change it.
+- `components/Thread.tsx`
+  - `ChatThread`: A conversation.
+  - `Composer`: Where a message is written.
+  - `CommentThread`: What people said about a thing, one level of answers deep.
+- `components/Timeline.tsx`
+  - `Timeline`: What happened to one thing, in order.
+- `components/Toast.tsx`
+  - `ToastProvider`: Holds the short messages that confirm what someone just did.
+  - `useToast`
+- `components/Tooltip.tsx`
+  - `Tooltip`: A short text that explains a control, shown on hover and on keyboard focus.
+- `components/Tree.tsx`
+  - `Tree`: Things inside things.
+- `components/WaveBars.tsx`
+  - `WaveBars`: The shape of a recording.
+
+## Website blocks
+
+- `components/site/Backdrop.tsx`
+  - `Backdrop`: A coloured area with white text.
+- `components/site/Band.tsx`
+  - `SectionHead`: The title of a band, with a word above it and a line below.
+  - `Band`: One part of a website: full width, with its content in the middle column.
+- `components/site/Bars.tsx`
+  - `AnnouncementBar`: One line of news over the head of the site.
+  - `CookieBar`: Asks before anything is stored.
+- `components/site/Blog.tsx`
+  - `BlogCard`: One article in a list.
+- `components/site/Closing.tsx`
+  - `Faq`: Questions people ask before they start.
+  - `CtaBand`: The last word of a page: the promise again, and the button.
+  - `Newsletter`: One field and one button.
+- `components/site/Features.tsx`
+  - `FeatureGrid`: Short reasons side by side, as many in a row as fit.
+  - `FeatureSplit`: One feature told in full: the text on one side, the thing itself on the other.
+  - `StepsBlock`: What happens first, second and third.
+- `components/site/Hero.tsx`
+  - `Hero`: The first thing a visitor sees: one promise, one main button, the product.
+- `components/site/Pricing.tsx`
+  - `PricingTable`: The plans side by side, with a switch between paying by the month and by the year.
+  - `bestSaving`: The most a year saves over twelve single months, in whole percent.
+- `components/site/Proof.tsx`
+  - `LogoCloud`: Who uses it already.
+  - `StatsBand`: Three or four figures that say how big or how good it is.
+  - `Testimonials`: What people say about it, in their own words.
+- `components/site/SiteFooter.tsx`
+  - `SiteFooter`
+- `components/site/SiteHeader.tsx`
+  - `SiteHeader`: The head of a website.
+
+## Page templates
+
+- `templates/AppFrame.tsx`
+  - `AppFrame`: The frame the app templates share: the navigation, the top bar and the page.
+- `templates/Auth.tsx`
+  - `AuthLayout`: A form on one side, a picture of the brand on the other.
+  - `Login`
+  - `Register`
+  - `Forgot`: The answer is the same whether there is an account or not, so nobody can find out who has one.
+  - `NewPassword`
+  - `Otp`
+- `templates/AuthForms.tsx`
+  - `SignInForm`
+  - `NewPasswordFields`: A new password and the same again, with how strong it is.
+  - `RegisterForm`
+  - `ForgotForm`
+  - `NewPasswordForm`
+  - `CodeForm`: Asks for a one-time code.
+  - `ResendButton`: "Send it again", held back for a while after each message.
+- `templates/Blog.tsx`
+  - `BlogIndex`: The articles, newest first, by topic.
+  - `BlogPost`: One article.
+- `templates/CalendarPage.tsx`
+  - `CalendarPage`: A month, the day somebody chose, and which calendars are shown.
+- `templates/Dashboard.tsx`
+  - `Dashboard`: How the shop does: the figures of a period beside the one before, and what waits for somebody.
+- `templates/Errors.tsx`
+  - `ErrorPage`: A whole page that says what went wrong and what to do now.
+  - `NotFound`
+  - `Forbidden`
+  - `ServerError`
+  - `Maintenance`
+- `templates/ExampleForms.tsx`
+  - `ProfileForm`
+  - `CheckoutForm`
+  - `ProductForm`
+  - `WorkspaceForm`
+  - `SHIPPING`: Prices in cents.
+- `templates/Files.tsx`
+  - `Files`: Folders and files: go in and out, add, look at one, delete.
+  - `withContents`: What is in a folder, however deep, with the folder itself.
+  - `sizeOf`
+  - `pathTo`: From the top down to a folder.
+- `templates/Inbox.tsx`
+  - `Inbox`: Conversations on one side, the open one on the other; on a narrow screen one after the other.
+- `templates/KanbanPage.tsx`
+  - `KanbanPage`: The work of a team on one board.
+- `templates/Landing.tsx`
+  - `Landing`
+- `templates/Notifications.tsx`
+  - `Notifications`: What happened while somebody was away, today first.
+- `templates/Onboarding.tsx`
+  - `Onboarding`: The first things to do in a new workspace.
+- `templates/OrderDetail.tsx`
+  - `OrderDetail`: One order: what is in it, where it goes, how far it is.
+- `templates/Orders.tsx`
+  - `Orders`: Every order, by status and by text, one or many at a time.
+- `templates/PricingPage.tsx`
+  - `PricingPage`
+- `templates/Reports.tsx`
+  - `Reports`: Sales in a period of one's choice, by category and by product.
+- `templates/Settings.tsx`
+  - `Settings`: The settings of an account.
+- `templates/SettingsBilling.tsx`
+  - `SettingsBilling`
+- `templates/SettingsKeys.tsx`
+  - `SettingsKeys`
+- `templates/SettingsNotices.tsx`
+  - `SettingsNotices`
+  - `NOTICES`: What the notices are about, in reading order.
+  - `CHANNELS`
+- `templates/SettingsSecurity.tsx`
+  - `PasswordForm`
+  - `SettingsSecurity`: The password, the second step, and where the account is open.
+- `templates/shop.ts`: `STATUSES`, `STATUS_TONES`, `goodsOf`, `orderTotal`, `kept`, `revenueOf`, `goodsSum`, `shippingSum`, `refundedSum`, `placedIn`, `changeFrom`, `spansOf`, `salesByProduct`, `categorySum`
+- `templates/SiteFrame.tsx`
+  - `SiteHead`
+  - `SiteFrame`: The page of a website: its head, the content and its foot.
+- `templates/Users.tsx`
+  - `Users`: Who is in the workspace, what they may do, and how others get in.
+
+## Hooks and helpers
+
+- `lib/csv.ts`: `toCsv`, `saveText`
+- `lib/cx.ts`: `cx`
+- `lib/dates.ts`: `day`, `startOfDay`, `startOfMonth`, `daysInMonth`, `addDays`, `addMonths`, `isSameDay`, `isSameMonth`, `compareDays`, `inRange`, `clampDate`, `monthGrid`, `toISODate`, `parseISODate`, `orderRange`, `WEEKDAYS`, `MONTHS`, `weekdayNames`
+- `lib/format.ts`: `formatNumber`, `formatCompact`, `formatCurrency`, `formatPercent`, `formatDate`, `formatTime`, `formatRelative`, `formatBytes`, `initials`, `foldText`, `hashIndex`
+- `lib/mask.ts`: `applyMask`, `maskLength`, `digitsOf`, `caretAfter`, `isCardNumber`, `isExpiry`, `isEmail`, `parseMoney`, `writeMoney`, `passwordScore`
+- `lib/mergeRefs.ts`: `mergeRefs`, `chain`
+- `lib/roving.ts`: `moveIndex`, `edgeIndex`, `rovingKey`
+- `lib/rules.ts`: `needed`, `emailProblem`, `newPasswordProblem`, `repeatProblem`, `cardProblem`, `expiryProblem`, `cardCodeProblem`
+- `lib/scale.ts`: `niceTicks`, `scaleLinear`
+- `lib/useControllable.ts`: `useControllable`
+- `lib/useDismiss.ts`: `useDismiss`
+- `lib/useFocusTrap.ts`: `focusables`, `useFocusTrap`
+- `lib/useForm.ts`: `useForm`
+- `lib/useMediaQuery.ts`: `useMediaQuery`
+- `lib/usePill.ts`: `usePill`
+- `lib/usePosition.ts`: `computePosition`, `usePosition`
+- `lib/useScrollLock.ts`: `useScrollLock`
+- `lib/useWidth.ts`: `useWidth`

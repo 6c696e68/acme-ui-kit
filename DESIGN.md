@@ -1,0 +1,354 @@
+# DESIGN
+
+Landing page tĩnh, clone style và bố cục của trang tham chiếu `macos.telegram.org` (bản lấy ngày 2026-12-27).
+Không build, không dependency: mở `index.html` qua một static server là chạy.
+Trang có hai sản phẩm, đổi bằng tab: Acme ở `/` và Relay ở `/relay/`.
+
+## Quyết định đã chốt
+
+- Mục tiêu: bám sát phong cách của trang tham chiếu, rồi cải thiện những chỗ chưa tốt.
+- Số đo lấy từ DOM của trang gốc đang chạy (vị trí, kích thước, cỡ chữ, màu), không ước lượng bằng mắt.
+- Giữ nguyên bảng màu, cỡ chữ, hiệu ứng của trang gốc, kể cả những chỗ tương phản thấp và nút nhấc lên khi rê chuột.
+- Không dùng tên, logo, ảnh, sticker, hoạ tiết hình nền, nội dung tin nhắn của trang gốc: thương hiệu mẫu là "Acme" và "Relay", tin nhắn tự viết, icon và hoạ tiết tự vẽ.
+- Copy tiếng Anh, theo cấu trúc câu chữ của trang gốc.
+- Mọi link `href="#"` là chỗ giữ chỗ.
+- Sản phẩm Acme kết thúc ở chương cuối, không có phần kết riêng; sản phẩm Relay có thêm phần giới thiệu `#about` bên dưới, như trang gốc.
+
+## Tệp
+
+| Tệp | Vai trò |
+| --- | --- |
+| `index.html` | Sprite icon, header, tab sản phẩm, hero, laptop với khung rỗng của hai cửa sổ, điều khiển tour, nút tải, phần giới thiệu Relay, hộp thoại What's new |
+| `relay/index.html` | Bản của `index.html` ở địa chỉ `/relay/`, do `tools/make-pages.mjs` ghi; không sửa tay |
+| `tokens.css` | Mọi giá trị: chữ, chuyển động, tỉ lệ laptop, màu trang, nền chương, kính, token cửa sổ theo sáng tối và theo skin |
+| `window.css` | Luật của cửa sổ app: cột chat, khung chat, mọi kiểu tin nhắn, chế độ plain, bảng emoji, menu tin nhắn |
+| `relay.css` | Luật của sản phẩm Relay: cửa sổ (`.dsim`, `.dw-*`), chữ hero và nút tải (`.dt-*`), phần giới thiệu, sóng âm `.wbars` |
+| `styles.css` | Luật của phần còn lại của trang, gồm tab sản phẩm và lớp sản phẩm (`[data-layer]`), đọc giá trị từ `tokens.css` |
+| `data.js` | Nội dung sáu đoạn chat (`window.ACME_DEMO`): người, tin nhắn, skin, câu trả lời mẫu |
+| `chat.js` | Vẽ `data.js` vào cửa sổ chat và xử lý tương tác; đăng ký `window.AcmeProducts.acme` |
+| `relay-data.js` | Nội dung cửa sổ Relay (`window.ACME_RELAY`): thanh bên, chín trang, điều khiển, kịch bản demo và thời lượng |
+| `relay.js` | Vẽ `relay-data.js` vào `#relay`, đổi trang, chạy demo; đăng ký `window.AcmeProducts.relay` |
+| `app.js` | Vỏ chung của trang: tab sản phẩm và địa chỉ, chương theo vị trí cuộn, co laptop cho vừa màn, tour tự chạy, đổi sáng tối, menu ngôn ngữ, màu thanh trình duyệt, link tới chương |
+| `tools/make-art.mjs` | Vẽ 43 ảnh SVG của đoạn chat vào `assets/art`; chạy `node tools/make-art.mjs` |
+| `tools/make-pages.mjs` | Ghi `relay/index.html` từ `index.html`; chạy `node tools/make-pages.mjs` sau mỗi lần sửa `index.html` |
+| `tools/check-tokens.mjs` | Kiểm hệ token và kiểm `relay/index.html` còn khớp `index.html`; chạy `node tools/check-tokens.mjs` |
+| `kit/` | Bộ giao diện React (UI Kit) dùng chung `tokens.css`; xem mục UI Kit và `docs/` |
+| `tools/make-docs.mjs` | Ghi `docs/api/*.md` và danh mục của skill từ mã nguồn kit; chạy `npm run docs` trong `kit/` sau khi đổi export hay props |
+
+## Hệ token
+
+- Mọi giá trị thiết kế nằm trong `tokens.css`; stylesheet chỉ đọc token.
+- Ba tầng, đọc từ trên xuống:
+
+| Tầng | Chứa gì | Ví dụ |
+| --- | --- | --- |
+| 1. Thang giá trị | Bậc thô cho chữ, bo góc, chuyển động, lớp xếp chồng, màu nền tảng | `--font-size-13`, `--radius-pill`, `--duration-200`, `--ease-out`, `--layer-chrome`, `--color-ink` |
+| 2. Ngữ nghĩa | Giá trị dùng để làm gì: trang trên nền màu, chủ đề của cửa sổ app | `--page-text`, `--page-tint-1`, `--win-accent`, `--win-bubble-out` |
+| 3. Component | Một nhóm cho mỗi component, dựng từ tầng 1 và 2 | `--menu-fill-hover`, `--device-base-metal`, `--news-card-radius` |
+
+- Tên viết đủ chữ, dạng `--{nhóm}-{phần}-{thuộc tính}-{trạng thái}`.
+- Thang giá trị được đọc trực tiếp; màu nền tảng (`--color-*`) thì không, phải qua một token ngữ nghĩa hoặc component.
+- Màu có độ trong suốt viết tại chỗ dạng `#RRGGBBAA` trong token dùng nó.
+- Chế độ tối của trang đổi token trong khối `:root.nite`; cửa sổ app tối đổi trong khối `.win[data-theme=dark]`.
+- Cửa sổ Relay có bộ token riêng `--relay-*` ở mục 3b, khai báo trên `.dsim` (sáng) và `.dsim[data-theme=dark]` (tối).
+- Thời lượng mờ của một lớp sản phẩm là `--product-fade-out`, `--product-fade-in`, `--product-fade-in-delay`; lớp cần nhịp riêng gán lại ba token đó trên chính nó trong `tokens.css`.
+- Chuyển động do script điều khiển cũng lấy số từ token: `relay.js` đọc `--relay-page-out-*`, `--relay-rise-*`, `--relay-flight-*` bằng `getComputedStyle`, không viết số trong script.
+- Giá trị do `app.js` đặt lúc chạy khai báo ở mục 6 của `tokens.css`, kèm giá trị mặc định.
+- Stylesheet được gán lại một token đã khai báo bên trong media query hoặc luật trạng thái; biến tính riêng cho một luật đặt tên `--_tên`.
+- Token khai báo ở `:root` mà đọc biến do JS đặt trên phần tử con sẽ không cập nhật theo; giá trị như vậy ghép ngay trong luật.
+- `node tools/check-tokens.mjs` kiểm các luật trên: token đọc mà chưa khai báo, khai báo mà không dùng, tên viết tắt, và giá trị viết thẳng trong stylesheet (màu, font, bo góc, bóng, blur, thời lượng, easing, z-index).
+
+Thêm token:
+
+- Bậc mới của thang: thêm vào mục 1, tên theo giá trị (`--font-size-16`, `--duration-400`).
+- Màu hay bề mặt mới của cửa sổ app: thêm vào cả khối sáng và khối tối ở mục 3.
+- Màu hay bề mặt mới của cửa sổ Relay: thêm vào cả khối `.dsim` và `.dsim[data-theme=dark]` ở mục 3b.
+- Component mới: thêm một nhóm ở mục 4, tiền tố là tên component.
+
+## Bố cục
+
+- `.story` cao `calc(var(--chapter-count) * 100svh + 10svh)` và là toàn bộ trang.
+- `.stage-pin` dính ở đầu màn, cao `100svh` cộng `--stage-bleed` ở trên và dưới để nền phủ cả lúc thanh trình duyệt trượt.
+- Dùng `svh` chứ không `dvh`: thanh địa chỉ trên điện thoại ẩn hay hiện thì nội dung trong `.stage` không xê dịch.
+- Sáu chương: Fast, Secure, Powerful, Private, Cloud, Creative; chỉ số chương = `round(tiến độ cuộn * 5)`.
+- Thứ tự trong `.stage`: tab sản phẩm, tiêu đề, phụ đề, laptop, điều khiển tour, nút tải, dòng yêu cầu hệ thống.
+- Header `.top` cao `--header-height` (52px), nút đổi sáng tối `.sunm` neo mép phải.
+- Từ 720px trở lên: cột chấm tour và nút play canh giữa khoảng trống bên phải laptop, canh giữa theo chiều cao nắp.
+- Dưới 720px: thanh chấm nằm ngang dưới laptop, cạnh nút play.
+
+## Co giãn
+
+`fitDevice()` trong `app.js` dùng đúng công thức của trang gốc.
+
+- `--hero-unit` (đơn vị chữ hero): màn hẹp `min(rộng * .09, 40, cao * .09)`; màn rộng `min(max(36, rộng * .0306), cao * .049)`.
+- Tiêu đề cỡ `--hero-unit * 1.55`, phụ đề `--hero-unit * .5` (màn hẹp cố định 13.5px).
+- Bề rộng nắp `--device-lid-width` = `min(rộng * --device-lid-share, chiều cao trống / (1 / --device-lid-aspect + --device-base-height))`; `--device-lid-share` là .8, màn hẹp .88.
+- Chiều cao nắp `--device-lid-height` = `--device-lid-width / --device-lid-aspect` (tỉ lệ 980 / 612).
+- `--stage-gutter` = nửa khoảng trống hai bên nắp, là bề rộng vùng chứa cột chấm tour.
+- Cửa sổ app giữ bề rộng thiết kế `--win-width` (1056.24) và thu bằng `--win-scale` = bề rộng màn hình laptop / `--win-width`; màn hình rộng hơn thế thì `--win-scale` là 1 và cửa sổ rộng ra.
+- Bề rộng nắp không xuống dưới `MIN_LID_WIDTH` (140px).
+
+## Laptop
+
+- Viền bên và trên `--device-bezel-side` (.011 bề rộng nắp), viền dưới `--device-bezel-bottom` (.017), đế cao `--device-base-height` (.022), đế thò mỗi bên `--device-base-overhang` (.065).
+- Góc trên nắp bo `--win-radius * --win-scale` cộng viền; đế có khấc giữa.
+- Phần màn hình là hình minh hoạ, đặt `aria-hidden`.
+
+## Sản phẩm và tab
+
+- Thanh `nav.ptabs` nằm trên tiêu đề hero; mỗi tab là `a.ptab[data-product][href]`, tab đang chọn mang `aria-current="page"`.
+- `html[data-product]` là sản phẩm đang hiện; phần tử chỉ thuộc một sản phẩm mang `data-layer="<id>"`.
+- Lớp của sản phẩm cũ mờ đi trong `--product-fade-out` (0.4s), lớp của sản phẩm mới hiện dần trong `--product-fade-in` (0.45s) sau `--product-fade-in-delay` (0.1s).
+- Lớp đang ẩn mang `inert` và `aria-hidden="true"`.
+- Viên `.ptab-pill` trượt và đổi bề rộng trong 0.5s theo `--tab-pill-ease`; `app.js` đặt `--tab-pill-offset` và `--tab-pill-width`, lớp `ptabs-live` bật transition sau lần đặt đầu.
+- Ở Relay, nền chương `.bgs` chuyển xám tối bằng `--relay-backdrop-filter` trong `--product-backdrop-duration` (0.9s), màu trang là `--relay-page`.
+- Bấm tab không tải lại trang: địa chỉ đổi bằng `history.pushState` sang `href` của tab, nút lùi và tiến của trình duyệt đổi sản phẩm theo.
+- Tên trang (`document.title`) lấy từ `data-prefix` của khối `.titles` của sản phẩm; nhãn các chấm chương lấy từ tiêu đề của sản phẩm đó.
+- Số chương là số nhỏ nhất giữa số nền chương, số chấm, số tiêu đề và số phụ đề của mọi sản phẩm; mỗi sản phẩm cần đủ sáu tiêu đề và sáu phụ đề.
+- Mỗi sản phẩm có một script đăng ký `window.AcmeProducts[id] = { show(index), setActive(on) }`: `show` đổi chương, `setActive` báo sản phẩm vừa được chọn hay vừa bị ẩn.
+- Script của sản phẩm muốn đổi chương thì phát sự kiện `chapteropen` (nổi bọt, `detail.index`); `app.js` nghe trên `document` rồi cuộn.
+
+Thêm một sản phẩm:
+
+- Thêm `a.ptab[data-product="<id>"][href="<id>/"]` vào `nav.ptabs`.
+- Thêm các phần tử `data-layer="<id>"`: khối chữ (`.titles` có `data-prefix`, mỗi chương một `.hero-title`, và `.sub`), khung cửa sổ trong `.screen`, khối nút tải trong `.download-actions.dl`.
+- Thêm `:root[data-product=<id>] [data-layer=<id>]` vào danh sách selector ở mục Products của `styles.css`.
+- Viết script đăng ký `window.AcmeProducts.<id>` và nạp nó trước `app.js`.
+- Thêm một mục vào `PAGES` trong `tools/make-pages.mjs` rồi chạy `node tools/make-pages.mjs`.
+
+## Cửa sổ app
+
+Số đo ở kích thước thiết kế, cửa sổ 1056 × khoảng 644.
+
+- Hình nền `.wall` phủ cả cửa sổ: gradient `--win-wallpaper` và lớp hoạ tiết `--win-wallpaper-pattern` độ đậm `--win-wallpaper-pattern-opacity`.
+- Cột chat `.side` là tấm nổi: cách mép 8px, rộng 292px, bo 21px.
+- Đầu cột: ba nút đèn 14px, ba vòng story 24px xếp chồng, chữ "Chats", nút soạn tin, ô tìm kiếm cao 28.7px bo 15px.
+- Dòng chat cao 70px: avatar 50px, tên 14px, giờ 12px, xem trước 13px tối đa hai dòng, huy hiệu 20px.
+- Ô chọn `.sel` (285.5 × 64, bo 13px) trượt tới dòng đang mở; `chat.js` đặt `translateY(số dòng × 70 + 3px)`.
+- Dock kính 252 × 48 ở đáy cột, mục đang chọn có nền và huy hiệu đỏ.
+- Khung chat `.chat` bắt đầu từ 300px: thanh đầu gồm viên kính tên chat và viên kính ba nút, mỗi viên cao 40px bo 20px.
+- Ô soạn tin: nút tròn kính 40px, ô nhập kính bo 20px, nút tròn kính 40px.
+- Bong bóng: tối đa 82% bề rộng, bo 16px, chữ 14/18px, giờ 11px nổi bên phải; tin gửi đi nền `--win-bubble-out`.
+- Mỗi kiểu tin có luật riêng trong mục Messages của `window.css`.
+- Mỗi chat là một vùng cuộn `.sc` xếp ngược (`column-reverse`): `scrollTop = 0` là tin mới nhất.
+- Chat mở lần đầu ở đầu đoạn hội thoại, ngay vạch "Unread messages".
+- Hai mép trên dưới của đoạn hội thoại mờ dần bằng `.history-edge` và `--win-wallpaper-edge`.
+
+### Skin và chế độ theo chương
+
+`chat.js` đặt `data-skin`, `data-mode` và lớp trên `#win` theo trường `skin`, `plain`, `panel`, `caret` của từng chat trong `data.js`.
+
+| Chương | `data-skin` | Thêm |
+| --- | --- | --- |
+| Fast | `classic` | |
+| Secure | `classic` | tên chat có ổ khoá |
+| Powerful | `violet` | lớp `has-panel`: bảng emoji mở, khung chat thu lại |
+| Private | `green` | `data-mode=plain`, chat nhóm, tắt thông báo |
+| Cloud | `day` | `data-mode=plain` |
+| Creative | `pink` | lớp `nocaret` |
+
+- Chỉ `classic` ở giao diện sáng có hình nền và hoạ tiết; mọi skin khác, mọi giao diện tối và chế độ plain dùng nền phẳng `--win-chat-surface`.
+- Skin có màu chỉ khai báo một dòng `--win-skin-tint` trong `tokens.css`; phần còn lại suy ra từ đó.
+- Chế độ plain bỏ bong bóng: tin đầu của một loạt (lớp `lead`) có tên và avatar, tin dạng thẻ (lớp `rich`) thụt vào.
+
+### Tương tác
+
+- Bấm một dòng chat: trang cuộn tới chương đó (`chat.js` phát sự kiện `chapteropen`, `app.js` nghe trên `document` rồi cuộn).
+- Trong vùng story, lăn chuột hay vuốt ở đâu cũng cuộn đoạn hội thoại trước.
+- Hết đoạn hội thoại, lăn hay vuốt tiếp sẽ kéo chat kế bên vào: nhãn `.nxu` đầy dần rồi trang cuộn sang chương đó; phần còn lại của cử chỉ bị bỏ qua.
+- Tin đến tính là đã đọc khi nằm trọn phía trên ô soạn tin; huy hiệu của dòng, số trên nút cuộn xuống và tổng ở dock cập nhật theo.
+- Gõ rồi Enter: tin gửi đi, cuộn xuống cuối, trạng thái chuyển "typing", sau 1,5 giây có câu trả lời lấy từ `replies`.
+- Chữ gõ vào dùng được ký hiệu: `**đậm**`, `__nghiêng__`, `++gạch chân++`, `~~gạch ngang~~`, `` `mã` ``, `||che||`.
+- Nút mặt cười mở bảng emoji chín nhóm; bấm emoji chèn vào ô nhập; ô tìm lọc theo tên nhóm.
+- Ô tìm ở cột chat lọc theo tên và dòng xem trước; không thấy thì hiện "No Results"; ⌘K hoặc Ctrl+K đưa con trỏ vào ô.
+- Trong tin nhắn: bấm reaction, bình chọn, đánh dấu việc, phát tin thoại và bài hát, phát video tròn, tải tệp (bấm lần nữa để huỷ), mở chữ bị che, bấm phím của bot.
+- Chuột phải hoặc giữ ngón tay trên một tin: menu Reply, Copy, Delete.
+
+### Bảng tên lớp trong cửa sổ
+
+Tên lớp ngắn giữ theo trang gốc để đối chiếu được.
+
+| Lớp | Nghĩa |
+| --- | --- |
+| `.side`, `.stk`, `.find`, `.list`, `.lin`, `.sel`, `.row`, `.dock` | cột chat: story, ô tìm, danh sách, ô chọn, dòng chat, dock |
+| `.av`, `.t1`, `.nm`, `.tm`, `.pv`, `.bdg` | trong dòng chat: avatar, dòng tên, tên, giờ, xem trước, huy hiệu (`.mt` là chat tắt thông báo) |
+| `.chat`, `.topbar`, `.head`, `.acts`, `.msgs`, `.sc`, `.stackm`, `.day` | khung chat: thanh đầu, vùng tin, một đoạn hội thoại, cột tin, một ngày |
+| `.date`, `.unr`, `.svc`, `.down`, `.compose`, `.rb`, `.field`, `.rbar` | nhãn ngày, vạch chưa đọc, tin hệ thống, nút cuộn xuống, ô soạn tin, nút tròn, ô nhập, thanh trả lời |
+| `.m`, `.o`, `.nx`, `.w`, `.bt`, `.t`, `.ticks`, `.e` | bong bóng, tin gửi đi, không đuôi, giờ xuống dòng riêng, chữ, giờ, dấu tích, emoji trong chữ |
+| `.bare`, `.gr`, `.sa`, `.nm2`, `.bwrap` | tin không bong bóng, tin trong nhóm, avatar người gửi, tên người gửi, tin của bot kèm bàn phím |
+| `.qf`, `.fwd`, `.rxs`, `.rx`, `.spo`, `.lnk`, `.mo` | trích tin được trả lời, dòng chuyển tiếp, hàng reaction, một reaction, chữ che, link, chữ mã |
+| `.blog-card`, `.clink`, `.wp2`, `.cphoto`, `.calb`, `.media`, `.cats` | thẻ bài viết, tin có link, khung xem trước link, ảnh, album, ảnh trần, ảnh ghép |
+| `.cfile`, `.fb`, `.fs`, `.rp`, `.cvoice`, `.vb`, `.wf`, `.vd`, `.cmus` | tệp, nút tròn của tệp, cỡ tệp, vòng tiến độ, tin thoại, nút phát, sóng âm, thời lượng, bài hát |
+| `.ccall`, `.ccon`, `.mapb`, `.venue`, `.repb`, `.cquote`, `.ccode`, `.gift` | cuộc gọi, danh thiếp, bản đồ, địa điểm, tin trả lời dạng thẻ, trích dẫn, khối mã, quà |
+| `.cpoll`, `.po`, `.pb`, `.pf`, `.ctodo`, `.ti`, `.kb`, `.kk` | bình chọn, lựa chọn, thanh kết quả, dòng tổng, danh sách việc, một việc, bàn phím bot, một phím |
+| `.stk3`, `.stk2`, `.bige`, `.dic`, `.rnd`, `.tpill` | sticker, sticker trong nhóm, emoji lớn, xúc xắc, video tròn, viên giờ trên ảnh |
+| `.panel`, `.ptop`, `.pk`, `.pgrid`, `.pg`, `.pbar` | bảng emoji: hàng tab, một tab, lưới cuộn, một nhóm phím, thanh Emoji/Stickers/GIFs |
+| `.nxu`, `.mmenu`, `.lead`, `.rich`, `.pop`, `.gone` | nhãn chat kế bên, menu tin nhắn, tin đầu loạt, tin dạng thẻ, tin vừa hiện, tin đang xoá |
+| `.wait` | ảnh chưa tải xong |
+
+## Cửa sổ Relay
+
+- Cửa sổ là `div.dsim#relay` trong `.screen`; `relay.js` vẽ toàn bộ nội dung từ `window.ACME_RELAY` (`relay-data.js`).
+- Canvas `.dsim-canvas` luôn rộng `--relay-canvas-width` (780px) rồi thu theo `--relay-zoom` cho vừa màn laptop.
+- Hệ số từ `--relay-zoom-crisp-min` (0.9) trở lên trên Chromium thì thu bằng `zoom`; còn lại thu bằng `transform` (lớp `dsim-scaled`).
+- Thanh bên vẽ theo `nav`; mục đang chọn có nền `.dw-sel` trượt theo, bên trong là bản chữ đổi màu `.dw-sel-ink`.
+- Mỗi chương mở một trang theo `chapters`; bấm mục thanh bên của một trang có trong `chapters` thì trang cuộn tới chương đó, mục khác chỉ đổi trang trong cửa sổ.
+- Đổi trang: trang cũ mờ đi (`--relay-page-out-duration`), các khối của trang mới nổi lên lần lượt (`--relay-rise-*`), ô icon của mục thanh bên bay tới tiêu đề trang (`--relay-flight-*`).
+- Mỗi trang có một kịch bản `demo`, chạy khi trang mở, dừng khi rời trang hoặc khi sản phẩm bị ẩn.
+- Công tắc và nút chọn đoạn bấm được; trạng thái ban đầu ở `toggles` và `choices`.
+- Sáng tối đi theo `data-theme` của `.dsim`; `app.js` đổi mọi phần tử có `data-theme` cùng lúc.
+
+| Khoá của một dòng | Vẽ ra |
+| --- | --- |
+| `meter` | Thanh đo và phần trăm, đọc từ `start.meters` |
+| `value`, `masked` | Giá trị dạng chữ, hoặc giá trị bị che |
+| `count` | Số đếm lăn lên, đọc từ `start` |
+| `cycle` | Các giá trị hiện lần lượt |
+| `key` | Một phím bàn phím |
+| `button`, `link` | Nút nhỏ, hoặc nút đi qua ba trạng thái `idle`, `busy`, `done` |
+| `choice` | Nút chọn đoạn; lựa chọn ban đầu ở `choices` |
+| `toggle` | Công tắc; bật khi khoá có trong `toggles` |
+| `check`, `chevron`, `open` | Dấu tích, mũi tên, mũi tên chỉ lên |
+| `go` | Bấm dòng thì mở trang đó |
+
+| Kịch bản (`demo.play`) | Việc nó làm |
+| --- | --- |
+| `count` | Tăng số đếm theo chu kỳ |
+| `dictate` | Mở lớp đọc chính tả, hiện từng từ rồi gọn câu |
+| `cycle` | Đổi giá trị của các dòng `cycle` |
+| `terminal` | Gõ lệnh, in kết quả và kéo các thanh đo theo |
+| `link` | Đưa nút `link` qua ba trạng thái |
+| `ask` | Mở tờ hỏi quyền, bấm nút, đóng lại |
+| `learn` | Thêm một dòng ghi nhớ mới |
+| `flash` | Bật tắt lớp `dw-flash` trên dòng có `flash` theo chu kỳ |
+
+Mở rộng:
+
+- Trang mới: thêm một mục vào `pages` và một dòng `{ page }` vào `nav` của `relay-data.js`; không sửa `relay.js`.
+- Dòng mới: thêm vào `rows` của một khối trong `blocks`, dùng các khoá ở bảng trên.
+- Loại điều khiển mới: thêm một hàm vào map `controls` của `relay.js`, luật `.dw-*` vào `relay.css`, token vào nhóm `--relay-*`.
+- Kịch bản mới: thêm một hàm vào map `plays` của `relay.js`; thời lượng đặt trong `demo` của trang, hẹn giờ bằng `after` và `every` để tự huỷ khi rời trang.
+- Icon mới: thêm `symbol#i-<tên>` vào sprite của `index.html` rồi chạy `node tools/make-pages.mjs`.
+
+## Phần giới thiệu Relay
+
+- `section.dt-about#about` nằm sau phần story và chỉ hiện ở Relay (`display: none` ở Acme).
+- Gồm đoạn mở đầu (nhãn, tiêu đề, đoạn dẫn), bốn bước `.dt-steps`, sáu câu mẫu `.dt-asks`, năm câu hỏi `.dt-faq` (thẻ `details`, câu đầu mở sẵn) và phần kết `.dt-end`.
+- Dải mờ `--about-fade` phía trên nối phần story vào màu trang.
+- Phần tử mang `.dt-rise` nổi lên khi vào màn: `relay.js` gắn `dt-ready` lên section rồi `dt-in` lên từng phần tử; không có script thì mọi thứ hiện sẵn.
+- Sóng âm `.wbars[data-bars]`: `relay.js` sinh số thanh theo `data-bars`; `data-rise` là phía thanh cao dần (`start` hoặc `end`).
+
+## Màu và bề mặt
+
+- Nền chương `--page-backdrop-1` tới `--page-backdrop-6`: chương Fast và Cloud là `linear-gradient` nguyên bản; bốn chương còn lại là ảnh PNG 18 × 11 dựng lại từ trường màu của trang gốc, kéo giãn kín khung.
+- Lớp nền `.bgs i` có chỉ số nhỏ hơn hoặc bằng chương hiện tại đều bật `.on`, nên chuyển chương không lộ nền dưới.
+- Màu trang theo chương `--page-tint-1` tới `--page-tint-6`: `app.js` trỏ `--page-tint` trên `:root` vào màu của chương, `styles.css` vẽ nền `html` từ `--page-tint`.
+- Thẻ `meta theme-color` nhận cùng màu đó, để thanh trình duyệt và vùng kéo quá trang cùng màu với nền.
+- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play).
+- `.glass`: bề mặt kính trong cửa sổ.
+- Màu nhấn của cửa sổ: `--win-accent`; ô chọn `--win-selection`; huy hiệu `--win-badge`.
+
+## Sáng và tối
+
+- Nút `#theme-toggle` bật lớp `nite` trên `:root` và `data-theme="dark"` trên `#win`.
+- Lựa chọn lưu ở `localStorage`, khoá `theme`.
+- Token tối nằm trong `:root.nite` và `.win[data-theme=dark]` của `tokens.css`.
+- Ở chế độ tối, `:root.nite` trong `styles.css` giữ `--page-night-share` (67.8%) của `--page-tint` cho khớp lớp phủ `--page-night-scrim`.
+
+## Tour và link chương
+
+- Nút play chạy lần lượt các chương, mỗi chương `--tour-step-duration` (6s).
+- Tour dừng khi người dùng lăn chuột, chạm màn, bấm phím cuộn, hoặc cuộn qua khỏi phần story.
+- Địa chỉ đổi theo chương (`#secure`, `#cloud`); mở trang kèm `#tên-chương` thì vào thẳng chương đó.
+- Tiêu đề và phụ đề mờ nhoè khi đổi chương.
+- `prefers-reduced-motion: reduce` tắt chuyển động.
+
+## Khởi động
+
+Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không có khung hình nào ở trạng thái mặc định.
+
+- Script đầu `<head>` (trước các tệp CSS) gắn lớp `booting` lên `:root`, gắn `nite` nếu `localStorage` lưu `theme` là `dark`, và trỏ `--page-tint` vào chương ghi trên địa chỉ.
+- Danh sách tên chương trong script đó phải cùng tên, cùng thứ tự với các `.hero-title`.
+- Script thứ hai (sau các tệp CSS) ghi màu nền `html` vào `meta theme-color`.
+- Khi còn `booting`, `.stage-pin` ẩn (`visibility: hidden`) và mọi `transition` bên trong bị tắt; trang chỉ hiện màu nền của chương.
+- Lớp sản phẩm (`[data-layer]`) cũng ẩn khi còn `booting`; luật `:root.booting [data-layer]` phải đứng sau luật hiện lớp trong `styles.css`.
+- Sản phẩm lúc tải lấy từ `data-product` của thẻ `html`: `index.html` ghi `acme`, `relay/index.html` ghi `relay`.
+- Cuối `app.js`, khối Start-up đặt theo thứ tự: chủ đề, sản phẩm (`showProduct`) và vị trí viên tab, `fitDevice()`, cuộn tới chương trên địa chỉ, `showChapter()`, rồi mới gỡ `booting`; `.stage-pin` hiện dần trong `--duration-240`.
+- `history.scrollRestoration` là `manual`: vị trí sau khi tải lại lấy từ `#tên-chương`, không lấy từ trình duyệt.
+- Script không tải được hoặc lỗi khi chạy thì sự kiện `error` gỡ `booting`, trang hiện dạng tĩnh; ảnh lỗi không gỡ.
+- Trạng thái ban đầu mới (cỡ, chương, chủ đề, màu) phải đặt trong khối Start-up, trước dòng gỡ `booting`.
+- Ảnh trong tin nhắn nhận `src` khi chat của nó mở lần đầu; ảnh chưa về mang lớp `.wait` (trong suốt trên nền `--win-media-surface`) rồi hiện dần.
+
+## Hộp thoại What's new
+
+- Link "What's new" (`#news-open`) dưới các nút tải mở `<dialog id="news">` bằng `showModal()`.
+- Thẻ `#news-card` dùng chung token của cửa sổ app (lớp `win`, `data-theme` đổi theo chế độ sáng tối), vẽ như một khung chat: thanh trên (avatar, tên, nút đóng), danh sách bản phát hành, thanh dưới.
+- Thẻ rộng `min(440px, 100% - 32px)`, cao `min(680px, 100% - 64px)`, bo `--news-card-radius` (22px), nền `--win-surface` còn `--news-card-fill` (55%, tối 75%), mờ nền `--news-card-blur`.
+- Mỗi bản phát hành là một `.wn-release`: nhãn ngày, rồi một bong bóng gồm tên bản, các dòng thay đổi và số build.
+- Lúc mở, danh sách cuộn sẵn xuống bản mới nhất và nhận focus.
+- Thẻ lớn dần ra từ vị trí link trong `--news-open-duration` (0.52s), lúc đóng thu về lại link trong `--news-close-duration` (0.3s); link không nằm trên màn thì thẻ trượt nhẹ từ dưới lên.
+- Keyframe của thẻ chỉ gồm `transform` và `opacity`, để trình duyệt chạy animation trên compositor và không vẽ lại thẻ ở mỗi khung hình.
+- Không thêm thuộc tính khác (`border-radius`, `width`, `filter`) vào keyframe đó: chỉ một thuộc tính là cả animation quay về main thread.
+- Đóng bằng nút X, bấm ra nền mờ hoặc phím Escape; focus trả về link.
+- Khi hộp thoại mở, trang phía sau không cuộn: lăn chuột, vuốt và phím cuộn chỉ có tác dụng trong danh sách.
+- `prefers-reduced-motion: reduce` chỉ còn mờ dần `--news-reduced-duration` (0.14s); `prefers-reduced-transparency: reduce` dùng nền đặc, bỏ mờ nền.
+
+## Ngưỡng màn hình
+
+| Ngưỡng | Thay đổi |
+| --- | --- |
+| rộng ≤ 899px | Phần giới thiệu Relay: bốn bước và sáu câu mẫu xếp hai cột, bỏ đường nối các bước |
+| rộng ≤ 819px | Header ẩn `.top-wide` và `.top-label` |
+| rộng ≤ 719px | Bố cục hẹp: điều khiển tour nằm ngang dưới laptop, phụ đề 13.5px |
+| rộng ≤ 560px | Hộp thoại What's new rộng `100% - 24px`, cao `min(680px, 100% - 40px)`, bong bóng tối đa 94%; bước và câu mẫu của Relay xếp một cột |
+| rộng ≤ 479px | Nút tải thành lưới hai cột, nút Beta xuống hàng dưới và canh giữa |
+| rộng ≤ 420px, ≤ 360px | Nút tải thu đệm ngang và cỡ chữ; nút `.dt-btn` của Relay đệm 12px, chữ 13px |
+| rộng ≤ 359px | Header ẩn mục FAQ |
+| rộng ≤ 719px và cao ≤ 620px | Thu khoảng cách quanh laptop, nút tải cao 38px |
+| cao ≤ 480px | Ẩn tab sản phẩm, phụ đề và dòng yêu cầu hệ thống |
+
+## Chỗ đổi thương hiệu
+
+- Tên sản phẩm: chuỗi "Acme" và "Relay" trong `index.html` (tab sản phẩm, `data-prefix` của khối `.titles`, thẻ `title`).
+- Tên sản phẩm thứ hai còn nằm ở: chữ trong các khối `.dt-*` của `index.html`, `name` và nội dung trang trong `relay-data.js`, `title` và `description` trong `PAGES` của `tools/make-pages.mjs`.
+- Màu trang của Relay: `--relay-page` (sáng và tối) trong `tokens.css`, cùng `theme-color` trong `PAGES` của `tools/make-pages.mjs`.
+- Logo: symbol `#i-mark` trong sprite đầu `index.html`.
+- Màu nhấn: `--win-accent` trong `tokens.css`.
+- Nền chương và màu trang: `--page-backdrop-1` tới `--page-backdrop-6`, `--page-tint-1` tới `--page-tint-6` trong `tokens.css`.
+- Font: `--font-family-sans` và `--font-family-rounded` trong `tokens.css`.
+- Ghi chú phát hành: các khối `.wn-release` trong `#news-feed` của `index.html`, bản mới nhất nằm cuối.
+- Link tải ở thanh dưới hộp thoại (`.wn-foot`) và link nguồn tin (`.wn-svc a`): đang là `href="#"`.
+
+## UI Kit
+
+`kit/` là bộ giao diện React dựng trên hệ token của trang này; cách dùng nằm ở `docs/`, cách thêm thành phần ở `CONTRIBUTING.md`.
+
+- `kit/src/styles/tokens.kit.css` nhập `tokens.css` và thêm token của kit (`--ui-*` và nhóm của từng thành phần); hai tệp này là nơi duy nhất chứa giá trị thô.
+- Thang chữ, bo góc, chuyển động và lớp xếp chồng dùng chung với trang; thêm bậc mới thì thêm vào `tokens.css`, không đổi bậc đã có.
+- Màu trung tính theo cửa sổ Relay, màu nhấn theo cửa sổ app; đổi bằng `data-theme` và `data-accent` trên trang hoặc trên một vùng.
+- Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
+- Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.
+- Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng mềm. Nút tô màu là kính màu: đậm dần xuống dưới, sáng nhoè ở mép trên và mép dưới, bóng cùng màu. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
+- Ô một dòng bo viên thuốc; ô cao hơn bo 20px. Focus làm sáng chính viền đó bằng màu nhấn, không thêm vòng ngoài.
+- Trên nền gradient, ô nhập đổi sang kính mờ `--frost-*` như nút của trang.
+- Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.
+- `node tools/check-tokens.mjs` kiểm cả trang và kit.
+
+## Khác trang gốc
+
+- Trang gốc là SPA dựng bằng JS; bản này là HTML tĩnh.
+- Sản phẩm thứ hai mang tên "Relay"; chữ, tên trang, số liệu và icon trong cửa sổ của nó tự viết và tự vẽ, bố cục và số đo theo trang gốc.
+- Lớp đọc chính tả `.dw-dictate` (gồm cả HUD) và tờ hỏi quyền `.dw-sheet` của cửa sổ Relay luôn có trong DOM, hiện bằng lớp `dw-open`; trang gốc chỉ dựng chúng khi cần.
+- Dải mờ đầu phần giới thiệu viết `transparent` thay cho màu trang với alpha 0; kết quả vẽ ra như nhau.
+- Chưa port ô đếm ngược `.dt-countdown` của khối nút tải; trang gốc lúc đo không hiện ô này.
+- Chưa port: bấm thẻ bài viết để xem lớn, ghi âm bằng nút micro, hiệu ứng khi đổi skin, hiệu ứng hạt của chữ che, tìm emoji theo tên từng emoji.
+- Nhãn chat kế bên đầy dần theo quãng lăn hay vuốt rồi trang mới cuộn; ở trang gốc trang cuộn theo tay ngay.
+- `.stage-pin` cao theo `svh`, trang gốc theo `dvh`.
+- Avatar chat là gradient kèm icon, avatar người là chữ cái trên nền màu, không phải ảnh.
+- Ảnh trong đoạn chat (thẻ bài viết, ảnh chụp, bản đồ, mèo) là SVG tự vẽ bằng `tools/make-art.mjs`; sticker và xúc xắc là emoji của hệ điều hành.
+- Hoạ tiết hình nền chat tự vẽ, không phải ảnh của trang gốc.
+- Menu ngôn ngữ chỉ mở và đóng, chưa đổi ngôn ngữ.
+- Dữ liệu trong mock (tên, tin nhắn, giờ, số chưa đọc) là giả.
+- Ghi chú phát hành trong hộp thoại What's new (phiên bản, ngày, nội dung, số build) là giả.
+- Link `href="#"` chưa dẫn đi đâu; bấm vào không làm trang nhảy lên đầu.
+- Dòng yêu cầu hệ thống ẩn khi màn cao ≤ 480px, nên ở đó không có link mở hộp thoại.

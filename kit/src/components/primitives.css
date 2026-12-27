@@ -1,0 +1,391 @@
+/* Icon, text, layout helpers, surfaces, key caps, spinner. */
+
+.ui-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-icon[data-filled] {
+  fill: currentColor;
+}
+
+/* ----- Text ----- */
+
+.ui-text {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-text[data-size=display] {
+  font-family: var(--font-family-rounded);
+  font-size: var(--ui-display-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.05;
+  letter-spacing: var(--ui-tracking-tight);
+}
+
+.ui-text[data-size=title] {
+  font-size: var(--font-size-28);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: var(--ui-tracking-tight);
+}
+
+.ui-text[data-size=heading] {
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+.ui-text[data-size=subheading] {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.ui-text[data-size=lead] {
+  font-size: var(--font-size-17);
+  line-height: 1.55;
+}
+
+.ui-text[data-size=body] {
+  font-size: var(--font-size-14);
+}
+
+.ui-text[data-size=small] {
+  font-size: var(--font-size-13);
+}
+
+.ui-text[data-size=caption] {
+  font-size: var(--font-size-12);
+}
+
+.ui-text[data-size=eyebrow] {
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--ui-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ui-text[data-tone=muted] {
+  color: var(--ui-text-muted);
+}
+
+.ui-text[data-tone=accent] {
+  color: var(--ui-accent-text);
+}
+
+.ui-text[data-tone=danger] {
+  color: var(--ui-danger-text);
+}
+
+.ui-text[data-tone=positive] {
+  color: var(--ui-positive-text);
+}
+
+.ui-text[data-tone=warning] {
+  color: var(--ui-warning-text);
+}
+
+.ui-text[data-weight=regular] {
+  font-weight: var(--font-weight-regular);
+}
+
+.ui-text[data-weight=medium] {
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-text[data-weight=semibold] {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-text[data-weight=bold] {
+  font-weight: var(--font-weight-bold);
+}
+
+.ui-text[data-truncate] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+
+.ui-text[data-mono] {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-link {
+  color: var(--ui-accent-text);
+  text-decoration: none;
+  border-radius: var(--radius-4);
+  cursor: pointer;
+}
+
+.ui-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ----- Layout helpers ----- */
+
+.ui-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-stack[data-direction=row] {
+  flex-direction: row;
+}
+
+.ui-stack[data-wrap] {
+  flex-wrap: wrap;
+}
+
+.ui-stack[data-align=start] {
+  align-items: flex-start;
+}
+
+.ui-stack[data-align=center] {
+  align-items: center;
+}
+
+.ui-stack[data-align=end] {
+  align-items: flex-end;
+}
+
+.ui-stack[data-align=baseline] {
+  align-items: baseline;
+}
+
+.ui-stack[data-justify=center] {
+  justify-content: center;
+}
+
+.ui-stack[data-justify=end] {
+  justify-content: flex-end;
+}
+
+.ui-stack[data-justify=between] {
+  justify-content: space-between;
+}
+
+.ui-stack[data-grow] > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr));
+  min-width: 0;
+}
+
+.ui-divider {
+  flex: none;
+  align-self: stretch;
+  border: 0;
+  margin: 0;
+  background: var(--ui-line);
+}
+
+.ui-divider[data-orientation=horizontal] {
+  height: 1px;
+}
+
+.ui-divider[data-orientation=vertical] {
+  width: 1px;
+}
+
+.ui-divider-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+}
+
+.ui-divider-label::before,
+.ui-divider-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ui-line);
+}
+
+.ui-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----- Surfaces ----- */
+
+.ui-surface {
+  min-width: 0;
+  border-radius: var(--radius-16);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+}
+
+.ui-surface[data-variant=box] {
+  border-radius: var(--radius-12);
+  background: var(--ui-box);
+}
+
+.ui-surface[data-variant=plain] {
+  border-color: transparent;
+}
+
+/* The edge of glass, brighter at the top. One ring with one gradient: a border with its own colour on top
+   would show a cut where the two colours meet on a round corner. */
+.ui-button[data-variant=glass]::before,
+.ui-surface[data-variant=glass]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--ui-glass-line) solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--frost-border-top), var(--frost-border) 70%) border-box;
+  -webkit-mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
+  mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
+  pointer-events: none;
+}
+
+/* Glass over a coloured backdrop: the frosted controls of the landing page. */
+.ui-surface[data-variant=glass] {
+  position: relative;
+  border: 0;
+  background: var(--frost-fill);
+  box-shadow: var(--frost-shadow);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  color: var(--page-text);
+}
+
+/* ----- Icon tile: a glyph on a dark rounded square ----- */
+
+.ui-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-10);
+  background: var(--ui-tile);
+  color: var(--ui-on-tile);
+}
+
+.ui-tile .ui-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.ui-tile[data-size=sm] {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-6);
+}
+
+.ui-tile[data-size=sm] .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-tile[data-size=lg] {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-13);
+}
+
+.ui-tile[data-size=lg] .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ui-tile[data-tone=accent] {
+  background: var(--ui-accent-solid);
+  color: var(--ui-on-accent);
+}
+
+.ui-tile[data-tone=soft] {
+  background: var(--ui-neutral-soft);
+  color: var(--ui-text);
+}
+
+.ui-tile[data-tone=danger] {
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger-text);
+}
+
+.ui-tile[data-tone=positive] {
+  background: var(--ui-positive-soft);
+  color: var(--ui-positive-text);
+}
+
+.ui-tile[data-tone=warning] {
+  background: var(--ui-warning-soft);
+  color: var(--ui-warning-text);
+}
+
+/* ----- Key cap ----- */
+
+.ui-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-5);
+  background: var(--ui-neutral-soft);
+  color: var(--ui-text);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+/* ----- Spinner ----- */
+
+.ui-spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-round);
+  animation: ui-spin var(--ui-spinner-duration) linear infinite;
+}
+
+.ui-spinner[data-size=sm] {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+
+.ui-spinner[data-size=lg] {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

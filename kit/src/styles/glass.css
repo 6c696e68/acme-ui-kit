@@ -1,0 +1,145 @@
+/* The glass every control is made of. It is the glass of the message field and the round buttons in the app window:
+   a sheen from top to bottom, one line of light that runs round the edge without a seam, and soft
+   light and shade inside and below it. The parts are tokens (K1 and K3); a component only says which part changes in a state. */
+
+.ui-input,
+.ui-textarea,
+.ui-composer,
+.ui-otp-cell,
+.ui-choice-card,
+.ui-dropzone,
+.ui-upload-item,
+.ui-segmented,
+.ui-tabs[data-variant=box] > .ui-tabs-list,
+.ui-button:is([data-variant=secondary], [data-variant=outline]) {
+  --_edge: var(--ui-glass-edge);
+  position: relative;
+  border: 0;                                         /* the soft light inside has to reach the very edge */
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-tint);
+  box-shadow: var(--ui-glass-shadow);
+}
+
+/* The edge: a gradient cut to a ring. A border could not hold the gradient without a seam where its sides meet. */
+.ui-input::before,
+.ui-textarea::before,
+.ui-composer::before,
+.ui-otp-cell::before,
+.ui-choice-card::before,
+.ui-dropzone::before,
+.ui-upload-item::before,
+.ui-segmented::before,
+.ui-tabs[data-variant=box] > .ui-tabs-list::before,
+.ui-button:is([data-variant=secondary], [data-variant=outline])::before,
+.ui-input::after,
+.ui-textarea::after,
+.ui-composer::after,
+.ui-otp-cell::after,
+.ui-choice-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--ui-glass-line) solid transparent;   /* a border, not padding: browsers round padding side by side, and the line came out thicker on one side */
+  border-radius: inherit;
+  background: var(--_edge) border-box;
+  -webkit-mask: linear-gradient(var(--page-text) 0 0) padding-box, linear-gradient(var(--page-text) 0 0) border-box;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
+  pointer-events: none;
+}
+
+/* Focus: the same edge, lit in the accent. It fades in over the quiet one, inside the field, so nothing grows. */
+.ui-input,
+.ui-textarea,
+.ui-composer,
+.ui-otp-cell,
+.ui-choice-card {
+  --_edge-focus: var(--ui-glass-edge-focus);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: background-color var(--duration-150), box-shadow var(--duration-150);
+}
+
+.ui-input::after,
+.ui-textarea::after,
+.ui-composer::after,
+.ui-otp-cell::after,
+.ui-choice-card::after {
+  border-width: 1.5px;
+  background: var(--_edge-focus) border-box;
+  opacity: 0;
+  transition: opacity var(--duration-150);
+}
+
+.ui-input:focus-within,
+.ui-textarea:focus-within,
+.ui-composer:focus-within,
+.ui-otp-cell:focus-within,
+.ui-select:focus-visible,
+.ui-select[data-open] {
+  background-color: var(--ui-surface);
+  box-shadow: var(--ui-glass-shadow-focus);
+}
+
+.ui-input:focus-within::after,
+.ui-textarea:focus-within::after,
+.ui-composer:focus-within::after,
+.ui-otp-cell:focus-within::after,
+.ui-select:focus-visible::after,
+.ui-select[data-open]::after,
+.ui-choice-card[data-checked]::after {
+  opacity: 1;
+}
+
+/* One pixel per point: 1.5px would round down to a hairline. */
+@media (max-resolution: 1.49dppx) {
+  .ui-input::after,
+  .ui-textarea::after,
+  .ui-composer::after,
+  .ui-otp-cell::after,
+  .ui-choice-card::after {
+    border-width: 2px;
+  }
+}
+
+/* Coloured glass: the filled buttons. */
+.ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger]) {
+  background: var(--ui-glass-depth);
+  background-color: var(--_tone);
+  box-shadow: var(--ui-glass-gleam), var(--_cast);
+}
+
+/* Light and shade are gone in forced colours: a border takes over. */
+@media (forced-colors: active) {
+  .ui-input,
+  .ui-textarea,
+  .ui-composer,
+  .ui-otp-cell,
+  .ui-choice-card,
+  .ui-dropzone,
+  .ui-upload-item,
+  .ui-segmented,
+  .ui-tabs[data-variant=box] > .ui-tabs-list,
+  .ui-button {
+    border: 1px solid;
+  }
+
+  :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-list, .ui-button)::before {
+    border: 0;
+  }
+}
+
+/* On a chapter picture or a glass surface the light comes through: the frosted glass of the page buttons. */
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input, .ui-textarea, .ui-otp-cell, .ui-segmented):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-glass-sheen: var(--frost-fill);
+  --ui-glass-tint: transparent;
+  --ui-glass-tint-hover: var(--frost-border);
+  --ui-glass-edge: linear-gradient(180deg, var(--frost-border-top), var(--frost-border) 70%);
+  --ui-glass-shadow: var(--frost-shadow);
+  --ui-glass-shadow-focus: var(--frost-shadow);
+  --ui-glass-edge-focus: linear-gradient(var(--page-text) 0 0);
+  --ui-surface: transparent;
+  --ui-text: var(--page-text);
+  --ui-text-muted: color-mix(in srgb, var(--page-text) 95%, transparent);
+  --ui-text-soft: var(--ui-text-muted);
+}

@@ -1,0 +1,731 @@
+<!-- Written by tools/make-docs.mjs from the source. Do not edit by hand. -->
+
+# Page templates
+
+Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
+
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [Users](#users)
+
+## AppFrame
+
+Source: [`kit/src/templates/AppFrame.tsx`](../../kit/src/templates/AppFrame.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `AppFrame` | The frame the app templates share: the navigation, the top bar and the page. |
+
+```ts
+export type NavEntry = { id: string; label: string; icon: IconName; href: string; count?: number };
+
+export type NavGroup = { label?: string; items: NavEntry[] };
+
+export type AppFrameProps = {
+  nav: NavGroup[];
+  /** The id of the entry on screen. */
+  current: string;
+  title: string;
+  /** Who is signed in. */
+  person: string;
+  /** Controls of the top bar, before the picture. */
+  actions?: ReactNode;
+  flush?: boolean;
+  children: ReactNode;
+};
+```
+
+## Auth
+
+Source: [`kit/src/templates/Auth.tsx`](../../kit/src/templates/Auth.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `AuthLayout` | A form on one side, a picture of the brand on the other. On a narrow screen only the form is left. |
+| `Login` | - |
+| `Register` | - |
+| `Forgot` | The answer is the same whether there is an account or not, so nobody can find out who has one. |
+| `NewPassword` | - |
+| `Otp` | - |
+
+```ts
+export function Login({ onSubmit, onPasskey, links }: { onSubmit: FormConfig<SignInValues>['onSubmit']; /** Leave it out to hide the button. */ onPasskey?: () => void; links: AuthLinks })
+
+export function Register({ onSubmit, links }: { onSubmit: FormConfig<RegisterValues>['onSubmit']; links: AuthLinks })
+
+export function Forgot({ onSubmit, links, resendAfter }: { onSubmit: FormConfig<ForgotValues>['onSubmit']; links: AuthLinks; resendAfter?: number })
+
+export function NewPassword({ onSubmit, links }: { onSubmit: FormConfig<NewPasswordValues>['onSubmit']; links: AuthLinks })
+
+export function Otp({ onSubmit, onResend, sentTo, links, resendAfter }: { onSubmit: FormConfig<CodeValues>['onSubmit']; onResend: () => unknown; /** Where the code went: "m…@example.com". */ sentTo: string; links: AuthLinks; resendAfter?: number })
+```
+
+```ts
+/** Where the links between these pages go. */
+export type AuthLinks = { login: string; register: string; forgot: string; terms?: string };
+
+export type AuthLayoutProps = {
+  title: ReactNode;
+  note?: ReactNode;
+  children: ReactNode;
+  /** The way to the neighbouring page. */
+  foot?: ReactNode;
+  /** 2, 5 and night are dark enough for small white text. */
+  tint?: BackdropTint;
+  /** What the picture side says; it is left out on narrow screens. */
+  claim: string;
+  points?: string[];
+};
+```
+
+## AuthForms
+
+Source: [`kit/src/templates/AuthForms.tsx`](../../kit/src/templates/AuthForms.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SignInForm` | - |
+| `NewPasswordFields` | A new password and the same again, with how strong it is. For any form that has both values. |
+| `RegisterForm` | - |
+| `ForgotForm` | - |
+| `NewPasswordForm` | - |
+| `CodeForm` | Asks for a one-time code. The sixth digit sends it; a refused code can be typed over. |
+| `ResendButton` | "Send it again", held back for a while after each message. |
+
+```ts
+export function SignInForm({ onSubmit, forgotHref = '#' }: { onSubmit: FormConfig<SignInValues>['onSubmit']; forgotHref?: string })
+
+export function NewPasswordFields<Values extends
+
+export function RegisterForm({ onSubmit, termsHref = '#' }: { onSubmit: FormConfig<RegisterValues>['onSubmit']; termsHref?: string })
+
+export function ForgotForm({ onSubmit }: { onSubmit: FormConfig<ForgotValues>['onSubmit'] })
+
+export function NewPasswordForm({ onSubmit }: { onSubmit: FormConfig<NewPasswordValues>['onSubmit'] })
+
+export function CodeForm({ onSubmit, submitLabel = 'Verify' }: { onSubmit: FormConfig<CodeValues>['onSubmit']; submitLabel?: string })
+
+export function ResendButton({ onResend, wait = 30 }: { onResend: () => unknown; wait?: number })
+```
+
+```ts
+export type SignInValues = { email: string; password: string; remember: boolean };
+
+export type RegisterValues = { name: string; email: string; password: string; repeat: string; terms: boolean };
+
+export type ForgotValues = { email: string };
+
+export type NewPasswordValues = { password: string; repeat: string };
+
+export type CodeValues = { code: string };
+```
+
+## Blog
+
+Source: [`kit/src/templates/Blog.tsx`](../../kit/src/templates/Blog.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `BlogIndex` | The articles, newest first, by topic. |
+| `BlogPost` | One article. `children` is plain text with headings, lists and quotes. |
+
+```ts
+export function BlogPost({ post, more, links, children }: { post: Post; /** What to read next. */ more: Post[]; links: SiteLinks; children: ReactNode })
+```
+
+## CalendarPage
+
+Source: [`kit/src/templates/CalendarPage.tsx`](../../kit/src/templates/CalendarPage.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `CalendarPage` | A month, the day somebody chose, and which calendars are shown. |
+
+```ts
+export type EventColor = NonNullable<CalendarEvent['color']>;
+
+export type CalendarSource = { id: string; name: string; color: EventColor };
+
+export type PlannedEvent = CalendarEvent & { source: string };
+
+export type EventValues = { title: string; date: Date | null; time: string; source: string };
+
+export type CalendarPageProps = {
+  events: PlannedEvent[];
+  sources: CalendarSource[];
+  today: Date;
+  onAdd: (event: EventValues) => Promise<unknown>;
+};
+```
+
+## Dashboard
+
+Source: [`kit/src/templates/Dashboard.tsx`](../../kit/src/templates/Dashboard.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Dashboard` | How the shop does: the figures of a period beside the one before, and what waits for somebody. |
+
+```ts
+export type DashboardProps = {
+  orders: Order[];
+  /** The last day of every period. */
+  today: Date;
+  /** Who it greets. */
+  name: string;
+  ordersHref: string;
+  /** Where the orders with one status are. */
+  statusHref: (status: OrderStatus) => string;
+  orderHref: (id: string) => string;
+};
+```
+
+## Errors
+
+Source: [`kit/src/templates/Errors.tsx`](../../kit/src/templates/Errors.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ErrorPage` | A whole page that says what went wrong and what to do now. |
+| `NotFound` | - |
+| `Forbidden` | - |
+| `ServerError` | - |
+| `Maintenance` | - |
+
+```ts
+export function NotFound({ homeHref }: { homeHref: string })
+
+export function Forbidden({ homeHref, onAsk }: { homeHref: string; onAsk?: () => void })
+
+export function ServerError({ onRetry, reference }: { onRetry: () => void; /** What support needs to find the case. */ reference?: string })
+
+export function Maintenance({ until, onRetry }: { /** "14:30". */ until?: string; onRetry: () => void })
+```
+
+```ts
+export type ErrorPageProps = { icon: IconName; /** "404", or a word. */ code: string; title: string; children: ReactNode; /** The way out: one or two buttons. */ action?: ReactNode };
+```
+
+## ExampleForms
+
+Source: [`kit/src/templates/ExampleForms.tsx`](../../kit/src/templates/ExampleForms.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ProfileForm` | - |
+| `CheckoutForm` | - |
+| `ProductForm` | - |
+| `WorkspaceForm` | - |
+
+```ts
+export const SHIPPING
+```
+
+Prices in cents.
+
+```ts
+export function ProfileForm({ initial, onSubmit }: { initial: ProfileValues; onSubmit: FormConfig<ProfileValues>['onSubmit'] })
+
+export function CheckoutForm({ subtotal, onSubmit }: { /** In cents. */ subtotal: number; onSubmit: FormConfig<CheckoutValues>['onSubmit'] })
+
+export function ProductForm({ onSubmit, onCancel }: { onSubmit: FormConfig<ProductValues>['onSubmit']; onCancel?: () => void })
+
+export function WorkspaceForm({ onSubmit }: { onSubmit: FormConfig<WorkspaceValues>['onSubmit'] })
+```
+
+```ts
+export type ProfileValues = { name: string; handle: string; email: string; country: string | null; bio: string; news: boolean };
+
+export type CheckoutValues = { email: string; name: string; country: string | null; street: string; city: string; postcode: string; shipping: string; card: string; expiry: string; code: string; keep: boolean };
+
+type Variant = { name: string; stock: number | null };
+
+export type ProductValues = { name: string; description: string; photos: UploadItem[]; price: number | null; before: number | null; category: string; tags: string[]; variants: Variant[]; from: Date | null; visibility: string };
+
+export type WorkspaceValues = { name: string; email: string; company: string; address: string; size: string; plan: string };
+```
+
+## Files
+
+Source: [`kit/src/templates/Files.tsx`](../../kit/src/templates/Files.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Files` | Folders and files: go in and out, add, look at one, delete. |
+
+```ts
+export function withContents(files: FileEntry[], id: string): FileEntry[]
+```
+
+What is in a folder, however deep, with the folder itself.
+
+```ts
+export const sizeOf = (files: FileEntry[], id: string): number
+```
+
+```ts
+export function pathTo(files: FileEntry[], id: string | null): FileEntry[]
+```
+
+From the top down to a folder.
+
+```ts
+export type FileKind = 'folder' | 'text' | 'image' | 'table';
+
+export type FileEntry = { id: string; name: string; /** The folder it is in; null at the top. */ parent: string | null; kind: FileKind; /** In bytes; a folder is as large as what is in it. */ size: number; changed: Date; by: string };
+
+export type FilesProps = {
+  files: FileEntry[];
+  /** How much there is room for, in bytes. */
+  room: number;
+  /** Who adds files. */
+  person: string;
+  onUpload: (files: File[], folder: string | null) => Promise<unknown>;
+  onCreateFolder: (name: string, parent: string | null) => Promise<unknown>;
+  onDelete: (id: string) => Promise<unknown>;
+};
+```
+
+## Inbox
+
+Source: [`kit/src/templates/Inbox.tsx`](../../kit/src/templates/Inbox.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Inbox` | Conversations on one side, the open one on the other; on a narrow screen one after the other. |
+
+```ts
+export type Conversation = { id: string; name: string; presence?: Presence; /** When it last moved, already written out. */ time: string; unread: number; messages: ChatMessage[] };
+
+export type InboxProps = {
+  conversations: Conversation[];
+  /** The one that is open at first; none on a phone. */
+  defaultOpen?: string | null;
+  /** Sends a message. When it fails, the message stays with "Not sent". */
+  onSend: (conversation: string, text: string) => Promise<unknown>;
+};
+```
+
+## KanbanPage
+
+Source: [`kit/src/templates/KanbanPage.tsx`](../../kit/src/templates/KanbanPage.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `KanbanPage` | The work of a team on one board. |
+
+```ts
+export type WorkCard = KanbanCard & { person: string; label?: { text: string; tone: TagTone }; note?: string };
+
+export type WorkColumn = KanbanColumn<WorkCard>;
+
+export type KanbanPageProps = {
+  title: string;
+  columns: WorkColumn[];
+  people: string[];
+  /** The board after each change, to keep it somewhere. */
+  onChange: (columns: WorkColumn[]) => void;
+};
+```
+
+## Landing
+
+Source: [`kit/src/templates/Landing.tsx`](../../kit/src/templates/Landing.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Landing` | - |
+
+```ts
+export type LandingProps = {
+  links: SiteLinks;
+  features: Feature[];
+  customers: Array<{ name: string; icon: IconName }>;
+  figures: Array<{ value: string; label: string }>;
+  steps: Array<{ title: string; text: string }>;
+  quotes: Testimonial[];
+  questions: Array<{ question: string; answer: string }>;
+  onSubscribe: NewsletterProps['onSubmit'];
+};
+```
+
+## Notifications
+
+Source: [`kit/src/templates/Notifications.tsx`](../../kit/src/templates/Notifications.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Notifications` | What happened while somebody was away, today first. |
+
+```ts
+export type Notice = { id: string; title: string; text: string; icon: IconName; at: Date; read: boolean; href: string };
+
+export type NotificationsProps = {
+  notices: Notice[];
+  now?: Date;
+  /** These were read: one that was opened, or all. */
+  onRead: (ids: string[]) => void;
+};
+```
+
+## Onboarding
+
+Source: [`kit/src/templates/Onboarding.tsx`](../../kit/src/templates/Onboarding.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Onboarding` | The first things to do in a new workspace. |
+
+```ts
+export type StartTask = { id: string; title: string; text: string; icon: IconName; done: boolean; action: string; href?: string };
+
+export type OnboardingProps = {
+  name: string;
+  tasks: StartTask[];
+  /** Somebody ticked a task off without going there. */
+  onDone: (id: string) => void;
+  /** Where it goes on when all is done, or when the rest is left for later. */
+  homeHref: string;
+};
+```
+
+## OrderDetail
+
+Source: [`kit/src/templates/OrderDetail.tsx`](../../kit/src/templates/OrderDetail.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `OrderDetail` | One order: what is in it, where it goes, how far it is. |
+
+```ts
+export type OrderDetailProps = {
+  order: Order;
+  ordersHref: string;
+  onStatus: (status: OrderStatus) => void | Promise<unknown>;
+};
+```
+
+## Orders
+
+Source: [`kit/src/templates/Orders.tsx`](../../kit/src/templates/Orders.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Orders` | Every order, by status and by text, one or many at a time. |
+
+```ts
+export type StatusFilter = OrderStatus | 'All';
+
+export type OrdersProps = {
+  orders: Order[];
+  /** What the page starts with. */
+  defaultStatus?: StatusFilter;
+  orderHref: (id: string) => string;
+  /** Orders were moved on: change them where they are kept. */
+  onStatus: (ids: string[], status: OrderStatus) => void;
+};
+```
+
+## PricingPage
+
+Source: [`kit/src/templates/PricingPage.tsx`](../../kit/src/templates/PricingPage.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `PricingPage` | - |
+
+```ts
+export type PricingPageProps = {
+  links: SiteLinks;
+  plans: Array<Omit<PricePlan, 'action'>>;
+  /** What each plan has; the values are in the order of the plans. */
+  comparison: Array<{ id: string; what: string; values: Array<string | boolean> }>;
+  questions: Array<{ question: string; answer: string }>;
+};
+```
+
+## Reports
+
+Source: [`kit/src/templates/Reports.tsx`](../../kit/src/templates/Reports.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Reports` | Sales in a period of one's choice, by category and by product. |
+
+```ts
+export type ReportsProps = {
+  orders: Order[];
+  today: Date;
+  /** Gets the table as a CSV file. */
+  onExport: (name: string, csv: string) => void;
+};
+```
+
+## Settings
+
+Source: [`kit/src/templates/Settings.tsx`](../../kit/src/templates/Settings.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Settings` | The settings of an account. What was typed in one tab is still there after a look at another. |
+
+```ts
+export type SettingsTab = 'profile' | 'security' | 'notifications' | 'keys' | 'billing';
+
+export type SettingsProps = {
+  profile: ProfileValues;
+  onProfile: FormConfig<ProfileValues>['onSubmit'];
+  onDelete: () => Promise<unknown>;
+  security: SecurityProps;
+  notices: NoticeValues;
+  onNotices: FormConfig<NoticeValues>['onSubmit'];
+  keys: KeysProps;
+  billing: BillingProps;
+  defaultTab?: SettingsTab;
+};
+```
+
+## SettingsBilling
+
+Source: [`kit/src/templates/SettingsBilling.tsx`](../../kit/src/templates/SettingsBilling.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SettingsBilling` | - |
+
+```ts
+export type Plan = { name: string; /** In cents, for a month. */ price: number; renews: Date; seats: number; seatsUsed: number; storage: number; storageUsed: number };
+
+/** What may be kept of a card. */
+export type SavedCard = { last4: string; /** "0828". */ expiry: string };
+
+export type Invoice = { id: string; date: Date; /** In cents. */ amount: number; status: 'Paid' | 'Due' };
+
+export type CardValues = { card: string; expiry: string; code: string };
+
+export type BillingProps = {
+  plan: Plan;
+  card: SavedCard;
+  invoices: Invoice[];
+  onCard: FormConfig<CardValues>['onSubmit'];
+  onCancelPlan: () => Promise<unknown>;
+  onDownload: (invoice: Invoice) => void;
+};
+```
+
+## SettingsKeys
+
+Source: [`kit/src/templates/SettingsKeys.tsx`](../../kit/src/templates/SettingsKeys.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SettingsKeys` | - |
+
+```ts
+export type ApiKey = { id: string; name: string; /** The last characters, to tell keys apart. The key itself is never kept. */ hint: string; access: 'read' | 'write'; created: Date; used: Date | null };
+
+export type KeyValues = { name: string; access: ApiKey['access'] };
+
+export type KeysProps = {
+  keys: ApiKey[];
+  now?: Date;
+  /** Makes a key. The secret is shown once and then forgotten. */
+  onCreate: (values: KeyValues) => Promise<{ key: ApiKey; secret: string }>;
+  onRevoke: (id: string) => Promise<unknown>;
+};
+```
+
+## SettingsNotices
+
+Source: [`kit/src/templates/SettingsNotices.tsx`](../../kit/src/templates/SettingsNotices.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SettingsNotices` | - |
+
+```ts
+export const NOTICES
+```
+
+What the notices are about, in reading order.
+
+```ts
+export const CHANNELS = [ { id: 'email', label: 'Email' }, { id: 'push', label: 'Push' }, ] as const
+```
+
+```ts
+export function SettingsNotices({ initial, onSubmit }: { initial: NoticeValues; onSubmit: FormConfig<NoticeValues>['onSubmit'] })
+```
+
+```ts
+export type NoticeValues = {
+  /** The chosen pairs: "mentions.email". */
+  on: string[];
+  quiet: boolean;
+  from: string;
+  to: string;
+};
+```
+
+## SettingsSecurity
+
+Source: [`kit/src/templates/SettingsSecurity.tsx`](../../kit/src/templates/SettingsSecurity.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `PasswordForm` | - |
+| `SettingsSecurity` | The password, the second step, and where the account is open. |
+
+```ts
+export function PasswordForm({ onSubmit }: { onSubmit: FormConfig<PasswordValues>['onSubmit'] })
+```
+
+```ts
+export type Session = { id: string; device: string; place: string; seen: Date; kind: 'computer' | 'phone'; current?: boolean };
+
+export type PasswordValues = { old: string; password: string; repeat: string };
+
+export type SecurityProps = {
+  twoStep: boolean;
+  /** The key an authenticator app is set up with. */
+  setupKey: string;
+  sessions: Session[];
+  now?: Date;
+  onPassword: FormConfig<PasswordValues>['onSubmit'];
+  /** Turns two-step sign-in on, when the code is right. */
+  onTwoStepOn: FormConfig<CodeValues>['onSubmit'];
+  onTwoStepOff: () => Promise<unknown>;
+  onEndSessions: (ids: string[]) => Promise<unknown>;
+};
+```
+
+## shop
+
+Source: [`kit/src/templates/shop.ts`](../../kit/src/templates/shop.ts)
+
+```ts
+export const STATUSES = ['New', 'Packing', 'Sent', 'Delivered', 'Refunded'] as const
+```
+
+```ts
+export const STATUS_TONES: Record<OrderStatus, BadgeTone> = { New: 'accent', Packing: 'warning', Sent: 'neutral', Delivered: 'positive', Refunded: 'danger' }
+```
+
+```ts
+export const goodsOf = (order: Order): number
+```
+
+```ts
+export const orderTotal = (order: Order): number
+```
+
+```ts
+export const kept = (orders: Order[]): Order[]
+```
+
+Orders that brought money: all but those paid back.
+
+```ts
+export const revenueOf = (orders: Order[]): number
+```
+
+```ts
+export const goodsSum = (orders: Order[]): number
+```
+
+```ts
+export const shippingSum = (orders: Order[]): number
+```
+
+```ts
+export const refundedSum = (orders: Order[]): number
+```
+
+```ts
+export const placedIn = (orders: Order[], first: Date, last: Date): Order[]
+```
+
+The orders from the first to the last day, both included.
+
+```ts
+export const changeFrom = (before: number, now: number): number | undefined
+```
+
+How much more than before, as a ratio; nothing to say when there was nothing before.
+
+```ts
+export function spansOf(first: Date, last: Date): Span[]
+```
+
+The days of a period, or its weeks when it is longer than a month.
+
+```ts
+export function salesByProduct(orders: Order[]): ProductSales[]
+```
+
+What each product sold, without shipping, the best first.
+
+```ts
+export const categorySum = (orders: Order[], category: string): number
+```
+
+What one category sold, without shipping.
+
+```ts
+export type OrderStatus = (typeof STATUSES)[number];
+
+export type Product = { id: string; name: string; category: string; price: number };
+
+export type OrderLine = { product: Product; count: number };
+
+export type Order = { id: string; customer: string; email: string; address: string[]; placed: Date; status: OrderStatus; lines: OrderLine[]; shipping: number };
+
+export type Span = { label: string; first: Date; last: Date };
+
+export type ProductSales = { product: Product; count: number; revenue: number };
+```
+
+## SiteFrame
+
+Source: [`kit/src/templates/SiteFrame.tsx`](../../kit/src/templates/SiteFrame.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SiteHead` | - |
+| `SiteFrame` | The page of a website: its head, the content and its foot. |
+
+```ts
+export function SiteHead({ links, current, tone = 'page' }: { links: SiteLinks; current: SitePage; tone?: 'page' | 'backdrop' })
+
+export function SiteFrame({ links, head, children }: { links: SiteLinks; /** Leave it out when a Hero carries the head. */ head?: ReactNode; children: ReactNode })
+```
+
+```ts
+/** Where the pages of the website are. */
+export type SiteLinks = { home: string; pricing: string; blog: string; login: string; register: string; article: (slug: string) => string };
+
+export type SitePage = 'home' | 'pricing' | 'blog';
+```
+
+## Users
+
+Source: [`kit/src/templates/Users.tsx`](../../kit/src/templates/Users.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Users` | Who is in the workspace, what they may do, and how others get in. |
+
+```ts
+export type Role = 'owner' | 'admin' | 'member' | 'guest';
+
+export type Member = { id: string; name: string; email: string; role: Role; state: 'active' | 'invited' | 'paused'; seen: Date | null };
+
+export type InviteValues = { email: string; role: Role };
+
+export type UsersProps = {
+  members: Member[];
+  now?: Date;
+  /** Sends the invitation and returns who is new, or what is wrong. */
+  onInvite: (values: InviteValues) => Promise<{ member: Member } | { problem: SubmitProblem<InviteValues> }>;
+  onChange: (id: string, change: Partial<Pick<Member, 'role' | 'state'>>) => Promise<unknown>;
+  onRemove: (id: string) => Promise<unknown>;
+};
+```

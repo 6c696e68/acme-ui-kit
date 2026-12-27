@@ -1,0 +1,477 @@
+/* Checkbox, radio, switch, choice card, segmented control. */
+
+/* ===== Checkbox and radio ===== */
+
+.ui-check {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ui-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-check[data-disabled] {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* As tall as the first line of the label, so the box sits on that line. */
+.ui-check-control {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 20px;
+}
+
+/* The real control lies over the drawing, a little larger, and is not seen. */
+.ui-check-input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  cursor: inherit;
+}
+
+.ui-check-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-6);
+  background: var(--ui-track) border-box;
+  color: var(--ui-on-accent);
+  /* Presses go to the real control under it, also while the box is scaled by a press. */
+  pointer-events: none;
+  transition: background-color var(--duration-150), border-color var(--duration-150), transform var(--duration-150);
+}
+
+.ui-check-box[data-shape=round] {
+  border-radius: var(--radius-round);
+}
+
+.ui-check-box svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The tick and the dash are drawn in, not faded in. */
+.ui-check-mark,
+.ui-check-dash {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset var(--duration-200) var(--ease-out);
+}
+
+.ui-check-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: currentColor;
+  transform: scale(0);
+  transition: transform var(--duration-240) var(--ease-back);
+}
+
+@media (hover: hover) {
+  .ui-check:not([data-disabled]):hover .ui-check-box,
+  .ui-choice-card:not([data-disabled]):hover .ui-check-box {
+    background-color: var(--ui-track-hover);
+  }
+}
+
+.ui-check:not([data-disabled]):active .ui-check-box {
+  transform: scale(var(--ui-press-scale));
+}
+
+.ui-check[data-invalid] .ui-check-box {
+  border-color: var(--ui-danger);
+  background-color: var(--ui-danger-soft);
+}
+
+.ui-check-input:checked + .ui-check-box,
+.ui-check-input:indeterminate + .ui-check-box,
+.ui-choice-card[data-checked] .ui-check-box {
+  border-color: transparent;
+  background-color: var(--ui-accent-solid);
+}
+
+.ui-check-input:checked + .ui-check-box .ui-check-mark,
+.ui-choice-card[data-checked] .ui-check-mark,
+.ui-check-input:indeterminate + .ui-check-box .ui-check-dash {
+  stroke-dashoffset: 0;
+}
+
+.ui-check-input:indeterminate + .ui-check-box .ui-check-mark {
+  stroke-dashoffset: 20;
+}
+
+.ui-check-input:checked + .ui-check-box .ui-check-dot,
+.ui-choice-card[data-checked] .ui-check-dot {
+  transform: none;
+}
+
+.ui-check-input:focus-visible + .ui-check-box {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.ui-check-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-check-label {
+  font-size: var(--font-size-14);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.ui-check-description {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ui-choice-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ui-choice-group[data-orientation=horizontal] {
+  flex-flow: row wrap;
+  gap: 10px 22px;
+}
+
+/* ===== Switch ===== */
+
+.ui-switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-10);
+  background: var(--ui-track);
+  cursor: pointer;
+  transition: background-color var(--relay-switch-duration) var(--relay-switch-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A larger target for a finger than the track shows. */
+.ui-switch::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+@media (hover: hover) {
+  .ui-switch:not(:disabled):hover {
+    background: var(--ui-track-hover);
+  }
+}
+
+.ui-switch[aria-checked=true],
+.ui-switch[aria-checked=true]:not(:disabled):hover {
+  background: var(--ui-accent-solid);
+}
+
+.ui-switch:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-check[data-disabled] .ui-switch:disabled {
+  opacity: 1;
+}
+
+.ui-switch-knob {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform var(--relay-switch-duration) var(--relay-switch-ease);
+}
+
+.ui-switch-knob::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 2px;
+  width: 26px;
+  height: 16px;
+  border-radius: var(--radius-8);
+  background: var(--relay-knob);
+  box-shadow: var(--relay-knob-shadow);
+  transition: inset-inline-start var(--duration-200), top var(--duration-200), width var(--duration-200), height var(--duration-200), border-radius var(--duration-200), background-color var(--duration-200), box-shadow var(--duration-200);
+}
+
+.ui-switch[aria-checked=true] .ui-switch-knob {
+  transform: translateX(14px);
+}
+
+.ui-switch[aria-checked=true] .ui-switch-knob::before {
+  background: var(--ui-on-accent);
+}
+
+/* The knob swells into a glass lens while it is held. */
+.ui-switch:not(:disabled):active .ui-switch-knob::before {
+  inset-inline-start: -5px;
+  top: -2px;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-12);
+  background: var(--relay-knob-pressed);
+  box-shadow: var(--relay-knob-pressed-shadow);
+}
+
+.ui-switch[data-size=sm] {
+  width: 34px;
+  height: 16px;
+  border-radius: var(--radius-8);
+}
+
+.ui-switch[data-size=sm] .ui-switch-knob::before {
+  width: 20px;
+  height: 12px;
+  border-radius: var(--radius-6);
+}
+
+.ui-switch[data-size=sm][aria-checked=true] .ui-switch-knob {
+  transform: translateX(10px);
+}
+
+.ui-switch[data-size=sm]:not(:disabled):active .ui-switch-knob::before {
+  inset-inline-start: -4px;
+  width: 30px;
+  height: 20px;
+  border-radius: var(--radius-10);
+}
+
+.ui-switch-row {
+  align-items: center;
+  gap: 12px;
+}
+
+/* Text first, the switch at the far end: a settings row. */
+.ui-switch-row[data-label=start] {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* ===== Choice card ===== */
+
+.ui-choice-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 15px 17px;
+  border-radius: var(--radius-20);
+  color: var(--ui-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-choice-card > .ui-check-input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .ui-choice-card:not([data-disabled], [data-checked]):hover {
+    background-color: var(--ui-glass-tint-hover);
+  }
+}
+
+.ui-choice-card[data-checked] {
+  background-color: var(--ui-accent-soft);
+}
+
+.ui-choice-card:has(.ui-check-input:focus-visible) {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.ui-choice-card[data-disabled] {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-choice-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-10);
+  background: var(--ui-neutral-soft);
+  color: var(--ui-text);
+}
+
+.ui-choice-card[data-checked] .ui-choice-card-icon {
+  background: var(--ui-accent-solid);
+  color: var(--ui-on-accent);
+}
+
+.ui-choice-card-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-choice-card-title {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ui-choice-card-description {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ui-choice-card[data-checked] .ui-choice-card-description {
+  color: var(--ui-text);
+}
+
+.ui-choice-card-end {
+  flex: none;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.ui-choice-card > .ui-check-box {
+  margin-top: 1px;
+}
+
+/* ===== Segmented control ===== */
+
+.ui-segmented {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+}
+
+.ui-segmented[data-block] {
+  display: flex;
+  width: 100%;
+}
+
+.ui-segmented-pill {
+  position: absolute;
+  z-index: -1;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ui-segment-on);
+  box-shadow: var(--relay-segment-shadow);
+  pointer-events: none;
+}
+
+.ui-segmented-pill[data-ready] {
+  transition: transform var(--duration-500) var(--tab-pill-ease), width var(--duration-500) var(--tab-pill-ease);
+}
+
+.ui-segmented-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: calc(var(--ui-control-medium) - 4px);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-200);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-segmented[data-block] .ui-segmented-item {
+  flex: 1;
+}
+
+.ui-segmented[data-size=sm] .ui-segmented-item {
+  height: calc(var(--ui-control-small) - 4px);
+  padding: 0 11px;
+  font-size: var(--font-size-12);
+}
+
+.ui-segmented[data-size=lg] .ui-segmented-item {
+  height: calc(var(--ui-control-large) - 4px);
+  padding: 0 18px;
+  font-size: var(--font-size-14);
+}
+
+.ui-segmented-item .ui-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.ui-segmented-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-segmented-item[aria-checked=true] {
+  color: var(--ui-text);
+}
+
+@media (hover: hover) {
+  .ui-segmented-item:not(:disabled):hover {
+    color: var(--ui-text);
+  }
+}
+
+.ui-segmented-item:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-segmented-item:focus-visible {
+  outline-offset: -2px;
+}

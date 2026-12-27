@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme UI Kit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%23278fcb'/%3E%3Cpath d='M10 4.5 5 15.5M10 4.5l5 11M6.9 11.5h6.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Acme UI Kit: React components for websites, web apps and admin screens, built on the Acme design tokens.">
+<script>
+// Before the first paint: the theme and accent the visitor chose last time.
+try {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('ui-theme');
+  var accent = localStorage.getItem('ui-accent');
+  if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+  else if (window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  if (accent) root.setAttribute('data-accent', accent);
+} catch (error) { /* storage is blocked: the defaults in the markup stay */ }
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

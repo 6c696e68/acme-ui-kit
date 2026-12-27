@@ -1,0 +1,270 @@
+import { describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { Button } from './Button';
+import { ContextMenu, Menu, MenuItem, MenuLabel, MenuSeparator } from './Menu';
+import { Popover } from './Popover';
+import { Tooltip } from './Tooltip';
+
+describe('Popover', () => {
+  it('opens from its trigger and says so', () => {
+    render(
+      <Popover trigger={<Button>Filters</Button>} label="Filters">
+        <button type="button">Apply</button>
+      </Popover>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Filters' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog', { name: 'Filters' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.getAttribute('aria-controls')).toBe(dialog.id);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Apply' }));
+  });
+
+  it('keeps the theme of the island it was opened in, although it is portalled', () => {
+    render(
+      <div data-theme="dark" data-accent="green">
+        <Popover trigger={<Button>Open</Button>} label="Panel">
+          Content
+        </Popover>
+      </div>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    const dialog = screen.getByRole('dialog', { name: 'Panel' });
+    expect(dialog.closest('[data-theme]')?.getAttribute('data-theme')).toBe('dark');
+    expect(dialog.closest('[data-accent]')?.getAttribute('data-accent')).toBe('green');
+    expect(dialog.closest('.ui-portal')?.parentElement).toBe(document.body);
+  });
+
+  it('does not copy the theme of the root element, so it keeps following it', () => {
+    document.documentElement.dataset.theme = 'dark';
+    render(
+      <Popover trigger={<Button>Open</Button>} label="Panel">
+        Content
+      </Popover>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(screen.getByRole('dialog').closest('.ui-portal')?.hasAttribute('data-theme')).toBe(false);
+  });
+
+  it('closes on Escape and gives the focus back to its trigger', () => {
+    render(
+      <Popover trigger={<Button>Filters</Button>} label="Filters">
+        <button type="button">Apply</button>
+      </Popover>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Filters' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('closes on a press outside, not on a press inside', () => {
+    render(
+      <>
+        <Popover trigger={<Button>Filters</Button>} label="Filters">
+          <button type="button">Apply</button>
+        </Popover>
+        <button type="button">Elsewhere</button>
+      </>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Apply' }));
+    expect(screen.queryByRole('dialog')).not.toBeNull();
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Elsewhere' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('hands `close` to its content', () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Popover trigger={<Button>Open</Button>} label="Panel" onOpenChange={onOpenChange}>
+        {(close) => (
+          <button type="button" onClick={close}>
+            Done
+          </button>
+        )}
+      </Popover>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(onOpenChange.mock.calls.map((call) => call[0])).toEqual([true, false]);
+  });
+});
+
+describe('Menu', () => {
+  const menu = (onSelect = vi.fn()) =>
+    render(
+      <Menu trigger={<Button>Actions</Button>}>
+        <MenuLabel>Order</MenuLabel>
+        <MenuItem onSelect={() => onSelect('edit')}>Edit</MenuItem>
+        <MenuItem disabled onSelect={() => onSelect('duplicate')}>
+          Duplicate
+        </MenuItem>
+        <MenuItem onSelect={() => onSelect('export')}>Export</MenuItem>
+        <MenuSeparator />
+        <MenuItem tone="danger" onSelect={() => onSelect('delete')}>
+          Delete
+        </MenuItem>
+      </Menu>,
+    );
+
+  it('opens on ArrowDown with the first item focused, and is named by its trigger', () => {
+    menu();
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    expect(screen.getByRole('menu', { name: 'Actions' })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Edit' }));
+    expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
+  });
+
+  it('opens on ArrowUp with the last item focused', () => {
+    menu();
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    fireEvent.keyDown(trigger, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Delete' }));
+  });
+
+  it('skips a disabled item with the arrows and wraps at the ends', () => {
+    menu();
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const list = screen.getByRole('menu');
+    fireEvent.keyDown(list, { key: 'ArrowDown' });
+    expect(document.activeElement?.textContent).toBe('Export');
+    fireEvent.keyDown(list, { key: 'ArrowDown' });
+    fireEvent.keyDown(list, { key: 'ArrowDown' });
+    expect(document.activeElement?.textContent).toBe('Edit');
+    fireEvent.keyDown(list, { key: 'End' });
+    expect(document.activeElement?.textContent).toBe('Delete');
+  });
+
+  it('moves to the item whose label starts with what was typed', () => {
+    menu();
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const list = screen.getByRole('menu');
+    fireEvent.keyDown(list, { key: 'd' });
+    expect(document.activeElement?.textContent).toBe('Delete');
+    fireEvent.keyDown(list, { key: 'x' });
+    expect(document.activeElement?.textContent).toBe('Delete');
+  });
+
+  it('runs the action, closes and returns the focus', () => {
+    const onSelect = vi.fn();
+    menu(onSelect);
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Export' }));
+    expect(onSelect).toHaveBeenCalledWith('export');
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('does not run a disabled item', () => {
+    const onSelect = vi.fn();
+    menu(onSelect);
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    fireEvent.click(screen.getByText('Duplicate'));
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.queryByRole('menu')).not.toBeNull();
+  });
+
+  it('closes on Escape without running anything', () => {
+    const onSelect = vi.fn();
+    menu(onSelect);
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    fireEvent.click(trigger);
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('keeps a checkbox item open and shows its state', () => {
+    const onSelect = vi.fn();
+    render(
+      <Menu trigger={<Button>View</Button>}>
+        <MenuItem checked keepOpen onSelect={onSelect}>
+          Show totals
+        </MenuItem>
+      </Menu>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'View' }));
+    const item = screen.getByRole('menuitemcheckbox', { name: 'Show totals' });
+    expect(item.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(item);
+    expect(onSelect).toHaveBeenCalled();
+    expect(screen.queryByRole('menu')).not.toBeNull();
+  });
+});
+
+describe('ContextMenu', () => {
+  it('opens where the pointer is and closes after a choice', () => {
+    const onSelect = vi.fn();
+    render(
+      <ContextMenu items={<MenuItem onSelect={onSelect}>Rename</MenuItem>}>
+        <p>File.txt</p>
+      </ContextMenu>,
+    );
+    fireEvent.contextMenu(screen.getByText('File.txt'), { clientX: 40, clientY: 50 });
+    expect(screen.getByRole('menu', { name: 'Context menu' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Rename' }));
+    expect(onSelect).toHaveBeenCalled();
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+});
+
+describe('Tooltip', () => {
+  it('shows on keyboard focus, describes its target, and hides on Escape', () => {
+    render(
+      <Tooltip label="Delete forever">
+        <button type="button">Delete</button>
+      </Tooltip>,
+    );
+    const target = screen.getByRole('button', { name: 'Delete' });
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    act(() => target.focus());
+    const tip = screen.getByRole('tooltip');
+    expect(tip.textContent).toBe('Delete forever');
+    expect(target.getAttribute('aria-describedby')).toBe(tip.id);
+    fireEvent.keyDown(target, { key: 'Escape' });
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(target.getAttribute('aria-describedby')).toBeNull();
+  });
+
+  it('waits before it shows for the pointer, and hides when the pointer leaves', () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Tooltip label="Copy link" delay={300}>
+          <button type="button">Copy</button>
+        </Tooltip>,
+      );
+      const target = screen.getByRole('button', { name: 'Copy' });
+      fireEvent.pointerEnter(target, { pointerType: 'mouse' });
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(screen.getByRole('tooltip').textContent).toBe('Copy link');
+      fireEvent.pointerLeave(target);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('shows nothing for an empty label', () => {
+    render(
+      <Tooltip label="">
+        <button type="button">Plain</button>
+      </Tooltip>,
+    );
+    act(() => screen.getByRole('button', { name: 'Plain' }).focus());
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+});

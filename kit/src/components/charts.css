@@ -1,0 +1,307 @@
+/* Line, bar and donut charts, sparkline, ranking. The colour of a series is on its mark, never on its text. */
+
+[data-series="1"] { --_color: var(--ui-chart-1); }
+[data-series="2"] { --_color: var(--ui-chart-2); }
+[data-series="3"] { --_color: var(--ui-chart-3); }
+[data-series="4"] { --_color: var(--ui-chart-4); }
+[data-series="5"] { --_color: var(--ui-chart-5); }
+[data-series="6"] { --_color: var(--ui-chart-6); }
+[data-series=rest] { --_color: var(--ui-text-soft); }
+
+.ui-chart {
+  min-width: 0;
+}
+
+.ui-chart-plot {
+  position: relative;
+  min-width: 0;
+}
+
+.ui-chart-svg {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-8);
+  touch-action: pan-y;
+}
+
+.ui-chart-grid {
+  stroke: var(--ui-line);
+  stroke-width: 1;
+}
+
+.ui-chart-grid[data-zero] {
+  stroke: var(--ui-line-strong);
+}
+
+.ui-chart-axis {
+  fill: var(--ui-text-muted);
+  font-size: var(--font-size-11);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-chart-axis[data-active] {
+  fill: var(--ui-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-chart-line {
+  fill: none;
+  stroke: var(--_color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-chart-area {
+  fill: var(--_color);
+  opacity: .1;
+}
+
+.ui-chart-dot {
+  fill: var(--_color);
+  stroke: var(--ui-surface);
+  stroke-width: 2;
+}
+
+.ui-chart-cross {
+  stroke: var(--ui-line-strong);
+  stroke-width: 1;
+}
+
+.ui-chart-band {
+  fill: var(--ui-hover);
+}
+
+.ui-chart-bar {
+  fill: var(--_color);
+}
+
+.ui-chart-svg [data-dim] .ui-chart-bar {
+  opacity: .5;
+}
+
+.ui-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  list-style: none;
+}
+
+.ui-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ui-chart-legend i,
+.ui-chart-tip-row i,
+.ui-donut-list i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-3);
+  background: var(--_color);
+}
+
+.ui-chart-tip {
+  position: absolute;
+  z-index: var(--layer-content);
+  top: 8px;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--radius-10);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-shadow-pop);
+  color: var(--ui-text);
+  font-size: var(--font-size-12);
+  pointer-events: none;
+}
+
+.ui-chart-tip[data-side=right] {
+  transform: translateX(12px);
+}
+
+.ui-chart-tip[data-side=left] {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.ui-chart-tip-title {
+  color: var(--ui-text-muted);
+}
+
+.ui-chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ui-chart-tip-row b {
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Sparkline ===== */
+
+.ui-spark {
+  --_color: var(--ui-accent);
+  display: block;
+  max-width: 100%;
+}
+
+.ui-spark[data-tone=positive] { --_color: var(--ui-positive); }
+.ui-spark[data-tone=danger] { --_color: var(--ui-danger); }
+.ui-spark[data-tone=neutral] { --_color: var(--ui-text-soft); }
+
+.ui-spark-dot {
+  fill: var(--_color);
+}
+
+/* ===== Donut ===== */
+
+.ui-donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  min-width: 0;
+}
+
+.ui-donut-ring {
+  position: relative;
+  flex: none;
+}
+
+.ui-donut-ring svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.ui-donut-part {
+  stroke: var(--_color);
+  transition: opacity var(--duration-150);
+}
+
+.ui-donut-part[data-dim] {
+  opacity: .35;
+}
+
+.ui-donut-middle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0 20%;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ui-donut-middle b {
+  color: var(--ui-text);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--ui-tracking-tight);
+}
+
+.ui-donut-list {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-13);
+  list-style: none;
+}
+
+.ui-donut-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+}
+
+.ui-donut-list span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-donut-list b {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-donut-list small {
+  min-width: 36px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* ===== Ranking ===== */
+
+.ui-bars {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-13);
+  list-style: none;
+}
+
+.ui-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+}
+
+.ui-bars-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-bars-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-bars-name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-bars b {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-bars-rail {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-3);
+  background: var(--ui-neutral-soft);
+}
+
+.ui-bars-rail i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-3);
+  background: var(--ui-chart-1);
+}

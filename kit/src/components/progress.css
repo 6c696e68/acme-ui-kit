@@ -1,0 +1,82 @@
+/* Progress bar. The rail is the meter of the Relay window: 6px tall, radius 3, and it fills slowly. */
+
+.ui-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  --_fill: var(--ui-accent);
+}
+
+.ui-progress[data-tone=positive] { --_fill: var(--ui-positive); }
+.ui-progress[data-tone=warning] { --_fill: var(--ui-warning); }
+.ui-progress[data-tone=danger] { --_fill: var(--ui-danger); }
+.ui-progress[data-tone=neutral] { --_fill: var(--ui-strong); }
+
+.ui-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--font-size-13);
+}
+
+.ui-progress-label {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-progress-value {
+  flex: none;
+  color: var(--ui-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-progress-rail {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-3);
+  background: var(--ui-track);
+}
+
+.ui-progress[data-size=sm] .ui-progress-rail {
+  height: 4px;
+  border-radius: var(--radius-2);
+}
+
+.ui-progress[data-size=lg] .ui-progress-rail {
+  height: 10px;
+  border-radius: var(--radius-5);
+}
+
+.ui-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  transition: width var(--duration-1100) var(--ease-out);
+}
+
+.ui-progress-rail[data-indeterminate] .ui-progress-fill {
+  position: absolute;
+  width: 40%;
+  animation: ui-progress-slide var(--duration-1800) var(--ease-in-out) infinite;
+}
+
+@keyframes ui-progress-slide {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-progress-rail[data-indeterminate] .ui-progress-fill {
+    left: 0;
+    width: 100%;
+    opacity: .5;
+    animation: none;
+  }
+}

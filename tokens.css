@@ -1,0 +1,908 @@
+/* Design tokens.
+
+   Three tiers, top to bottom:
+   1. Scales      raw steps for type, radius, motion and layers, plus the base colours.
+   2. Semantic    what a value is for: the page on its coloured backdrop, the app window theme, the Relay window theme.
+   3. Components  one group per component, built from tiers 1 and 2.
+
+   Rules (tools/check-tokens.mjs enforces them):
+   - Style sheets only read tokens. They hold no raw colour, font, radius, shadow, blur, duration, easing or layer.
+   - Scale tokens may be read by any rule. Base colours may not: give the colour a semantic or component name first.
+   - A colour with alpha is written in place as #RRGGBBAA inside the token that uses it.
+   - Names are whole words: --{group}-{part}-{property}-{state}, for example --menu-fill-hover.
+   - Night mode and the dark window override tokens in their own blocks (sections 3 and 5), nowhere else.
+   - Values that app.js sets at run time are declared in section 6 with their defaults.
+   - A style sheet may give a token a new value inside a media query or a state rule, but may not invent one.
+     The exception is a private helper named --_name, computed and used by one rule. */
+
+/* ===== 1. Scales ===== */
+
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-family-rounded: ui-rounded, "SF Pro Rounded", var(--font-family-sans);
+  --font-size-10: 10px;
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-17: 17px;
+  --font-size-20: 20px;
+  --font-size-21: 21px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Radius: the step number is the radius in px */
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-3: 3px;
+  --radius-4: 4px;
+  --radius-5: 5px;
+  --radius-6: 6px;
+  --radius-7: 7px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-13: 13px;
+  --radius-14: 14px;
+  --radius-15: 15px;
+  --radius-16: 16px;
+  --radius-17: 17px;
+  --radius-20: 20px;
+  --radius-21: 21px;
+  --radius-24: 24px;
+  --radius-27: 27px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* Motion: the step number is the time in ms */
+  --duration-50: .05s;
+  --duration-80: .08s;
+  --duration-120: .12s;
+  --duration-140: .14s;
+  --duration-150: .15s;
+  --duration-160: .16s;
+  --duration-180: .18s;
+  --duration-200: .2s;
+  --duration-220: .22s;
+  --duration-240: .24s;
+  --duration-250: .25s;
+  --duration-280: .28s;
+  --duration-300: .3s;
+  --duration-320: .32s;
+  --duration-340: .34s;
+  --duration-350: .35s;
+  --duration-360: .36s;
+  --duration-400: .4s;
+  --duration-420: .42s;
+  --duration-450: .45s;
+  --duration-500: .5s;
+  --duration-520: .52s;
+  --duration-600: .6s;
+  --duration-700: .7s;
+  --duration-800: .8s;
+  --duration-900: .9s;
+  --duration-1000: 1s;
+  --duration-1100: 1.1s;
+  --duration-1800: 1.8s;
+  --duration-2400: 2.4s;
+  --duration-none: .01ms;      /* reduced motion: end at once, still fire the end events */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);                /* slows into place: entrances */
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring-soft: cubic-bezier(.22, 1.16, .36, 1); /* springs overshoot a little, then settle */
+  --ease-spring-gentle: cubic-bezier(.3, 1.2, .4, 1);
+  --ease-spring: cubic-bezier(.3, 1.5, .5, 1);
+  --ease-spring-strong: cubic-bezier(.3, 1.6, .5, 1);
+  --ease-back-soft: cubic-bezier(.34, 1.3, .64, 1);   /* back curves swing past the end */
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-back-strong: cubic-bezier(.34, 1.8, .64, 1);
+  --ease-settle: cubic-bezier(.2, .9, .3, 1.12);
+  --ease-pop: cubic-bezier(.22, 1.3, .36, 1);
+
+  /* Layers, lowest first */
+  --layer-content: 1;          /* content above its own backdrop */
+  --layer-fade: 2;             /* fades and sheens over content */
+  --layer-chrome: 3;           /* floating bars and controls */
+  --layer-panel: 4;            /* side panels over the bars */
+  --layer-menu: 40;            /* menus and effects over a whole window */
+  --layer-header: 30;          /* site header, above the stage */
+  --layer-overlay: 50;         /* kit: dialogs, drawers, popovers and menus; the one opened last is on top */
+  --layer-toast: 60;           /* kit: toasts, above every overlay */
+  --layer-tooltip: 70;         /* kit: tooltips, above everything */
+
+  /* Base colours */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-ink: #0d1b2a;
+}
+
+/* ===== 2. Semantic: page ===== */
+
+:root {
+  /* Text and lines on the coloured backdrop */
+  --page-text: var(--color-white);
+  --page-text-soft: #ffffffc2;
+  --page-text-dim: #ffffffd9;
+  --page-text-inverse: var(--color-ink);   /* text on a white control */
+  --page-line: #ffffff2e;
+  --page-focus-ring: #ffffffbd;
+
+  /* Page tint per chapter, six-digit hex: browser chrome and overscroll. Same order as the titles. */
+  --page-tint: var(--page-tint-1);
+  --page-tint-1: #278fcb;
+  --page-tint-2: #0061bf;
+  --page-tint-3: #9d5ddc;
+  --page-tint-4: #88c17a;
+  --page-tint-5: #4b94c4;
+  --page-tint-6: #cf7bb3;
+  --page-night-scrim: #00000052;
+  --page-night-share: 67.8;      /* percent of the tint kept in night mode, matches the scrim */
+  --relay-page: #262626;         /* Relay has one page colour for every chapter */
+
+  /* Chapter backdrops: Fast, Secure, Powerful, Private, Cloud, Creative */
+  --page-backdrop-1: linear-gradient(130deg, #278fcb, #2588c7 35%, #1764ae);
+  --page-backdrop-2: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAALCAYAAAByF90EAAABc0lEQVR4AZSS3U7dQAyEx95TWlW8VVVVoKp9yxaJC8Tvg/F3kt21zUwACQluiPKd3U3s8Rw77n8vStify3oLfl+VaMc3JfzoujaOz6sdnVX7dVrt5//a/Tgh/8rxyStnIGKSQFUh59hwHcSrnvYCWRDav+U1zsyQmYyhYAy8dySTQhnGQK0fUBFAJIoi/KFQHlL1EB7fNxq+wCRE26CrdEeqnE0YOpN56HS7rkDfM5aO+PccxReCmhC1A4T2gqYaizetzLfo8CnBZ3TGXBhZB0w8YLVvG+C5guLRWJ2sA/G4YD4sGLf3qP0dcrkDxiM8FqA/AGNPITBY0FWlISbLDjLZmJnwHjCuGHywrUxmIsaCJEW0d5fA5uIrvBt2q6wnkyVQgN5tTaJL9gzBAmo0BVqnqzEYK0cUUm8ig0U7BzH5fTD65TnTPr45MY2/9QXCU9VYWCOEpsLpwPI5eWs6YEY34OUGM+OGd3MWLH6MK2a/xxMAAAD//5+jta4AAAAGSURBVAMA8TAZbHPXe1cAAAAASUVORK5CYII=") 0 0 / 100% 100% no-repeat #0141ab;
+  --page-backdrop-3: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAALCAYAAAByF90EAAAByUlEQVR4AWySz4oUMRDGv6RnV99IdtSDePMgiK/hwZvgVT2IXsQ/+EaCLIjIoDAP4KIsOj3T00knlc+vetddDzb5UZXuqi9VlY4P7q/58N6aj+6u+fjONz69/ZXPb6346uaKb26s+H75Zebd0Wc6b69/4mvx8uiYL5bHfLb8yCfXPjBGI/6yIC4essFpsg5J7YlaDWZORTXRDFUxMbZLoVlQUtQHeqK+zdb9c1prMKEwNGuYahUFEXoZBJVsaACjYhygBbn/W4qZBVVZaRVFNh6OhlgaKHWjMiUa1SJjQJRzIO1Oe+gxEJ1dhdWGXAzJCkopSGVCXBjhzG3Jp1pQjlZTRRWlq6hOUBImjCFjsIShjuhrxqiKEiviQSEWU5vpssFKwj5tMew32PSn+Ln9gZPN90v2J/hVt+ibKgkNLpJoEmqAl+8sdAspD0hph/3YI+cRu9wLJU5Ojz5v8Vv+wIxBNzZo2E7sckWXALdt2GExnGIhka5OCBIO0ElKCDo1yFpLyNNwwaj9yBGRCqb6tJLV1gT/R3xOjgalFc/gudXOV6mamQadNfCsqiLVKy3jTLDABf4l4BAxiCjCFYQQZlzM44quPpcJfwAAAP//Qh9VFQAAAAZJREFUAwCKOqwdfM7CSwAAAABJRU5ErkJggg==") 0 0 / 100% 100% no-repeat #7b33c2;
+  --page-backdrop-4: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAALCAYAAAByF90EAAABj0lEQVR4AWySy25TQQyGf3tO4DGBFgERCMGCDZfyKixYsGHBBoF6eaJKvaRtcjL2uL/npGkVNdI39pnx2L890Wc/Psb+z/fx5te7ePt7Hh/+vI5Pf+fx+f88vhy+ioOj/fh+8vIBe/T34uD4RXw7eh5f/02oiGD3FxFwtwmjv4PVBueeWdoJBdpuHgQDwrnfmCRxQbQCpzVDt+l7FVhPGNBhUIhGTxbtXp0I/eAZZgDtLs0BYzFn0UQFDmEeYXCY8lQgMoMwgUiByqojG6vsIBxold74FI1KEy1MVYp0RbmYCZxyEQMmlJZAITLwLGE9xriv4amK8LTlfWi2AlahKhsblldr3CwqFhcDLs9mOD+VzvXCMK4asjURnYqwG94XiEhP1l+Lw63rwDhWrJZ5yWknP79Xy4b1CPhmNtthP+GMkhKGTuWzVOcMWIxtBsn53VHqDDEG2BVapACqYie5btU06m2twWn75qPLNAozoyq+0iZm25oWZd9TUNECZf8PEZE+gvyrSD4zlN9lkwa4BQAA//+byKm0AAAABklEQVQDAJ2MMZ1ZhFi4AAAAAElFTkSuQmCC") 0 0 / 100% 100% no-repeat #6faa65;
+  --page-backdrop-5: linear-gradient(145deg, #4b94c4, #327eb6 45%, #235c9e);
+  --page-backdrop-6: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAALCAYAAAByF90EAAABnUlEQVR4AXyRPW4UQRCFv6oeg2MuyK5tWQQcgJhDkJESEYIQJrBhZPkckCPBYDy789PFqxmDlsSr/baqu6tev671m/OTuDl7HtcnL+L69GW0m1fidbTbN9Fu3sbnp+/iy+b9Qrv9EO32Y7SnF3F1dhGX55/i8tnVghMNhANiiUoPvzZBQlVM7teWeaXqLFmFSLGGqIpIN4Ka1NCqEjGTYhEDcLgeibJb8GquI4mkI+HqNaEO3I0UWFkdrPmEqchUnG4SqTwBjjG9zMoteIeXnmJyoRMzU5Mpk5CujHjEZGrziVluyMvE6igPVJvuWN4+Eb6j+h2hZx9S1Rw+YE0V0teMEM4y7Ia/cdLm6Hv2dOz4Ts83fsfXf+z5gR3LTTrS5eYzyX9Cmi9TrQxzz1Bv2UV3z0/Flb523I2/qM1MLUHOJ/GmKfhRgcYZ3emrScSpiqVCmScaDd/jCOKx9gd2+45h7PS0XhiUwFWP6qQMc636q1d44BOyPowj4zgtVaYZO24arC1CKVpKIXHtJ2tecHeK+xK9OGa2iOSPu/MHAAD//zWPGT0AAAAGSURBVAMAcgAOB3ezu1QAAAAASUVORK5CYII=") 0 0 / 100% 100% no-repeat #bd6598;
+
+  /* Scrollbars and masks */
+  --scrollbar-ink: #0d1b2a;      /* thumb colour before its alpha */
+  --scrollbar-thumb: transparent;          /* shown on hover and while scrolling */
+  --mask-opaque: var(--color-black);       /* a mask reads alpha only: any opaque colour */
+}
+
+/* ===== 3. Semantic: app window theme ===== */
+/* A window reads the base theme below (light or dark) and then its skin (data-skin).
+   The What's new card has no skin; the app window always has one, chosen per chapter. */
+
+/* Base, light */
+.win {
+  --win-accent: #2481cc;
+  --win-on-accent: #fff;                 /* text and icons on an accent fill */
+  --win-selection: #4c91c7;              /* selected chat */
+  --win-badge: #4ba3e2;                  /* unread badge */
+  --win-badge-muted: #b7b6bd;            /* unread badge of a muted chat */
+  --win-badge-muted-text: #fff;
+  --win-surface: #fff;                   /* sidebar and bars */
+  --win-chat-surface: #fff;              /* behind the messages when there is no wallpaper */
+  --win-text: #000;
+  --win-text-muted: #999;
+  --win-divider: #eaeaea;
+  --win-neutral-fill: #f4f4f4;           /* "Unread messages" divider, cards on a plain surface */
+  --win-icon: #1b1b1d;                   /* bar icons */
+  --win-field-icon: #9e9e9e;             /* search field icon */
+  --win-placeholder: #353535;            /* compose placeholder */
+  --win-danger: #ff3b30;
+  --win-positive: #63da6e;               /* incoming call arrow, right answer */
+  --win-sender-1: #d45246;               /* sender names in a group, one ink per avatar tone */
+  --win-sender-2: #d07a30;
+  --win-sender-3: #3f9a4c;
+  --win-sender-4: #2c93b4;
+  --win-sender-5: #3a76d4;
+  --win-sender-6: #8e58d6;
+  --win-sender-7: #d1578f;
+  --win-date: #ffffffa8;                 /* date pill */
+  --win-service: #28463257;              /* service message pill */
+  --win-service-text: #fff;
+  --win-card: #28463257;                 /* gift card */
+  --win-card-text: #fff;
+  --win-card-note: #fff;
+  --win-card-button: #0000001f;
+  --win-card-button-text: #fff;
+  --win-keyboard: #28463257;             /* bot keyboard key */
+  --win-keyboard-text: #fff;
+  --win-side-ring: 0 0 0 .5px #00000014; /* hairline around the sidebar */
+  --win-field-ring: inset 0 0 0 .75px color-mix(in srgb, var(--win-divider) 88%, var(--win-text-muted)); /* search field outline */
+  --win-dock-selection: color-mix(in srgb, var(--win-text) 8%, transparent);
+  --win-glass: rgba(255, 255, 255, .846); /* tint of a glass surface before blur */
+  --win-rim: inset 0 0 0 .5px #ffffffe6, inset 0 0 6px #ffffffa6, 0 .5px 3px #00000012;
+
+  /* Emoji panel */
+  --win-panel: #fafafce0;
+  --win-panel-divider: #00000017;
+  --win-panel-icon: #8e8e93;
+  --win-panel-selection: #78788024;
+  --win-panel-focus: #78788030;
+  --win-panel-search: #787d8729;
+
+  /* Bubbles */
+  --win-bubble-in: #fff;
+  --win-bubble-in-text: #000;
+  --win-bubble-in-meta: #999;            /* time, sizes, durations */
+  --win-bubble-out: #eeffde;
+  --win-bubble-out-fill: none;           /* gradient over the bubble colour, when the skin has one */
+  --win-bubble-out-text: #000;
+  --win-bubble-out-meta: #008c09;
+
+  /* Inks inside a message: incoming bubble, outgoing bubble, plain mode (no bubbles) */
+  --win-in-link: #2481cc;
+  --win-in-file: #3ca7fe;                /* round file and play buttons */
+  --win-in-file-ink: #fff;
+  --win-in-wave: #3ca7fe;                /* played part of a voice wave, poll results */
+  --win-in-preview: #2481cc;             /* link previews, contacts, quotes, code */
+  --win-in-reply: #2481cc;               /* reply header */
+  --win-out-link: #004bad;
+  --win-out-file: #00a700;
+  --win-out-file-ink: #fff;
+  --win-out-wave: #00a700;
+  --win-out-preview: #00a700;
+  --win-out-reply: #00a700;
+  --win-plain-link: #2481cc;
+  --win-plain-file: #4ba3e2;
+  --win-plain-file-ink: #fff;
+  --win-plain-wave: #4ba3e2;
+  --win-plain-preview: #2481cc;
+  --win-plain-reply: #2481cc;
+  --win-code-fill: color-mix(in srgb, var(--win-accent) 25%, transparent);
+  --win-code-string: #c0569b;
+
+  /* Wallpaper */
+  --win-wallpaper: linear-gradient(160deg, #b7d2a0, #9ebf91 48%, #8fb99b);
+  --win-wallpaper-opacity: 1;
+  --win-wallpaper-ink: #000;             /* doodles over the wallpaper */
+  --win-wallpaper-pattern-opacity: .11;
+  --win-wallpaper-edge: #9ebf91;         /* history fade under the top bar and above the compose bar */
+}
+
+/* Base, dark */
+.win[data-theme=dark] {
+  --win-accent: #2ea6ff;
+  --win-selection: #3b6ba5;
+  --win-badge: #2ea6ff;
+  --win-badge-muted: #b1c3d5;
+  --win-badge-muted-text: #18222d;
+  --win-surface: #18222d;
+  --win-chat-surface: #18222d;
+  --win-text: #fff;
+  --win-text-muted: #b1c3d5;
+  --win-divider: #213040;
+  --win-neutral-fill: #213040;
+  --win-icon: #f1f4f7;
+  --win-field-icon: var(--win-text-muted);
+  --win-placeholder: #aab5c0;
+  --win-danger: #ef5b5b;
+  --win-positive: #49ad51;
+  --win-sender-1: #ff8e86;
+  --win-sender-2: #ffa357;
+  --win-sender-3: #85de85;
+  --win-sender-4: #5fc9e6;
+  --win-sender-5: #7eb4ff;
+  --win-sender-6: #c59bff;
+  --win-sender-7: #ff8fc0;
+  --win-date: #c8e1ff1d;
+  --win-service: #ffffff1f;
+  --win-card: #ffffff17;
+  --win-card-button: #ffffff1f;
+  --win-keyboard: #00000080;
+  --win-side-ring: 0 0 0 .5px #ffffff12;
+  --win-dock-selection: color-mix(in srgb, var(--win-text) 12%, transparent);
+  --win-glass: rgba(200, 225, 255, .115);
+  --win-rim: inset 0 0 0 .5px #fff3, inset 0 1px 2px #ffffff0d, 0 0 0 .5px #00000059;
+
+  --win-panel: #18222de6;
+  --win-panel-divider: #ffffff17;
+
+  --win-bubble-in: #1e2c3b;
+  --win-bubble-in-text: #fff;
+  --win-bubble-in-meta: #b1c3d5;
+  --win-bubble-out: #3a67a4;
+  --win-bubble-out-text: #fff;
+  --win-bubble-out-meta: #effaff;
+
+  --win-in-link: #62bcf9;
+  --win-in-file: #b1c3d5;
+  --win-in-file-ink: #1e2c3b;
+  --win-in-wave: #fff;
+  --win-in-preview: #fff;
+  --win-in-reply: #fff;
+  --win-out-link: #fff;
+  --win-out-file: #fff;
+  --win-out-file-ink: #3b6ba5;
+  --win-out-wave: #fff;
+  --win-out-preview: #fff;
+  --win-out-reply: #fff;
+  --win-plain-link: #62bcf9;
+  --win-plain-file: #2ea6ffcc;
+  --win-plain-wave: #2ea6ffcc;
+  --win-plain-preview: #62bcf9;
+  --win-plain-reply: #62bcf9;
+  --win-code-fill: #00000040;
+  --win-code-string: #ffb3d9;
+
+  --win-wallpaper: linear-gradient(160deg, #1c2b39, #17232e 48%, #121c26);
+  --win-wallpaper-ink: #fff;
+  --win-wallpaper-pattern-opacity: .13;
+  --win-wallpaper-edge: #17232e;
+}
+
+/* Shadows drawn in theme colours */
+.win {
+  --win-round-ring: inset 0 0 0 2px var(--win-surface);          /* round video */
+  --win-cue-mark-ring: 0 0 0 2px var(--win-surface);             /* mark on the next-chat cue */
+  --win-keyboard-ring: inset 0 0 0 1px color-mix(in srgb, var(--win-accent) 16%, transparent);
+  --win-reply-space: 0px;                                         /* room the reply bar takes in the compose field */
+}
+
+.win:has(> .chat.replying) {
+  --win-reply-space: 48px;
+}
+
+/* Every skin */
+.win[data-skin] {
+  --win-icon: var(--win-text);
+  --win-placeholder: var(--win-text-muted);
+  --win-glass: color-mix(in srgb, var(--win-surface) 84%, transparent);
+}
+
+/* Skin "classic": the base theme. In the dark it drops the wallpaper. */
+.win[data-skin=classic][data-theme=dark] {
+  --win-bubble-out: #3864a0;
+  --win-bubble-out-fill: linear-gradient(180deg, #416ead, #3864a0);
+  --win-service: var(--win-chat-surface);
+  --win-service-text: var(--win-text-muted);
+  --win-wallpaper-opacity: 0;
+  --win-wallpaper-pattern-opacity: 0;
+  --win-wallpaper-edge: var(--win-chat-surface);
+}
+
+/* Paper skins: a flat chat surface, grey incoming bubbles, coloured outgoing bubbles */
+.win:is([data-skin=day], [data-skin=red], [data-skin=orange], [data-skin=yellow], [data-skin=green], [data-skin=cyan], [data-skin=violet], [data-skin=pink]) {
+  --win-badge-muted: #d7d7d7;
+  --win-bubble-in: #f7f7fa;
+  --win-bubble-out-text: #fff;
+  --win-out-link: #fff;
+  --win-out-file: #fff;
+  --win-out-preview: #fff;
+  --win-out-reply: #fff;
+  --win-service: var(--win-chat-surface);
+  --win-service-text: var(--win-text-muted);
+  --win-card: var(--win-neutral-fill);
+  --win-card-text: var(--win-text);
+  --win-card-note: var(--win-text-muted);
+  --win-card-button: var(--win-accent);
+  --win-card-button-text: var(--win-on-accent);
+  --win-wallpaper-opacity: 0;
+  --win-wallpaper-pattern-opacity: 0;
+  --win-wallpaper-edge: var(--win-chat-surface);
+}
+
+.win:is([data-skin=day], [data-skin=red], [data-skin=orange], [data-skin=yellow], [data-skin=green], [data-skin=cyan], [data-skin=violet], [data-skin=pink])[data-theme=dark] {
+  --win-badge-muted: #8699a3;
+  --win-surface: #292b36;
+  --win-chat-surface: #292b36;
+  --win-text: #e9e9e9;
+  --win-text-muted: #8699a3;
+  --win-divider: #464a57;
+  --win-neutral-fill: #464a57;
+  --win-danger: #ec6657;
+  --win-bubble-in: #3d414d;
+  --win-bubble-in-text: #e9e9e9;
+  --win-bubble-in-meta: #8699a3;
+  --win-in-link: #4da6ff;
+  --win-in-preview: #0088ff;
+}
+
+/* Skin "day": the classic blues on paper */
+.win[data-skin=day] {
+  --win-bubble-out: #4889bf;
+  --win-bubble-out-fill: linear-gradient(180deg, #5097cb, #4889bf);
+  --win-bubble-out-meta: #effaff;
+  --win-in-file: #4ba3e2;
+  --win-in-wave: #4ba3e2;
+  --win-out-file-ink: #4c91c7;
+  --win-out-wave: #effaff;
+}
+
+.win[data-skin=day][data-theme=dark] {
+  --win-accent: #08f;
+  --win-selection: #1a6cc0;
+  --win-badge: #08f;
+  --win-bubble-out: #155db0;
+  --win-bubble-out-fill: linear-gradient(180deg, #1a6ec2, #155db0);
+  --win-bubble-out-meta: #9bbdd8;
+  --win-in-file: #08f;
+  --win-in-file-ink: #fff;
+  --win-in-wave: #08f;
+  --win-out-file-ink: #1a6cc0;
+  --win-out-wave: #fff;
+  --win-plain-link: #08f;
+  --win-plain-file: #08f;
+  --win-plain-wave: #08f;
+  --win-plain-preview: #08f;
+  --win-plain-reply: #08f;
+}
+
+/* Tinted skins: one colour drives the accent, the selection and the outgoing bubble. A new skin is one line. */
+.win[data-skin=red] { --win-skin-tint: #f83b4c; }
+.win[data-skin=orange] { --win-skin-tint: #ff7519; }
+.win[data-skin=yellow] { --win-skin-tint: #eba239; }
+.win[data-skin=green] { --win-skin-tint: #29b327; }
+.win[data-skin=cyan] { --win-skin-tint: #00c2ed; }
+.win[data-skin=violet] { --win-skin-tint: #7748ff; }
+.win[data-skin=pink] { --win-skin-tint: #ff5da2; }
+
+.win:is([data-skin=red], [data-skin=orange], [data-skin=yellow], [data-skin=green], [data-skin=cyan], [data-skin=violet], [data-skin=pink]) {
+  --win-accent: var(--win-skin-tint);
+  --win-selection: var(--win-skin-tint);
+  --win-badge: var(--win-skin-tint);
+  --win-bubble-out: var(--win-skin-tint);
+  --win-bubble-out-fill: none;
+  --win-bubble-out-meta: #fff;
+  --win-in-file: var(--win-skin-tint);
+  --win-in-file-ink: #fff;
+  --win-in-wave: var(--win-skin-tint);
+  --win-in-reply: var(--win-skin-tint);
+  --win-out-file-ink: var(--win-skin-tint);
+  --win-out-wave: #fff9;
+  --win-plain-link: var(--win-skin-tint);
+  --win-plain-file: var(--win-skin-tint);
+  --win-plain-wave: var(--win-skin-tint);
+  --win-plain-preview: var(--win-skin-tint);
+  --win-plain-reply: var(--win-skin-tint);
+}
+
+/* Plain mode: no bubbles and no wallpaper */
+.win[data-mode=plain] {
+  --win-service: var(--win-chat-surface);
+  --win-service-text: var(--win-text-muted);
+  --win-card: var(--win-neutral-fill);
+  --win-card-text: var(--win-text);
+  --win-card-note: var(--win-text-muted);
+  --win-card-button: var(--win-accent);
+  --win-card-button-text: var(--win-on-accent);
+  --win-keyboard: color-mix(in srgb, var(--win-accent) 12%, var(--win-surface));
+  --win-keyboard-text: var(--win-accent);
+  --win-wallpaper-opacity: 0;
+  --win-wallpaper-pattern-opacity: 0;
+  --win-wallpaper-edge: var(--win-surface);
+}
+
+/* Inks of one message: the rules in window.css read these; the direction and the mode pick the theme colour */
+.win :is(.m, .bare, .bwrap) {
+  --message-link: var(--win-in-link);
+  --message-file: var(--win-in-file);
+  --message-file-ink: var(--win-in-file-ink);
+  --message-wave: var(--win-in-wave);
+  --message-preview: var(--win-in-preview);
+  --message-reply: var(--win-in-reply);
+  --message-meta: var(--win-bubble-in-meta);
+  --message-preview-bar: inset 3px 0 0 var(--message-preview);    /* bar on the left of a preview, quote or contact */
+  --message-reply-bar: inset 3px 0 0 var(--message-reply);
+  --message-choice-ring: inset 0 0 0 1px color-mix(in srgb, var(--message-meta) 30%, transparent); /* empty poll and to-do circles */
+  --message-choice-mark: inset 0 0 0 .65px var(--color-white);    /* the voter's own choice */
+  --message-avatar-ring: 0 0 0 1px var(--win-bubble-in);
+}
+
+.win .m.o {
+  --message-link: var(--win-out-link);
+  --message-file: var(--win-out-file);
+  --message-file-ink: var(--win-out-file-ink);
+  --message-wave: var(--win-out-wave);
+  --message-preview: var(--win-out-preview);
+  --message-reply: var(--win-out-reply);
+  --message-meta: var(--win-bubble-out-meta);
+}
+
+.win[data-mode=plain] :is(.m, .m.o, .bare, .bwrap) {
+  --message-link: var(--win-plain-link);
+  --message-file: var(--win-plain-file);
+  --message-file-ink: var(--win-plain-file-ink);
+  --message-wave: var(--win-plain-wave);
+  --message-preview: var(--win-plain-preview);
+  --message-reply: var(--win-plain-reply);
+  --message-meta: var(--win-text-muted);
+}
+
+/* ===== 3b. Semantic: Relay window theme ===== */
+/* The settings window of the second product (.dsim, drawn by relay.js). Light below, dark after it;
+   data-theme follows the night button like the app window does. */
+
+.dsim {
+  --relay-surface: #fff;
+  --relay-side: #f2f2f3;               /* sidebar */
+  --relay-box: #f5f5f6;                /* grouped rows, cards */
+  --relay-line: #e5e5e7;
+  --relay-text: #0a0a0a;
+  --relay-text-muted: #76767a;
+  --relay-tile: #1d1d1f;               /* icon tile */
+  --relay-glyph: #fff;                 /* icon on a tile */
+  --relay-field: #e6e6e8;              /* search field, meter track, window buttons */
+  --relay-button: #e8e8ea;
+  --relay-selection: #0a0a0a;          /* current page in the sidebar, current tab */
+  --relay-selection-text: #fff;
+  --relay-track: #c8c8c8;              /* switch, off */
+  --relay-track-on: #000;
+  --relay-segment-on: #fff;            /* chosen option of a segmented control */
+  --relay-hud: #111;                   /* dictation bar */
+}
+
+.dsim[data-theme=dark] {
+  --relay-surface: #0b0b0c;
+  --relay-side: #1c1c1e;
+  --relay-box: #18181a;
+  --relay-line: #2a2a2d;
+  --relay-text: #f5f5f7;
+  --relay-text-muted: #8e8e93;
+  --relay-tile: #3a3a3c;
+  --relay-glyph: #fff;
+  --relay-field: #2c2c2e;
+  --relay-button: #2c2c2e;
+  --relay-selection: #f5f5f7;
+  --relay-selection-text: #0a0a0a;
+  --relay-track: #3a3a3a;
+  --relay-track-on: #9a9a9a;
+  --relay-segment-on: #48484a;
+  --relay-hud: #161618;
+}
+
+/* ===== 4. Components ===== */
+
+:root {
+  /* Header */
+  --header-height: 52px;
+  --container-width: 1170px;
+
+  /* Language menu */
+  --menu-text: #08c;
+  --menu-text-current: #000;
+  --menu-fill: #fff;
+  --menu-fill-hover: #e8f3fa;
+  --menu-border: #e8e8e8;
+  --menu-shadow: 1px 1px 3px 1px #0000001a;
+  --menu-radius: 8px;
+  --menu-item-radius: 4px;
+
+  /* Product tabs and product layers. A layer (data-layer) fades out and its product's layer fades in. */
+  --tab-shadow-current: 0 1px 3px #00000026;
+  --tab-pill-ease: cubic-bezier(.3, 1.25, .45, 1);
+  --product-fade-out: .4s;
+  --product-fade-in: .45s;
+  --product-fade-in-delay: .1s;
+  --product-backdrop-duration: .9s;   /* the chapter backdrops lose or regain their colour */
+
+  /* Stage: the pinned scene behind the hero */
+  --stage-bleed: max(96px, 12lvh, env(safe-area-inset-top), env(safe-area-inset-bottom)); /* backdrop overscan */
+  --chapter-fade-duration: .9s;
+
+  /* Hero copy. The type unit follows the viewport: app.js computes it from the shares below. */
+  --hero-unit-narrow-share: .09;      /* narrow screens: share of the viewport width and of its height */
+  --hero-unit-narrow-max: 40;          /* px */
+  --hero-unit-wide-share: .0306;       /* wide screens: share of the viewport width */
+  --hero-unit-wide-min: 36;            /* px */
+  --hero-unit-wide-height-share: .049;
+  --hero-gap: clamp(12px, 2.4svh, 22px);
+  --hero-text-blur: blur(3px);         /* titles and subtitles while they change */
+  --hero-sub-size-narrow: 13.5px;
+
+  /* Device: the laptop. Frame sizes are fractions of the lid width. */
+  --device-lid-aspect: 1.6013;       /* lid width / lid height */
+  --device-lid-share: .8;            /* widest lid, share of the viewport width */
+  --device-lid-share-narrow: .88;
+  --device-bezel-side: .011;
+  --device-bezel-bottom: .017;
+  --device-base-height: .022;
+  --device-base-overhang: .065;
+  --device-base-corner: .02;           /* corner radius of the base, share of the lid width */
+  --device-base-curve: 100%;           /* its vertical radius: the full height of the base */
+  --device-notch-corner: .012;
+  --device-bezel-color: #0b0b0d;
+  --device-bezel-edge: #4a4b50;
+  --device-lid-highlight: 0 -1px #8d8f96;     /* light caught by the top edge of the lid */
+  --device-base-metal: linear-gradient(#eceef1, #c3c6cc 38%, #8d9098 88%, #6f7278);
+  --device-base-notch: linear-gradient(#a0a3aa, #c0c3c9);
+  --device-base-shadow: 0 18px 34px #00000042;
+
+  /* Frosted controls on the coloured backdrop */
+  --frost-border: #ffffff24;
+  --frost-border-top: #ffffff45;
+  --frost-fill: linear-gradient(180deg, #ffffff20, #ffffff10);
+  --frost-fill-hover: #ffffff29;
+  --frost-shadow: 0 2px 8px #082d4612, inset 0 1px #ffffff0c;
+  --frost-blur: blur(12px);
+
+  /* Tour: chapter dots and autoplay */
+  --tour-step-duration: 6s;    /* time on each chapter */
+  --tour-dot-step: 24px;         /* distance between two dots */
+  --tour-dot-pad: 8px;
+  --tour-dot-mark: 18px;
+  --tour-dot-color: #ffffff70;
+  --tour-track-color: #ffffff45;
+
+  /* Tooltip */
+  --tooltip-fill: #183144e6;
+  --tooltip-radius: 7px;
+
+  /* Download buttons */
+  --button-shadow-hover: 0 10px 26px -8px #0d1b2a59;
+  --button-filter-active: brightness(.96);
+
+  /* App window frame */
+  --win-width: 1056.24;       /* design width, unitless px; the window is drawn at this size, then scaled */
+  --win-radius: 29px;
+  --win-service-radius: 10.5px;
+  --win-panel-width: 350px;     /* emoji panel */
+  --win-panel-inset: 8px;
+  --win-edge-blur: blur(1px);   /* soft focus under the top bar */
+  --win-emoji-size: 14.5px;     /* emoji inside text */
+  --win-sticker-size: 112px;
+  --win-sticker-large-size: 150px;
+  --win-big-emoji-size: 130px;
+  --win-dice-size: 64px;
+  --win-gift-size: 84px;
+  --win-cue-title-size: 13.5px;
+  --win-poll-bar-radius: 2.5px;
+  --win-caret-duration: 1.06s;  /* one blink of the idle caret */
+  --win-typing-duration: 1.2s;  /* one wave of the typing dots */
+  --win-pill: #4650509e;        /* time pill on stickers and round videos */
+  --win-pill-strong: #0009;     /* video badge and play button on a photo */
+  --win-pill-time: #00000080;   /* time on a photo */
+  --win-media-text: var(--color-white);
+  --win-media-surface: color-mix(in srgb, var(--win-text) 7%, transparent); /* behind a picture that is still loading */
+  --win-round-progress: #fffc;
+  --win-cue-shadow: 0 10px 30px #00000029;
+  --win-key-filter-active: brightness(1.25);
+  --win-tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 16.5'%3E%3Cpath d='M0 16.5C3.2 15.6 5 12.6 5 8V0h16v16.5z'/%3E%3C/svg%3E");
+  --win-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.6 10.4 3 3 5.8-6.6'/%3E%3C/svg%3E");
+  --win-play-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill='%23fff' d='M7.5 4.5v13l10.5-6.5z'/%3E%3C/svg%3E");
+  --win-light-close: radial-gradient(circle at 50% 35%, #ff8b7f, #f15a4f);
+  --win-light-min: radial-gradient(circle at 50% 35%, #ffd65a, #f5ae10);
+  --win-light-zoom: radial-gradient(circle at 50% 35%, #7fe35e, #3cbf2c);
+  --win-light-ring: inset 0 0 0 .5px #00000024;
+  --win-story-ring: linear-gradient(#34c76f, #3da1fd);
+  --win-story-ring-live: linear-gradient(#ff2a6d, #ff5e8f);
+  --win-wallpaper-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none' stroke='%23000' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath transform='translate(34 36) rotate(-12) scale(1.5) translate(-10 -10)' d='M11 2 4 11h5l-1 7 7-9h-5z'/%3E%3Cpath transform='translate(118 22) rotate(14) scale(1.4) translate(-10 -10)' d='M6 15a4 4 0 0 1 .6-7.9A5 5 0 0 1 16 8.5a3.3 3.3 0 0 1-.5 6.5z'/%3E%3Cpath transform='translate(196 44) rotate(-8) scale(1.5) translate(-10 -10)' d='M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.4-6 8-6 8z'/%3E%3Cpath transform='translate(276 30) rotate(18) scale(1.4) translate(-10 -10)' d='M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8l-4.3 2.3.9-4.8L3 8l4.9-.6z'/%3E%3Cpath transform='translate(72 104) rotate(10) scale(1.4) translate(-10 -10)' d='M3 5h14v9H9l-4 3v-3H3z'/%3E%3Cpath transform='translate(156 110) rotate(-16) scale(1.5) translate(-10 -10)' d='M5 9h10v8H5zM7 9V6a3 3 0 0 1 6 0v3'/%3E%3Cpath transform='translate(238 116) rotate(8) scale(1.4) translate(-10 -10)' d='M8 15V5l8-2v10M8 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM16 13a2 2 0 1 1-4 0 2 2 0 0 1 4 0z'/%3E%3Cpath transform='translate(306 96) rotate(-10) scale(1.3) translate(-10 -10)' d='M15 12.5A6.5 6.5 0 0 1 7.5 5 6.5 6.5 0 1 0 15 12.5z'/%3E%3Cpath transform='translate(30 184) rotate(16) scale(1.4) translate(-10 -10)' d='M3 7h3l1.5-2h5L14 7h3v9H3zM10 9a2.7 2.7 0 1 0 0 5.4A2.7 2.7 0 0 0 10 9z'/%3E%3Cpath transform='translate(112 190) rotate(-6) scale(1.5) translate(-10 -10)' d='M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM7 12c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5M7.6 8.2v.6M12.4 8.2v.6'/%3E%3Cpath transform='translate(198 186) rotate(12) scale(1.4) translate(-10 -10)' d='M6 3h6l3 3v11H6zM12 3v3h3'/%3E%3Cpath transform='translate(272 196) rotate(-14) scale(1.5) translate(-10 -10)' d='M4 8h12v9H4zM3 5h14v3H3zM10 5v12'/%3E%3Cpath transform='translate(70 270) rotate(-10) scale(1.5) translate(-10 -10)' d='M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8l-4.3 2.3.9-4.8L3 8l4.9-.6z'/%3E%3Cpath transform='translate(150 276) rotate(14) scale(1.4) translate(-10 -10)' d='M3 10 17 3l-4 14-3-6zM10 11l7-8'/%3E%3Cpath transform='translate(232 268) rotate(-8) scale(1.5) translate(-10 -10)' d='M3 5h14v9H9l-4 3v-3H3z'/%3E%3Cpath transform='translate(300 280) rotate(10) scale(1.4) translate(-10 -10)' d='M8 15V5l8-2v10M8 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM16 13a2 2 0 1 1-4 0 2 2 0 0 1 4 0z'/%3E%3Ccircle cx='76' cy='58' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='158' cy='66' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='236' cy='74' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='110' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='112' cy='146' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='200' cy='146' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='286' cy='150' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='64' cy='224' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='156' cy='232' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='240' cy='228' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='10' cy='262' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='110' cy='306' r='2.2' stroke-width='1.6'/%3E%3Ccircle cx='192' cy='308' r='3.2' stroke-width='1.6'/%3E%3Ccircle cx='272' cy='312' r='2.2' stroke-width='1.6'/%3E%3C/svg%3E");
+
+  /* Chat avatars, one per chapter */
+  --avatar-fast: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2.5 4.5 11H9l-1 6.5L14.5 9H10z'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #62b8f8, #2a8fe6);
+  --avatar-secure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='9' width='11' height='8' rx='2'/%3E%3Cpath d='M7 9V6.5a3 3 0 0 1 6 0V9'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #4a7fe8, #2445b8);
+  --avatar-powerful: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='7.5' r='2.5'/%3E%3Cpath d='M2.5 16c.4-3 2.4-4.5 5-4.5s4.6 1.5 5 4.5'/%3E%3Ccircle cx='14' cy='8' r='2'/%3E%3Cpath d='M14.5 11.6c1.7.3 2.8 1.6 3 3.9'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #b57cf6, #7748e0);
+  --avatar-private: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10s2.6-4.5 7-4.5 7 4.5 7 4.5-2.6 4.5-7 4.5S3 10 3 10z'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Cpath d='m4 4 12 12'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #84d672, #45ad4d);
+  --avatar-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15.5a3.5 3.5 0 0 1-.4-7 4.5 4.5 0 0 1 8.7 1.1A3 3 0 0 1 14 15.5z'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #86c9f6, #4690de);
+  --avatar-creative: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3a7 7 0 1 0 0 14c1.2 0 1.6-.9 1.1-1.7-.6-1 .1-2.3 1.3-2.3H14a3 3 0 0 0 3-3c0-3.9-3.1-7-7-7z'/%3E%3Ccircle cx='6.8' cy='9.6' r='.7'/%3E%3Ccircle cx='9.2' cy='6.6' r='.7'/%3E%3Ccircle cx='12.8' cy='7.2' r='.7'/%3E%3C/svg%3E") 50% 50% / 56% 56% no-repeat, linear-gradient(160deg, #ff9d6c, #e056b5);
+  --avatar-shade: inset 0 0 0 .5px #ffffff38, inset 0 -5px 10px #00000024;
+
+  /* People without a photo: initials on one of these tones */
+  --avatar-tone-1: linear-gradient(160deg, #ff9a6b, #f0566b);
+  --avatar-tone-2: linear-gradient(160deg, #ffd166, #f59e2e);
+  --avatar-tone-3: linear-gradient(160deg, #a4dd7c, #4fb060);
+  --avatar-tone-4: linear-gradient(160deg, #7fd8f0, #3c9fd8);
+  --avatar-tone-5: linear-gradient(160deg, #9db4ff, #5b6fe6);
+  --avatar-tone-6: linear-gradient(160deg, #d6a2ff, #9a5fe0);
+  --avatar-tone-7: linear-gradient(160deg, #ff9ecb, #e2579f);
+  --avatar-own: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ctext x='17' y='22' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='14' font-weight='500' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E") center / cover no-repeat, var(--avatar-tone-5); /* the account that owns the window */
+
+  /* What's new dialog */
+  --news-scrim: #07131d42;
+  --news-scrim-duration: .3s;
+  --news-card-fill: 55%;       /* share of the window surface left in the card */
+  --news-card-shadow: 0 24px 70px -18px #0006, inset 0 0 0 1px #fff6;
+  --news-card-blur: blur(24px) saturate(1.2);
+  --news-card-radius: 22px;
+  --news-avatar: linear-gradient(#41b4f5, #1d93d2);
+  --news-bubble-shadow: 0 1px 2px #00000008;
+  --news-open-duration: .52s;  /* the card grows out of its link */
+  --news-close-duration: .3s;
+  --news-content-duration: .24s;
+  --news-content-delay: .12s;
+  --news-reduced-duration: .14s; /* every part, with reduced motion */
+
+  /* Wave bars: a row of bars that breathe (.wbars). relay.js gives each bar its --wave-level. */
+  --wave-height: 64px;
+  --wave-width: 3px;
+  --wave-gap: 5px;
+  --wave-play: running;
+
+  /* Relay in the stage: hero copy, backdrop, download block */
+  --relay-backdrop-filter: grayscale(1) brightness(.5) contrast(1.08);
+  --relay-title-blur: blur(6px);       /* titles while they change */
+
+  /* Relay window: sizes and type */
+  --relay-canvas-width: 780;           /* design width, unitless px; the canvas is drawn at this size, then zoomed */
+  --relay-zoom-crisp-min: .9;          /* below this zoom the canvas is scaled as a picture instead */
+  --relay-font-size-fine: 10.5px;      /* status note */
+  --relay-font-size-note: 11.5px;      /* page subtitle, segments, badge, terminal */
+  --relay-font-size-value: 12.5px;     /* values, search field, dictation bar */
+  --relay-font-size-lead: 13.5px;      /* sheet title, dictated text */
+
+  /* Relay window: controls */
+  --relay-selection-shadow: 0 1px 2px #0000002e;
+  --relay-segment-shadow: 0 1px 2px #00000026;
+  --relay-knob: #fff;
+  --relay-knob-shadow: 0 .5px 1px #0000001f;
+  --relay-knob-pressed: #ffffff4d;     /* the knob swells into a glass lens while it is held */
+  --relay-knob-pressed-shadow: inset 0 0 0 .5px #ffffffd9, inset 0 1px 1.5px #ffffff8c, 0 2px 8px #00000029;
+  --relay-switch-duration: .5s;
+  --relay-switch-ease: cubic-bezier(.3, 1.3, .5, 1);
+  --relay-ping-ease: cubic-bezier(.2, .6, .3, 1);
+
+  /* Relay window: terminal, permission sheet, dictation */
+  --relay-terminal: #0d0d0e;
+  --relay-terminal-text: #ececee;
+  --relay-terminal-muted: #98989d;
+  --relay-terminal-strong: #fff;
+  --relay-sheet-shadow: 0 18px 50px #00000047;
+  --relay-note-shadow: 0 12px 36px #00000038;
+  --relay-hud-text: #fff;
+  --relay-hud-label: #ffffffc7;
+  --relay-hud-key: #ffffff24;
+  --relay-hud-border: #ffffff21;
+  --relay-hud-shadow: 0 10px 28px #00000052;
+  --relay-settle-blur: blur(2px);      /* the tidied text comes into focus */
+
+  /* Relay window: page change. relay.js reads these for its animations. */
+  --relay-page-out-duration: .09s;     /* the old page fades away */
+  --relay-page-out-shift: 12;          /* px it moves meanwhile */
+  --relay-rise-delay: .05s;            /* parts of the new page rise one after another */
+  --relay-rise-step: .012s;
+  --relay-rise-fade: .15s;
+  --relay-rise-shift: 14;              /* px */
+  --relay-flight-duration: .26s;       /* the sidebar icon flies to the page title */
+  --relay-flight-ease: cubic-bezier(.35, 0, .25, 1);
+  --relay-flight-shadow: 0 3px 14px;   /* its colour is black with an alpha that follows the flight */
+  --relay-intro-delay: .09s;           /* after the product tab is chosen */
+  --relay-roll-duration: .45s;         /* a value rolls to its next one */
+  --relay-roll-fade: .3s;
+
+  /* About: a product's own page below the story (.dt-about) and its buttons on the dark page */
+  --about-text-label: #ffffff73;       /* eyebrow and section labels */
+  --about-text-soft: #ffffffa6;        /* lead, answers */
+  --about-text-step: #ffffff99;
+  --about-text-quote: #ffffffe0;
+  --about-text-note: #ffffffd1;        /* requirements line */
+  --about-title-size: clamp(34px, 4.6vw, 58px);
+  --about-lead-size: clamp(17px, 1.5vw, 20px);
+  --about-step-size: 14.5px;
+  --about-fade: linear-gradient(transparent, var(--relay-page) 62%);   /* the story melts into the page */
+  --about-tile-ink: #111;
+  --about-tile-soft: #ffffff1f;
+  --about-card: #ffffff0a;
+  --about-card-hover: #ffffff12;
+  --about-card-border: #ffffff17;
+  --about-card-border-hover: #ffffff29;
+  --about-step-line: linear-gradient(90deg, #ffffff38, #ffffff12);
+  --about-number-border: #ffffff38;
+  --about-number-text: #ffffffbf;
+  --about-chevron: #ffffff8c;
+  --about-button-ink: #111;
+  --about-button-border: #ffffff6b;
+  --about-button-fill: #ffffff17;
+  --about-button-fill-hover: #ffffff2b;
+  --about-mark-shadow: drop-shadow(0 12px 32px #00000099);
+}
+
+/* Each product layer of Relay has its own fade (the defaults above are the first product's). */
+.dt-copy,
+.dt-get {
+  --product-fade-out: .45s;
+  --product-fade-in: .5s;
+  --product-fade-in-delay: .12s;
+}
+
+.dsim {
+  --product-fade-out: .5s;
+  --product-fade-in: .55s;
+  --product-fade-in-delay: .08s;
+}
+
+/* The dictation bar and the closing mark size their wave bars. */
+.dw-hud {
+  --wave-height: 16px;
+  --wave-width: 2.5px;
+  --wave-gap: 2.5px;
+  --wave-play: paused;
+}
+
+.dw-hud.dw-live {
+  --wave-play: running;
+}
+
+.dt-endmark {
+  --wave-height: clamp(52px, 7vw, 104px);
+  --wave-width: clamp(2px, .26vw, 4px);
+  --wave-gap: clamp(4px, .5vw, 7px);
+}
+
+/* Glass surface inside the window */
+.glass {
+  --glass-fill: color-mix(in srgb, var(--win-glass), var(--win-surface) 22%);
+  --glass-filter: blur(14px) saturate(1.3);
+  --glass-sheen: linear-gradient(155deg, #ffffff38, transparent 42%, transparent 65%, #ffffff12);
+  --glass-edge: linear-gradient(145deg, #fffffff0 0%, #ffffff80 18%, #ffffff14 42%, #ffffff28 62%, #ffffffb8 100%);
+  --glass-shadow: 0 8px 24px -12px #142d3d29, 0 2px 8px -4px #142d3d1a;
+  --glass-bevel: inset 0 1px 1px #ffffffc2, inset 0 -1px 1px #34495726, inset 1px 0 2px #ffffff40;
+}
+
+.win[data-theme=dark] .glass {
+  --glass-fill: color-mix(in srgb, var(--win-glass), var(--win-surface) 30%);
+  --glass-filter: blur(14px) saturate(1.2) brightness(.8);
+  --glass-sheen: linear-gradient(155deg, #ffffff16, transparent 45%, transparent 65%, #ffffff06);
+  --glass-edge: linear-gradient(145deg, #ffffff85 0%, #ffffff30 20%, #ffffff0a 43%, #ffffff18 65%, #ffffff52 100%);
+  --glass-shadow: 0 10px 28px -12px #00000059, 0 2px 8px -4px #00000040;
+  --glass-bevel: inset 0 1px 1px #ffffff2b, inset 0 -1px 1px #00000080, inset 1px 0 2px #ffffff0f;
+}
+
+/* ===== 5. Night mode: the sun button in the header ===== */
+
+:root.nite {
+  --scrollbar-ink: #fff;
+  --menu-text: #5eb0f3;
+  --menu-text-current: #fff;
+  --menu-fill: #232e3c;
+  --menu-fill-hover: #ffffff0f;
+  --menu-border: #ffffff14;
+  --menu-shadow: 0 6px 18px #0006;
+  --news-scrim: #02071070;
+  --news-card-fill: 75%;
+  --news-card-shadow: 0 24px 70px -18px #0009, inset 0 0 0 1px #ffffff25;
+  --relay-page: #171717;
+}
+
+/* ===== 6. Run time: app.js sets these; the values here are the defaults before it runs ===== */
+
+:root {
+  --hero-unit: 44px;           /* hero type unit */
+  --title-length: 4;           /* letters in a hero title, set on each title in index.html */
+  --chapter-count: 6;          /* set on the story section in index.html */
+  --tour-index: 0;             /* current chapter, set on the dots */
+  --stage-gutter: 60px;        /* space beside the laptop, holds the chapter dots */
+  --tab-pill-offset: 0px;      /* the pill under the current product tab: where it starts and how wide it is */
+  --tab-pill-width: 0px;
+  --device-lid-width: 748px;    /* bezel included */
+  --device-lid-height: 467px;
+  --win-scale: .7;             /* window design size to screen size */
+  --win-height: 644;            /* design height, unitless px */
+  --message-peer-name: "";      /* plain mode: name and avatar of the other side of a one-to-one chat (chat.js) */
+  --message-peer-avatar: var(--avatar-tone-1);
+  --message-own-name: "You";
+  --message-own-avatar: var(--avatar-own);
+  --relay-zoom: 1;             /* Relay canvas: screen width / design width (relay.js) */
+  --wave-level: 1;             /* height of one wave bar, 0 to 1 (relay.js) */
+}
+
+/* ===== 7. Responsive and preference overrides ===== */
+
+@media (max-width: 1199px) {
+  :root { --container-width: 970px; }
+}
+
+@media (max-width: 991px) {
+  :root { --container-width: 750px; }
+}
+
+@media (max-width: 719px) {
+  :root { --stage-gutter: 0px; }
+}
+
+/* A real spring for the switch where linear() easing exists. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --relay-switch-duration: .75s;
+    --relay-switch-ease: linear(0, .048, .162, .307, .46, .603, .728, .83, .909, .966, 1.005, 1.029, 1.042, 1.046, 1.044, 1.04, 1.033, 1.026, 1.019, 1.013, 1.009, 1.005, 1.002, 1, .999, .998, .998, .998, .998, .998, 1);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    --glass-fill: #ffffffed;
+    --glass-filter: none;
+  }
+
+  .win[data-theme=dark] .glass {
+    --glass-fill: #242f3bf5;
+    --glass-filter: none;
+  }
+}

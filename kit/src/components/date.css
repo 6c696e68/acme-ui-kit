@@ -1,0 +1,263 @@
+/* Calendar, date picker, date range picker, time input. */
+
+.ui-calendar {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: max-content;
+  max-width: 100%;
+  color: var(--ui-text);
+  user-select: none;
+}
+
+.ui-calendar-month {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.ui-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 32px;
+}
+
+.ui-calendar-title {
+  flex: 1;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.ui-calendar-nav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--ui-text-muted);
+}
+
+button.ui-calendar-nav {
+  cursor: pointer;
+  transition: background-color var(--duration-150), color var(--duration-150);
+}
+
+button.ui-calendar-nav:not(:disabled):hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+button.ui-calendar-nav:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-calendar-nav .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-calendar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  /* Keeps the band behind the ends of a range inside the grid. */
+  isolation: isolate;
+}
+
+.ui-calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+}
+
+.ui-calendar-weekday {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-calendar-blank {
+  height: 36px;
+}
+
+.ui-calendar-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--font-size-13);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--duration-120), color var(--duration-120);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .ui-calendar-day:not([aria-disabled=true], [aria-selected=true]):hover {
+    background: var(--ui-hover);
+  }
+}
+
+.ui-calendar-day[data-today] {
+  color: var(--ui-accent-text);
+  font-weight: var(--font-weight-bold);
+}
+
+/* A dot under today's number. */
+.ui-calendar-day[data-today]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+
+/* A range is a band across its days; the band is square between them and round at its ends. */
+.ui-calendar-day[data-in-range] {
+  border-radius: 0;
+  background: var(--ui-accent-soft);
+}
+
+.ui-calendar-day[data-range-start] {
+  border-start-start-radius: var(--radius-round);
+  border-end-start-radius: var(--radius-round);
+}
+
+.ui-calendar-day[data-range-end] {
+  border-start-end-radius: var(--radius-round);
+  border-end-end-radius: var(--radius-round);
+}
+
+.ui-calendar-day[aria-selected=true] {
+  background: var(--ui-accent-solid);
+  color: var(--ui-on-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-calendar-day[aria-selected=true][data-in-range] {
+  border-radius: var(--radius-round);
+}
+
+/* The round end of a range sits on the band, which goes on behind half of it. */
+.ui-calendar-day[aria-selected=true][data-range-start]:not([data-range-end])::before,
+.ui-calendar-day[aria-selected=true][data-range-end]:not([data-range-start])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--ui-accent-soft);
+}
+
+.ui-calendar-day[aria-selected=true][data-range-start]::before {
+  inset-inline-end: 0;
+}
+
+.ui-calendar-day[aria-selected=true][data-range-end]::before {
+  inset-inline-start: 0;
+}
+
+.ui-calendar-day[aria-disabled=true] {
+  color: var(--ui-text-soft);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.ui-calendar-day:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ===== Pickers ===== */
+
+.ui-date .ui-input-control,
+.ui-time .ui-input-control {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-date-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-16);
+}
+
+.ui-select.ui-date-range {
+  justify-content: flex-start;
+}
+
+.ui-date-presets {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  min-width: 124px;
+  padding-inline-end: 12px;
+  border-inline-end: 1px solid var(--ui-line);
+  align-self: stretch;
+  align-content: start;
+}
+
+.ui-date-preset {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-150);
+}
+
+.ui-date-preset:hover {
+  background: var(--ui-hover);
+}
+
+.ui-date-preset[data-tone=muted] {
+  color: var(--ui-text-muted);
+}
+
+/* The time field of the platform brings its own clock button; the frame already has an icon. */
+.ui-time .ui-input-control::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .ui-date-panel[data-presets] {
+    flex-direction: column;
+  }
+
+  .ui-date-presets {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    padding: 0 0 10px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--ui-line);
+  }
+}

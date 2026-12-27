@@ -1,0 +1,163 @@
+import { describe, expect, it } from 'vitest';
+import { cx } from './cx';
+import { addMonths, clampDate, day, isSameDay, monthGrid, orderRange, parseISODate, toISODate, weekdayNames } from './dates';
+import { foldText, formatBytes, formatCompact, formatCurrency, formatDate, formatNumber, formatRelative, hashIndex, initials } from './format';
+import { edgeIndex, moveIndex, rovingKey } from './roving';
+import { computePosition } from './usePosition';
+
+describe('cx', () => {
+  it('joins the names that are set', () => {
+    expect(cx('a', false, 'b', null, undefined, '')).toBe('a b');
+    expect(cx()).toBe('');
+  });
+});
+
+describe('dates', () => {
+  it('builds six weeks of seven days that hold the whole month', () => {
+    const grid = monthGrid(2024, 1, 1);
+    expect(grid).toHaveLength(6);
+    expect(grid.every((week) => week.length === 7)).toBe(true);
+    expect(grid.flat().some((d) => isSameDay(d, day(2024, 1, 29)))).toBe(true);
+    expect(grid[0]?.[0]?.getDay()).toBe(1);
+    expect(monthGrid(2024, 1, 0)[0]?.[0]?.getDay()).toBe(0);
+  });
+
+  it('keeps the last day when the next month is shorter', () => {
+    expect(toISODate(addMonths(day(2024, 0, 31), 1))).toBe('2024-02-29');
+    expect(toISODate(addMonths(day(2023, 0, 31), 1))).toBe('2023-02-28');
+    expect(toISODate(addMonths(day(2024, 0, 15), -1))).toBe('2023-12-15');
+  });
+
+  it('clamps to the bounds', () => {
+    const min = day(2024, 4, 10);
+    const max = day(2024, 4, 20);
+    expect(toISODate(clampDate(day(2024, 4, 1), min, max))).toBe('2024-05-10');
+    expect(toISODate(clampDate(day(2024, 4, 30), min, max))).toBe('2024-05-20');
+    expect(toISODate(clampDate(day(2024, 4, 15), min, max))).toBe('2024-05-15');
+    expect(toISODate(clampDate(day(2024, 4, 15)))).toBe('2024-05-15');
+  });
+
+  it('reads real ISO days only', () => {
+    expect(toISODate(parseISODate('2024-02-29') as Date)).toBe('2024-02-29');
+    expect(parseISODate('2024-02-30')).toBeNull();
+    expect(parseISODate('2023-02-29')).toBeNull();
+    expect(parseISODate('24-2-3')).toBeNull();
+    expect(parseISODate('')).toBeNull();
+  });
+
+  it('orders a range picked backwards', () => {
+    const [from, to] = orderRange(day(2024, 5, 20), day(2024, 5, 3));
+    expect([toISODate(from), toISODate(to)]).toEqual(['2024-06-03', '2024-06-20']);
+  });
+
+  it('names weekdays from the first day of the week', () => {
+    expect(weekdayNames(1)[0]).toBe('Mon');
+    expect(weekdayNames(0)[0]).toBe('Sun');
+    expect(weekdayNames(1)[6]).toBe('Sun');
+  });
+});
+
+describe('format', () => {
+  it('formats numbers and money from minor units', () => {
+    expect(formatNumber(1284500)).toBe('1,284,500');
+    expect(formatCurrency(1284500000, 'USD')).toBe('$12,845,000.00');
+    expect(formatCurrency(0)).toBe('$0.00');
+    expect(formatCompact(0)).toBe('0');
+    expect(formatCompact(1284500)).toBe('1.3M');
+  });
+
+  it('formats dates and distances in time', () => {
+    const now = new Date(2026, 2, 10, 12, 0, 0);
+    expect(formatDate(day(2026, 2, 4))).toBe('Mar 4, 2026');
+    expect(formatDate(day(2026, 2, 4), true)).toBe('March 4, 2026');
+    expect(formatRelative(new Date(2026, 2, 10, 11, 59, 40), now)).toBe('just now');
+    expect(formatRelative(new Date(2026, 2, 10, 11, 55, 0), now)).toBe('5 min ago');
+    expect(formatRelative(new Date(2026, 2, 10, 9, 0, 0), now)).toBe('3 h ago');
+    expect(formatRelative(new Date(2026, 2, 9, 9, 0, 0), now)).toBe('yesterday');
+    expect(formatRelative(new Date(2026, 2, 7, 9, 0, 0), now)).toBe('3 d ago');
+    expect(formatRelative(new Date(2026, 1, 1, 9, 0, 0), now)).toBe('Feb 1, 2026');
+  });
+
+  it('formats file sizes', () => {
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(1536)).toBe('1.5 KB');
+    expect(formatBytes(48 * 1024 * 1024)).toBe('48 MB');
+  });
+
+  it('makes initials, also from an empty or accented name', () => {
+    expect(initials('')).toBe('?');
+    expect(initials('   ')).toBe('?');
+    expect(initials('mira')).toBe('M');
+    expect(initials('Nguyễn Thị Phương Thảo')).toBe('NT');
+    expect(initials('Đặng Văn')).toBe('ĐV');
+  });
+
+  it('folds accents for matching', () => {
+    expect(foldText('Nguyễn Thị Phương Thảo')).toBe('nguyen thi phuong thao');
+    expect(foldText('Đặng')).toBe('dang');
+    expect(foldText('Zoë')).toBe('zoe');
+  });
+
+  it('hashes a name to a stable palette index', () => {
+    expect(hashIndex('Mira', 7)).toBe(hashIndex('Mira', 7));
+    expect(hashIndex('Mira', 7)).toBeLessThan(7);
+    expect(hashIndex('', 7)).toBe(0);
+    expect(hashIndex('Mira', 0)).toBe(0);
+  });
+});
+
+describe('roving', () => {
+  it('moves, wraps and skips disabled items', () => {
+    const isDisabled = (i: number) => i === 1;
+    expect(moveIndex(0, 1, { count: 3, isDisabled })).toBe(2);
+    expect(moveIndex(2, 1, { count: 3, isDisabled })).toBe(0);
+    expect(moveIndex(2, 1, { count: 3, isDisabled, loop: false })).toBe(2);
+    expect(moveIndex(0, -1, { count: 3 })).toBe(2);
+    expect(moveIndex(0, 1, { count: 0 })).toBe(-1);
+    expect(moveIndex(0, 1, { count: 2, isDisabled: () => true })).toBe(0);
+  });
+
+  it('finds the edges', () => {
+    expect(edgeIndex('first', { count: 3, isDisabled: (i) => i === 0 })).toBe(1);
+    expect(edgeIndex('last', { count: 3, isDisabled: (i) => i === 2 })).toBe(1);
+    expect(edgeIndex('first', { count: 0 })).toBe(-1);
+  });
+
+  it('maps keys by orientation', () => {
+    expect(rovingKey('ArrowRight', { count: 3, index: 0 })).toBe(1);
+    expect(rovingKey('ArrowDown', { count: 3, index: 0 })).toBeNull();
+    expect(rovingKey('ArrowDown', { count: 3, index: 0, orientation: 'vertical' })).toBe(1);
+    expect(rovingKey('ArrowUp', { count: 3, index: 0, orientation: 'both' })).toBe(2);
+    expect(rovingKey('Home', { count: 3, index: 2 })).toBe(0);
+    expect(rovingKey('End', { count: 3, index: 0 })).toBe(2);
+    expect(rovingKey('a', { count: 3, index: 0 })).toBeNull();
+  });
+});
+
+describe('computePosition', () => {
+  const viewport = { width: 1000, height: 800 };
+  const panel = { width: 200, height: 100 };
+
+  it('places the panel under the anchor, aligned to its start', () => {
+    const at = computePosition({ left: 100, top: 100, width: 80, height: 30 }, panel, viewport, 'bottom-start', 6);
+    expect(at).toEqual({ left: 100, top: 136, placement: 'bottom-start' });
+  });
+
+  it('flips up when there is no room below', () => {
+    const at = computePosition({ left: 100, top: 740, width: 80, height: 30 }, panel, viewport, 'bottom-start', 6);
+    expect(at.placement).toBe('top-start');
+    expect(at.top).toBe(740 - 100 - 6);
+  });
+
+  it('stays inside the viewport margin', () => {
+    const at = computePosition({ left: 950, top: 100, width: 40, height: 30 }, panel, viewport, 'bottom-start', 6, 8);
+    expect(at.left).toBe(1000 - 200 - 8);
+    const centred = computePosition({ left: 0, top: 100, width: 20, height: 30 }, panel, viewport, 'top', 6, 8);
+    expect(centred.left).toBe(8);
+  });
+
+  it('keeps the wanted side when neither side fits but it has more room', () => {
+    const at = computePosition({ left: 100, top: 60, width: 80, height: 30 }, { width: 200, height: 760 }, viewport, 'bottom', 6);
+    expect(at.placement).toBe('bottom');
+  });
+});

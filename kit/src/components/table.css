@@ -1,0 +1,175 @@
+/* Data table. */
+
+.ui-table-frame {
+  position: relative;
+  min-width: 0;
+}
+
+/* The start of what is absolute in a cell: hidden text of a wide table must not widen the page. */
+.ui-table-scroll {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.ui-table-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ui-text);
+  font-size: var(--font-size-14);
+  line-height: 1.4;
+}
+
+.ui-table :is(th, td) {
+  height: 48px;
+  max-width: 320px;
+  overflow: hidden;
+  padding: 6px 12px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-table :is(th, td):first-child {
+  padding-inline-start: 20px;
+}
+
+.ui-table :is(th, td):last-child {
+  padding-inline-end: 20px;
+}
+
+.ui-table :is(th, td)[data-align=end] {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ui-table th {
+  height: 38px;
+  border-bottom: 1px solid var(--ui-line);
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The name of a row reads as its content, not as a small column head. */
+.ui-table tbody th {
+  height: 48px;
+  border-bottom: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.ui-table tbody tr + tr :is(th, td) {
+  border-top: 1px solid var(--ui-line);
+}
+
+.ui-table tbody tr[data-selected] {
+  background: var(--ui-accent-soft);
+}
+
+@media (hover: hover) {
+  .ui-table tbody tr:not([data-selected], .ui-table-loading):has(> td:not(.ui-table-message)):hover {
+    background: var(--ui-hover);
+  }
+}
+
+.ui-table .ui-table-check {
+  width: 44px;
+  padding-inline-end: 0;
+  overflow: visible;
+}
+
+.ui-table .ui-table-actions {
+  width: 1%;
+  overflow: visible;
+  text-align: end;
+}
+
+.ui-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  margin-inline: -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-6);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ui-table-sort:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.ui-table-sort[data-direction] {
+  color: var(--ui-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-table-sort .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-table .ui-table-message {
+  max-width: none;
+  padding: 0;
+  white-space: normal;
+}
+
+.ui-table-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--ui-line);
+  background: var(--ui-box);
+}
+
+.ui-table-bulk-count {
+  margin-inline-end: auto;
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+}
+
+.ui-table-range {
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-table-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-table-size .ui-input {
+  width: auto;
+}
+
+@media (max-width: 640px) {
+  .ui-table [data-optional] {
+    display: none;
+  }
+}

@@ -1,0 +1,180 @@
+/* File upload: a drop area and the list of chosen files. */
+
+.ui-upload {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-dropzone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 24px 20px;
+  border-radius: var(--radius-20);
+  text-align: center;
+  transition: background-color var(--duration-150);
+}
+
+.ui-dropzone[data-over] {
+  --_edge: var(--ui-glass-edge-focus);
+  background-color: var(--ui-accent-soft);
+}
+
+.ui-dropzone[data-invalid] {
+  --_edge: var(--ui-glass-edge-danger);
+  background-color: var(--ui-glass-tint-danger);
+}
+
+.ui-upload[data-disabled] .ui-dropzone {
+  opacity: var(--ui-disabled-opacity);
+}
+
+.ui-dropzone-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-10);
+  background: var(--ui-neutral-soft);
+  color: var(--ui-text);
+}
+
+.ui-dropzone-title {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-dropzone-note {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  line-height: 1.45;
+}
+
+.ui-dropzone-button {
+  height: var(--ui-control-small);
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ui-button);
+  color: var(--ui-text);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-150);
+}
+
+.ui-dropzone-button:not(:disabled):hover {
+  background: var(--ui-button-hover);
+}
+
+.ui-dropzone-button:disabled {
+  cursor: not-allowed;
+}
+
+.ui-dropzone-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-upload-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-upload-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--radius-20);
+}
+
+.ui-upload-item[data-error] {
+  --_edge: var(--ui-glass-edge-danger);
+  background-color: var(--ui-glass-tint-danger);
+}
+
+.ui-upload-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-10);
+  background: var(--ui-neutral-soft);
+  color: var(--ui-text);
+}
+
+.ui-upload-item[data-error] .ui-upload-icon {
+  background: none;
+  color: var(--ui-danger-text);
+}
+
+.ui-upload-text {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-upload-name {
+  overflow: hidden;
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-upload-note {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-upload-item[data-error] .ui-upload-note {
+  color: var(--ui-danger-text);
+}
+
+.ui-upload-text .ui-progress {
+  margin-top: 4px;
+}
+
+.ui-upload-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-150), color var(--duration-150);
+}
+
+.ui-upload-remove:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.ui-upload-remove .ui-icon {
+  width: 14px;
+  height: 14px;
+}

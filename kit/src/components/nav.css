@@ -1,0 +1,533 @@
+/* Tabs, accordion, breadcrumb, pagination, steps. */
+
+/* ===== Tabs ===== */
+
+.ui-tabs {
+  min-width: 0;
+}
+
+.ui-tabs-list {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  isolation: isolate;
+  scrollbar-width: none;
+}
+
+.ui-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-200);
+}
+
+.ui-tab:not(:disabled):hover,
+.ui-tab[aria-selected=true] {
+  color: var(--ui-text);
+}
+
+.ui-tab:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.ui-tab .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-tab-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--ui-neutral-soft);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ui-tabs-pill {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--ui-neutral-soft);
+}
+
+.ui-tabs-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-1);
+  background: var(--ui-text);
+}
+
+:is(.ui-tabs-pill, .ui-tabs-line)[data-ready] {
+  transition: transform var(--duration-420) var(--ease-spring-soft), width var(--duration-420) var(--ease-spring-soft);
+}
+
+.ui-tabs[data-variant=line] > .ui-tabs-list {
+  gap: 20px;
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-tabs[data-variant=line] .ui-tab {
+  height: 42px;
+  padding: 0 2px;
+  border-radius: var(--radius-4);
+}
+
+.ui-tabs[data-variant=box] > .ui-tabs-list {
+  width: fit-content;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+}
+
+.ui-tabs[data-variant=box] .ui-tab {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-13);
+}
+
+.ui-tabs[data-variant=box] .ui-tabs-pill {
+  top: 3px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--ui-segment-on);
+  box-shadow: var(--ui-shadow-raise);
+}
+
+.ui-tabs-panel {
+  min-width: 0;
+  padding-top: 18px;
+  animation: ui-tab-in var(--duration-220) var(--ease-out);
+}
+
+@keyframes ui-tab-in {
+  from { opacity: 0; }
+}
+
+/* ===== Accordion ===== */
+
+.ui-accordion {
+  min-width: 0;
+}
+
+.ui-accordion[data-variant=plain] .ui-accordion-item {
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-accordion[data-variant=card] {
+  display: grid;
+  gap: 8px;
+}
+
+.ui-accordion[data-variant=card] .ui-accordion-item {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-14);
+  background: var(--ui-surface);
+}
+
+.ui-accordion-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.ui-accordion-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 4px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ui-accordion[data-variant=card] .ui-accordion-button {
+  padding-inline: 16px;
+  border-radius: var(--radius-13);
+}
+
+.ui-accordion-button:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-accordion-button .ui-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ui-text-muted);
+}
+
+.ui-accordion-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-accordion-arrow {
+  transition: transform var(--duration-280) var(--ease-out);
+}
+
+.ui-accordion-item[data-open] .ui-accordion-arrow {
+  transform: rotate(180deg);
+}
+
+.ui-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-280) var(--ease-out);
+}
+
+.ui-accordion-item[data-open] .ui-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.ui-accordion-clip {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility var(--duration-280);
+}
+
+.ui-accordion-item[data-open] .ui-accordion-clip {
+  visibility: visible;
+}
+
+.ui-accordion-content {
+  max-width: 72ch;
+  padding: 0 4px 18px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-14);
+  line-height: 1.6;
+}
+
+.ui-accordion[data-variant=card] .ui-accordion-content {
+  padding-inline: 16px;
+}
+
+/* ===== Breadcrumb ===== */
+
+.ui-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-crumbs .ui-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ui-text-soft);
+}
+
+.ui-crumb {
+  max-width: 240px;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: var(--radius-5);
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.ui-crumb:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+
+.ui-crumb[aria-current] {
+  color: var(--ui-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ===== Pagination ===== */
+
+.ui-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.ui-page {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-9);
+  background: none;
+  color: var(--ui-text);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--duration-150);
+}
+
+.ui-page:not(:disabled, [aria-current]):hover {
+  background: var(--ui-hover);
+}
+
+.ui-page[aria-current] {
+  background: var(--ui-strong);
+  color: var(--ui-on-strong);
+}
+
+.ui-page:disabled {
+  opacity: var(--ui-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-page .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-pages-gap {
+  width: 24px;
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+
+.ui-pages-note {
+  padding: 0 8px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Steps ===== */
+
+.ui-steps {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ui-step-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-round);
+  background: var(--ui-button);
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-step[data-state=done] .ui-step-mark {
+  background: var(--ui-positive-solid);
+  color: var(--ui-on-positive);
+}
+
+.ui-step[data-state=current] .ui-step-mark {
+  background: var(--ui-accent-solid);
+  color: var(--ui-on-accent);
+}
+
+.ui-step-mark .ui-icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+
+.ui-step-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.ui-step-label {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-step[data-state=done] .ui-step-label,
+.ui-step[data-state=current] .ui-step-label {
+  color: var(--ui-text);
+}
+
+button.ui-step-label {
+  cursor: pointer;
+}
+
+button.ui-step-label:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-step-note {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  line-height: 1.45;
+}
+
+.ui-steps[data-orientation=vertical] {
+  flex-direction: column;
+  gap: 0;
+}
+
+.ui-steps[data-orientation=vertical] .ui-step {
+  padding-bottom: 22px;
+}
+
+.ui-steps[data-orientation=vertical] .ui-step:last-child {
+  padding-bottom: 0;
+}
+
+/* The line from one mark to the next. */
+.ui-steps[data-orientation=vertical] .ui-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 4px;
+  inset-inline-start: 12px;
+  width: 2px;
+  border-radius: var(--radius-1);
+  background: var(--ui-line-strong);
+}
+
+.ui-steps[data-orientation=vertical] .ui-step[data-state=done]:not(:last-child)::before {
+  background: var(--ui-positive-solid);
+}
+
+.ui-stepper {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ui-stepper-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+}
+
+.ui-stepper-text b {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ui-text);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-stepper-bar {
+  display: flex;
+  gap: 4px;
+}
+
+.ui-stepper-bar i {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-2);
+  background: var(--ui-button);
+  transition: background-color var(--duration-300);
+}
+
+.ui-stepper-bar i[data-on] {
+  background: var(--ui-accent-solid);
+}
+
+@media (max-width: 640px) {
+  .ui-steps[data-orientation=horizontal] {
+    flex-direction: column;
+  }
+
+  .ui-page {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-tabs-pill, .ui-tabs-line)[data-ready],
+  .ui-accordion-panel,
+  .ui-accordion-arrow {
+    transition: none;
+  }
+
+  .ui-tabs-panel {
+    animation: none;
+  }
+}

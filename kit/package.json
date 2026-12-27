@@ -1,0 +1,35 @@
+{
+  "name": "acme-ui-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React UI kit built on the Acme design tokens",
+  "repository": { "type": "git", "url": "git+https://github.com/6c696e68/acme-ui-kit.git", "directory": "kit" },
+  "engines": { "node": "^22.22.2 || ^24.15.0 || >=26.0.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tokens": "node ../tools/check-tokens.mjs",
+    "docs": "node ../tools/make-docs.mjs",
+    "docs:check": "node ../tools/make-docs.mjs --check",
+    "check": "npm run tokens && npm run docs:check && npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
