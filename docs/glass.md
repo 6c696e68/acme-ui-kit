@@ -11,7 +11,7 @@ Everything with a fill of its own is the same glass in that colour: filled butto
 
 Three cases differ a little: an empty box or ring is clear glass with a stronger edge that runs out inward (`--ui-glass-edge-box`, `--ui-glass-shadow-box`), so it can be found without its label and still has no hard line; bars too thin for an edge (slider, progress, password strength) take `--ui-tone-rod`, a gradient from the same steps; tags and the soft button draw the edge in the colour of their text. Labels that are not controls (badges, alerts, chat bubbles) stay flat.
 
-Menus, option lists, popovers and date panels float on the same glass, nearly closed: `--ui-glass-float` lets 6% of the page through a blur, so small text keeps its contrast. Their edge and light are in `--ui-shadow-pop`, not in a ring: a menu scrolls, and a ring would scroll away with it. The row you are on works like a field in focus: a deeper body with a shade at its foot, no line.
+Menus, option lists, popovers, date panels and toasts float on the same glass, nearly closed: `--ui-glass-float` lets 6% of the page through a blur, so small text keeps its contrast. Their edge and light are in `--ui-shadow-pop`, not in a ring: a menu scrolls, and a ring would scroll away with it. The row you are on works like a field in focus: a deeper body with a shade at its foot, no line. Dialogs, drawers, sheets and the command palette are that glass closed, because they stand on a scrim (`--ui-shadow-modal`). A tooltip is coloured glass in `--ui-strong`, like the strong button.
 
 Outer shadows stay within about 6px of a control; a wider one looks like fog around it.
 

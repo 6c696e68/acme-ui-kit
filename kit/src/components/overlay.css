@@ -12,11 +12,6 @@
   max-height: calc(100dvh - 16px);
   overflow: auto;
   border-radius: var(--radius-14);
-  background: var(--ui-glass-sheen);
-  background-color: var(--ui-glass-float);
-  box-shadow: var(--ui-shadow-pop);
-  -webkit-backdrop-filter: var(--ui-glass-float-blur);
-  backdrop-filter: var(--ui-glass-float-blur);
   color: var(--ui-text);
   transform-origin: var(--_origin, top left);
   animation: ui-floating-in var(--duration-180) var(--ease-out);
@@ -24,20 +19,6 @@
 
 .ui-floating:focus {
   outline: none;
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .ui-floating {
-    background-color: var(--ui-raised);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .ui-floating {
-    border: 1px solid;
-  }
 }
 
 .ui-floating[data-placement=bottom] { --_origin: top; }
@@ -183,12 +164,16 @@
 /* ===== Tooltip ===== */
 
 .ui-tooltip {
+  --_tone: var(--ui-strong);
+  --_edge: var(--ui-tone-edge);
   z-index: var(--layer-tooltip);
   width: max-content;
   max-width: min(260px, calc(100vw - 16px));
   padding: 5px 9px;
   border-radius: var(--radius-8);
-  background: var(--ui-strong);
+  background: var(--ui-glass-depth);
+  background-color: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-strong);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-medium);

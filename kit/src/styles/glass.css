@@ -46,6 +46,7 @@
 .ui-switch::after,
 .ui-swatch::after,
 .ui-slider-thumb::after,
+.ui-tooltip::before,
 .ui-input::after,
 .ui-textarea::after,
 .ui-composer::after,
@@ -116,6 +117,45 @@
   background: var(--ui-glass-depth);
   background-color: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
+}
+
+/* Glass that floats over the page: nearly closed, with a blur. Its edge is part of the shadow, because a menu scrolls and a ring would scroll away. */
+.ui-floating,
+.ui-toast {
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-float);
+  box-shadow: var(--ui-shadow-pop);
+  -webkit-backdrop-filter: var(--ui-glass-float-blur);
+  backdrop-filter: var(--ui-glass-float-blur);
+}
+
+/* A dialog stands on a scrim: nothing to see through it, so the same glass is closed. */
+.ui-modal {
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-raised);
+  box-shadow: var(--ui-shadow-modal);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-floating,
+  .ui-toast {
+    background-color: var(--ui-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-floating,
+  .ui-toast,
+  .ui-modal,
+  .ui-tooltip {
+    border: 1px solid;
+  }
+
+  .ui-tooltip::before {
+    border: 0;
+  }
 }
 
 /* Light and shade are gone in forced colours: a border takes over. Parts that say something by their colour keep it. */

@@ -39,8 +39,6 @@
   max-height: calc(100dvh - 32px);
   overflow: hidden;
   border-radius: var(--radius-20);
-  background: var(--ui-raised);
-  box-shadow: var(--ui-shadow-modal);
   color: var(--ui-text);
   animation: ui-modal-in var(--duration-240) var(--ease-out);
 }
@@ -117,7 +115,8 @@
   height: 4px;
   margin: 8px auto 0;
   border-radius: var(--radius-2);
-  background: var(--ui-track);
+  --_tone: var(--ui-track);
+  background: var(--ui-tone-rod);
 }
 
 .ui-modal-head {
@@ -244,7 +243,7 @@
   gap: 10px;
   min-height: 40px;
   padding: 6px 10px;
-  border-radius: var(--radius-9);
+  border-radius: var(--radius-10);
   font-size: var(--font-size-14);
   cursor: pointer;
 }
@@ -310,8 +309,6 @@
   gap: 10px;
   padding: 12px 12px 12px 14px;
   border-radius: var(--radius-14);
-  background: var(--ui-raised);
-  box-shadow: var(--ui-shadow-pop);
   color: var(--ui-text);
   font-size: var(--font-size-14);
   line-height: 1.45;
@@ -380,6 +377,7 @@
 .ui-toast-action:hover,
 .ui-toast-close:hover {
   background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 @keyframes ui-toast-in {
