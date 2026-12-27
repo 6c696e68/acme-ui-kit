@@ -147,11 +147,11 @@
   }
 
   .ui-button[data-size=lg]:is([data-variant=primary], [data-variant=strong], [data-variant=danger]):hover {
-    box-shadow: var(--ui-glass-gleam), var(--button-shadow-hover);
+    box-shadow: var(--ui-glass-gleam), var(--ui-glass-cast-lift);
   }
 
   .ui-button[data-size=lg][data-variant=light]:hover {
-    box-shadow: var(--button-shadow-hover);
+    box-shadow: var(--ui-glass-cast-lift);
   }
 }
 

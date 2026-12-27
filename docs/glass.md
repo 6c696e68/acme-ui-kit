@@ -7,7 +7,7 @@ Fields, selects, choice cards, tabs, drop areas and the quiet buttons share one 
 3. **Light and shade.** Blurred inset shadows that touch the very edge.
 4. **Shadow.** Soft and close, under the element.
 
-Filled buttons are coloured glass: deeper towards the foot, light caught at the top and at the foot, and a shadow in the colour of the button.
+Filled buttons are coloured glass: deeper towards the foot, light caught at the top and at the foot, and a shadow in the colour of the button. Outer shadows stay within about 6px of the control; a wider one looks like fog around it.
 
 On a `Backdrop` or a glass `Surface` the fields switch to frosted glass by themselves. Buttons have `variant="glass"` for that place.
 

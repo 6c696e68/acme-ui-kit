@@ -328,7 +328,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Màu trung tính theo cửa sổ Relay, màu nhấn theo cửa sổ app; đổi bằng `data-theme` và `data-accent` trên trang hoặc trên một vùng.
 - Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
 - Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.
-- Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng mềm. Nút tô màu là kính màu: đậm dần xuống dưới, sáng nhoè ở mép trên và mép dưới, bóng cùng màu. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
+- Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng ngoài gọn trong khoảng 6px (rộng hơn thì thành một vùng mờ quanh nút). Nút tô màu là kính màu: đậm dần xuống dưới, sáng nhoè ở mép trên và mép dưới, bóng cùng màu. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
 - Ô một dòng bo viên thuốc; ô cao hơn bo 20px. Focus làm sáng chính viền đó bằng màu nhấn, không thêm vòng ngoài.
 - Trên nền gradient, ô nhập đổi sang kính mờ `--frost-*` như nút của trang.
 - Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.
