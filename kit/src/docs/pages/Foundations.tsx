@@ -56,7 +56,7 @@ const RADII = ['4', '6', '8', '10', '12', '14', '16', '20', '24', 'pill', 'round
 const DURATIONS = [120, 200, 300, 400, 500, 800];
 const EASES = ['out', 'standard', 'in-out', 'spring-soft', 'spring-gentle', 'spring', 'back', 'settle', 'pop'];
 const LAYERS = ['content', 'fade', 'chrome', 'panel', 'header', 'menu', 'overlay', 'toast', 'tooltip'];
-const SHADOWS = ['--ui-shadow-card', '--ui-shadow-raise', '--ui-shadow-pop', '--ui-shadow-modal'];
+const SHADOWS = ['--ui-shadow-card', '--ui-shadow-pop', '--ui-shadow-modal'];
 const TEXT_SIZES = ['display', 'title', 'heading', 'subheading', 'lead', 'body', 'small', 'caption', 'eyebrow'] as const;
 
 /** A computed colour as hex (with the alpha as a percentage when it is not opaque). */

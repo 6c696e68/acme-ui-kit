@@ -116,11 +116,13 @@
 }
 
 .ui-tabs[data-variant=box] .ui-tabs-pill {
+  --_tone: var(--ui-segment-on);
+  --_edge: var(--ui-tone-edge);
   top: 3px;
   height: 30px;
   border-radius: var(--radius-pill);
-  background: var(--ui-segment-on);
-  box-shadow: var(--ui-shadow-raise);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
 .ui-tabs-panel {
@@ -301,6 +303,7 @@ a.ui-crumb:hover {
 }
 
 .ui-page {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 32px;
@@ -322,7 +325,10 @@ a.ui-crumb:hover {
 }
 
 .ui-page[aria-current] {
-  background: var(--ui-strong);
+  --_tone: var(--ui-strong);
+  --_edge: var(--ui-tone-edge);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-strong);
 }
 
@@ -369,13 +375,17 @@ a.ui-crumb:hover {
 }
 
 .ui-step-mark {
+  --_tone: var(--ui-button);
+  --_edge: var(--ui-tone-edge);
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
   width: 26px;
   height: 26px;
   border-radius: var(--radius-round);
-  background: var(--ui-button);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-semibold);
@@ -383,12 +393,12 @@ a.ui-crumb:hover {
 }
 
 .ui-step[data-state=done] .ui-step-mark {
-  background: var(--ui-positive-solid);
+  --_tone: var(--ui-positive-solid);
   color: var(--ui-on-positive);
 }
 
 .ui-step[data-state=current] .ui-step-mark {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
   color: var(--ui-on-accent);
 }
 
@@ -506,7 +516,8 @@ button.ui-step-label:hover {
 }
 
 .ui-stepper-bar i[data-on] {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  background: var(--ui-tone-rod);
 }
 
 @media (max-width: 640px) {

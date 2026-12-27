@@ -56,8 +56,9 @@
 
 .ui-progress-fill {
   height: 100%;
+  --_tone: var(--_fill);
   border-radius: inherit;
-  background: var(--_fill);
+  background: var(--ui-tone-rod);
   transition: width var(--duration-1100) var(--ease-out);
 }
 

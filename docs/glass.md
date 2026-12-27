@@ -7,7 +7,9 @@ Fields, selects, choice cards, tabs, drop areas and the quiet buttons share one 
 3. **Light and shade.** Blurred inset shadows that touch the very edge.
 4. **Shadow.** Soft and close, under the element.
 
-Filled buttons are the same glass in their own colour. The recipe is in section K5 of `tokens.kit.css` and starts from the fill, `--_tone`: the edge is lighter than a dark fill and darker than a light one, the light under the top edge and the shade at the foot are steps of the fill, and the shadow is its darkest step. A new accent needs no shadow or edge of its own.
+Everything with a fill of its own is the same glass in that colour: filled buttons, a ticked box, a switch, swatches, the chosen day, page or step, and the sliding pill of a segmented control, tabs or the sidebar. The recipe is in section K5 of `tokens.kit.css` and starts from the fill, `--_tone`: the edge is lighter than a dark fill and darker than a light one, the light under the top edge and the shade at the foot are steps of the fill, and the shadow is its darkest step. A new accent needs no shadow or edge of its own.
+
+Three cases differ a little: an empty box or ring is clear glass with a stronger edge, so it can be found without its label; bars too thin for an edge (slider, progress, password strength) take `--ui-tone-rod`, a gradient from the same steps; tags and the soft button draw the edge in the colour of their text. Labels that are not controls (badges, alerts, chat bubbles) stay flat.
 
 Outer shadows stay within about 6px of the control; a wider one looks like fog around it.
 
@@ -20,18 +22,20 @@ These come from faults that were visible when zooming in on a phone:
 - **Draw the ring with `border` and a `padding-box` mask, never with `padding`.** Browsers round padding to whole device pixels side by side. A .75px ring came out twice as thick at the top as at the bottom on a 2x screen. Border widths are rounded the same on all sides.
 - **No real border on a glass element.** An inset shadow stops at the border, so light inside a 1px border shows a second contour.
 - **One gradient for the whole ring.** Two colours that meet at a rounded corner show a cut.
-- **Focus lights the same edge** in the accent. Nothing grows and no halo is added.
+- **Focus is the same glass in the accent.** Edge, light, shade and shadow keep their width and reach and only change colour: lighter at the top, the full accent at the foot. No thicker line and no halo.
 
-Screens with one device pixel per CSS pixel get a 2px focus ring, because 1.5px would be rounded down to a hairline. In forced colours a plain border takes over.
+In forced colours a plain border takes over.
 
 ## Using it for a new control
 
-Add the class of the control to the selector lists in `glass.css`, and to the focus list if it takes focus. The element needs `position: relative` and a `border-radius`. Private variables change the ring for one state:
+For a part with its own fill: add its class to the list in K5 and to the ring list in `glass.css`, set `--_tone` and `--_edge: var(--ui-tone-edge)`, and use `--ui-tone-shade` and `--ui-tone-cast` as its shadow.
+
+For clear glass: add the class of the control to the selector lists in `glass.css`, and to the focus list if it takes focus. The element needs `position: relative` and a `border-radius`. Private variables change the ring for one state:
 
 ```css
 .ui-thing[data-invalid] {
   --_edge: var(--ui-glass-edge-danger);
-  --_edge-focus: var(--ui-glass-edge-danger);
+  --_focus: var(--ui-danger);
   background-color: var(--ui-glass-tint-danger);
 }
 ```

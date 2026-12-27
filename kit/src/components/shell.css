@@ -69,13 +69,15 @@
 }
 
 .ui-sidebar-selection {
+  --_tone: var(--ui-strong);
+  --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: 0;
   inset-inline: 8px;
   top: 0;
   border-radius: var(--radius-8);
-  background: var(--ui-strong);
-  box-shadow: var(--ui-shadow-raise);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   pointer-events: none;
 }
 

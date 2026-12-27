@@ -52,10 +52,11 @@
   transition: background-color var(--duration-200);
 }
 
-.ui-strength[data-score="1"] i[data-on] { background: var(--ui-danger); }
-.ui-strength[data-score="2"] i[data-on] { background: var(--ui-warning); }
+.ui-strength[data-score="1"] i[data-on] { --_tone: var(--ui-danger); }
+.ui-strength[data-score="2"] i[data-on] { --_tone: var(--ui-warning); }
 .ui-strength[data-score="3"] i[data-on],
-.ui-strength[data-score="4"] i[data-on] { background: var(--ui-positive); }
+.ui-strength[data-score="4"] i[data-on] { --_tone: var(--ui-positive); }
+.ui-strength-bars i[data-on] { background: var(--ui-tone-rod); }
 
 .ui-strength-word {
   min-width: 84px;

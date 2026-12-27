@@ -37,11 +37,12 @@
 }
 
 .ui-slider-fill {
+  --_tone: var(--ui-accent-solid);
   position: absolute;
   top: 0;
   bottom: 0;
   border-radius: inherit;
-  background: var(--ui-accent-solid);
+  background: var(--ui-tone-rod);
 }
 
 .ui-slider-tick {
@@ -55,14 +56,16 @@
 }
 
 .ui-slider-thumb {
+  --_tone: var(--relay-knob);
+  --_edge: var(--ui-tone-edge);
   position: absolute;
   top: 50%;
   width: 20px;
   height: 20px;
   margin: -10px 0 0 -10px;
   border-radius: var(--radius-round);
-  background: var(--relay-knob);
-  box-shadow: var(--ui-shadow-pop);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   cursor: grab;
   transition: transform var(--duration-150) var(--ease-out);
 }
@@ -232,7 +235,7 @@ button.ui-rating-star:not(:disabled):active {
 
 .ui-otp[data-invalid] .ui-otp-cell {
   --_edge: var(--ui-glass-edge-danger);
-  --_edge-focus: var(--ui-glass-edge-danger);
+  --_focus: var(--ui-danger);
   background-color: var(--ui-glass-tint-danger);
 }
 
@@ -258,6 +261,8 @@ button.ui-rating-star:not(:disabled):active {
 }
 
 .ui-swatch {
+  --_tone: var(--_color);
+  --_edge: var(--ui-tone-edge);
   position: relative;
   display: grid;
   flex: none;
@@ -267,20 +272,12 @@ button.ui-rating-star:not(:disabled):active {
   padding: 0;
   border: 0;
   border-radius: var(--radius-round);
-  background: var(--_color);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
   cursor: pointer;
   transition: transform var(--duration-150) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
-}
-
-/* A hairline, so a colour close to the surface still has an edge. */
-.ui-swatch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--ui-pressed);
-  border-radius: inherit;
 }
 
 .ui-swatches[data-size=sm] .ui-swatch {

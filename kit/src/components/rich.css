@@ -287,7 +287,11 @@ button.ui-month-day:hover {
 }
 
 .ui-month-grid td[data-today] .ui-month-day {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  --_edge: var(--ui-tone-edge);
+  position: relative;
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
   font-weight: var(--font-weight-semibold);
 }

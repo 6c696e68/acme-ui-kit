@@ -42,18 +42,21 @@
 }
 
 .ui-check-box {
+  --_edge: var(--ui-glass-edge-box);
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
   width: 18px;
   height: 18px;
-  border: 1px solid transparent;
   border-radius: var(--radius-6);
-  background: var(--ui-track) border-box;
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-tint);
+  box-shadow: var(--ui-glass-shadow);
   color: var(--ui-on-accent);
   /* Presses go to the real control under it, also while the box is scaled by a press. */
   pointer-events: none;
-  transition: background-color var(--duration-150), border-color var(--duration-150), transform var(--duration-150);
+  transition: background-color var(--duration-150), box-shadow var(--duration-150), transform var(--duration-150);
 }
 
 .ui-check-box[data-shape=round] {
@@ -88,9 +91,9 @@
 }
 
 @media (hover: hover) {
-  .ui-check:not([data-disabled]):hover .ui-check-box,
-  .ui-choice-card:not([data-disabled]):hover .ui-check-box {
-    background-color: var(--ui-track-hover);
+  .ui-check:not([data-disabled], [data-invalid]):hover .ui-check-input:not(:checked, :indeterminate) + .ui-check-box,
+  .ui-choice-card:not([data-disabled], [data-checked]):hover .ui-check-box {
+    background-color: var(--ui-glass-tint-hover);
   }
 }
 
@@ -99,15 +102,17 @@
 }
 
 .ui-check[data-invalid] .ui-check-box {
-  border-color: var(--ui-danger);
+  --_edge: var(--ui-glass-edge-danger);
   background-color: var(--ui-danger-soft);
 }
 
 .ui-check-input:checked + .ui-check-box,
 .ui-check-input:indeterminate + .ui-check-box,
 .ui-choice-card[data-checked] .ui-check-box {
-  border-color: transparent;
-  background-color: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  --_edge: var(--ui-tone-edge);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
 .ui-check-input:checked + .ui-check-box .ui-check-mark,
@@ -165,6 +170,8 @@
 /* ===== Switch ===== */
 
 .ui-switch {
+  --_tone: var(--ui-track);
+  --_edge: var(--ui-tone-edge);
   position: relative;
   flex: none;
   width: 44px;
@@ -172,7 +179,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-10);
-  background: var(--ui-track);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade);
   cursor: pointer;
   transition: background-color var(--relay-switch-duration) var(--relay-switch-ease);
   -webkit-tap-highlight-color: transparent;
@@ -187,13 +195,13 @@
 
 @media (hover: hover) {
   .ui-switch:not(:disabled):hover {
-    background: var(--ui-track-hover);
+    --_tone: var(--ui-track-hover);
   }
 }
 
 .ui-switch[aria-checked=true],
 .ui-switch[aria-checked=true]:not(:disabled):hover {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
 }
 
 .ui-switch:disabled {
@@ -206,6 +214,7 @@
 }
 
 .ui-switch-knob {
+  --_tone: var(--relay-knob);
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -220,17 +229,14 @@
   width: 26px;
   height: 16px;
   border-radius: var(--radius-8);
-  background: var(--relay-knob);
-  box-shadow: var(--relay-knob-shadow);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   transition: inset-inline-start var(--duration-200), top var(--duration-200), width var(--duration-200), height var(--duration-200), border-radius var(--duration-200), background-color var(--duration-200), box-shadow var(--duration-200);
 }
 
 .ui-switch[aria-checked=true] .ui-switch-knob {
+  --_tone: var(--ui-on-accent);
   transform: translateX(14px);
-}
-
-.ui-switch[aria-checked=true] .ui-switch-knob::before {
-  background: var(--ui-on-accent);
 }
 
 /* The knob swells into a glass lens while it is held. */
@@ -311,6 +317,7 @@
 
 .ui-choice-card[data-checked] {
   background-color: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shadow-focus);
 }
 
 .ui-choice-card:has(.ui-check-input:focus-visible) {
@@ -324,6 +331,7 @@
 }
 
 .ui-choice-card-icon {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -335,7 +343,10 @@
 }
 
 .ui-choice-card[data-checked] .ui-choice-card-icon {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  --_edge: var(--ui-tone-edge);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
 }
 
@@ -393,14 +404,16 @@
 }
 
 .ui-segmented-pill {
+  --_tone: var(--ui-segment-on);
+  --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
   top: 2px;
   bottom: 2px;
   left: 0;
   border-radius: var(--radius-pill);
-  background: var(--ui-segment-on);
-  box-shadow: var(--relay-segment-shadow);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   pointer-events: none;
 }
 

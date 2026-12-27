@@ -11,6 +11,7 @@
 .ui-upload-item,
 .ui-segmented,
 .ui-tabs[data-variant=box] > .ui-tabs-list,
+.ui-dropzone-button,
 .ui-button:is([data-variant=secondary], [data-variant=outline]) {
   --_edge: var(--ui-glass-edge);
   position: relative;
@@ -31,6 +32,20 @@
 .ui-segmented::before,
 .ui-tabs[data-variant=box] > .ui-tabs-list::before,
 .ui-button:not([data-variant=ghost])::before,
+.ui-dropzone-button::before,
+.ui-check-box::before,
+.ui-tag::before,
+.ui-segmented-pill::before,
+.ui-tabs[data-variant=box] > .ui-tabs-list > .ui-tabs-pill::before,
+.ui-sidebar-selection::before,
+.ui-choice-card[data-checked] .ui-choice-card-icon::before,
+.ui-month-grid td[data-today] .ui-month-day::before,
+.ui-page[aria-current]::before,
+.ui-step-mark::before,
+.ui-howto-number::before,
+.ui-switch::after,
+.ui-swatch::after,
+.ui-slider-thumb::after,
 .ui-input::after,
 .ui-textarea::after,
 .ui-composer::after,
@@ -48,13 +63,12 @@
   pointer-events: none;
 }
 
-/* Focus: the same edge, lit in the accent. It fades in over the quiet one, inside the field, so nothing grows. */
+/* Focus: the same glass, lit in the accent (tokens K5). The edge fades in over the quiet one, as thin as it is. */
 .ui-input,
 .ui-textarea,
 .ui-composer,
 .ui-otp-cell,
 .ui-choice-card {
-  --_edge-focus: var(--ui-glass-edge-focus);
   outline: 2px solid transparent;
   outline-offset: -2px;
   transition: background-color var(--duration-150), box-shadow var(--duration-150);
@@ -65,8 +79,7 @@
 .ui-composer::after,
 .ui-otp-cell::after,
 .ui-choice-card::after {
-  border-width: 1.5px;
-  background: var(--_edge-focus) border-box;
+  background: var(--ui-glass-edge-focus) border-box;
   opacity: 0;
   transition: opacity var(--duration-150);
 }
@@ -77,7 +90,7 @@
 .ui-otp-cell:focus-within,
 .ui-select:focus-visible,
 .ui-select[data-open] {
-  background-color: var(--ui-surface);
+  background-color: var(--ui-glass-tint-focus);
   box-shadow: var(--ui-glass-shadow-focus);
 }
 
@@ -91,17 +104,6 @@
   opacity: 1;
 }
 
-/* One pixel per point: 1.5px would round down to a hairline. */
-@media (max-resolution: 1.49dppx) {
-  .ui-input::after,
-  .ui-textarea::after,
-  .ui-composer::after,
-  .ui-otp-cell::after,
-  .ui-choice-card::after {
-    border-width: 2px;
-  }
-}
-
 /* Coloured glass: the filled buttons. Edge, light, shade and shadow come from the fill (tokens K5). */
 .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]) {
   --_edge: var(--ui-tone-edge);
@@ -110,8 +112,15 @@
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
-/* Light and shade are gone in forced colours: a border takes over. */
+/* Light and shade are gone in forced colours: a border takes over. Parts that say something by their colour keep it. */
 @media (forced-colors: active) {
+  .ui-check-box,
+  .ui-switch,
+  .ui-slider,
+  .ui-swatch {
+    forced-color-adjust: none;
+  }
+
   .ui-input,
   .ui-textarea,
   .ui-composer,
@@ -138,9 +147,15 @@
   --ui-glass-edge: var(--frost-edge);
   --ui-glass-shadow: var(--frost-shadow);
   --ui-glass-shadow-focus: var(--frost-shadow);
-  --ui-glass-edge-focus: linear-gradient(var(--page-text) 0 0);
+  --ui-glass-tint-focus: transparent;
+  --ui-glass-edge-focus: linear-gradient(180deg, var(--page-text), color-mix(in srgb, var(--page-text) 70%, transparent));
   --ui-surface: transparent;
   --ui-text: var(--page-text);
   --ui-text-muted: color-mix(in srgb, var(--page-text) 95%, transparent);
   --ui-text-soft: var(--ui-text-muted);
+}
+
+/* An error stays red there too. */
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input[data-invalid], .ui-textarea[data-invalid], .ui-tags[data-refused], .ui-otp[data-invalid] .ui-otp-cell):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-glass-edge-focus: var(--ui-glass-edge-danger);
 }

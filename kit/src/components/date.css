@@ -148,8 +148,12 @@ button.ui-calendar-nav:disabled {
   border-end-end-radius: var(--radius-round);
 }
 
+/* Both pseudo-elements are in use here (today's dot and the range band), so the ring is a layer of the background. */
 .ui-calendar-day[aria-selected=true] {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  border: var(--ui-glass-line) solid transparent;
+  background: linear-gradient(var(--_tone) 0 0) padding-box, var(--ui-tone-edge) border-box;
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
   font-weight: var(--font-weight-semibold);
 }
