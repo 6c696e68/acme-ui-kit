@@ -134,3 +134,7 @@ export function OrderTable({ orders }: { orders: Order[] }) {
 ```
 
 The table sorts and pages the rows it is given. Filter them before they go in.
+
+## Browsers
+
+The kit uses `light-dark()` and relative colours: Chrome and Edge 123, Firefox 128, Safari 18 or later. In Safari 17.5 filled buttons lose their edge and shadow but keep their colour.

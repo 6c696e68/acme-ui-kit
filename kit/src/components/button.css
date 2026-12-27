@@ -72,24 +72,21 @@
 
 .ui-button[data-variant=primary] {
   --_tone: var(--ui-accent-solid);
-  --_cast: var(--ui-glass-cast-accent);
   color: var(--ui-on-accent);
 }
 
 .ui-button[data-variant=strong] {
   --_tone: var(--ui-strong);
-  --_cast: var(--ui-glass-cast-strong);
   color: var(--ui-on-strong);
 }
 
 .ui-button[data-variant=danger] {
   --_tone: var(--ui-danger-solid);
-  --_cast: var(--ui-glass-cast-danger);
   color: var(--ui-on-danger);
 }
 
 /* Secondary is the glass itself (styles/glass.css); outline is the same glass without the sheen. The filled ones are
-   coloured glass. */
+   the same glass in their own colour. */
 .ui-button[data-variant=outline] {
   background: var(--ui-glass-tint);
 }
@@ -99,12 +96,15 @@
 }
 
 .ui-button[data-variant=soft] {
+  --_edge: var(--ui-glass-edge-soft);
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
   color: var(--ui-accent-text);
 }
 
 /* Frosted glass, for coloured backdrops. */
 .ui-button[data-variant=glass] {
+  --_edge: var(--frost-edge);
   background: var(--frost-fill);
   box-shadow: var(--frost-shadow), var(--ui-glass-gleam-frost);
   -webkit-backdrop-filter: var(--frost-blur);
@@ -114,7 +114,7 @@
 
 /* White on a coloured or dark backdrop: the first button of the landing page. */
 .ui-button[data-variant=light] {
-  background: var(--page-text);
+  --_tone: var(--page-text);
   color: var(--page-text-inverse);
 }
 
@@ -146,12 +146,8 @@
     transform: translateY(-2px);
   }
 
-  .ui-button[data-size=lg]:is([data-variant=primary], [data-variant=strong], [data-variant=danger]):hover {
-    box-shadow: var(--ui-glass-gleam), var(--ui-glass-cast-lift);
-  }
-
-  .ui-button[data-size=lg][data-variant=light]:hover {
-    box-shadow: var(--ui-glass-cast-lift);
+  .ui-button[data-size=lg]:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):hover {
+    box-shadow: var(--ui-tone-shade), var(--ui-glass-cast-lift);
   }
 }
 

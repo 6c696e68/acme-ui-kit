@@ -93,9 +93,23 @@ ul {
 /* Frosted control on the coloured backdrop: tabs, chapter dots, play button */
 .frost {
   background: var(--frost-fill);
-  box-shadow: var(--frost-shadow), var(--frost-gleam);   /* no border: its lighter top met the sides in a visible seam */
+  box-shadow: var(--frost-shadow), var(--frost-gleam);
   -webkit-backdrop-filter: var(--frost-blur);
   backdrop-filter: var(--frost-blur);
+}
+
+/* The edge is one gradient cut to a ring. A border with a lighter top would show a seam at the corners. */
+.frost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--frost-line) solid transparent;
+  border-radius: inherit;
+  background: var(--frost-edge) border-box;
+  -webkit-mask: linear-gradient(var(--page-text) 0 0) padding-box, linear-gradient(var(--page-text) 0 0) border-box;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
+  pointer-events: none;
 }
 
 /* ===== Header ===== */

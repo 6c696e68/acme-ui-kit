@@ -30,7 +30,7 @@
 .ui-upload-item::before,
 .ui-segmented::before,
 .ui-tabs[data-variant=box] > .ui-tabs-list::before,
-.ui-button:is([data-variant=secondary], [data-variant=outline])::before,
+.ui-button:not([data-variant=ghost])::before,
 .ui-input::after,
 .ui-textarea::after,
 .ui-composer::after,
@@ -102,11 +102,12 @@
   }
 }
 
-/* Coloured glass: the filled buttons. */
-.ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger]) {
+/* Coloured glass: the filled buttons. Edge, light, shade and shadow come from the fill (tokens K5). */
+.ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]) {
+  --_edge: var(--ui-tone-edge);
   background: var(--ui-glass-depth);
   background-color: var(--_tone);
-  box-shadow: var(--ui-glass-gleam), var(--_cast);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
 /* Light and shade are gone in forced colours: a border takes over. */
@@ -134,7 +135,7 @@
   --ui-glass-sheen: var(--frost-fill);
   --ui-glass-tint: transparent;
   --ui-glass-tint-hover: var(--frost-border);
-  --ui-glass-edge: linear-gradient(180deg, var(--frost-border-top), var(--frost-border) 70%);
+  --ui-glass-edge: var(--frost-edge);
   --ui-glass-shadow: var(--frost-shadow);
   --ui-glass-shadow-focus: var(--frost-shadow);
   --ui-glass-edge-focus: linear-gradient(var(--page-text) 0 0);

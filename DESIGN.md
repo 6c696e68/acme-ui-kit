@@ -244,7 +244,7 @@ Mở rộng:
 - Lớp nền `.bgs i` có chỉ số nhỏ hơn hoặc bằng chương hiện tại đều bật `.on`, nên chuyển chương không lộ nền dưới.
 - Màu trang theo chương `--page-tint-1` tới `--page-tint-6`: `app.js` trỏ `--page-tint` trên `:root` vào màu của chương, `styles.css` vẽ nền `html` từ `--page-tint`.
 - Thẻ `meta theme-color` nhận cùng màu đó, để thanh trình duyệt và vùng kéo quá trang cùng màu với nền.
-- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play). Không có viền: sáng nhẹ bên trong bằng `--frost-gleam`, dùng chung với nút `glass` của kit. Viền cũ có cạnh trên sáng hơn nên lộ chỗ nối ở góc bo.
+- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play). Viền là một vòng gradient liền `--frost-edge`, sáng ở đỉnh; `--frost-gleam` cho sáng và tối nhẹ bên trong. Nút `glass` của kit dùng chung các token này.
 - `.glass`: bề mặt kính trong cửa sổ.
 - Màu nhấn của cửa sổ: `--win-accent`; ô chọn `--win-selection`; huy hiệu `--win-badge`.
 
@@ -328,7 +328,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Màu trung tính theo cửa sổ Relay, màu nhấn theo cửa sổ app; đổi bằng `data-theme` và `data-accent` trên trang hoặc trên một vùng.
 - Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
 - Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.
-- Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng ngoài gọn trong khoảng 6px (rộng hơn thì thành một vùng mờ quanh nút). Nút tô màu là kính màu: đậm dần xuống dưới, sáng nhoè ở mép trên và mép dưới, bóng cùng màu. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
+- Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng ngoài gọn trong khoảng 6px (rộng hơn thì thành một vùng mờ quanh nút). Nút tô màu theo đúng công thức đó, tính từ màu nền của nút (`--_tone`, mục K5): nền tối thì viền sáng hơn nền, nền sáng thì viền tối hơn; sáng ở đỉnh, tối ở chân và bóng là các nấc của chính màu đó. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
 - Ô một dòng bo viên thuốc; ô cao hơn bo 20px. Focus làm sáng chính viền đó bằng màu nhấn, không thêm vòng ngoài.
 - Trên nền gradient, ô nhập đổi sang kính mờ `--frost-*` như nút của trang.
 - Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.

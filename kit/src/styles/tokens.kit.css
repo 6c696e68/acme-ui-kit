@@ -173,10 +173,9 @@
   --ui-glass-tint-danger: color-mix(in srgb, var(--ui-danger) 6%, transparent);          /* a field with an error: small text still reads on the foot of the sheen */
   --ui-glass-edge-focus: linear-gradient(180deg, color-mix(in srgb, var(--ui-focus) 86%, var(--ui-surface)), var(--ui-focus));
   --ui-glass-edge-danger: linear-gradient(180deg, color-mix(in srgb, var(--ui-danger) 86%, var(--ui-surface)), var(--ui-danger));
-  --ui-glass-cast-accent: 0 2px 5px -2px color-mix(in srgb, var(--ui-accent-solid) 60%, transparent);   /* coloured glass throws its own colour, close to its foot: a wide one reads as fog */
-  --ui-glass-cast-strong: 0 2px 5px -2px color-mix(in srgb, var(--ui-strong) 60%, transparent);
-  --ui-glass-cast-danger: 0 2px 5px -2px color-mix(in srgb, var(--ui-danger-solid) 60%, transparent);
   --ui-glass-shadow-focus: inset 0 2px 3px transparent, inset 0 -3px 5px -2px color-mix(in srgb, var(--ui-focus) 16%, transparent), 0 1px 1px transparent, 0 2px 5px -1px color-mix(in srgb, var(--ui-focus) 45%, transparent);
+  --ui-glass-edge-soft: linear-gradient(180deg, light-dark(color-mix(in srgb, var(--ui-accent) 18%, transparent), color-mix(in srgb, var(--ui-accent) 44%, transparent)), light-dark(color-mix(in srgb, var(--ui-accent) 32%, transparent), color-mix(in srgb, var(--ui-accent) 20%, transparent)));   /* the soft button: the same glass in a wash of the accent */
+  --ui-glass-shade-soft: inset 0 2px 4px -1px light-dark(#ffffff99, color-mix(in srgb, var(--ui-accent) 26%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--ui-accent) 18%, transparent);
   --ui-glass-cast-lift: 0 4px 9px -4px #0d1b2a66;                                        /* a large button that lifts under the pointer */
   --ui-track-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-track));             /* a box or switch that is off, under the pointer */
   --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 78%, transparent);               /* bars that blur what scrolls under them */
@@ -193,8 +192,7 @@
   --ui-control-small: 28px;
   --ui-control-medium: 36px;
   --ui-control-large: 44px;
-  --ui-glass-gleam: inset 0 1px 3px #ffffff66, inset 0 -4px 7px -4px #ffffff59;   /* light caught inside coloured glass: at the top, and once more at the foot */
-  --ui-glass-gleam-frost: var(--frost-gleam);   /* the same light in clear glass on a picture */
+  --ui-glass-gleam-frost: var(--frost-gleam);   /* light and shade in clear glass on a picture */
   --ui-glass-depth: linear-gradient(180deg, transparent, #0000001a);                /* coloured glass gets deeper downwards, so white text keeps its contrast */
   --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */
   --ui-glass-blur: blur(20px) saturate(1.4);
@@ -229,4 +227,15 @@
   /* Buttons */
   --ui-button-filter-hover: brightness(1.08);
   --ui-spinner-duration: .7s;
+}
+
+/* ===== K5. Coloured glass ===== */
+
+/* The recipe of the clear glass, worked out from the fill (--_tone) of each button, so every colour gets its own edge,
+   light and shade. A dark fill has an edge lighter than itself, a light fill a darker one; the change from top to foot
+   is the same. These sit on the button and not on :root, because a formula is resolved where it is written. */
+.ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]) {
+  --ui-tone-edge: linear-gradient(180deg, oklch(from var(--_tone) calc(l + min(.16, .35 - .39 * l)) c h), oklch(from var(--_tone) calc(l + min(.07, .225 - .315 * l)) c h));
+  --ui-tone-shade: inset 0 2px 4px -1px oklch(from var(--_tone) calc(l + .25) c h / .45), inset 0 -3px 5px -2px oklch(from var(--_tone) calc(l - .25) c h / .4);
+  --ui-tone-cast: 0 1px 1px oklch(from var(--_tone) min(l * .5, .26) c h / .12), 0 2px 4px -2px oklch(from var(--_tone) min(l * .5, .26) c h / .55);
 }
