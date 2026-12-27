@@ -12,8 +12,11 @@
   max-height: calc(100dvh - 16px);
   overflow: auto;
   border-radius: var(--radius-14);
-  background: var(--ui-raised);
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-float);
   box-shadow: var(--ui-shadow-pop);
+  -webkit-backdrop-filter: var(--ui-glass-float-blur);
+  backdrop-filter: var(--ui-glass-float-blur);
   color: var(--ui-text);
   transform-origin: var(--_origin, top left);
   animation: ui-floating-in var(--duration-180) var(--ease-out);
@@ -21,6 +24,20 @@
 
 .ui-floating:focus {
   outline: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-floating {
+    background-color: var(--ui-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-floating {
+    border: 1px solid;
+  }
 }
 
 .ui-floating[data-placement=bottom] { --_origin: top; }
@@ -57,7 +74,6 @@
 .ui-menu {
   min-width: 190px;
   padding: 5px;
-  border-radius: var(--radius-12);
 }
 
 .ui-menu-item {
@@ -68,7 +84,7 @@
   min-height: 32px;
   padding: 5px 9px;
   border: 0;
-  border-radius: var(--radius-8);
+  border-radius: var(--radius-9);
   background: none;
   color: var(--ui-text);
   font-size: var(--font-size-13);
@@ -80,11 +96,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The focused item is the highlighted one, for the pointer and for the keyboard alike. */
+/* The focused item is the highlighted one, for the pointer and for the keyboard alike. Like a field: the body one step deeper, no line. */
 .ui-menu-item:focus,
 .ui-menu-item:focus-visible {
   outline: none;
   background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 .ui-menu-item:active {

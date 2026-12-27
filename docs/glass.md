@@ -9,9 +9,11 @@ Fields, selects, choice cards, tabs, drop areas and the quiet buttons share one 
 
 Everything with a fill of its own is the same glass in that colour: filled buttons, a ticked box, a switch, swatches, the chosen day, page or step, and the sliding pill of a segmented control, tabs or the sidebar. The recipe is in section K5 of `tokens.kit.css` and starts from the fill, `--_tone`: the edge is lighter than a dark fill and darker than a light one, the light under the top edge and the shade at the foot are steps of the fill, and the shadow is its darkest step. A new accent needs no shadow or edge of its own.
 
-Three cases differ a little: an empty box or ring is clear glass with a stronger edge, so it can be found without its label; bars too thin for an edge (slider, progress, password strength) take `--ui-tone-rod`, a gradient from the same steps; tags and the soft button draw the edge in the colour of their text. Labels that are not controls (badges, alerts, chat bubbles) stay flat.
+Three cases differ a little: an empty box or ring is clear glass with a stronger edge that runs out inward (`--ui-glass-edge-box`, `--ui-glass-shadow-box`), so it can be found without its label and still has no hard line; bars too thin for an edge (slider, progress, password strength) take `--ui-tone-rod`, a gradient from the same steps; tags and the soft button draw the edge in the colour of their text. Labels that are not controls (badges, alerts, chat bubbles) stay flat.
 
-Outer shadows stay within about 6px of the control; a wider one looks like fog around it.
+Menus, option lists, popovers and date panels float on the same glass, nearly closed: `--ui-glass-float` lets 6% of the page through a blur, so small text keeps its contrast. Their edge and light are in `--ui-shadow-pop`, not in a ring: a menu scrolls, and a ring would scroll away with it. The row you are on works like a field in focus: a deeper body with a shade at its foot, no line.
+
+Outer shadows stay within about 6px of a control; a wider one looks like fog around it.
 
 On a `Backdrop` or a glass `Surface` the fields switch to frosted glass by themselves. Buttons have `variant="glass"` for that place.
 

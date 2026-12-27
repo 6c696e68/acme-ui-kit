@@ -239,6 +239,7 @@ button.ui-calendar-nav:disabled {
 
 .ui-date-preset:hover {
   background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 .ui-date-preset[data-tone=muted] {

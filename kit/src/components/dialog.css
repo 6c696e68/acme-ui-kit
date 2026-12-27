@@ -251,6 +251,7 @@
 
 .ui-palette-item[aria-selected=true] {
   background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 .ui-palette-item > .ui-icon {
