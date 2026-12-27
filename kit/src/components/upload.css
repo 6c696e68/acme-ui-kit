@@ -20,8 +20,8 @@
 }
 
 .ui-dropzone[data-over] {
-  --_edge: var(--ui-glass-edge-focus);
-  --ui-glass-shadow: var(--ui-glass-shadow-focus);
+  --_edge: var(--ui-glass-edge-lit);
+  --ui-glass-shadow: var(--ui-glass-shadow-lit);
   background-color: var(--ui-accent-soft);
 }
 

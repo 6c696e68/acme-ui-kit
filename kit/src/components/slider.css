@@ -236,7 +236,9 @@ button.ui-rating-star:not(:disabled):active {
 .ui-otp[data-invalid] .ui-otp-cell {
   --_edge: var(--ui-glass-edge-danger);
   --ui-glass-shadow: var(--ui-glass-shadow-danger);
-  --_focus: var(--ui-danger);
+  --_lit: var(--ui-danger);
+  --ui-glass-edge-focus: var(--ui-glass-edge-lit);
+  --ui-glass-shadow-focus: var(--ui-glass-shadow-lit);
   background-color: var(--ui-glass-tint-danger);
 }
 

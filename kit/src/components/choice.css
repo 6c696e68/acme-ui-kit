@@ -318,7 +318,8 @@
 
 .ui-choice-card[data-checked] {
   background-color: var(--ui-accent-soft);
-  box-shadow: var(--ui-glass-shadow-focus);
+  --ui-glass-edge-focus: var(--ui-glass-edge-lit);
+  box-shadow: var(--ui-glass-shadow-lit);
 }
 
 .ui-choice-card:has(.ui-check-input:focus-visible) {

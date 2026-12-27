@@ -60,6 +60,8 @@
   --ui-glass-sheen: linear-gradient(180deg, #34495705, #3449570f);
   --ui-glass-edge: linear-gradient(180deg, #34495712, #34495724);
   --ui-glass-edge-box: linear-gradient(180deg, #34495766, #344957a6);       /* an empty box or ring has to be found without its label */
+  --ui-glass-edge-focus: linear-gradient(180deg, #3449573d, #3449574d);      /* the field you are in: the same grey glass, only deeper */
+  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #3449576b, inset 0 0 5px #34495742, inset 0 3px 4px #ffffffd9, inset 0 -3px 5px -2px #34495733, 0 0 1px #3449573d, 0 2px 4px -2px #142d3d66;
   --ui-glass-shadow: inset 0 2px 3px #ffffffd9, inset 0 -3px 5px -2px #3449571f, 0 1px 1px #142d3d0a, 0 2px 4px -2px #142d3d33;
 }
 
@@ -101,6 +103,8 @@
   --ui-glass-sheen: linear-gradient(180deg, #ffffff14, #ffffff0a);
   --ui-glass-edge: linear-gradient(180deg, #ffffff2b, #ffffff12 70%);
   --ui-glass-edge-box: linear-gradient(180deg, #ffffff80, #ffffff57);
+  --ui-glass-edge-focus: linear-gradient(180deg, #ffffff3d, #ffffff33);
+  --ui-glass-shadow-focus: inset 0 0 1.5px .5px #ffffff47, inset 0 0 5px #ffffff24, inset 0 3px 4px #ffffff14, inset 0 -3px 5px -2px #00000059, 0 0 1px #ffffff1f, 0 2px 4px -2px #00000099;
   --ui-glass-shadow: inset 0 2px 4px -1px #ffffff24, inset 0 -3px 5px -2px #00000059, 0 1px 1px #00000026, 0 2px 4px -2px #00000099;
 }
 
@@ -169,6 +173,7 @@
   --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 16%, transparent);
   --ui-focus: var(--ui-accent);                                                          /* outline of the focused element */
   --ui-glass-tint: color-mix(in srgb, var(--ui-surface) 62%, transparent);               /* under the sheen: nothing on a card, a lighter pill on the page */
+  --ui-glass-tint-focus: light-dark(var(--ui-surface), color-mix(in srgb, var(--ui-text) 4%, var(--ui-surface)));
   --ui-glass-tint-hover: color-mix(in srgb, var(--ui-text) 5%, var(--ui-surface));
   --ui-glass-tint-danger: color-mix(in srgb, var(--ui-danger) 6%, transparent);          /* a field with an error: small text still reads on the foot of the sheen */
   --ui-glass-edge-danger: linear-gradient(180deg, color-mix(in srgb, var(--ui-danger) 62%, transparent), color-mix(in srgb, var(--ui-danger) 66%, transparent));
@@ -261,8 +266,8 @@
   --ui-tone-rod: linear-gradient(180deg, oklab(from var(--_tone) calc(l + .08) a b), oklab(from var(--_tone) calc(l - .04) a b));   /* a bar too thin for an edge */
 }
 
-/* A field you are in: the clear glass again, with its edge, light, shade and shadow in the accent, or in --_focus.
-   The line is as thin as at rest. It is see-through and runs out into the field over 3px: a full blue line on a pale
+/* The clear glass lit in a colour, the accent or --_lit: a chosen card, a drop zone with a file over it, a field with an error.
+   The line is as thin as at rest. It is see-through and runs out into the field over 3px: a full line of colour on a pale
    field is one hard step and reads as a wire. */
 .ui-input,
 .ui-textarea,
@@ -271,7 +276,6 @@
 .ui-select,
 .ui-choice-card,
 .ui-dropzone {
-  --ui-glass-edge-focus: linear-gradient(180deg, oklab(from var(--_focus, var(--ui-focus)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_focus, var(--ui-focus)) l a b / .62));
-  --ui-glass-tint-focus: light-dark(color-mix(in srgb, var(--_focus, var(--ui-focus)) 4%, var(--ui-surface)), color-mix(in srgb, var(--_focus, var(--ui-focus)) 7%, var(--ui-surface)));
-  --ui-glass-shadow-focus: inset 0 0 1.5px .5px color-mix(in srgb, var(--_focus, var(--ui-focus)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_focus, var(--ui-focus)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_focus, var(--ui-focus)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_focus, var(--ui-focus)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_focus, var(--ui-focus)) 50%, transparent);
+  --ui-glass-edge-lit: linear-gradient(180deg, oklab(from var(--_lit, var(--ui-accent)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_lit, var(--ui-accent)) l a b / .62));
+  --ui-glass-shadow-lit: inset 0 0 1.5px .5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_lit, var(--ui-accent)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_lit, var(--ui-accent)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 50%, transparent);
 }

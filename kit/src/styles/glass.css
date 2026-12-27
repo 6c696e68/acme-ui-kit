@@ -63,7 +63,7 @@
   pointer-events: none;
 }
 
-/* Focus: the same glass, lit in the accent (tokens K5). The edge fades in over the quiet one, as thin as it is. */
+/* Focus: the same glass, only deeper (tokens K1). The edge fades in over the quiet one, as thin as it is. */
 .ui-input,
 .ui-textarea,
 .ui-composer,
