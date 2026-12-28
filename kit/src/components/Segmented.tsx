@@ -3,6 +3,7 @@ import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
 import { reveal, usePill } from '../lib/usePill';
+import { useFieldControl } from './Field';
 import { Icon, type IconName } from './Icon';
 import './choice.css';
 
@@ -24,13 +25,16 @@ export type SegmentedProps<T extends string = string> = Omit<HTMLAttributes<HTML
   size?: 'sm' | 'md' | 'lg';
   /** Takes the whole width, with options of equal width. */
   block?: boolean;
+  disabled?: boolean;
 };
 
 /**
  * A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group:
- * arrow keys move and choose, wrapping at the ends and skipping disabled options.
+ * arrow keys move and choose, wrapping at the ends and skipping disabled options. Inside a `<Field>` it takes
+ * its label and its disabled state from the field.
  */
-export function Segmented<T extends string = string>({ options, value, defaultValue, onChange, size = 'md', block = false, className, onKeyDown, ...rest }: SegmentedProps<T>) {
+export function Segmented<T extends string = string>({ options, value, defaultValue, onChange, size = 'md', block = false, disabled, className, onKeyDown, ...rest }: SegmentedProps<T>) {
+  const field = useFieldControl({ disabled, 'aria-describedby': rest['aria-describedby'] });
   const first = options.find((option) => !option.disabled)?.value;
   const [current, setCurrent] = useControllable<T | undefined>(value, defaultValue ?? first, onChange as ((next: T | undefined) => void) | undefined);
   const track = useRef<HTMLDivElement>(null);
@@ -54,7 +58,19 @@ export function Segmented<T extends string = string>({ options, value, defaultVa
   };
 
   return (
-    <div {...rest} className={cx('ui-segmented', className)} role="radiogroup" data-size={size} data-block={block ? '' : undefined} onKeyDown={handleKey}>
+    <div
+      {...rest}
+      id={rest.id ?? field.id}
+      className={cx('ui-segmented', className)}
+      role="radiogroup"
+      aria-labelledby={rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : field.labelId)}
+      aria-describedby={field.describedBy}
+      aria-disabled={field.disabled || undefined}
+      data-size={size}
+      data-block={block ? '' : undefined}
+      data-disabled={field.disabled ? '' : undefined}
+      onKeyDown={handleKey}
+    >
       <div ref={track} className="ui-segmented-track">
         {rect ? <span className="ui-segmented-pill" data-ready={ready ? '' : undefined} style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} aria-hidden="true" /> : null}
         {options.map((option, index) => {
@@ -71,7 +87,7 @@ export function Segmented<T extends string = string>({ options, value, defaultVa
               aria-label={option.label === undefined ? option.title : undefined}
               title={option.title}
               tabIndex={tabStop ? 0 : -1}
-              disabled={option.disabled}
+              disabled={field.disabled || option.disabled}
               onClick={() => setCurrent(option.value)}
             >
               {option.icon ? <Icon name={option.icon} /> : null}

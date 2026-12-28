@@ -81,7 +81,7 @@ export function SettingsKeys({ keys, now, onCreate, onRevoke }: KeysProps) {
             Create one to connect a program of yours.
           </EmptyState>
         ) : (
-          <List>
+          <List inset>
             {list.map((key) => (
               <ListRow
                 key={key.id}

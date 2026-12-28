@@ -14,7 +14,7 @@ export const WorkEmail = ({ error }: { error?: string }) => (
 );
 ```
 
-- `error` with a text marks the control invalid.
+- `error` with a text marks the control invalid. A `ChoiceCard` takes it from its group or its `Field` and shows the red glass edge.
 - `group` is for a label over several controls, such as radios.
 - `FormRow` puts fields side by side and wraps them when they get narrow. `FormSection` gives a group a title. `FormActions` holds the buttons at the end.
 

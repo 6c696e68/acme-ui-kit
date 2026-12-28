@@ -170,7 +170,7 @@ export function Foundations() {
         </Example>
       </Section>
 
-      <Section title="Radius" note="The step number is the radius in px. Controls are pills, fields 10, boxes 12, cards 16, dialogs 22 to 24.">
+      <Section title="Radius" note="The step number is the radius in px. Buttons and one-line fields are pills, taller fields 20, boxes 12, cards 16, dialogs 20.">
         <Example layout="block">
           <div className="doc-shapes">
             {RADII.map((step) => (

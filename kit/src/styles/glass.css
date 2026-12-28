@@ -127,7 +127,8 @@
 .ui-composer:focus-within,
 .ui-otp-cell:focus-within,
 .ui-select:focus-visible,
-.ui-select[data-open] {
+.ui-select[data-open],
+.ui-date[data-open] {
   background-color: var(--ui-glass-tint-focus);
   box-shadow: var(--ui-glass-shadow-focus);
 }
@@ -151,6 +152,7 @@
 .ui-otp-cell:focus-within::after,
 .ui-select:focus-visible::after,
 .ui-select[data-open]::after,
+.ui-date[data-open]::after,
 .ui-choice-card[data-checked]::after {
   opacity: 1;
 }
@@ -288,6 +290,11 @@
     border: 2px solid Highlight;
   }
 
+  :root .ui-tabs-line {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
   :root tr[data-selected] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
@@ -343,12 +350,39 @@
   --ui-text-soft: var(--ui-text-muted);
 }
 
+/* The chosen segment is a pill with a fill of its own there too, so its text keeps the ink of that fill. */
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-segmented-item[aria-checked=true], .ui-tabs[data-variant=box] .ui-tab[aria-selected=true]):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-text: var(--ui-on-segment);
+}
+
+/* What is written beside a control stands on the picture itself, which is the same in both themes. The dark tints take the
+   white page text, the others ink: small white text does not read there, and neither does grey or red.
+   The icon and the edge of the field say error. */
+.ui-backdrop :is(.ui-field-head, .ui-field-hint, .ui-field-error, .ui-check, .ui-choice-card-text, .ui-choice-card-end):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-text: var(--ui-backdrop-ink);
+  --ui-text-muted: var(--ui-backdrop-ink);
+  --ui-danger-text: var(--ui-backdrop-ink);
+  --ui-accent-text: var(--ui-backdrop-ink);
+}
+
+.ui-backdrop:is([data-tint="2"], [data-tint="5"], [data-tint=night]) :is(.ui-field-head, .ui-field-hint, .ui-field-error, .ui-check, .ui-choice-card-text, .ui-choice-card-end):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-text: var(--page-text);
+  --ui-text-muted: color-mix(in srgb, var(--page-text) 95%, transparent);
+  --ui-danger-text: var(--page-text);
+  --ui-accent-text: var(--page-text);
+}
+
+/* These two take their colour from the card, which has the white of the frosted controls. */
+.ui-backdrop :is(.ui-choice-card-text, .ui-choice-card-end) {
+  color: var(--ui-text);
+}
+
 /* Pressed there: one step over the hover frost, never a transparent fill. */
 :is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-select:not(:disabled, [aria-disabled=true], [data-disabled]), .ui-native-select:not([data-disabled]), .ui-date:not([data-disabled], [data-readonly]), .ui-choice-card:not([data-disabled], [data-checked])):not(.ui-surface:not([data-variant=glass]) *):active {
   background-color: var(--frost-border-top);
 }
 
 /* An error stays red there too. */
-:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input[data-invalid], .ui-textarea[data-invalid], .ui-tags[data-refused], .ui-otp[data-invalid] .ui-otp-cell, .ui-dropzone[data-invalid], .ui-upload-item[data-error]):not(.ui-surface:not([data-variant=glass]) *) {
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input[data-invalid], .ui-textarea[data-invalid], .ui-tags[data-refused], .ui-otp[data-invalid] .ui-otp-cell, .ui-choice-card[data-invalid], .ui-dropzone[data-invalid], .ui-upload-item[data-error]):not(.ui-surface:not([data-variant=glass]) *) {
   --ui-glass-edge-focus: var(--ui-glass-edge-danger);
 }

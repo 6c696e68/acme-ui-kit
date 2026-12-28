@@ -141,6 +141,19 @@
   }
 }
 
+/* A link on its own is one short line: a finger gets more. The area is a layer of its own, so padding and margin stay free for the app. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-link:where(:not([data-underline])) {
+    position: relative;
+  }
+
+  .ui-link:where(:not([data-underline]))::before {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+}
+
 .ui-link:not(:disabled, [aria-disabled=true]):active,
 a:not([class]):not([aria-disabled=true]):active {
   opacity: var(--ui-press-opacity);

@@ -208,6 +208,16 @@
   tab-size: 2;
 }
 
+/* Inside the edge: the block clips what reaches past it. */
+.ui-code-body:focus-visible {
+  border-radius: 0 0 var(--radius-12) var(--radius-12);
+  outline-offset: -2px;
+}
+
+.ui-code-body:first-child:focus-visible {
+  border-radius: var(--radius-12);
+}
+
 .ui-code-body code {
   display: block;
   width: max-content;
@@ -530,7 +540,8 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
 }
 
 .ui-kanban-card:not([data-dragged], [aria-disabled=true]):active:not(:has(button:active, a:active)) {
-  background-color: var(--ui-pressed);
+  background-color: var(--ui-surface);
+  background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed));   /* over the surface, so the column does not show through */
 }
 
 .ui-kanban-card[data-open] {
@@ -648,7 +659,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 5px;
+  padding: 6px;
   border-radius: var(--radius-21);
 }
 
@@ -656,9 +667,9 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   flex: 1;
   field-sizing: content;
   min-width: 0;
-  min-height: 30px;
+  min-height: 28px;
   max-height: 140px;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border: 0;
   outline: 0;
   background: none;

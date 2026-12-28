@@ -24,6 +24,13 @@ const colorOf = (color: number | undefined, index: number): string => {
 
 const isNumber = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value);
 
+/** How many decimals it takes to write a number exactly. */
+const decimals = (value: number): number => {
+  let digits = 0;
+  while (digits < 20 && Number(value.toFixed(digits)) !== value) digits++;
+  return digits;
+};
+
 const TOP = 10;
 const BOTTOM = 26;
 
@@ -60,7 +67,16 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   }
 
   const ticks = niceTicks(Math.min(0, ...domain), Math.max(0, ...domain), height < 160 ? 2 : 4);
-  const names = ticks.map(format);
+  // The default formatter rounds to whole numbers, so it is told what the finest tick needs. One of your own gets the value only.
+  const digits = Math.max(...ticks.map(decimals));
+  // As fine as the axis, and up to two decimals finer where the value has them.
+  const write = (value: number) => {
+    if (format !== formatNumber) return format(value);
+    const exact = Number.isInteger(value) ? value : Number(value.toPrecision(15)); // 0.1 + 0.2 is 0.3
+    const places = Math.max(digits, Math.min(decimals(exact), digits + 2));
+    return formatNumber(Number(exact.toFixed(places)) + 0, places); // + 0: never "-0"
+  };
+  const names = ticks.map(write);
   const left = Math.min(width * 0.3, Math.max(...names.map((name) => name.length)) * 6.8 + 10);
   const edges = { left, right: width - 8 };
   const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, height - BOTTOM, TOP);
@@ -142,7 +158,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
                 <div className="ui-chart-tip-row" key={entry.label}>
                   <i data-series={colorOf(entry.color, index)} />
                   <span>{entry.label}</span>
-                  <b>{isNumber(value) ? format(value) : '–'}</b>
+                  <b>{isNumber(value) ? write(value) : '–'}</b>
                 </div>
               );
             })}
@@ -168,7 +184,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
                 <th scope="row">{name}</th>
                 {series.map((entry) => {
                   const value = entry.values[row];
-                  return <td key={entry.label}>{isNumber(value) ? format(value) : '–'}</td>;
+                  return <td key={entry.label}>{isNumber(value) ? write(value) : '–'}</td>;
                 })}
               </tr>
             ))}

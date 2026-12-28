@@ -128,7 +128,7 @@ function UsersView({ members, now, onInvite, onChange, onRemove }: UsersDataProp
                 <span className="ui-person">
                   <Avatar name={row.name} size="sm" decorative />
                   <span>
-                    <Text as="span" weight="bold" truncate>
+                    <Text as="span" weight="medium" truncate>
                       {row.name}
                     </Text>
                     <Text as="span" size="small" tone="muted" truncate>

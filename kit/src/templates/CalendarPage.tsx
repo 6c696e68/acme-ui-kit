@@ -103,7 +103,7 @@ function CalendarPageView({ events, sources, today, onAdd }: CalendarPageDataPro
           </>
         }
       />
-      <div className="ui-main-aside" data-aside="narrow">
+      <div className="ui-main-aside">
         <CalendarMonth month={month} events={shown} today={today} selected={day} onSelectDay={setDay} onSelectEvent={(event) => setDay(event.date)} />
         <Stack gap={16}>
           <Card level={2} title={dayLabel(day)} flush={ofDay.length > 0}>

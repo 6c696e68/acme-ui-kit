@@ -223,7 +223,7 @@ export function ProductForm({ onSubmit, onCancel }: { onSubmit: FormConfig<Produ
         <Field group label="Variants" error={form.errors.variants}>
           <Repeater label="Variant" {...form.bind('variants')} create={(): Variant => ({ name: '', stock: 0 })} min={1} max={10}>
             {(variant, update) => (
-              <FormRow minWidth={120}>
+              <FormRow minWidth={160}>
                 <Input aria-label="Name of the variant" placeholder="Small" value={variant.name} onChange={(name) => update({ ...variant, name })} />
                 <NumberInput aria-label="In stock" min={0} value={variant.stock} onChange={(stock) => update({ ...variant, stock })} suffix="in stock" />
               </FormRow>

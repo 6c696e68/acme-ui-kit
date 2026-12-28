@@ -4,8 +4,12 @@
 
 .ui-native-select {
   position: relative;
-  padding-inline: 0;
   cursor: pointer;
+}
+
+/* The inner select carries the padding, so the frame has none; this has to outweigh the sizes of .ui-input. */
+.ui-input.ui-native-select[data-size] {
+  padding-inline: 0;
 }
 
 .ui-native-select .ui-input-control {
@@ -29,8 +33,16 @@
 
 .ui-native-select > .ui-icon {
   position: absolute;
-  inset-inline-end: 13px;
+  inset-inline-end: 14px;
   pointer-events: none;
+}
+
+.ui-native-select[data-size=sm] > .ui-icon {
+  inset-inline-end: 11px;
+}
+
+.ui-native-select[data-size=lg] > .ui-icon {
+  inset-inline-end: 18px;
 }
 
 /* ===== Select button ===== */
@@ -198,6 +210,16 @@
   width: auto;
   height: 24px;
   padding-inline-start: 5px;
+}
+
+/* With no tag before it, the text starts where it does in other fields. */
+.ui-tags .ui-input-control:first-child {
+  padding-inline-start: 8px;
+}
+
+/* The field is faded as a whole; its tags must not fade a second time. */
+.ui-tags[data-disabled] :is(.ui-tag, .ui-tag-remove) {
+  opacity: 1;
 }
 
 .ui-tags[data-refused] {

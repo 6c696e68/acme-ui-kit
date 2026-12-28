@@ -112,7 +112,7 @@ export function Shell() {
 }
 ```
 
-Under 900px the sidebar leaves the layout and slides in over the page.
+Under 900px the sidebar leaves the layout and slides in over the page with the shape and glass of a left `Drawer`. While it is open it keeps the focus and the page behind does not scroll. It closes on a choice, on Escape, on a tap beside it and when the address changes.
 
 ## A table
 

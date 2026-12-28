@@ -46,10 +46,12 @@
 .ui-sidebar-header,
 .ui-sidebar-footer {
   flex: none;
-  padding: 12px;
+  padding: 12px 18px;
 }
 
+/* As high as the top bar beside it; the brand stands on the axis of the item icons. */
 .ui-sidebar-header {
+  padding-block: 0;
   min-height: var(--header-height);
   display: flex;
   align-items: center;
@@ -167,6 +169,27 @@
   outline-offset: -2px;
 }
 
+/* On the pill the accent can be as dark, or as light, as the pill itself. */
+.ui-sidebar-item[aria-current=page]:focus-visible {
+  outline-color: var(--ui-on-strong);
+  outline-offset: -4px;
+}
+
+/* On a touch screen the items are as tall as a finger needs. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-sidebar-item {
+    min-height: 40px;
+    font-size: var(--font-size-15);
+  }
+}
+
+/* The browser recolours the label, not the icon. */
+@media (forced-colors: active) {
+  .ui-sidebar-item[aria-current=page] .ui-icon {
+    color: CanvasText;
+  }
+}
+
 /* ----- Top bar ----- */
 
 .ui-topbar {
@@ -177,7 +200,7 @@
   align-items: center;
   gap: 10px;
   min-height: var(--header-height);
-  padding: 0 20px;
+  padding: 0 28px;
   background: var(--ui-glass-fill);
   border-bottom: 1px solid var(--ui-line);
   -webkit-backdrop-filter: var(--ui-glass-blur);
@@ -235,12 +258,13 @@
 
 .ui-page-header-text {
   display: grid;
-  gap: 4px;
   min-width: 0;
   flex: 1 1 280px;
 }
 
+/* One line is as high as a button, so the title sits at one height with and without actions. */
 .ui-page-header-title {
+  padding-block: calc((var(--ui-control-medium) - 1.2em) / 2);
   font-size: var(--font-size-24);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
@@ -260,7 +284,7 @@
   gap: 8px;
 }
 
-/* ----- Narrow screens: the sidebar slides in over the page ----- */
+/* ----- Narrow screens: the sidebar slides in over the page, in the shape and glass of a left Drawer ----- */
 
 @media (max-width: 899px) {
   .ui-shell {
@@ -270,15 +294,25 @@
   .ui-sidebar {
     position: fixed;
     z-index: var(--layer-overlay);
-    inset-block: 0;
-    inset-inline-start: 0;
+    inset-block: 8px;
+    inset-inline-start: 8px;
     width: min(var(--ui-sidebar-width), 86vw);
+    height: auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-20);
+    background: var(--ui-glass-sheen);
+    background-color: var(--ui-raised);
     box-shadow: var(--ui-shadow-modal);
-    transform: translateX(-102%);
+    transform: translateX(calc(-100% - 32px));
     visibility: hidden;
     transition:
       transform var(--duration-350) var(--ease-out),
       visibility 0s var(--duration-350);
+  }
+
+  .ui-sidebar:focus {
+    outline: none;
   }
 
   .ui-shell[data-sidebar-open] .ui-sidebar {
@@ -311,14 +345,22 @@
   }
 
   .ui-topbar {
-    padding: 0 12px;
+    padding: 0 16px;
   }
 
+  /* The glyph, not the empty button around it, stands on the edge of the page. */
   .ui-topbar-menu {
     display: inline-flex;
+    margin-inline-start: -9px;
   }
 
   .ui-shell-content {
     padding: 16px 16px 48px;
+  }
+}
+
+@media (max-width: 899px) and (forced-colors: active) {
+  .ui-sidebar {
+    border: 1px solid;
   }
 }

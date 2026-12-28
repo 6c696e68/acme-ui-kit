@@ -86,7 +86,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   useEffect(() => {
     if (control.current) control.current.indeterminate = indeterminate;
   }, [indeterminate]);
-  const off = Boolean(disabled ?? (inGroup ? group.disabled || field.disabled : field.disabled));
+  const off = Boolean(disabled ?? (inGroup ? group.disabled : field.disabled));
   return (
     <label className={cx('ui-check', className)} style={style} data-disabled={off ? '' : undefined} data-invalid={field.invalid ? '' : undefined}>
       <span className="ui-check-control">
@@ -122,17 +122,18 @@ export type CheckboxGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'
     disabled?: boolean;
   };
 
-/** Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label. */
-export function CheckboxGroup({ value, defaultValue, onChange, name, disabled = false, orientation = 'vertical', className, children, ...rest }: CheckboxGroupProps) {
+/** Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label; it is disabled with the field. */
+export function CheckboxGroup({ value, defaultValue, onChange, name, disabled, orientation = 'vertical', className, children, ...rest }: CheckboxGroupProps) {
+  const field = useFieldControl({ disabled });
   const [current, setCurrent] = useControllable(value, defaultValue ?? [], onChange);
   const context = useMemo(
     () => ({
       value: current,
       name,
-      disabled,
+      disabled: field.disabled,
       toggle: (item: string) => setCurrent(current.includes(item) ? current.filter((entry) => entry !== item) : [...current, item]),
     }),
-    [current, name, disabled, setCurrent],
+    [current, name, field.disabled, setCurrent],
   );
   return (
     <CheckboxGroupContext.Provider value={context}>
@@ -302,7 +303,7 @@ export type ChoiceCardProps = Omit<NativeInput, 'title'> & {
   onChange?: (checked: boolean) => void;
 };
 
-/** A whole card as one option: a plan, a shipping method, a role. */
+/** A whole card as one option: a plan, a shipping method, a role. It is disabled and marked invalid by its group or its Field. */
 export function ChoiceCard({ type = 'radio', value, title, description, icon, end, checked, defaultChecked, onChange, className, style, disabled, ...rest }: ChoiceCardProps) {
   const radios = useContext(RadioGroupContext);
   const boxes = useContext(CheckboxGroupContext);
@@ -313,9 +314,12 @@ export function ChoiceCard({ type = 'radio', value, title, description, icon, en
     } else if (type === 'checkbox' && boxes) boxes.toggle(value);
     else onChange?.(next);
   });
-  const off = Boolean(disabled ?? (type === 'radio' ? radios?.disabled : boxes?.disabled));
+  const field = useFieldControl({ 'aria-describedby': rest['aria-describedby'] });
+  const group = type === 'radio' ? radios : boxes;
+  const off = disabled ?? (group ?? field).disabled;
+  const invalid = type === 'radio' && radios ? radios.invalid : field.invalid;
   return (
-    <label className={cx('ui-choice-card', className)} style={style} data-checked={on ? '' : undefined} data-disabled={off ? '' : undefined}>
+    <label className={cx('ui-choice-card', className)} style={style} data-checked={on ? '' : undefined} data-disabled={off ? '' : undefined} data-invalid={invalid ? '' : undefined}>
       <input
         {...rest}
         className="ui-check-input"
@@ -324,6 +328,8 @@ export function ChoiceCard({ type = 'radio', value, title, description, icon, en
         value={value}
         checked={on}
         disabled={off}
+        aria-invalid={rest['aria-invalid'] ?? (invalid || undefined)}
+        aria-describedby={group ? rest['aria-describedby'] : field.describedBy}
         onChange={(event) => setOn(event.target.checked)}
       />
       {icon ? (

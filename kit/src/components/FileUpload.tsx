@@ -161,7 +161,7 @@ export function FileUpload({ value, defaultValue, onChange, onAdd, accept, maxSi
                 )}
                 {!item.error && item.progress !== undefined && item.progress < 100 ? <Progress value={item.progress} size="sm" aria-label={`Uploading ${item.file.name}`} /> : null}
               </span>
-              <IconButton size="sm" icon="close" label={`Remove ${item.file.name}`} onClick={() => setItems(items.filter((entry) => entry.id !== item.id))} />
+              <IconButton size="sm" icon="close" label={`Remove ${item.file.name}`} disabled={field.disabled} onClick={() => setItems(items.filter((entry) => entry.id !== item.id))} />
             </li>
           ))}
         </ul>

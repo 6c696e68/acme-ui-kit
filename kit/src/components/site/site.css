@@ -80,9 +80,18 @@
   max-width: 640px;
 }
 
+.ui-section-head:not(:last-child) {
+  margin-bottom: 44px;
+}
+
 .ui-section-head[data-align=center] {
-  margin: 0 auto 44px;
+  margin-inline: auto;
   text-align: center;
+}
+
+/* Beside a picture the column spaces the head itself. */
+.ui-split-text > .ui-section-head {
+  margin-bottom: 0;
 }
 
 .ui-section-title {
@@ -683,6 +692,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 24px;
   color: inherit;
 }
 

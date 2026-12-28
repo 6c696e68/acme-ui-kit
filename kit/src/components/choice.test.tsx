@@ -36,6 +36,36 @@ describe('Checkbox', () => {
   });
 });
 
+describe('ChoiceCard', () => {
+  it('leaves an aria-invalid of your own as it is', () => {
+    render(<ChoiceCard type="checkbox" value="terms" title="Terms" aria-invalid="true" />);
+    expect(screen.getByRole('checkbox').getAttribute('aria-invalid')).toBe('true');
+  });
+});
+
+describe('CheckboxGroup in a Field', () => {
+  const group = (disabled?: boolean) =>
+    render(
+      <Field label="Add-ons" group disabled>
+        <CheckboxGroup disabled={disabled}>
+          <Checkbox value="email" label="Email" />
+          <ChoiceCard type="checkbox" value="backup" title="Backup" />
+        </CheckboxGroup>
+      </Field>,
+    );
+
+  it('is disabled with the field, cards included', () => {
+    group();
+    expect(screen.getAllByRole('checkbox').map((box) => (box as HTMLInputElement).disabled)).toEqual([true, true]);
+    expect(screen.getByRole('checkbox', { name: 'Backup' }).closest('.ui-choice-card')?.hasAttribute('data-disabled')).toBe(true);
+  });
+
+  it('can overrule the field', () => {
+    group(false);
+    expect(screen.getAllByRole('checkbox').map((box) => (box as HTMLInputElement).disabled)).toEqual([false, false]);
+  });
+});
+
 describe('RadioGroup', () => {
   const group = (onChange = vi.fn()) =>
     render(
@@ -128,6 +158,46 @@ describe('ChoiceCard', () => {
   });
 });
 
+describe('ChoiceCard with an error', () => {
+  const marked = (input: HTMLElement) => [input.getAttribute('aria-invalid'), input.closest('.ui-choice-card')?.hasAttribute('data-invalid')];
+
+  it('takes it from its radio group', () => {
+    render(
+      <RadioGroup aria-label="Plan" invalid>
+        <ChoiceCard value="team" title="Team" />
+      </RadioGroup>,
+    );
+    expect(marked(screen.getByRole('radio', { name: 'Team' }))).toEqual(['true', true]);
+  });
+
+  it('takes it from the field around its group', () => {
+    render(
+      <Field label="Extras" group error="Choose at least one.">
+        <CheckboxGroup>
+          <ChoiceCard type="checkbox" value="backup" title="Backup" />
+        </CheckboxGroup>
+      </Field>,
+    );
+    expect(marked(screen.getByRole('checkbox', { name: 'Backup' }))).toEqual(['true', true]);
+  });
+
+  it('takes it from a field of its own, with the message', () => {
+    render(
+      <Field label="Terms" group error="Accept the terms.">
+        <ChoiceCard type="checkbox" value="terms" title="I accept" />
+      </Field>,
+    );
+    const input = screen.getByRole('checkbox', { name: 'I accept' });
+    expect(marked(input)).toEqual(['true', true]);
+    expect(document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent).toBe('Accept the terms.');
+  });
+
+  it('is quiet without one', () => {
+    render(<ChoiceCard type="checkbox" value="backup" title="Backup" />);
+    expect(marked(screen.getByRole('checkbox', { name: 'Backup' }))).toEqual([null, false]);
+  });
+});
+
 describe('Segmented', () => {
   const options = [
     { value: 'day', label: 'Day' },
@@ -155,6 +225,43 @@ describe('Segmented', () => {
     expect(onChange).toHaveBeenLastCalledWith('day');
     fireEvent.keyDown(screen.getByRole('radio', { name: 'Day' }), { key: 'End' });
     expect(onChange).toHaveBeenLastCalledWith('month');
+  });
+
+  it('takes its label and its disabled state from a field', () => {
+    const onChange = vi.fn();
+    render(
+      <Field label="Range" hint="For every chart." disabled>
+        <Segmented options={options} onChange={onChange} />
+      </Field>,
+    );
+    const group = screen.getByRole('radiogroup', { name: 'Range' });
+    expect(group.getAttribute('aria-disabled')).toBe('true');
+    expect(document.getElementById(group.getAttribute('aria-describedby') ?? '')?.textContent).toBe('For every chart.');
+    expect(screen.getAllByRole('radio').every((radio) => (radio as HTMLButtonElement).disabled)).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: 'Month' }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('takes a click on the label of its field to the chosen option', () => {
+    render(
+      <Field label="Range">
+        <Segmented options={options} defaultValue="month" />
+      </Field>,
+    );
+    const label = screen.getByText('Range') as HTMLLabelElement;
+    expect(document.getElementById(label.htmlFor)).toBe(screen.getByRole('radiogroup', { name: 'Range' }));
+    fireEvent.click(label);
+    expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Month' }));
+  });
+
+  it('keeps its own name and state over those of a field', () => {
+    render(
+      <Field label="Range" disabled>
+        <Segmented aria-label="Period" disabled={false} options={options} />
+      </Field>,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Period' })).toBeTruthy();
+    expect(screen.getAllByRole('radio').map((radio) => (radio as HTMLButtonElement).disabled)).toEqual([false, true, false]);
   });
 
   it('names an option that is only an icon', () => {

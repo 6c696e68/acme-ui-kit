@@ -182,15 +182,8 @@
     display: none;
   }
 
+  /* The outer cells keep their 20px: the card title and the table foot stand on that line. */
   .ui-table :is(th, td) {
     padding-inline: 8px;
-  }
-
-  .ui-table :is(th, td):first-child {
-    padding-inline-start: 14px;
-  }
-
-  .ui-table :is(th, td):last-child {
-    padding-inline-end: 14px;
   }
 }

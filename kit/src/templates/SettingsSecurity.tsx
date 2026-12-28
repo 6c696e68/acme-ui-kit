@@ -94,7 +94,7 @@ export function SettingsSecurity({ twoStep, setupKey, sessions, now, onPassword,
           ) : undefined
         }
       >
-        <List>
+        <List inset>
           {open.map((session) => (
             <ListRow
               key={session.id}

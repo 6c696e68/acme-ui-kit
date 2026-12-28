@@ -135,6 +135,13 @@
   height: 16px;
 }
 
+/* The words leave room for the icon and its gap, so only the action wraps to a line of its own.
+   On two lines they start beside the icon: centred, a short line would drift away from it. */
+.ui-banner-text > .ui-icon + span {
+  max-width: calc(100% - 16px - 10px);
+  text-align: start;
+}
+
 .ui-banner a {
   color: inherit;
   font-weight: var(--font-weight-semibold);

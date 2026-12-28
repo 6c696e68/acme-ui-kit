@@ -156,6 +156,17 @@ describe('Combobox', () => {
   });
 });
 
+describe('Combobox in a disabled Field', () => {
+  it('offers no clear button', () => {
+    render(
+      <Field label="Owner" disabled>
+        <Combobox options={PEOPLE} defaultValue="bea" clearable />
+      </Field>,
+    );
+    expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+  });
+});
+
 describe('TagInput', () => {
   const setup = (props: Partial<Parameters<typeof TagInput>[0]> = {}) => {
     const onChange = vi.fn();

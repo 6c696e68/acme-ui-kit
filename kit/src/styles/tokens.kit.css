@@ -33,6 +33,7 @@
   --ui-line-strong: #d2d2d7;         /* outline buttons, guides of charts and lists */
   --ui-track: #c8c8cc;               /* switch, checkbox or radio that is off, rail of a slider or a meter */
   --ui-segment-on: #fff;             /* chosen option of a segmented control */
+  --ui-on-segment: #0a0a0a;          /* its text, also on a picture, where other text turns white */
   --ui-text: #0a0a0a;
   --ui-text-muted: #66666b;
   --ui-text-soft: #8e8e93;           /* placeholders, disabled text */
@@ -78,6 +79,7 @@
   --ui-line-strong: #3a3a3c;
   --ui-track: #48484a;
   --ui-segment-on: #5a5a5e;
+  --ui-on-segment: #f5f5f7;
   --ui-text: #f5f5f7;
   --ui-text-muted: #98989d;
   --ui-text-soft: #6e6e73;
@@ -204,6 +206,7 @@
   --ui-control-small: 28px;
   --ui-control-medium: 36px;
   --ui-control-large: 44px;
+  --ui-backdrop-ink: #0a0a0a;          /* small text on the light tints of a Backdrop, in both themes */
   --ui-glass-gleam-frost: var(--frost-gleam);   /* light and shade in clear glass on a picture */
   --ui-glass-depth: linear-gradient(180deg, transparent, #0000001a);                /* coloured glass gets deeper downwards, so white text keeps its contrast */
   --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */

@@ -119,6 +119,12 @@
   color: var(--ui-on-strong);
 }
 
+/* On the pill the accent can be as dark, or as light, as the pill itself. */
+.ui-tabs[data-variant=pill] .ui-tab[aria-selected=true]:focus-visible {
+  outline-color: var(--ui-on-strong);
+  outline-offset: -4px;
+}
+
 .ui-tabs-line {
   position: absolute;
   bottom: 0;
@@ -305,6 +311,7 @@
 
 /* ===== Breadcrumb ===== */
 
+/* The text of the first crumb, not its hover shape, stands on the edge of the title. */
 .ui-crumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -312,6 +319,7 @@
   gap: 4px;
   min-width: 0;
   margin: 0;
+  margin-inline-start: -4px;
   padding: 0;
   list-style: none;
 }
@@ -334,7 +342,7 @@
 .ui-crumb {
   max-width: 240px;
   overflow: hidden;
-  padding: 2px 4px;
+  padding: 3px 4px;
   border-radius: var(--radius-5);
   color: var(--ui-text-muted);
   font-size: var(--font-size-13);
@@ -495,7 +503,7 @@
   flex: 1;
   align-content: start;
   min-width: 0;
-  padding-top: 3px;
+  padding-top: 1px;
 }
 
 .ui-step-label {
@@ -506,7 +514,7 @@
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
-  line-height: 1.4;
+  line-height: 24px;
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -629,5 +637,12 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 
   .ui-tabs-panel {
     animation: none;
+  }
+}
+
+/* The browser recolours text, not icons. */
+@media (forced-colors: active) {
+  .ui-tabs[data-variant=pill] .ui-tab[aria-selected=true] .ui-icon {
+    color: CanvasText;
   }
 }

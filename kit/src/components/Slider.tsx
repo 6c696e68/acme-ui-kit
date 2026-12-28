@@ -147,7 +147,7 @@ function SliderBase({ values, onValues, onCommit, thumbLabels, minGap = 0, min =
       </div>
       {showValue ? (
         <output className="ui-slider-value" data-range={values.length > 1 ? '' : undefined}>
-          {values.map(format).join(' – ')}
+          {values.map((value) => format(value)).join(' – ')}
         </output>
       ) : null}
     </div>

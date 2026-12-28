@@ -102,6 +102,16 @@ describe('DatePicker', () => {
     expect(onChange.mock.lastCall?.[0]).toBeNull();
   });
 
+  it('marks its field as open while the calendar is', () => {
+    render(<DatePicker aria-label="Due" defaultValue={day(2024, 2, 1)} />);
+    const frame = screen.getByRole('textbox', { name: 'Due' }).closest('.ui-date');
+    expect(frame?.hasAttribute('data-open')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Choose date' }));
+    expect(frame?.hasAttribute('data-open')).toBe(true);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('gridcell', { name: 'Friday, 16 February 2024' }));
+    expect(frame?.hasAttribute('data-open')).toBe(false);
+  });
+
   it('picks from the calendar and closes it', () => {
     render(<DatePicker aria-label="Due" defaultValue={day(2024, 2, 1)} />);
     fireEvent.click(screen.getByRole('button', { name: 'Choose date' }));

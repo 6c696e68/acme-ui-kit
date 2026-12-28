@@ -31,6 +31,12 @@
   width: 160px;
 }
 
+/* A field is as wide as its row; beside buttons in a page header it would push them off the line. */
+.ui-page-header-actions > .ui-date-range {
+  width: 270px;
+  max-width: 100%;
+}
+
 .ui-amount {
   min-width: 68px;
   font-variant-numeric: tabular-nums;
@@ -47,7 +53,7 @@
 .ui-sums {
   display: grid;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px 20px;
   font-variant-numeric: tabular-nums;
 }
 

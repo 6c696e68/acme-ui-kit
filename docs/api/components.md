@@ -380,11 +380,11 @@ Source: [`kit/src/components/Choice.tsx`](../../kit/src/components/Choice.tsx)
 | Component | What it is |
 | --- | --- |
 | `Checkbox` | A box to tick. Inside a CheckboxGroup it takes its state from the group, by `value`. |
-| `CheckboxGroup` | Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label. |
+| `CheckboxGroup` | Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label; it is disabled with the field. |
 | `Radio` | One option of a RadioGroup. |
 | `RadioGroup` | Options of which one is chosen. Arrow keys move to the next enabled option and choose it, wrapping at the ends. Inside a `<Field group>` it takes its label and its error from the field. |
 | `Switch` | An on/off setting that takes effect at once. |
-| `ChoiceCard` | A whole card as one option: a plan, a shipping method, a role. |
+| `ChoiceCard` | A whole card as one option: a plan, a shipping method, a role. It is disabled and marked invalid by its group or its Field. |
 
 ```ts
 type NativeInput = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'checked' | 'defaultChecked' | 'size'>;
@@ -1525,7 +1525,7 @@ Source: [`kit/src/components/Segmented.tsx`](../../kit/src/components/Segmented.
 
 | Component | What it is |
 | --- | --- |
-| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. |
+| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. Inside a `<Field>` it takes its label and its disabled state from the field. |
 
 ```ts
 export type SegmentedOption<T extends string = string> = {
@@ -1546,6 +1546,7 @@ export type SegmentedProps<T extends string = string> = Omit<HTMLAttributes<HTML
   size?: 'sm' | 'md' | 'lg';
   /** Takes the whole width, with options of equal width. */
   block?: boolean;
+  disabled?: boolean;
 };
 ```
 

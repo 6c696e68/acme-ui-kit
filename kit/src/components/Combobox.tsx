@@ -48,7 +48,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     frame.current = input.current?.parentElement ?? null;
   });
   const listId = useId();
-  const locked = Boolean(disabled) || Boolean(readOnly);
+  const field = useFieldControl({ disabled });
+  const locked = field.disabled || Boolean(readOnly);
 
   const chosen = options.find((option) => option.value === selected);
   const needle = foldText(query ?? '').trim();

@@ -35,6 +35,11 @@ describe('FileUpload', () => {
     expect(screen.queryByText('a.txt')).toBeNull();
   });
 
+  it('does not remove files while disabled', () => {
+    render(<FileUpload disabled defaultValue={[{ id: 'a', file: file('a.txt', 'text/plain') }]} />);
+    expect((screen.getByRole('button', { name: 'Remove a.txt' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it('takes nothing while disabled', () => {
     const { container } = render(<FileUpload disabled />);
     fireEvent.drop(container.querySelector('.ui-dropzone') as Element, { dataTransfer: { files: [file('a.txt', 'text/plain')] } });

@@ -156,6 +156,12 @@
   box-shadow: none;
 }
 
+/* Its text can still be selected and copied, so it shows the focus like any field. */
+.ui-input[data-readonly]:where(:focus-within),
+.ui-textarea[data-readonly]:where(:focus-within) {
+  background-color: var(--ui-glass-tint-focus);
+}
+
 .ui-input[data-invalid],
 .ui-textarea[data-invalid] {
   --_edge: var(--ui-glass-edge-danger);
@@ -190,6 +196,7 @@
 }
 
 .ui-input-control {
+  min-width: 3ch;                                    /* the value stays in view: an affix gives way first */
   height: 100%;
   text-overflow: ellipsis;
 }
@@ -233,7 +240,8 @@
 }
 
 .ui-input-affix {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: 50%;
   overflow: hidden;
   color: var(--ui-text-muted);
@@ -303,6 +311,11 @@
   cursor: not-allowed;
 }
 
+/* The field has faded already. */
+.ui-input[data-disabled] .ui-input-action:disabled {
+  opacity: 1;
+}
+
 .ui-number .ui-input-control {
   font-variant-numeric: tabular-nums;
 }
@@ -311,6 +324,13 @@
   display: flex;
   flex: none;
   gap: 5px;
+}
+
+/* The targets of the two buttons meet in the gap: 24px each for a finger. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-number-steps {
+    gap: 8px;
+  }
 }
 
 /* ===== Textarea ===== */

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Button, ButtonGroup, IconButton } from './Button';
@@ -80,6 +81,25 @@ describe('ThemeProvider', () => {
     expect(document.documentElement.getAttribute('data-accent')).toBe('violet');
     expect(localStorage.getItem('ui-theme')).toBe('dark');
     expect(screen.getByRole('status').textContent).toBe('dark/violet');
+  });
+
+  it('has written the new theme before a child reads it in its effect', () => {
+    const seen: Array<string | null> = [];
+    function Reader() {
+      const { theme, accent, setTheme, setAccent } = useTheme();
+      useEffect(() => {
+        const root = document.documentElement;
+        seen.push(`${root.getAttribute('data-theme')}/${root.getAttribute('data-accent')}`);
+      }, [theme, accent]);
+      return <button onClick={() => { setTheme('dark'); setAccent('violet'); }}>switch</button>;
+    }
+    render(
+      <ThemeProvider>
+        <Reader />
+      </ThemeProvider>,
+    );
+    act(() => screen.getByText('switch').click());
+    expect(seen.at(-1)).toBe('dark/violet');
   });
 
   it('starts from the stored choice and ignores an unknown accent', () => {

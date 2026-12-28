@@ -17,6 +17,19 @@
   cursor: not-allowed;
 }
 
+/* A larger target for a finger than one line of text. The text lies over it, so a link in it still works. */
+@media (pointer: coarse) {
+  .ui-check::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .ui-check-text {
+    position: relative;
+  }
+}
+
 /* As tall as the first line of the label, so the box sits on that line. */
 .ui-check-control {
   position: relative;
@@ -143,6 +156,11 @@
 .ui-check-input:focus-visible + .ui-check-box {
   outline: 2px solid var(--ui-focus);
   outline-offset: 2px;
+}
+
+/* The ring is drawn beside the focused input, where the page ring of a Backdrop does not reach. */
+.ui-backdrop :is(.ui-check, .ui-choice-card):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-focus: var(--page-focus-ring);
 }
 
 .ui-check-text {
@@ -323,7 +341,7 @@
 }
 
 @media (hover: hover) {
-  .ui-choice-card:not([data-disabled], [data-checked]):hover {
+  .ui-choice-card:not([data-disabled], [data-checked], [data-invalid]):hover {
     background-color: var(--ui-glass-tint-hover);
   }
 }
@@ -341,6 +359,19 @@
   background-color: var(--ui-accent-soft);
   --ui-glass-edge-focus: var(--ui-glass-edge-lit);
   box-shadow: var(--ui-glass-shadow-lit);
+}
+
+/* Red like a field with an error, chosen or not. */
+.ui-choice-card[data-invalid] {
+  --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
+  --_lit: var(--ui-danger);
+  background-color: var(--ui-glass-tint-danger);
+}
+
+/* Pressed in error it stays red, one step deeper, chosen or not. */
+.ui-choice-card[data-invalid]:not([data-disabled]):active {
+  background-color: var(--ui-danger-soft);
 }
 
 .ui-choice-card:has(.ui-check-input:focus-visible) {
@@ -371,6 +402,11 @@
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
+}
+
+.ui-choice-card[data-invalid][data-checked] :is(.ui-check-box, .ui-choice-card-icon) {
+  --_tone: var(--ui-danger-solid);
+  color: var(--ui-on-danger);
 }
 
 .ui-choice-card-text {
@@ -528,6 +564,21 @@
   cursor: not-allowed;
 }
 
+/* Off as a whole: the bar fades once, its options do not fade again. */
+.ui-segmented[data-disabled] {
+  opacity: var(--ui-disabled-opacity);
+}
+
+.ui-segmented[data-disabled] .ui-segmented-item {
+  opacity: 1;
+}
+
 .ui-segmented-item:focus-visible {
   outline-offset: -2px;
+}
+
+/* On the pill the accent, or the page ring of a Backdrop, can be as light or as dark as the pill itself. */
+.ui-segmented-item[aria-checked=true]:focus-visible {
+  outline-color: var(--ui-on-segment);
+  outline-offset: -4px;
 }
