@@ -150,7 +150,8 @@
   .ui-floating,
   .ui-toast,
   .ui-modal,
-  .ui-tooltip {
+  .ui-tooltip,
+  .ui-banner {
     border: 1px solid;
   }
 

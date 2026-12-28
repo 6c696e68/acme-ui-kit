@@ -116,37 +116,42 @@
 /* ===== Banner ===== */
 
 .ui-banner {
+  --_tone: var(--ui-strong);
+  --_on: var(--ui-on-strong);
+  --ui-focus: var(--_on);
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
   min-height: 40px;
   padding: 8px 16px;
-  background: var(--ui-strong);
-  color: var(--ui-on-strong);
+  background: var(--ui-glass-depth);
+  background-color: var(--_tone);
+  box-shadow: var(--ui-tone-shade-strip);
+  color: var(--_on);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
 }
 
 .ui-banner[data-tone=accent] {
-  background: var(--ui-accent-solid);
-  color: var(--ui-on-accent);
+  --_tone: var(--ui-accent-solid);
+  --_on: var(--ui-on-accent);
 }
 
 .ui-banner[data-tone=positive] {
-  background: var(--ui-positive-solid);
-  color: var(--ui-on-positive);
+  --_tone: var(--ui-positive-solid);
+  --_on: var(--ui-on-positive);
 }
 
 .ui-banner[data-tone=warning] {
-  background: var(--ui-warning-solid);
-  color: var(--ui-on-warning);
+  --_tone: var(--ui-warning-solid);
+  --_on: var(--ui-on-warning);
 }
 
 .ui-banner[data-tone=danger] {
-  background: var(--ui-danger-solid);
-  color: var(--ui-on-danger);
+  --_tone: var(--ui-danger-solid);
+  --_on: var(--ui-on-danger);
 }
 
 .ui-banner-text {
@@ -175,6 +180,10 @@
 
 .ui-banner .ui-alert-close {
   margin: 0;
+}
+
+.ui-banner .ui-alert-close:hover {
+  background: var(--ui-hover-on-fill);
 }
 
 /* ===== Ring ===== */
