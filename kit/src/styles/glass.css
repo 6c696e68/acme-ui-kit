@@ -35,6 +35,7 @@
 .ui-dropzone-button::before,
 .ui-check-box::before,
 .ui-tag::before,
+.ui-alert::before,
 .ui-segmented-pill::before,
 .ui-tabs[data-variant=box] > .ui-tabs-list > .ui-tabs-pill::before,
 .ui-sidebar-selection::before,
@@ -176,11 +177,12 @@
   .ui-upload-item,
   .ui-segmented,
   .ui-tabs[data-variant=box] > .ui-tabs-list,
-  .ui-button {
+  .ui-button,
+  .ui-alert {
     border: 1px solid;
   }
 
-  :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-list, .ui-button)::before {
+  :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-list, .ui-button, .ui-alert)::before {
     border: 0;
   }
 }

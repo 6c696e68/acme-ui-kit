@@ -4,14 +4,18 @@
 
 .ui-alert {
   --_ink: var(--ui-text-muted);
+  --_edge: var(--ui-glass-edge-wash);
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
-  padding: 12px 14px;
-  border-radius: var(--radius-12);
-  background: var(--ui-neutral-soft);
-  color: var(--ui-text);
+  padding: 12px 16px;
+  border-radius: var(--radius-20);
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-tint);
+  box-shadow: var(--ui-glass-shade-panel);
+  color: var(--_ink);
   font-size: var(--font-size-14);
   line-height: 1.45;
 }
@@ -48,6 +52,7 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  color: var(--ui-text);
 }
 
 .ui-alert-title {
@@ -91,6 +96,21 @@
 .ui-alert-close .ui-icon {
   width: 14px;
   height: 14px;
+}
+
+.ui-alert > .ui-alert-close {
+  margin: -2px -4px -2px 0;
+  color: var(--ui-text-muted);
+}
+
+.ui-alert > .ui-alert-close .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-alert > .ui-alert-close:hover {
+  background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 /* ===== Banner ===== */
