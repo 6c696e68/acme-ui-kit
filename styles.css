@@ -1409,10 +1409,28 @@ ul {
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .frost {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .wn .wn-card.win {
     background: var(--win-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* ===== Forced colours ===== */
+
+@media (forced-colors: active) {
+  .frost,
+  .download-buttons > a {
+    border: 1px solid;
+  }
+
+  .frost::before {
+    display: none;
   }
 }
 

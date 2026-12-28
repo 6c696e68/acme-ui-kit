@@ -56,6 +56,11 @@
   outline: none;
 }
 
+.win :focus-visible:not(input, textarea, [contenteditable], .down, .blog-visual, .blog-source, .wp2, .kk, .pk, .pg button, .section-cue, .mmenu button) {
+  outline: 2px solid var(--win-accent);
+  outline-offset: -2px;
+}
+
 /* Icons and pictures */
 
 .tg,

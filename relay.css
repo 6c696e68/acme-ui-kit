@@ -1147,7 +1147,7 @@
   white-space: nowrap;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200);
+  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-300), filter var(--duration-200);
 }
 
 .dt-btn .ic {
@@ -1173,10 +1173,21 @@
 }
 
 @media (hover: hover) {
+  .dt-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--button-shadow-hover);
+  }
+
   .dt-secondary:hover {
     transform: translateY(-2px);
     background: var(--about-button-fill-hover);
   }
+}
+
+.dt-btn:active {
+  transform: scale(.96);
+  transition-duration: var(--duration-120);
+  filter: var(--button-filter-active);
 }
 
 .dt-req {
@@ -1518,5 +1529,13 @@
   .dt-ready .dt-rise:not(.dt-in) {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ===== Forced colours ===== */
+
+@media (forced-colors: active) {
+  .dt-btn {
+    border: 1px solid;
   }
 }
