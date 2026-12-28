@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { applyMask, isCardNumber, isExpiry, parseMoney, passwordScore, writeMoney } from '../lib/mask';
-import { useForm, type FormConfig } from '../lib/useForm';
+import { useForm, type FormConfig, type SubmitProblem } from '../lib/useForm';
 import { RegisterForm, SignInForm } from '../templates/AuthForms';
 import { ProfileForm, WorkspaceForm } from '../templates/ExampleForms';
 import { Checkbox, CheckboxGroup, Radio, RadioGroup, Switch } from './Choice';
@@ -148,6 +148,84 @@ describe('useForm', () => {
     send();
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('saved'));
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  const maya: Values = { name: 'Maya', email: 'a@b.co' };
+  const omar: Values = { name: 'Omar', email: 'o@b.co' };
+
+  it.each(['works', 'is refused', 'fails'])('stays with the values it was reset to when what was sent before %s', async (outcome) => {
+    let answer = () => {};
+    const sending = new Promise<{ message: string } | undefined>((resolve, reject) => {
+      answer = () => (outcome === 'fails' ? reject(new Error('offline')) : resolve(outcome === 'works' ? undefined : { message: 'Refused' }));
+    });
+    const { result } = renderHook(() => useForm<Values>({ initial: maya, onSubmit: () => sending }));
+    act(() => void result.current.submit());
+    act(() => result.current.reset(omar));
+    await act(async () => answer());
+    expect(result.current).toMatchObject({ values: omar, dirty: false, message: null, submitting: false });
+    act(() => result.current.reset());
+    expect(result.current.values).toEqual(omar);
+  });
+
+  it('keeps nothing of what was sent when it is emptied on success', async () => {
+    const empty: Values = { name: '', email: '' };
+    const { result } = renderHook(() => {
+      const form = useForm<Values>({ initial: empty, onSubmit: async () => { form.reset(empty); } });
+      return form;
+    });
+    act(() => result.current.set('name', 'secret'));
+    await act(() => result.current.submit());
+    expect(result.current.dirty).toBe(false);
+    act(() => result.current.reset());
+    expect(result.current.values).toEqual(empty);
+  });
+
+  describe('when a field changes while a submit is on its way', () => {
+    const refuseAfterEdit = async (problem: SubmitProblem<Values>) => {
+      let answer = () => {};
+      const { result } = renderHook(() => useForm<Values>({ initial: maya, onSubmit: () => new Promise<SubmitProblem<Values>>((resolve) => { answer = () => resolve(problem); }) }));
+      act(() => void result.current.submit());
+      act(() => result.current.set('name', 'Mia'));
+      await act(async () => answer());
+      return result.current;
+    };
+
+    it('marks only the fields that still hold what was refused', async () => {
+      const form = await refuseAfterEdit({ errors: { name: 'Taken', email: 'Unknown' } });
+      expect(form.errors).toEqual({ email: 'Unknown' });
+      expect(form).toMatchObject({ message: null, refusals: 1 });
+    });
+
+    it('says that nothing was saved when no mark is left', async () => {
+      const form = await refuseAfterEdit({ errors: { name: 'Taken' } });
+      expect(form.errors).toEqual({});
+      expect(form).toMatchObject({ message: 'Your last change was not sent yet. Check it and send again.', saved: false, dirty: true });
+    });
+
+    it('keeps the words of the server for the whole form', async () => {
+      const form = await refuseAfterEdit({ errors: { name: 'Taken' }, message: 'Not saved' });
+      expect(form.errors).toEqual({});
+      expect(form.message).toBe('Not saved');
+    });
+  });
+
+  it('still knows what the server has after an undo on the way', async () => {
+    let finish = () => {};
+    const { result } = renderHook(() => useForm<Values>({ initial: maya, onSubmit: () => new Promise<void>((resolve) => { finish = resolve; }) }));
+    act(() => result.current.set('name', 'Mia'));
+    act(() => void result.current.submit());
+    act(() => result.current.reset());
+    await act(async () => finish());
+    expect(result.current).toMatchObject({ values: maya, dirty: true });
+  });
+
+  it('is not saved any more once a later submit is refused', async () => {
+    const onSubmit = vi.fn().mockResolvedValueOnce(undefined).mockResolvedValueOnce({ message: 'Refused' });
+    const { result } = renderHook(() => useForm<Values>({ initial: maya, onSubmit }));
+    await act(() => result.current.submit());
+    expect(result.current.saved).toBe(true);
+    await act(() => result.current.submit());
+    expect(result.current).toMatchObject({ saved: false, message: 'Refused' });
   });
 });
 

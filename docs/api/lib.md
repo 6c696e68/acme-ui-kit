@@ -427,7 +427,7 @@ export type FormState<Values extends object> = {
   bind: <Key extends keyof Values>(name: Key) => { value: Values[Key]; onChange: (value: Values[Key]) => void };
   /** Checks some fields without sending: a step of a longer form. Returns whether they are fine. */
   check: (names: Array<keyof Values>) => boolean;
-  /** Back to the saved values, or to new ones. */
+  /** Back to the saved values, or to new ones. With new ones, the answer to a submit still on its way is left out. */
   reset: (values?: Values) => void;
   submit: () => Promise<void>;
 };

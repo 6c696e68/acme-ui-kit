@@ -30,12 +30,13 @@ export type FormState<Values extends object> = {
   bind: <Key extends keyof Values>(name: Key) => { value: Values[Key]; onChange: (value: Values[Key]) => void };
   /** Checks some fields without sending: a step of a longer form. Returns whether they are fine. */
   check: (names: Array<keyof Values>) => boolean;
-  /** Back to the saved values, or to new ones. */
+  /** Back to the saved values, or to new ones. With new ones, the answer to a submit still on its way is left out. */
   reset: (values?: Values) => void;
   submit: () => Promise<void>;
 };
 
 const FAILED = 'Something went wrong on our side. Nothing was lost; try again.';
+const CHANGED = 'Your last change was not sent yet. Check it and send again.';
 
 const same = (a: unknown, b: unknown): boolean => {
   if (Object.is(a, b)) return true;
@@ -69,6 +70,8 @@ export function useForm<Values extends object>({ initial, validate, onSubmit }: 
   const busy = useRef(false);
   // Whether the marks on screen came from the server.
   const fromServer = useRef(false);
+  // Grows when the form moves on to other values: an answer to what was sent before is not about those.
+  const round = useRef(0);
 
   const refuse = (next: FormErrors<Values>, text: string | null) => {
     setErrors(next);
@@ -98,6 +101,8 @@ export function useForm<Values extends object>({ initial, validate, onSubmit }: 
   const submit = async () => {
     if (busy.current) return;
     const sent = latest.current;
+    const sentIn = round.current;
+    setSaved(false);
     const found = real(validate?.(sent) ?? {});
     fromServer.current = false;
     if (Object.keys(found).length > 0) {
@@ -110,16 +115,19 @@ export function useForm<Values extends object>({ initial, validate, onSubmit }: 
     setMessage(null);
     try {
       const problem = await onSubmit(sent);
-      const refused = real(problem?.errors ?? {});
+      if (sentIn !== round.current) return;
+      const refused = Object.entries(real(problem?.errors ?? {}));
+      // What was refused in a field that has changed since is not about what it holds now.
+      const standing = refused.filter(([key]) => same(latest.current[key as keyof Values], sent[key as keyof Values]));
       fromServer.current = true;
-      if (Object.keys(refused).length > 0 || problem?.message) refuse(refused, problem?.message ?? null);
+      if (refused.length > 0 || problem?.message) refuse(Object.fromEntries(standing) as FormErrors<Values>, problem?.message || (standing.length ? null : CHANGED));
       else {
         setBase(sent);
         // Changes made while it was on its way are not saved yet.
         setSaved(same(latest.current, sent));
       }
     } catch {
-      refuse({}, FAILED);
+      if (sentIn === round.current) refuse({}, FAILED);
     } finally {
       busy.current = false;
       setSubmitting(false);
@@ -149,6 +157,7 @@ export function useForm<Values extends object>({ initial, validate, onSubmit }: 
     },
     reset: (next) => {
       const to = next ?? base;
+      if (next) round.current += 1;
       latest.current = to;
       setBase(to);
       setValues(to);
