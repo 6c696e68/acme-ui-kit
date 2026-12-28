@@ -1,4 +1,4 @@
-import { useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
@@ -28,14 +28,35 @@ export type SegmentedProps<T extends string = string> = Omit<HTMLAttributes<HTML
 
 /**
  * A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group:
- * arrow keys move and choose, wrapping at the ends and skipping disabled options.
+ * arrow keys move and choose, wrapping at the ends and skipping disabled options. A bar wider than its place
+ * scrolls sideways and keeps the chosen option in view.
  */
 export function Segmented<T extends string = string>({ options, value, defaultValue, onChange, size = 'md', block = false, className, onKeyDown, ...rest }: SegmentedProps<T>) {
   const first = options.find((option) => !option.disabled)?.value;
   const [current, setCurrent] = useControllable<T | undefined>(value, defaultValue ?? first, onChange as ((next: T | undefined) => void) | undefined);
   const root = useRef<HTMLDivElement>(null);
   const { rect, ready } = usePill(root, '[aria-checked="true"]');
+  const [fits, setFits] = useState(false);
   const chosen = options.findIndex((option) => option.value === current);
+
+  // A row that does not fit scrolls sideways: the chosen option is brought into it, and the page stays where it is.
+  useLayoutEffect(() => {
+    const row = root.current;
+    if (!row) return undefined;
+    const place = () => {
+      setFits(row.scrollWidth <= row.clientWidth + 1);
+      const on = row.querySelector('[aria-checked="true"]');
+      if (!on) return;
+      const box = row.getBoundingClientRect();
+      const item = on.getBoundingClientRect();
+      if (item.left < box.left) row.scrollLeft -= box.left - item.left;
+      else if (item.right > box.right) row.scrollLeft += item.right - box.right;
+    };
+    place();
+    const sizes = new ResizeObserver(place);
+    sizes.observe(row);
+    return () => sizes.disconnect();
+  }, [rect, current]);
 
   const handleKey = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
@@ -52,7 +73,7 @@ export function Segmented<T extends string = string>({ options, value, defaultVa
   };
 
   return (
-    <div {...rest} ref={root} className={cx('ui-segmented', className)} role="radiogroup" data-size={size} data-block={block ? '' : undefined} onKeyDown={handleKey}>
+    <div {...rest} ref={root} className={cx('ui-segmented', className)} role="radiogroup" data-size={size} data-block={block ? '' : undefined} data-fits={fits ? '' : undefined} onKeyDown={handleKey}>
       {rect ? <span className="ui-segmented-pill" data-ready={ready ? '' : undefined} style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} aria-hidden="true" /> : null}
       {options.map((option, index) => {
         const on = index === chosen;

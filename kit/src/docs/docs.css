@@ -50,7 +50,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 4px 6px 4px 16px;
   border-bottom: 1px solid var(--ui-line);
 }
@@ -163,10 +163,10 @@
 
 .doc-scale-row {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 9.375rem minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  min-height: 36px;
+  min-height: 2.25rem;
   padding: 4px 0;
   border-bottom: 1px solid var(--ui-line);
 }
@@ -206,7 +206,7 @@
 .doc-elevation {
   display: grid;
   place-items: center;
-  min-height: 84px;
+  min-height: 5.25rem;
   padding: 12px;
   border-radius: var(--radius-12);
   background: var(--ui-raised);
@@ -262,8 +262,8 @@
 }
 
 .doc-icon .ui-icon {
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .doc-icon span {
@@ -364,7 +364,7 @@
   font-size: var(--font-size-13);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .doc-page {
     gap: 32px;
   }
@@ -389,11 +389,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   width: 100%;
-  max-width: 420px;
+  max-width: 26.25rem;
 }
 
 .doc-form[data-wide] {
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .doc-forms {
@@ -406,4 +406,11 @@
 .doc-filter {
   flex: 0 1 200px;
   min-width: 150px;
+}
+
+/* On a touch screen the example frame cannot widen past the page; a column preview keeps the code inside it. */
+@media (hover: none) and (pointer: coarse) {
+  .doc-preview[data-layout=column] {
+    flex-wrap: nowrap;
+  }
 }

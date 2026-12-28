@@ -1514,7 +1514,7 @@ Source: [`kit/src/components/Segmented.tsx`](../../kit/src/components/Segmented.
 
 | Component | What it is |
 | --- | --- |
-| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. |
+| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. A bar wider than its place scrolls sideways and keeps the chosen option in view. |
 
 ```ts
 export type SegmentedOption<T extends string = string> = {
@@ -1637,7 +1637,7 @@ export const useShell = (): ShellContext
 The state of the shell: whether the screen is narrow, and whether the sidebar is open over the page.
 
 ```ts
-export const SHELL_COMPACT_QUERY = '(max-width: 899px)'
+export const SHELL_COMPACT_QUERY = '(max-width: 56.1875em)'
 ```
 
 Below this width the sidebar leaves the layout and slides in over the page.

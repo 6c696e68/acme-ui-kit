@@ -77,7 +77,7 @@
 .ui-section-head {
   display: grid;
   gap: 10px;
-  max-width: 640px;
+  max-width: 40rem;
 }
 
 .ui-section-head[data-align=center] {
@@ -109,7 +109,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  min-height: 64px;
+  min-height: 4rem;
 }
 
 .ui-site-brand {
@@ -167,7 +167,7 @@
   display: none;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .ui-site-header-in {
     justify-content: space-between;
   }
@@ -223,7 +223,7 @@
   display: grid;
   justify-items: center;
   gap: 18px;
-  max-width: 760px;
+  max-width: 47.5rem;
   margin-inline: auto;
   text-align: center;
   text-wrap: balance;
@@ -245,7 +245,7 @@
   color: var(--ui-text);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .ui-hero[data-layout=split] .ui-hero-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -290,8 +290,8 @@
   --_edge: var(--ui-tone-edge);
   position: relative;
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-round);
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
@@ -317,7 +317,7 @@
   gap: 20px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .ui-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -469,14 +469,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 24px;
+  min-height: 1.5rem;
 }
 
 .ui-plan-price {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: 3rem;
 }
 
 .ui-plan-price b {
@@ -501,7 +501,7 @@
 /* ----- Questions, last word, letter ----- */
 
 .ui-faq {
-  max-width: 720px;
+  max-width: 45rem;
   margin-inline: auto;
 }
 
@@ -515,7 +515,7 @@
 
 .ui-newsletter {
   width: 100%;
-  max-width: 460px;
+  max-width: 28.75rem;
 }
 
 .ui-newsletter-row {
@@ -591,7 +591,7 @@
   }
 }
 
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .ui-post-card[data-wide] {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -620,7 +620,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 4px 12px;
   background: var(--ui-strong);
   color: var(--ui-on-strong);
@@ -635,8 +635,8 @@
 }
 
 .ui-announce .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-announce .ui-button {
@@ -649,7 +649,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-  max-width: 640px;
+  max-width: 40rem;
   padding: 16px;
   border-radius: var(--radius-20);
   background: var(--ui-raised);
@@ -716,7 +716,7 @@
   margin-top: 40px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .ui-band,
   .ui-hero-in {
     padding-block: 56px;

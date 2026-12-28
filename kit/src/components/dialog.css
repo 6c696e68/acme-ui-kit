@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 480px;
+  max-width: 30rem;
   max-height: calc(100dvh - 32px);
   overflow: hidden;
   border-radius: var(--radius-20);
@@ -48,16 +48,16 @@
 }
 
 .ui-modal[data-size=sm] {
-  max-width: 400px;
+  max-width: 25rem;
 }
 
 .ui-modal[data-size=lg] {
-  max-width: 720px;
+  max-width: 45rem;
 }
 
 .ui-modal[data-kind=drawer] {
   height: 100%;
-  max-width: 420px;
+  max-width: 26.25rem;
   max-height: none;
   animation-name: ui-drawer-in;
   animation-duration: var(--duration-320);
@@ -68,11 +68,11 @@
 }
 
 .ui-modal[data-kind=drawer][data-size=lg] {
-  max-width: 600px;
+  max-width: 37.5rem;
 }
 
 .ui-modal[data-kind=sheet] {
-  max-width: 560px;
+  max-width: 35rem;
   max-height: calc(100dvh - 40px);
   padding-bottom: env(safe-area-inset-bottom);
   border-end-start-radius: 0;
@@ -82,8 +82,8 @@
 }
 
 .ui-modal[data-kind=palette] {
-  max-width: 580px;
-  max-height: min(460px, calc(100dvh - 32px));
+  max-width: 36.25rem;
+  max-height: min(460px, calc(100dvh - 16px - min(14vh, 120px)));
   border-radius: var(--radius-16);
 }
 
@@ -128,7 +128,7 @@
 }
 
 .ui-modal-head[data-closable] {
-  padding-inline-end: 52px;
+  padding-inline-end: calc(1.75rem + 24px);
 }
 
 .ui-modal-heading {
@@ -188,15 +188,15 @@
   flex: none;
   align-items: center;
   gap: 10px;
-  height: 52px;
+  min-height: 3.25rem;
   padding: 0 14px 0 16px;
   border-bottom: 1px solid var(--ui-line);
 }
 
 .ui-palette-search > .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   color: var(--ui-text-muted);
 }
 
@@ -241,7 +241,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 6px 10px;
   border-radius: var(--radius-10);
   font-size: var(--font-size-14);
@@ -255,8 +255,8 @@
 
 .ui-palette-item > .ui-icon {
   flex: none;
-  width: 17px;
-  height: 17px;
+  width: 1.0625rem;
+  height: 1.0625rem;
   color: var(--ui-text-muted);
 }
 
@@ -296,7 +296,7 @@
   bottom: 20px;
   display: grid;
   gap: 8px;
-  width: min(380px, calc(100vw - 24px));
+  width: min(23.75rem, calc(100vw - 24px));
 }
 
 .ui-toasts:empty {
@@ -317,8 +317,8 @@
 
 .ui-toast > .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   margin-top: 1px;
 }
 
@@ -345,7 +345,7 @@
 .ui-toast-close {
   position: relative;
   flex: none;
-  height: 24px;
+  min-height: 1.5rem;
   border: 0;
   border-radius: var(--radius-7);
   background: none;
@@ -364,14 +364,14 @@
 .ui-toast-close {
   display: grid;
   place-items: center;
-  width: 24px;
+  width: 1.5rem;
   padding: 0;
   color: var(--ui-text-muted);
 }
 
 .ui-toast-close .ui-icon {
-  width: 13px;
-  height: 13px;
+  width: 0.8125rem;
+  height: 0.8125rem;
 }
 
 .ui-toast-action:hover,
@@ -387,7 +387,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .ui-toasts {
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom));

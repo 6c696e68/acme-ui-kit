@@ -106,7 +106,7 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 32px;
+  min-height: 2rem;
   padding: 5px 10px;
   border-radius: var(--radius-8);
   color: var(--ui-text);
@@ -120,8 +120,8 @@
 }
 
 .ui-sidebar-item .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   color: var(--ui-text-muted);
   transition: color var(--duration-200);
 }
@@ -241,7 +241,7 @@
 
 /* ----- Narrow screens: the sidebar slides in over the page ----- */
 
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .ui-shell {
     grid-template-columns: minmax(0, 1fr);
   }

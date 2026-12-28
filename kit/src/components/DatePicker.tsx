@@ -141,7 +141,7 @@ export function DateRangePicker({ value, defaultValue, onChange, presets, placeh
   const [draft, setDraft] = useState<DateRange | null>(null);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const narrow = useMediaQuery('(max-width: 640px)');
+  const narrow = useMediaQuery('(max-width: 40em)');
   const panelId = useId();
   const valueId = `${panelId}-value`;
   const [first, last] = range;

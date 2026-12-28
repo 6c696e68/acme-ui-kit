@@ -157,6 +157,37 @@ describe('Segmented', () => {
     expect(onChange).toHaveBeenLastCalledWith('month');
   });
 
+  it('keeps the chosen option in view when the bar does not fit', () => {
+    // A bar 100px wide with options of 80px each.
+    const edges = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 36, height: 36, x: left, y: 0, toJSON: () => '' });
+    const box = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const bar = this.closest<HTMLElement>('[role="radiogroup"]');
+      if (!bar || this === bar) return edges(0, 100);
+      return edges(Array.from(bar.querySelectorAll('[role="radio"]')).indexOf(this) * 80 - bar.scrollLeft, 80);
+    });
+    const full = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(options.length * 80);
+    const seen = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100);
+    try {
+      render(<Segmented aria-label="Range" options={options} defaultValue="month" />);
+      const bar = screen.getByRole('radiogroup');
+      expect(bar.scrollLeft).toBe(options.length * 80 - 100);
+      expect(bar.hasAttribute('data-fits')).toBe(false);
+      const month = screen.getByRole('radio', { name: 'Month' });
+      month.focus();
+      fireEvent.keyDown(month, { key: 'ArrowRight' });
+      expect(bar.scrollLeft).toBe(0);
+    } finally {
+      box.mockRestore();
+      full.mockRestore();
+      seen.mockRestore();
+    }
+  });
+
+  it('does not clip a bar that fits', () => {
+    render(<Segmented aria-label="Range" options={options} />);
+    expect(screen.getByRole('radiogroup').hasAttribute('data-fits')).toBe(true);
+  });
+
   it('names an option that is only an icon', () => {
     render(<Segmented aria-label="View" options={[{ value: 'list', icon: 'list', title: 'List' }, { value: 'grid', icon: 'grid', title: 'Grid' }]} />);
     expect(screen.getByRole('radio', { name: 'Grid' })).toBeTruthy();

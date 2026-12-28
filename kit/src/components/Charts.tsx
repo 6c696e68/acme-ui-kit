@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { formatNumber, formatPercent } from '../lib/format';
 import { niceTicks, scaleLinear } from '../lib/scale';
@@ -61,13 +61,17 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
 
   const ticks = niceTicks(Math.min(0, ...domain), Math.max(0, ...domain), height < 160 ? 2 : 4);
   const names = ticks.map(format);
-  const left = Math.min(width * 0.3, Math.max(...names.map((name) => name.length)) * 6.8 + 10);
+  // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
+  const rootSize = typeof document === 'undefined' ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const scale = rootSize / 16;
+  const left = Math.min(width * 0.3, (Math.max(...names.map((name) => name.length)) * 6.8 + 10) * scale);
   const edges = { left, right: width - 8 };
-  const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, height - BOTTOM, TOP);
-  const plot: Plot = { ...edges, width, top: TOP, bottom: height - BOTTOM, y, ticks, active: active !== null && active < categories.length ? active : null };
+  const bottom = height - BOTTOM * scale;
+  const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, bottom, TOP);
+  const plot: Plot = { ...edges, width, top: TOP, bottom, y, ticks, active: active !== null && active < categories.length ? active : null };
 
   // As many category labels as fit without touching.
-  const room = Math.max(...categories.map((name) => name.length)) * 6.6 + 14;
+  const room = (Math.max(...categories.map((name) => name.length)) * 6.6 + 14) * scale;
   const every = Math.max(1, Math.ceil((room * categories.length) / Math.max(1, edges.right - edges.left)));
 
   const onPointer = (event: PointerEvent<SVGSVGElement>) => {
@@ -368,7 +372,7 @@ export function DonutChart({ label, items, size = 168, format = formatNumber, ch
   const shown = active === null ? null : parts[active];
   return (
     <div className={cx('ui-donut', className)}>
-      <div className="ui-donut-ring" style={{ width: size, height: size }}>
+      <div className="ui-donut-ring" style={{ '--_donut-size': `${size / 16}rem` } as CSSProperties}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${label}: ${parts.map((part) => `${part.label} ${formatPercent(part.value / total, 0)}`).join(', ')}`}>
           {parts.map((part, index) => {
             const length = (part.value / total) * round;

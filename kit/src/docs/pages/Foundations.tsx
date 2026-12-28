@@ -147,7 +147,7 @@ export function Foundations() {
         </Section>
       ))}
 
-      <Section title="Type" note="One family for text, a rounded one for display sizes, a monospace one for code. Sizes are steps of --font-size-*.">
+      <Section title="Type" note="One family for text, rounded for display, mono for code. --font-size-* steps are rem: the number is the px size at the default font size.">
         <Example layout="column">
           {TEXT_SIZES.map((size) => (
             <div className="doc-scale-row" key={size}>

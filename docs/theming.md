@@ -58,6 +58,17 @@ export const Preview = () => (
 | K3 | Colours mixed from K1 and K2 | The value follows from other theme tokens |
 | K4 | Sizes, motion, constants of components | The value is the same in every theme |
 
+## Units
+
+- `rem` follows the root font size. Type, controls, tags, rows, day cells, icons beside text and the max width of text panels use `rem`, so the kit follows the default font size of the browser. A host page that sets `html { font-size: 62.5% }` changes that base (1rem becomes 10px instead of 16px) and shrinks the kit.
+- `em` is relative to the surrounding font size; `@media` width breakpoints use it because there it follows the browser default font size, and letter spacing uses it too. Breakpoints: 560px = 35em, 640px = 40em, 720px = 45em, 899px = 56.1875em, 1200px = 75em. Width queries inside `@container` use `rem`.
+- `px` stays for borders, outlines, hairlines, shadows, blur, radii, transforms, padding, gaps, the glass material and chart plot geometry, so large text does not eat a phone screen and fine lines stay crisp.
+- On touch screens (`hover: none` and `pointer: coarse`), controls are 32/40/48px tall (2/2.5/3rem), menu items, options, date cells and calendar arrows at least 40px, checkbox, radio and switch rows at least 2.5rem, and text inputs keep at least 16px so phones do not zoom in.
+- A shape that is round because its radius is half its height uses `--radius-pill` or `--radius-round`: its height is in `rem`, so a fixed radius would stop being round at a larger font size.
+- `--header-height` is 52px and grows only when the controls in the bar no longer fit.
+- Text that does not fit is not cut: a button wraps its label, and `Segmented` and an attached `ButtonGroup` scroll sideways.
+- The command palette is at most 460px tall and always ends 16px above the bottom of the window, so it gets shorter on windows under about 553px tall.
+
 ## Colour roles
 
 | Token | Use |

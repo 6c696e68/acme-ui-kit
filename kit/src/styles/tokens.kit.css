@@ -15,6 +15,22 @@
 
 @import "../../../tokens.css";
 
+/* The kit sets type in rem so it follows the browser default font size; the shared tokens.css keeps px for the landing page. */
+:root {
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
+  --font-size-17: 1.0625rem;
+  --font-size-20: 1.25rem;
+  --font-size-21: 1.3125rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+}
+
 /* ===== K1. Theme ===== */
 /* Neutrals follow the Relay window (--relay-*), the accent follows the app window (--win-accent).
    "-solid" carries text of the matching --ui-on-* colour, "-text" is that colour as text on a surface;
@@ -199,9 +215,9 @@
 
 :root {
   /* Controls: one height per size for buttons, fields and selects */
-  --ui-control-small: 28px;
-  --ui-control-medium: 36px;
-  --ui-control-large: 44px;
+  --ui-control-small: 1.75rem;
+  --ui-control-medium: 2.25rem;
+  --ui-control-large: 2.75rem;
   --ui-glass-gleam-frost: var(--frost-gleam);   /* light and shade in clear glass on a picture */
   --ui-glass-depth: linear-gradient(180deg, transparent, #0000001a);                /* coloured glass gets deeper downwards, so white text keeps its contrast */
   --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */
@@ -210,13 +226,14 @@
   --ui-disabled-opacity: .45;
 
   /* Type that grows with the viewport */
-  --ui-display-size: clamp(36px, 5vw, 60px);
+  --ui-display-size: clamp(2.25rem, 5vw, 3.75rem);
   --ui-tracking-tight: -.022em;        /* display and titles */
   --ui-tracking-wide: .09em;           /* eyebrows */
 
   /* App shell */
-  --ui-sidebar-width: 248px;
-  --ui-content-width: 1120px;          /* widest a page of text and cards grows */
+  --header-height: max(52px, calc(var(--ui-control-medium) + 8px));   /* the bar grows with the controls in it */
+  --ui-sidebar-width: 15.5rem;
+  --ui-content-width: 70rem;                    /* widest a page of text and cards grows */
 
   /* Chart series, in this order: neighbours stay apart for colour-blind readers. Checked on --ui-surface in both themes. */
   --ui-chart-1: light-dark(#257de0, #338ced);
@@ -284,4 +301,13 @@
 .ui-dropzone {
   --ui-glass-edge-lit: linear-gradient(180deg, oklab(from var(--_lit, var(--ui-accent)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_lit, var(--ui-accent)) l a b / .62));
   --ui-glass-shadow-lit: inset 0 0 1.5px .5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_lit, var(--ui-accent)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_lit, var(--ui-accent)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 50%, transparent);
+}
+
+/* On a touch screen the controls are as tall as a finger needs. */
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --ui-control-small: 2rem;
+    --ui-control-medium: 2.5rem;
+    --ui-control-large: 3rem;
+  }
 }

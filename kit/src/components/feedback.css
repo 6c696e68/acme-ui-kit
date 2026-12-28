@@ -38,8 +38,8 @@
 
 .ui-alert > .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   margin-top: 1px;
   color: var(--_ink);
 }
@@ -66,8 +66,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   margin: -2px -4px 0 0;
   padding: 0;
   border: 0;
@@ -89,8 +89,8 @@
 }
 
 .ui-alert-close .ui-icon {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 /* ===== Banner ===== */
@@ -100,7 +100,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 8px 16px;
   background: var(--ui-strong);
   color: var(--ui-on-strong);
@@ -142,8 +142,8 @@
 
 .ui-banner-text > .ui-icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-banner a {

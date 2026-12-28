@@ -24,7 +24,7 @@ const Context = createContext<ShellContext>({ open: false, setOpen: () => {}, co
 export const useShell = (): ShellContext => useContext(Context);
 
 /** Below this width the sidebar leaves the layout and slides in over the page. */
-export const SHELL_COMPACT_QUERY = '(max-width: 899px)';
+export const SHELL_COMPACT_QUERY = '(max-width: 56.1875em)';
 
 export type AppShellProps = {
   sidebar: ReactNode;
