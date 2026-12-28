@@ -167,8 +167,9 @@ export function Calendar({
                   </span>
                 ))}
               </div>
+              {/* Always six weeks, so the height stays; one without days of this month only holds its place. */}
               {monthGrid(month.getFullYear(), month.getMonth(), weekStartsOn).map((week, row) => (
-                <div className="ui-calendar-week" role="row" key={row}>
+                <div className="ui-calendar-week" role={week.some((date) => isSameMonth(date, month)) ? 'row' : undefined} key={row}>
                   {week.map((date) => {
                     if (!isSameMonth(date, month)) return <span key={date.getTime()} className="ui-calendar-blank" role="gridcell" aria-hidden="true" />;
                     const disabled = off(date);

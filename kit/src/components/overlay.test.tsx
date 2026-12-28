@@ -62,6 +62,27 @@ describe('Popover', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('counts only what Tab can reach as its first and last stop', () => {
+    render(
+      <Popover trigger={<Button>Filters</Button>} label="Filters">
+        <button type="button" hidden>
+          Hidden
+        </button>
+        <button type="button">Apply</button>
+        <input type="radio" name="sort" aria-label="Newest" defaultChecked />
+        <input type="radio" name="sort" aria-label="Oldest" />
+      </Popover>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const first = screen.getByRole('button', { name: 'Apply' });
+    const last = screen.getByRole('radio', { name: 'Newest' });
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+    fireEvent.keyDown(last, { key: 'Tab' });
+    expect(document.activeElement).toBe(first);
+  });
+
   it('closes on a press outside, not on a press inside', () => {
     render(
       <>

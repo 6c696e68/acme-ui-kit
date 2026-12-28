@@ -45,6 +45,14 @@ describe('Calendar', () => {
     expect((screen.getByRole('button', { name: 'Previous month' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it('has days in every row it announces', () => {
+    // February 2021 starts on a Monday and fills four rows of the six.
+    render(<Calendar defaultMonth={day(2021, 2, 1)} today={day(2021, 2, 1)} />);
+    const [names, ...weeks] = within(screen.getByRole('grid')).getAllByRole('row');
+    expect(within(names as HTMLElement).getAllByRole('columnheader')).toHaveLength(7);
+    expect(weeks.map((week) => within(week).queryAllByRole('gridcell').length)).toEqual([7, 7, 7, 7]);
+  });
+
   it('stores a range picked backwards in order', () => {
     const onRangeChange = vi.fn();
     render(<Calendar mode="range" defaultMonth={day(2024, 5, 1)} onRangeChange={onRangeChange} />);
@@ -56,6 +64,16 @@ describe('Calendar', () => {
 });
 
 describe('DatePicker', () => {
+  it('keeps Tab inside the calendar, whichever day has the focus', () => {
+    render(<DatePicker aria-label="Due" defaultValue={day(2024, 5, 14)} today={day(2024, 5, 1)} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Choose date' }));
+    expect(focused()).toBe('2024-05-14');
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Tab' });
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Previous month' }));
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Tab', shiftKey: true });
+    expect(focused()).toBe('2024-05-14');
+  });
+
   it('rejects a date that does not exist and keeps the last one', () => {
     const onChange = vi.fn();
     render(<DatePicker aria-label="Due" defaultValue={day(2024, 2, 1)} onChange={onChange} />);
