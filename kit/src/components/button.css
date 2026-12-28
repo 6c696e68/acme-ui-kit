@@ -23,7 +23,6 @@
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--duration-200) var(--ease-out),
     background-color var(--duration-200),

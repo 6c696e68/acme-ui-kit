@@ -43,9 +43,30 @@
   transition: color var(--duration-200);
 }
 
-.ui-tab:not(:disabled):hover,
 .ui-tab[aria-selected=true] {
   color: var(--ui-text);
+}
+
+@media (hover: hover) {
+  .ui-tab:not(:disabled):hover {
+    color: var(--ui-text);
+  }
+}
+
+.ui-tabs[data-variant=line] .ui-tab:not(:disabled, [aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
+}
+
+.ui-tabs[data-variant=line] .ui-tab[aria-selected=true]:active {
+  opacity: 1;
+}
+
+.ui-tabs:is([data-variant=box], [data-variant=pill]) .ui-tab:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-tabs:is([data-variant=box], [data-variant=pill]) .ui-tab[aria-selected=true]:active {
+  background: none;
 }
 
 .ui-tab:disabled {
@@ -224,6 +245,10 @@
   }
 }
 
+.ui-accordion-button:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
 .ui-accordion-button .ui-icon {
   flex: none;
   width: 18px;
@@ -322,10 +347,16 @@
   cursor: pointer;
 }
 
-:is(a, button).ui-crumb:not([aria-current], :disabled):hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
-  color: var(--ui-text);
+@media (hover: hover) {
+  :is(a, button).ui-crumb:not([aria-current], :disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
+  }
+}
+
+:is(a, button).ui-crumb:not([aria-current], :disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-crumb[aria-current] {
@@ -360,9 +391,19 @@
   transition: background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
-.ui-page:not(:disabled, [aria-current]):hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
+@media (hover: hover) {
+  .ui-page:not(:disabled, [aria-current]):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-page:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-page[aria-current]:active {
+  background: var(--_tone);
 }
 
 .ui-page[aria-current] {
@@ -480,9 +521,16 @@ button.ui-step-label {
   cursor: pointer;
 }
 
-button.ui-step-label:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  button.ui-step-label:not(:disabled, [aria-disabled=true]):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
+  border-radius: var(--radius-4);
+  background: var(--ui-pressed);
 }
 
 .ui-step-note {

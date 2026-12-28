@@ -209,6 +209,7 @@
   --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */
   --ui-glass-blur: blur(20px) saturate(1.4);
   --ui-press-scale: .97;               /* a pressed button */
+  --ui-press-opacity: var(--opacity-60);   /* a pressed text link */
   --ui-disabled-opacity: .45;
 
   /* Type that grows with the viewport */

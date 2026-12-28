@@ -129,10 +129,21 @@
   cursor: pointer;
 }
 
-.ui-link:hover,
 .ui-link[data-underline] {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ui-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.ui-link:not(:disabled, [aria-disabled=true]):active,
+a:not([class]):not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
 }
 
 /* ----- Layout helpers ----- */

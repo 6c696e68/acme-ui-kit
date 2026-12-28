@@ -10,7 +10,6 @@
   min-width: 0;
   color: var(--ui-text);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-check[data-disabled] {
@@ -194,7 +193,6 @@
   box-shadow: var(--ui-tone-shade);
   cursor: pointer;
   transition: background-color var(--relay-switch-duration) var(--relay-switch-ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* A larger target for a finger than the track shows. */
@@ -210,9 +208,14 @@
   }
 }
 
-.ui-switch[aria-checked=true],
-.ui-switch[aria-checked=true]:not(:disabled):hover {
+.ui-switch[aria-checked=true] {
   --_tone: var(--ui-accent-solid);
+}
+
+@media (hover: hover) {
+  .ui-switch[aria-checked=true]:not(:disabled):hover {
+    --_tone: var(--ui-accent-solid);
+  }
 }
 
 .ui-switch:disabled {
@@ -310,7 +313,6 @@
   border-radius: var(--radius-20);
   color: var(--ui-text);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-choice-card > .ui-check-input {
@@ -324,6 +326,15 @@
   .ui-choice-card:not([data-disabled], [data-checked]):hover {
     background-color: var(--ui-glass-tint-hover);
   }
+}
+
+.ui-choice-card:not([data-disabled], [data-checked]):active {
+  background-color: var(--ui-glass-tint-focus);
+}
+
+/* A chosen card keeps its fill while pressed. */
+.ui-choice-card[data-checked]:not([data-disabled]):active {
+  background-color: var(--ui-accent-soft);
 }
 
 .ui-choice-card[data-checked] {
@@ -468,7 +479,6 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--duration-200);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-segmented[data-block] .ui-segmented-item {
@@ -507,6 +517,10 @@
   .ui-segmented-item:not(:disabled):hover {
     color: var(--ui-text);
   }
+}
+
+.ui-segmented-item:not(:disabled, [aria-disabled=true]):active {
+  color: var(--ui-text);
 }
 
 .ui-segmented-item:disabled {

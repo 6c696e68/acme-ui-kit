@@ -82,7 +82,6 @@ span.ui-calendar-nav {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: background-color var(--duration-120), color var(--duration-120);
-  -webkit-tap-highlight-color: transparent;
 }
 
 @media (hover: hover) {
@@ -90,6 +89,19 @@ span.ui-calendar-nav {
     background: var(--ui-hover);
     box-shadow: var(--ui-glass-shade-wash);
   }
+}
+
+.ui-calendar-day:not([aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+/* A day in a range or chosen keeps its fill. */
+.ui-calendar-day[data-in-range]:not([aria-disabled=true]):active {
+  background: var(--ui-accent-soft);
+}
+
+.ui-calendar-day[aria-selected=true]:not([aria-disabled=true]):active {
+  background: linear-gradient(var(--_tone) 0 0) padding-box, var(--ui-tone-edge) border-box;
 }
 
 .ui-calendar-day[data-today] {
@@ -215,9 +227,15 @@ span.ui-calendar-nav {
   transition: background-color var(--duration-150);
 }
 
-.ui-date-preset:hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
+@media (hover: hover) {
+  .ui-date-preset:hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-date-preset:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-date-preset[data-tone=muted] {

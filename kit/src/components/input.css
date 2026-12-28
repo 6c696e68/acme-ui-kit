@@ -293,6 +293,7 @@
   }
 }
 
+.ui-input-clear:not(:disabled):active,
 .ui-input-action:not(:disabled):active {
   background: var(--ui-pressed);
 }

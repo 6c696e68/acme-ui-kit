@@ -374,6 +374,14 @@
   display: none;
 }
 
+.row:active {
+  opacity: var(--opacity-60);
+}
+
+.row.on:active {
+  opacity: 1;
+}
+
 .row::after {
   content: "";
   position: absolute;
@@ -901,6 +909,10 @@
   }
 }
 
+.down.on:active {
+  filter: opacity(var(--opacity-60));
+}
+
 .down-touch {
   position: absolute;
   inset: 0;
@@ -1039,6 +1051,10 @@
   color: var(--win-icon);
 }
 
+.field .emo:active {
+  opacity: var(--opacity-60);
+}
+
 .field .tmr {
   position: absolute;
   right: 50px;
@@ -1144,6 +1160,11 @@
   height: 24px;
   color: var(--win-text);
   cursor: pointer;
+}
+
+.reply-preview:active,
+.reply-close:active {
+  opacity: var(--opacity-60);
 }
 
 /* ===== Messages ===== */
@@ -1290,6 +1311,10 @@
   text-decoration: underline;
 }
 
+.lnk:active {
+  opacity: var(--opacity-60);
+}
+
 .mo,
 .cd code {
   font-family: var(--font-family-mono);
@@ -1318,6 +1343,10 @@
   background: none;
   color: inherit;
   cursor: default;
+}
+
+.spo:active {
+  opacity: var(--opacity-60);
 }
 
 /* Reply header and forwarded header */
@@ -1926,6 +1955,10 @@
   outline-offset: -3px;
 }
 
+.blog-card > .blog-visual:active {
+  filter: var(--button-filter-active);
+}
+
 .blog-card > .blog-title {
   display: block;
   padding-top: 6px;
@@ -1939,6 +1972,10 @@
 .blog-card .blog-source {
   color: var(--message-link);
   text-decoration: none;
+}
+
+.blog-card .blog-source:active {
+  opacity: var(--opacity-60);
 }
 
 .blog-card .blog-source:focus-visible {
@@ -1984,6 +2021,10 @@
   line-height: 17px;
   text-decoration: none;
   cursor: pointer;
+}
+
+.wp2:active {
+  opacity: var(--opacity-60);
 }
 
 .wp2 b {
@@ -2215,6 +2256,12 @@
 .vb {
   top: calc(7px + var(--_voice-heading, 0px));
   cursor: pointer;
+}
+
+.fb:active,
+.vb:active,
+.rl:active {
+  opacity: var(--opacity-60);
 }
 
 .vb .tg {
@@ -2471,6 +2518,10 @@
   cursor: pointer;
 }
 
+.cb:active {
+  opacity: var(--opacity-60);
+}
+
 .ccon > .t {
   margin-top: 6px;
 }
@@ -2599,6 +2650,19 @@
 
 .voted .po {
   cursor: default;
+}
+
+.po:active {
+  opacity: var(--opacity-60);
+}
+
+.po.me:active {
+  opacity: 1;
+}
+
+/* A poll that is voted takes no tap: the results stay. */
+.voted .po:active {
+  opacity: 1;
 }
 
 .pl2 {
@@ -2762,6 +2826,14 @@
   padding: 7px 13px 8px 46px;
   line-height: 16px;
   cursor: pointer;
+}
+
+.ti:active {
+  opacity: var(--opacity-60);
+}
+
+.ti.on:active {
+  opacity: 1;
 }
 
 .ti::after {
@@ -2969,6 +3041,10 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+.gb:active {
+  opacity: var(--opacity-60);
 }
 
 /* ===== Plain mode: no bubbles, a name and an avatar start each run (data-mode=plain) ===== */
@@ -3391,6 +3467,14 @@
   background: var(--win-panel-focus);
 }
 
+.ptop .pk:active {
+  opacity: var(--opacity-60);
+}
+
+.ptop .pk.on:active {
+  opacity: 1;
+}
+
 .ptop-selection {
   position: absolute;
   left: 6.5px;
@@ -3554,6 +3638,10 @@
   outline-offset: 3px;
 }
 
+.section-cue:active {
+  filter: opacity(var(--opacity-60));
+}
+
 .nxr {
   position: relative;
   flex: none;
@@ -3686,6 +3774,11 @@
   color: var(--win-on-accent);
 }
 
+.mmenu button:active {
+  background: color-mix(in srgb, var(--win-accent) 85%, var(--win-text));
+  color: var(--win-on-accent);
+}
+
 .mmenu button.danger {
   color: var(--win-danger);
 }
@@ -3693,6 +3786,11 @@
 .mmenu button.danger:hover,
 .mmenu button.danger:focus-visible {
   background: var(--win-danger);
+  color: var(--win-on-accent);
+}
+
+.mmenu button.danger:active {
+  background: color-mix(in srgb, var(--win-danger) 85%, var(--win-text));
   color: var(--win-on-accent);
 }
 

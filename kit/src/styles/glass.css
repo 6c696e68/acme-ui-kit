@@ -132,6 +132,13 @@
   box-shadow: var(--ui-glass-shadow-focus);
 }
 
+/* Pressed: the body goes one step deeper like a field in focus; no line, no halo, no scale. */
+.ui-select:not(:disabled, [aria-disabled=true], [data-disabled]):active,
+.ui-native-select:not([data-disabled]):active,
+.ui-date:not([data-disabled], [data-readonly]):active {
+  background-color: var(--ui-glass-tint-focus);
+}
+
 /* A select has no caret to show where you are: from the keyboard it gets the outline of a button. */
 .ui-select:focus-visible {
   outline-color: var(--ui-focus);
@@ -273,8 +280,11 @@
   .ui-step[data-state=current] .ui-step-mark,
   .ui-calendar-day[aria-selected=true],
   .ui-tree-row[aria-selected=true],
-  .ui-list-row[data-selected],
   .ui-site-link[aria-current=page]) {
+    border: 2px solid Highlight;
+  }
+
+  .ui-list-row[data-selected]::before {
     border: 2px solid Highlight;
   }
 
@@ -331,6 +341,11 @@
   --ui-text: var(--page-text);
   --ui-text-muted: color-mix(in srgb, var(--page-text) 95%, transparent);
   --ui-text-soft: var(--ui-text-muted);
+}
+
+/* Pressed there: one step over the hover frost, never a transparent fill. */
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-select:not(:disabled, [aria-disabled=true], [data-disabled]), .ui-native-select:not([data-disabled]), .ui-date:not([data-disabled], [data-readonly]), .ui-choice-card:not([data-disabled], [data-checked])):not(.ui-surface:not([data-variant=glass]) *):active {
+  background-color: var(--frost-border-top);
 }
 
 /* An error stays red there too. */

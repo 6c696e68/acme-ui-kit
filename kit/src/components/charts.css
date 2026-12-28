@@ -279,9 +279,15 @@
   text-decoration: none;
 }
 
-.ui-bars-name a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .ui-bars-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.ui-bars-name a:not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
 }
 
 .ui-bars b {

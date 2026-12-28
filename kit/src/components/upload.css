@@ -69,8 +69,14 @@
   transition: background-color var(--duration-150);
 }
 
-.ui-dropzone-button:not(:disabled):hover {
-  background-color: var(--ui-glass-tint-hover);
+@media (hover: hover) {
+  .ui-dropzone-button:not(:disabled):hover {
+    background-color: var(--ui-glass-tint-hover);
+  }
+}
+
+.ui-dropzone-button:not(:disabled, [aria-disabled=true]):active {
+  background-color: var(--ui-pressed);
 }
 
 .ui-dropzone-button:disabled {

@@ -180,6 +180,11 @@
   overflow-wrap: anywhere;
 }
 
+button.doc-token:not(:disabled, [aria-disabled=true]):active {
+  border-radius: var(--radius-4);
+  background: var(--ui-pressed);
+}
+
 .doc-shape {
   flex: none;
   width: 56px;
@@ -254,8 +259,14 @@
   transition: background-color var(--duration-200);
 }
 
-.doc-icon:hover {
-  background: var(--ui-hover);
+@media (hover: hover) {
+  .doc-icon:hover {
+    background: var(--ui-hover);
+  }
+}
+
+.doc-icon:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .doc-icon .ui-icon {
@@ -387,6 +398,10 @@
   color: var(--ui-text-muted);
 }
 
+.doc-brand:not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
+}
+
 .doc-accents {
   display: flex;
   align-items: center;
@@ -407,6 +422,10 @@
 .doc-accent[aria-pressed=true] {
   box-shadow: var(--doc-accent-ring-current);
   transform: scale(1.1);
+}
+
+.doc-accent:not(:disabled, [aria-disabled=true]):active {
+  scale: var(--ui-press-scale);
 }
 
 /* Leave room at the end of a template page so its last controls can scroll above the fixed back button;
@@ -449,6 +468,12 @@
     transform: translateY(-2px);
     box-shadow: var(--ui-shadow-pop);
   }
+}
+
+.doc-card:not([aria-disabled=true]):active {
+  background: var(--ui-box);
+  box-shadow: none;
+  transform: none;
 }
 
 .doc-card p {

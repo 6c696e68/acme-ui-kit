@@ -147,8 +147,10 @@
   color: inherit;
 }
 
-.ui-banner .ui-button.ui-alert-close:hover {
-  background: var(--ui-hover-on-fill);
+@media (hover: hover) {
+  .ui-banner .ui-button.ui-alert-close:hover {
+    background: var(--ui-hover-on-fill);
+  }
 }
 
 /* ===== Ring ===== */

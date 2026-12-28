@@ -83,7 +83,6 @@
 
 .dw button {
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .dw button:focus-visible {
@@ -190,6 +189,14 @@
   text-align: start;
   font-size: var(--font-size-13);
   white-space: nowrap;
+}
+
+.dw-nav .dw-item:active {
+  opacity: var(--opacity-60);
+}
+
+.dw-nav .dw-item.dw-on:active {
+  opacity: 1;
 }
 
 .dw-group {
@@ -1146,7 +1153,6 @@
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
   transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-300), filter var(--duration-200);
 }
 
@@ -1452,6 +1458,10 @@
   outline: 2px solid var(--page-focus-ring);
   outline-offset: -2px;
   border-radius: var(--radius-14);
+}
+
+.dt-faq summary:active {
+  opacity: var(--opacity-60);
 }
 
 .dt-end {

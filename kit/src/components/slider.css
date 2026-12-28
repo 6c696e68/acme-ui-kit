@@ -22,7 +22,6 @@
   padding: 11px 10px;
   cursor: pointer;
   touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-slider[data-disabled] .ui-slider-track {
@@ -155,7 +154,6 @@
 button.ui-rating-star {
   cursor: pointer;
   transition: transform var(--duration-150) var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
 }
 
 button.ui-rating-star:disabled {
@@ -280,7 +278,6 @@ button.ui-rating-star:not(:disabled):active {
   color: var(--ui-on-accent);
   cursor: pointer;
   transition: transform var(--duration-150) var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-swatches[data-size=sm] .ui-swatch {
@@ -326,6 +323,10 @@ button.ui-rating-star:not(:disabled):active {
   .ui-swatch:not(:disabled):hover {
     transform: scale(1.1);
   }
+}
+
+.ui-swatch:not(:disabled, [aria-disabled=true]):active {
+  transform: scale(var(--ui-press-scale));
 }
 
 .ui-swatch:disabled {

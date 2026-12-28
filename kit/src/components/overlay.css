@@ -74,7 +74,6 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* The focused item is the highlighted one, for the pointer and for the keyboard alike. Like a field: the body one step deeper, no line. */

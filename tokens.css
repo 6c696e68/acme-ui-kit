@@ -66,6 +66,9 @@
   --radius-pill: 999px;
   --radius-round: 50%;
 
+  /* Opacity: the step number is the opacity in percent */
+  --opacity-60: .6;
+
   /* Motion: the step number is the time in ms */
   --duration-50: .05s;
   --duration-80: .08s;

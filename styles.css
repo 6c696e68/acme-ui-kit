@@ -11,6 +11,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* No system tap square on Android; each control answers with its own :active look. */
+  -webkit-tap-highlight-color: transparent;
   background: var(--page-tint);
   overflow-x: hidden;
   overflow-y: scroll;
@@ -149,7 +151,6 @@ ul {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .top-link::after {
@@ -182,6 +183,14 @@ ul {
 .top-menu a:focus-visible {
   outline-offset: -6px;
   border-radius: var(--radius-8);
+}
+
+.top-link:active {
+  opacity: var(--opacity-60);
+}
+
+.top-link[aria-current]:active {
+  opacity: 1;
 }
 
 .top-lang {
@@ -250,6 +259,10 @@ ul {
   background: var(--menu-fill-hover);
 }
 
+.top-menu a:active {
+  background: color-mix(in srgb, var(--menu-fill-hover) 85%, var(--menu-text));
+}
+
 .top-menu a[aria-current] {
   color: var(--menu-text-current);
   background: none;
@@ -266,7 +279,6 @@ ul {
   place-items: center;
   color: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .sunm svg {
@@ -528,7 +540,6 @@ ul {
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
   transition: color var(--duration-350);
 }
 
@@ -651,6 +662,14 @@ ul {
   .ptab:not([aria-current]):hover {
     color: var(--page-text);
   }
+}
+
+.ptab:active {
+  opacity: var(--opacity-60);
+}
+
+.ptab[aria-current]:active {
+  opacity: 1;
 }
 
 @media (max-width: 719px) {
@@ -777,7 +796,6 @@ ul {
   place-items: center;
   border-radius: var(--radius-16);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .dots button::before {
@@ -920,6 +938,10 @@ ul {
   }
 }
 
+.dots button:active::before {
+  background: var(--page-text);
+}
+
 @media (max-width: 719px) {
   .tour-controls {
     flex: none;
@@ -1037,7 +1059,6 @@ ul {
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
   transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-200), filter var(--duration-200);
 }
 
@@ -1094,6 +1115,10 @@ ul {
   content: "";
   position: absolute;
   inset: -5px 0;
+}
+
+.download-detail-link:active {
+  opacity: var(--opacity-60);
 }
 
 @media (hover: hover) {
@@ -1338,6 +1363,10 @@ ul {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.wn-svc a:active {
+  opacity: var(--opacity-60);
 }
 
 .wn-release {

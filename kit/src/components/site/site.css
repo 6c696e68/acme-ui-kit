@@ -167,6 +167,18 @@
   }
 }
 
+.ui-site-link:not([aria-current=page], [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-site-header[data-tone=backdrop] .ui-site-link:not([aria-current=page], [aria-disabled=true]):active {
+  background: var(--frost-border-top);
+}
+
+.ui-site-link[aria-current=page]:active {
+  background: var(--_tone);
+}
+
 .ui-site-actions {
   display: flex;
   gap: 8px;
@@ -227,10 +239,6 @@
     backdrop-filter: none;
   }
 
-  .ui-site-menu .ui-button[data-variant=glass]:not(:disabled, [aria-disabled=true]):hover {
-    background-color: var(--ui-glass-tint-hover);
-  }
-
   .ui-site-menu .ui-button:is([data-variant=glass], [data-variant=light]):focus-visible {
     outline-color: var(--ui-focus);
   }
@@ -241,6 +249,12 @@
     background: var(--_tone);
     box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
     color: var(--ui-on-strong);
+  }
+}
+
+@media (max-width: 899px) and (hover: hover) {
+  .ui-site-menu .ui-button[data-variant=glass]:not(:disabled, [aria-disabled=true]):hover {
+    background-color: var(--ui-glass-tint-hover);
   }
 }
 
@@ -622,6 +636,10 @@
   }
 }
 
+.ui-post-text a:not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
+}
+
 @media (min-width: 720px) {
   .ui-post-card[data-wide] {
     grid-column: 1 / -1;
@@ -747,6 +765,10 @@
   .ui-site-footer nav a:hover {
     color: var(--ui-text);
   }
+}
+
+.ui-site-footer nav a:not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
 }
 
 .ui-site-legal {

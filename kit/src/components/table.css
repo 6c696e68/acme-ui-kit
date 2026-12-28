@@ -106,10 +106,16 @@
   cursor: pointer;
 }
 
-.ui-table-sort:not(:disabled):hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
-  color: var(--ui-text);
+@media (hover: hover) {
+  .ui-table-sort:not(:disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
+  }
+}
+
+.ui-table-sort:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-table-sort[data-direction] {
