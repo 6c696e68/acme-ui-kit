@@ -175,7 +175,7 @@ export function Foundations() {
           <div className="doc-shapes">
             {RADII.map((step) => (
               <figure key={step}>
-                <span className="doc-shape" style={{ borderRadius: `var(${`--radius-${step}`})` }} />
+                <span className="doc-shape" style={{ '--_radius': `var(${`--radius-${step}`})` } as CSSProperties} />
                 <figcaption className="doc-token">{`--radius-${step}`}</figcaption>
               </figure>
             ))}
@@ -227,13 +227,13 @@ export function Foundations() {
 
       <Section title="Surfaces" note="A card on the page, a box inside a card, and glass on a coloured backdrop.">
         <Example well>
-          <Surface padding={16} style={{ flex: '1 1 200px' }}>
+          <Surface padding={16} className="doc-fill">
             <Text weight="semibold">Card</Text>
             <Text tone="muted" size="small">
               --ui-surface with a hairline
             </Text>
           </Surface>
-          <Surface variant="box" padding={16} style={{ flex: '1 1 200px' }}>
+          <Surface variant="box" padding={16} className="doc-fill">
             <Text weight="semibold">Box</Text>
             <Text tone="muted" size="small">
               --ui-box, for grouped rows
@@ -241,12 +241,12 @@ export function Foundations() {
           </Surface>
         </Example>
         <Example flush>
-          <Backdrop tint={1} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', padding: 24, flex: 1 } as CSSProperties}>
-            <Surface variant="glass" padding={16} style={{ flex: '1 1 200px' }}>
+          <Backdrop tint={1} className="doc-backdrop-row" data-roomy="">
+            <Surface variant="glass" padding={16} className="doc-fill">
               <Text weight="semibold">Glass</Text>
               <Text size="small">--frost-* tokens, on any backdrop</Text>
             </Surface>
-            <Surface variant="glass" padding={16} style={{ flex: '1 1 200px' }}>
+            <Surface variant="glass" padding={16} className="doc-fill">
               <Stack direction="row" gap={10} align="center">
                 <Tile icon="spark" tone="soft" />
                 <Text weight="semibold">Blurs what is behind it</Text>
@@ -259,7 +259,7 @@ export function Foundations() {
       <Section title="Icons" note={`${iconNames.length} drawings on a 20 px grid with 1.6 px round strokes. Press one to copy its name.`}>
         <Example layout="column">
           <Stack direction="row" gap={10} align="center" wrap>
-            <SearchInput value={filter} onChange={setFilter} placeholder="Filter icons" size="sm" style={{ width: 220 }} />
+            <SearchInput value={filter} onChange={setFilter} placeholder="Filter icons" size="sm" className="doc-icon-filter" />
             <Text tone="muted" size="small" aria-live="polite">
               {shown.length} of {iconNames.length}
               {copied ? ` · copied "${copied}"` : ''}

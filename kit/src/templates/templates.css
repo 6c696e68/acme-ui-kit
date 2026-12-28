@@ -156,22 +156,22 @@
   min-width: 0;
 }
 
-.ui-table.ui-notices tbody th {
+.ui-notices .ui-table tbody th {
   font-weight: var(--font-weight-regular);
   text-align: start;
   white-space: normal;
 }
 
-.ui-notices tbody th > span {
+.ui-notices .ui-table tbody th > span {
   display: block;
 }
 
-.ui-table.ui-notices :is(th, td):not(:first-child) {
+.ui-notices .ui-table :is(th, td):not(:first-child) {
   width: 84px;
   text-align: center;
 }
 
-.ui-notices td .ui-check {
+.ui-notices .ui-table td .ui-check {
   justify-content: center;
 }
 
@@ -216,7 +216,9 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 18px;
-  max-width: 768px;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .ui-article-by {

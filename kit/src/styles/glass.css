@@ -37,9 +37,15 @@
 .ui-tag::before,
 .ui-alert::before,
 .ui-segmented-pill::before,
-.ui-tabs[data-variant=box] > .ui-tabs-list > .ui-tabs-pill::before,
+.ui-tabs-pill::before,
 .ui-sidebar-selection::before,
-.ui-choice-card[data-checked] .ui-choice-card-icon::before,
+.ui-choice-card-icon::before,
+.ui-timeline-mark[data-icon]::before,
+.ui-dropzone-icon::before,
+.ui-upload-icon::before,
+.ui-site-link[aria-current=page]::before,
+.ui-tile::before,
+.ui-surface[data-variant=glass]::before,
 .ui-month-grid td[data-today] .ui-month-day::before,
 .ui-page[aria-current]::before,
 .ui-step-mark::before,
@@ -52,7 +58,19 @@
 .ui-textarea::after,
 .ui-composer::after,
 .ui-otp-cell::after,
-.ui-choice-card::after {
+.ui-choice-card::after,
+.ui-surface:not([data-variant=plain], [data-variant=glass])::after,
+.ui-plan::after,
+.ui-post-card::after,
+.ui-quotes figure::after,
+.ui-code::after,
+.ui-accordion[data-variant=card] .ui-accordion-item::after,
+.ui-kanban-card::after,
+.doc-card::after,
+.doc-example::after,
+.doc-icon::after,
+.doc-swatch::after,
+.doc-swatch-chip::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -63,6 +81,24 @@
   -webkit-mask-composite: xor;
   mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
   pointer-events: none;
+}
+
+/* Cards keep their flat fill; only the edge changes. The ring goes through ::after, so a cover inside the card stays under it. */
+.ui-surface:not([data-variant=plain], [data-variant=glass]),
+.ui-plan,
+.ui-post-card,
+.ui-quotes figure,
+.ui-code,
+.ui-accordion[data-variant=card] .ui-accordion-item,
+.ui-kanban-card,
+.doc-card,
+.doc-example,
+.doc-icon,
+.doc-swatch,
+.doc-swatch-chip {
+  --_edge: var(--ui-glass-edge);
+  position: relative;
+  border: 0;
 }
 
 /* Focus: the body of the glass goes one step deeper (tokens K1), edge and shadow stay. The second ring is for fields that say something in colour. */
@@ -120,9 +156,20 @@
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
+/* Icon wells carry the wash edge in the colour of their icon, like a tag. */
+.ui-dropzone-icon,
+.ui-upload-icon,
+.ui-choice-card-icon {
+  --_edge: var(--ui-glass-edge-wash);
+  position: relative;
+  box-shadow: var(--ui-glass-shade-wash);
+}
+
 /* Glass that floats over the page: nearly closed, with a blur. Its edge is part of the shadow, because a menu scrolls and a ring would scroll away. */
 .ui-floating,
-.ui-toast {
+.ui-toast,
+.ui-cookies,
+.ui-chart-tip {
   background: var(--ui-glass-sheen);
   background-color: var(--ui-glass-float);
   box-shadow: var(--ui-shadow-pop);
@@ -139,19 +186,35 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .ui-floating,
-  .ui-toast {
+  .ui-toast,
+  .ui-cookies,
+  .ui-chart-tip {
     background-color: var(--ui-raised);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+
+  :root .ui-button[data-variant=glass],
+  :root .ui-surface[data-variant=glass],
+  :root .ui-site-header[data-tone=page] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root .ui-site-header[data-tone=page] {
+    background: var(--ui-surface);
   }
 }
 
 @media (forced-colors: active) {
   .ui-floating,
   .ui-toast,
+  .ui-cookies,
+  .ui-chart-tip,
   .ui-modal,
   .ui-tooltip,
-  .ui-banner {
+  .ui-banner,
+  .ui-announce {
     border: 1px solid;
   }
 
@@ -165,7 +228,11 @@
   .ui-check-box,
   .ui-switch,
   .ui-slider,
-  .ui-swatch {
+  .ui-swatch,
+  .ui-progress,
+  .ui-stepper-bar,
+  .ui-strength-bars,
+  .ui-bars-rail {
     forced-color-adjust: none;
   }
 
@@ -178,18 +245,80 @@
   .ui-upload-item,
   .ui-segmented,
   .ui-tabs[data-variant=box] > .ui-tabs-list,
-  .ui-button,
+  .ui-button[data-variant],
   .ui-alert {
     border: 1px solid;
+  }
+
+  :root :is(.ui-surface:not([data-variant=plain], [data-variant=glass]),
+  .ui-plan,
+  .ui-post-card,
+  .ui-quotes figure,
+  .ui-code,
+  .ui-accordion[data-variant=card] .ui-accordion-item,
+  .ui-kanban-card,
+  .doc-card,
+  .doc-example,
+  .doc-icon,
+  .doc-swatch,
+  .doc-swatch-chip,
+  .ui-tile) {
+    border: 1px solid;
+  }
+
+  :root :is(.ui-segmented-pill,
+  .ui-tabs-pill,
+  .ui-sidebar-selection,
+  .ui-page[aria-current],
+  .ui-step[data-state=current] .ui-step-mark,
+  .ui-calendar-day[aria-selected=true],
+  .ui-tree-row[aria-selected=true],
+  .ui-list-row[data-selected],
+  .ui-site-link[aria-current=page]) {
+    border: 2px solid Highlight;
+  }
+
+  :root tr[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 
   :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-list, .ui-button, .ui-alert)::before {
     border: 0;
   }
+
+  :root :is(.ui-segmented-pill,
+  .ui-tabs-pill,
+  .ui-sidebar-selection,
+  .ui-page[aria-current],
+  .ui-step[data-state=current] .ui-step-mark,
+  .ui-site-link[aria-current=page],
+  .ui-choice-card-icon,
+  .ui-timeline-mark[data-icon],
+  .ui-dropzone-icon,
+  .ui-upload-icon,
+  .ui-tile)::before {
+    border: 0;
+  }
+
+  :root :is(.ui-surface:not([data-variant=plain], [data-variant=glass]),
+  .ui-plan,
+  .ui-post-card,
+  .ui-quotes figure,
+  .ui-code,
+  .ui-accordion[data-variant=card] .ui-accordion-item,
+  .ui-kanban-card,
+  .doc-card,
+  .doc-example,
+  .doc-icon,
+  .doc-swatch,
+  .doc-swatch-chip)::after {
+    border: 0;
+  }
 }
 
 /* On a chapter picture or a glass surface the light comes through: the frosted glass of the page buttons. */
-:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input, .ui-textarea, .ui-otp-cell, .ui-segmented):not(.ui-surface:not([data-variant=glass]) *) {
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input, .ui-textarea, .ui-otp-cell, .ui-segmented, .ui-composer, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-tabs[data-variant=box] > .ui-tabs-list):not(.ui-surface:not([data-variant=glass]) *) {
   --ui-glass-sheen: var(--frost-fill);
   --ui-glass-tint: transparent;
   --ui-glass-tint-hover: var(--frost-border);
@@ -205,6 +334,6 @@
 }
 
 /* An error stays red there too. */
-:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input[data-invalid], .ui-textarea[data-invalid], .ui-tags[data-refused], .ui-otp[data-invalid] .ui-otp-cell):not(.ui-surface:not([data-variant=glass]) *) {
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input[data-invalid], .ui-textarea[data-invalid], .ui-tags[data-refused], .ui-otp[data-invalid] .ui-otp-cell, .ui-dropzone[data-invalid], .ui-upload-item[data-error]):not(.ui-surface:not([data-variant=glass]) *) {
   --ui-glass-edge-focus: var(--ui-glass-edge-danger);
 }

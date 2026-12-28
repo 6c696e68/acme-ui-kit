@@ -20,26 +20,24 @@ export function BlogIndex({ posts, links, onSubscribe }: { posts: Post[]; links:
   const shown = posts.filter((post) => topic === ALL || post.topic === topic).sort((a, b) => b.date.getTime() - a.date.getTime());
   return (
     <SiteFrame links={links} head={<SiteHead links={links} current="blog" />}>
-      <section className="ui-band">
-        <div className="ui-site-wrap">
-          <div className="ui-page-head">
-            <Text as="h1" size="display">
-              Notes from the workshop
-            </Text>
-            <Text as="p" size="lead" tone="muted">
-              What we make, and what we learn on the way.
-            </Text>
-          </div>
-          <div className="ui-blog-topics">
-            <Segmented aria-label="Topic" options={topics.map((value) => ({ value, label: value }))} value={topic} onChange={setTopic} />
-          </div>
-          <div className="ui-posts">
-            {shown.map((post, index) => (
-              <BlogCard key={post.slug} post={post} href={links.article(post.slug)} wide={index === 0} level={2} />
-            ))}
-          </div>
+      <Band>
+        <div className="ui-page-head">
+          <Text as="h1" size="display">
+            Notes from the workshop
+          </Text>
+          <Text as="p" size="lead" tone="muted">
+            What we make, and what we learn on the way.
+          </Text>
         </div>
-      </section>
+        <div className="ui-blog-topics">
+          <Segmented aria-label="Topic" options={topics.map((value) => ({ value, label: value }))} value={topic} onChange={setTopic} />
+        </div>
+        <div className="ui-posts">
+          {shown.map((post, index) => (
+            <BlogCard key={post.slug} post={post} href={links.article(post.slug)} wide={index === 0} level={2} />
+          ))}
+        </div>
+      </Band>
       <Band tone="box" align="start" title="A letter once a month" note="The new articles, and nothing else.">
         <Newsletter onSubmit={onSubscribe} />
       </Band>
@@ -51,8 +49,8 @@ export function BlogIndex({ posts, links, onSubscribe }: { posts: Post[]; links:
 export function BlogPost({ post, more, links, children }: { post: Post; /** What to read next. */ more: Post[]; links: SiteLinks; children: ReactNode }) {
   return (
     <SiteFrame links={links} head={<SiteHead links={links} current="blog" />}>
-      <article className="ui-band">
-        <div className="ui-site-wrap ui-article">
+      <Band>
+        <article className="ui-article">
           <Text size="small">
             <Link href={links.blog}>All articles</Link>
           </Text>
@@ -76,8 +74,8 @@ export function BlogPost({ post, more, links, children }: { post: Post; /** What
             <Icon name={post.icon} />
           </Backdrop>
           <div className="ui-prose">{children}</div>
-        </div>
-      </article>
+        </article>
+      </Band>
       {more.length > 0 ? (
         <Band tone="box" align="start" title="Read next">
           <div className="ui-posts ui-posts-more">

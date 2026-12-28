@@ -11,7 +11,7 @@ import { OrderDetail } from './OrderDetail';
 import { Orders } from './Orders';
 import { Reports } from './Reports';
 import { categorySum, changeFrom, goodsSum, orderTotal, placedIn, revenueOf, salesByProduct, shippingSum, spansOf, type Order, type OrderStatus } from './shop';
-import { Users } from './Users';
+import { Users, type InviteValues, type Member } from './Users';
 
 const last30 = orders.filter((order) => order.placed >= addDays(TODAY, -29));
 
@@ -64,6 +64,7 @@ describe('Dashboard', () => {
     render(<Dashboard orders={[]} today={TODAY} name="Maya" ordersHref="#o" statusHref={() => '#'} orderHref={() => '#'} />);
     expect(screen.getByText('Nothing sold yet')).toBeTruthy();
     expect(screen.getByText('All done')).toBeTruthy();
+    expect(screen.getByText('No orders yet')).toBeTruthy();
   });
 });
 
@@ -131,6 +132,11 @@ describe('Orders', () => {
 describe('OrderDetail', () => {
   const order = orders.find((entry) => entry.status === 'Packing') as Order;
 
+  it('shows its heading when there is no order yet', () => {
+    expect(() => render(<OrderDetail ordersHref="#o" />)).not.toThrow();
+    expect(screen.getByRole('heading', { name: 'Order' })).toBeTruthy();
+  });
+
   it('shows sums that add up and moves the order on', async () => {
     const onStatus = vi.fn();
     render(<OrderDetail order={order} ordersHref="#o" onStatus={onStatus} />, { wrapper: ToastProvider });
@@ -197,5 +203,88 @@ describe('Users', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Remove' }));
     await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Remove' })));
     expect(screen.queryByText('tom@example.com')).toBeNull();
+  });
+});
+
+describe('page states', () => {
+  const ordersProps = { orderHref: (id: string) => `#${id}`, onStatus: () => undefined };
+  const dashboardProps = { today: TODAY, name: 'Maya Lindqvist', ordersHref: '#o', statusHref: () => '#', orderHref: () => '#' };
+  const usersProps = {
+    onInvite: async ({ email, role }: InviteValues) => ({ member: { id: email, name: 'New One', email, role, state: 'invited' as const, seen: null } }),
+    onChange: async () => undefined,
+    onRemove: async () => undefined,
+  };
+
+  it('shows the loading state on every admin page', () => {
+    const users = render(<Users members={members} {...usersProps} loading />, { wrapper: ToastProvider });
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.queryByText((members[0] as Member).email)).toBeNull();
+    users.unmount();
+
+    const dashboard = render(<Dashboard orders={orders} {...dashboardProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.queryByText('Latest orders')).toBeNull();
+    dashboard.unmount();
+
+    const reports = render(<Reports orders={orders} today={TODAY} onExport={() => undefined} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.queryByRole('button', { name: 'Export' })).toBeNull();
+    reports.unmount();
+
+    const detail = render(<OrderDetail loading ordersHref="#o" onStatus={() => undefined} />, { wrapper: ToastProvider });
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.queryByText('Total')).toBeNull();
+    detail.unmount();
+
+    render(<Orders orders={orders} {...ordersProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('table').getAttribute('aria-busy')).toBe('true');
+    expect(screen.queryByText((orders[0] as Order).customer)).toBeNull();
+  });
+
+  it('shows the error and retries on every admin page', () => {
+    const onRetry = vi.fn();
+    const users = render(<Users members={members} {...usersProps} error="The people did not load." onRetry={onRetry} />, { wrapper: ToastProvider });
+    expect(screen.getByRole('alert').textContent).toContain('The people did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    users.unmount();
+
+    const dashboard = render(<Dashboard orders={orders} {...dashboardProps} error="The shop did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The shop did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    dashboard.unmount();
+
+    const reports = render(<Reports orders={orders} today={TODAY} onExport={() => undefined} error="The report did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The report did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    reports.unmount();
+
+    const detail = render(<OrderDetail ordersHref="#o" onStatus={() => undefined} error="The order did not load." onRetry={onRetry} />, { wrapper: ToastProvider });
+    expect(screen.getByRole('alert').textContent).toContain('The order did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    detail.unmount();
+
+    render(<Orders orders={orders} {...ordersProps} error="The orders did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The orders did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This list did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(5);
+  });
+
+  it('fills Users with the members that arrive after loading', () => {
+    const { rerender } = render(<Users members={[]} {...usersProps} loading />, { wrapper: ToastProvider });
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    rerender(<Users members={members} {...usersProps} />);
+    expect(screen.getByText((members[0] as Member).email)).toBeTruthy();
+  });
+
+  it('shows nothing that was loaded when there is an error as well as loading', () => {
+    render(<Reports orders={orders} today={TODAY} onExport={() => undefined} loading error="Still broken." />);
+    expect(screen.getByRole('alert').textContent).toContain('Still broken.');
+    expect(screen.queryByRole('status')).toBeNull();
   });
 });

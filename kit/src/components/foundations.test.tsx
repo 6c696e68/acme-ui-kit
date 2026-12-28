@@ -30,6 +30,17 @@ describe('Text', () => {
 });
 
 describe('Link', () => {
+  it('is a button without an address when it has onClick', () => {
+    const onClick = vi.fn();
+    render(<Link onClick={onClick}>Open</Link>);
+    const button = screen.getByRole('button', { name: 'Open' });
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.classList.contains('ui-link')).toBe(true);
+    expect(screen.queryByRole('link')).toBeNull();
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('is underlined only where it is asked for', () => {
     render(
       <>

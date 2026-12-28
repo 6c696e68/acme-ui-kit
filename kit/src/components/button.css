@@ -121,37 +121,41 @@
 /* ----- States ----- */
 
 @media (hover: hover) {
-  .ui-button[data-variant=secondary]:hover {
+  .ui-button[data-variant=secondary]:where(:not(:disabled, [aria-disabled=true])):hover {
     background-color: var(--ui-glass-tint-hover);
   }
 
-  .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):hover {
+  .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):where(:not(:disabled, [aria-disabled=true])):hover {
     filter: var(--ui-button-filter-hover);
   }
 
-  .ui-button:is([data-variant=outline], [data-variant=ghost]):hover {
+  .ui-button:is([data-variant=outline], [data-variant=ghost]):where(:not(:disabled, [aria-disabled=true])):hover {
     background-color: var(--ui-hover);
   }
 
-  .ui-button[data-variant=soft]:hover {
+  .ui-button[data-variant=ghost]:where(:not(:disabled, [aria-disabled=true])):hover {
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+
+  .ui-button[data-variant=soft]:where(:not(:disabled, [aria-disabled=true])):hover {
     background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
   }
 
-  .ui-button[data-variant=glass]:hover {
+  .ui-button[data-variant=glass]:where(:not(:disabled, [aria-disabled=true])):hover {
     background: var(--frost-fill-hover);
   }
 
   /* The large button lifts, like the download buttons. */
-  .ui-button[data-size=lg]:hover {
+  .ui-button[data-size=lg]:where(:not(:disabled, [aria-disabled=true])):hover {
     transform: translateY(-2px);
   }
 
-  .ui-button[data-size=lg]:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):hover {
+  .ui-button[data-size=lg]:where([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):where(:not(:disabled, [aria-disabled=true])):hover {
     box-shadow: var(--ui-tone-shade), var(--ui-glass-cast-lift);
   }
 }
 
-.ui-button:active {
+.ui-button:not(:disabled, [aria-disabled=true]):active {
   transform: scale(var(--ui-press-scale));
   filter: var(--button-filter-active);
 }

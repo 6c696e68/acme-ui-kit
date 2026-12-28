@@ -11,13 +11,22 @@ import { PageHeader } from '../components/Shell';
 import { Timeline, type TimelineItem } from '../components/Timeline';
 import { useToast } from '../components/Toast';
 import { formatCurrency, formatDate, formatTime } from '../lib/format';
+import { PageState, type PageStateProps } from './PageState';
 import { goodsOf, orderTotal, STATUS_TONES, type Order, type OrderStatus } from './shop';
 
-export type OrderDetailProps = {
+type OrderDetailDataProps = {
   order: Order;
   ordersHref: string;
   onStatus: (status: OrderStatus) => void | Promise<unknown>;
 };
+
+type OrderDetailEmptyProps = {
+  order?: undefined;
+  ordersHref?: string;
+  onStatus?: (status: OrderStatus) => void | Promise<unknown>;
+};
+
+export type OrderDetailProps = PageStateProps & (OrderDetailDataProps | OrderDetailEmptyProps);
 
 const WAY: OrderStatus[] = ['New', 'Packing', 'Sent', 'Delivered'];
 const STEP = { New: { title: 'Order placed', icon: 'cart' }, Packing: { title: 'Being packed', icon: 'box' }, Sent: { title: 'On its way', icon: 'truck' }, Delivered: { title: 'Delivered', icon: 'check' }, Refunded: { title: 'Paid back', icon: 'refresh' } } as const;
@@ -31,7 +40,13 @@ function history(order: Order): TimelineItem[] {
 }
 
 /** One order: what is in it, where it goes, how far it is. */
-export function OrderDetail({ order, ordersHref, onStatus }: OrderDetailProps) {
+export function OrderDetail(props: OrderDetailProps) {
+  const { loading, error, onRetry } = props;
+  if (error || loading || !props.order) return <PageState title="Order" loading={loading} error={error} onRetry={onRetry} />;
+  return <OrderDetailView order={props.order} ordersHref={props.ordersHref} onStatus={props.onStatus} />;
+}
+
+function OrderDetailView({ order, ordersHref, onStatus }: OrderDetailDataProps) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const { toast } = useToast();

@@ -69,11 +69,13 @@
 
 .ui-table tbody tr[data-selected] {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
 }
 
 @media (hover: hover) {
   .ui-table tbody tr:not([data-selected], .ui-table-loading):has(> td:not(.ui-table-message)):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
 }
 
@@ -104,8 +106,9 @@
   cursor: pointer;
 }
 
-.ui-table-sort:hover {
+.ui-table-sort:not(:disabled):hover {
   background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
   color: var(--ui-text);
 }
 

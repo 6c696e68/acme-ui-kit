@@ -31,6 +31,18 @@ describe('Calendar', () => {
     expect(focused()).toBe('2024-05-19');
   });
 
+  it('moves between months with icon buttons', () => {
+    render(<Calendar defaultMonth={day(2024, 5, 1)} today={day(2024, 5, 15)} />);
+    const next = screen.getByRole('button', { name: 'Next month' });
+    expect(next.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(next);
+    expect(screen.getByText('June 2024')).toBeTruthy();
+    const previous = screen.getByRole('button', { name: 'Previous month' });
+    expect(previous.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(previous);
+    expect(screen.getByText('May 2024')).toBeTruthy();
+  });
+
   it('does not pick a day outside min and max or a disabled one', () => {
     const onChange = vi.fn();
     render(<Calendar defaultMonth={day(2024, 5, 1)} min={day(2024, 5, 10)} max={day(2024, 5, 20)} isDisabled={(date) => date.getDay() === 0} onChange={onChange} />);

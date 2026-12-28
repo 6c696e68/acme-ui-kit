@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Alert } from '../components/Alert';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Button, IconButton } from '../components/Button';
 import { Card } from '../components/Card';
@@ -12,13 +13,14 @@ import { Input } from '../components/Input';
 import { DescriptionList } from '../components/List';
 import { Menu, MenuItem } from '../components/Menu';
 import { Meter } from '../components/Meter';
-import { Stack, Tile } from '../components/Primitives';
+import { Link, Stack, Tile } from '../components/Primitives';
 import { PageHeader } from '../components/Shell';
 import { useToast } from '../components/Toast';
 import type { IconName } from '../components/Icon';
 import { formatBytes, formatDate } from '../lib/format';
 import { needed } from '../lib/rules';
 import { useForm } from '../lib/useForm';
+import { PageState, type PageStateProps } from './PageState';
 
 export type FileKind = 'folder' | 'text' | 'image' | 'table';
 export type FileEntry = { id: string; name: string; /** The folder it is in; null at the top. */ parent: string | null; kind: FileKind; /** In bytes; a folder is as large as what is in it. */ size: number; changed: Date; by: string };
@@ -40,7 +42,7 @@ export function pathTo(files: FileEntry[], id: string | null): FileEntry[] {
 
 const kindOf = (file: File): FileKind => (file.type.startsWith('image/') ? 'image' : /\.(csv|xlsx?|ods)$/i.test(file.name) ? 'table' : 'text');
 
-export type FilesProps = {
+type FilesDataProps = {
   files: FileEntry[];
   /** How much there is room for, in bytes. */
   room: number;
@@ -50,6 +52,8 @@ export type FilesProps = {
   onCreateFolder: (name: string, parent: string | null) => Promise<unknown>;
   onDelete: (id: string) => Promise<unknown>;
 };
+
+export type FilesProps = PageStateProps & FilesDataProps;
 
 function NameForm({ taken, onSubmit, onCancel }: { taken: string[]; onSubmit: (name: string) => Promise<void>; onCancel: () => void }) {
   const form = useForm({
@@ -73,7 +77,12 @@ function NameForm({ taken, onSubmit, onCancel }: { taken: string[]; onSubmit: (n
 }
 
 /** Folders and files: go in and out, add, look at one, delete. */
-export function Files({ files, room, person, onUpload, onCreateFolder, onDelete }: FilesProps) {
+export function Files({ files, room, person, onUpload, onCreateFolder, onDelete, loading, error, onRetry }: FilesProps) {
+  if (error || loading) return <PageState title="Files" loading={loading} error={error} onRetry={onRetry} />;
+  return <FilesView files={files} room={room} person={person} onUpload={onUpload} onCreateFolder={onCreateFolder} onDelete={onDelete} />;
+}
+
+function FilesView({ files, room, person, onUpload, onCreateFolder, onDelete }: FilesDataProps) {
   const { toast } = useToast();
   const [list, setList] = useState(files);
   const [folder, setFolder] = useState<string | null>(null);
@@ -109,8 +118,8 @@ export function Files({ files, room, person, onUpload, onCreateFolder, onDelete 
       setSending(false);
     }
   };
-  const add = (
-    <Button variant="primary" icon="upload" onClick={() => setAdding('files')}>
+  const add = (variant: 'primary' | 'secondary') => (
+    <Button variant={variant} icon="upload" onClick={() => setAdding('files')}>
       Upload
     </Button>
   );
@@ -123,21 +132,17 @@ export function Files({ files, room, person, onUpload, onCreateFolder, onDelete 
             <Button icon="folder" onClick={() => setAdding('folder')}>
               New folder
             </Button>
-            {add}
+            {add('primary')}
           </>
         }
       />
       {way.length ? (
-        <nav aria-label="Folders" className="ui-crumbs">
-          <Button size="sm" variant="ghost" onClick={() => setFolder(null)}>
-            Files
-          </Button>
-          {way.map((entry, index) => (
-            <Button key={entry.id} size="sm" variant="ghost" aria-current={index === way.length - 1 ? 'page' : undefined} onClick={() => setFolder(entry.id)}>
-              {entry.name}
-            </Button>
-          ))}
-        </nav>
+        <Breadcrumb
+          items={[
+            { label: 'Files', onClick: () => setFolder(null) },
+            ...way.map((entry, index) => ({ label: entry.name, onClick: index === way.length - 1 ? undefined : () => setFolder(entry.id) })),
+          ]}
+        />
       ) : null}
       <Card flush>
         <DataTable
@@ -154,10 +159,10 @@ export function Files({ files, room, person, onUpload, onCreateFolder, onDelete 
               // Folders first when the names go up.
               sortBy: (row) => `${row.kind === 'folder' ? 0 : 1}${row.name.toLowerCase()}`,
               render: (row) => (
-                <button type="button" className="ui-file" onClick={() => open(row)}>
+                <span className="ui-file">
                   <Tile size="sm" icon={ICONS[row.kind]} tone={row.kind === 'folder' ? 'accent' : 'soft'} />
-                  <span>{row.name}</span>
-                </button>
+                  <Link onClick={() => open(row)}>{row.name}</Link>
+                </span>
               ),
             },
             { key: 'changed', header: 'Changed', render: (row) => formatDate(row.changed), sortBy: (row) => row.changed, optional: true },
@@ -175,7 +180,7 @@ export function Files({ files, room, person, onUpload, onCreateFolder, onDelete 
             </Menu>
           )}
           empty={
-            <EmptyState size="sm" icon="folder" title="Nothing in here" action={add}>
+            <EmptyState size="sm" icon="folder" title="Nothing in here" action={add('secondary')}>
               Add the first file.
             </EmptyState>
           }
@@ -212,9 +217,7 @@ export function Files({ files, room, person, onUpload, onCreateFolder, onDelete 
       >
         <Stack gap={10}>
           <FileUpload value={chosen} onChange={setChosen} maxSize={50 * 1024 * 1024} note="Up to 50 MB for each file" disabled={sending} />
-          <div role="alert" className="ui-file-problem">
-            {tooMuch ? `There is only room for ${formatBytes(left)}.` : ''}
-          </div>
+          {tooMuch ? <Alert tone="danger">There is only room for {formatBytes(left)}.</Alert> : null}
         </Stack>
       </Dialog>
       <Drawer open={looking !== null} onClose={() => setLooking(null)} title={looking?.name ?? ''} icon={looking ? ICONS[looking.kind] : undefined}>

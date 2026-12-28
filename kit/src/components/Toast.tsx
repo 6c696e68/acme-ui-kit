@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Button, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import { Portal } from './Portal';
 import './dialog.css';
@@ -105,20 +106,19 @@ function Toast({ item, held, onClose }: { item: Shown; held: boolean; onClose: (
         {description ? <div className="ui-toast-description">{description}</div> : null}
       </div>
       {action ? (
-        <button
-          type="button"
+        <Button
           className="ui-toast-action"
+          size="sm"
+          variant="ghost"
           onClick={() => {
             action.onClick();
             onClose();
           }}
         >
           {action.label}
-        </button>
+        </Button>
       ) : null}
-      <button type="button" className="ui-toast-close" aria-label="Dismiss" onClick={onClose}>
-        <Icon name="close" />
-      </button>
+      <IconButton className="ui-toast-close" size="sm" icon="close" label="Dismiss" onClick={onClose} />
     </div>
   );
 }

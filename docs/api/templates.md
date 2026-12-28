@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [Users](#users)
 
 ## AppFrame
 
@@ -148,12 +148,14 @@ export type PlannedEvent = CalendarEvent & { source: string };
 
 export type EventValues = { title: string; date: Date | null; time: string; source: string };
 
-export type CalendarPageProps = {
+type CalendarPageDataProps = {
   events: PlannedEvent[];
   sources: CalendarSource[];
   today: Date;
   onAdd: (event: EventValues) => Promise<unknown>;
 };
+
+export type CalendarPageProps = PageStateProps & CalendarPageDataProps;
 ```
 
 ## Dashboard
@@ -165,7 +167,7 @@ Source: [`kit/src/templates/Dashboard.tsx`](../../kit/src/templates/Dashboard.ts
 | `Dashboard` | How the shop does: the figures of a period beside the one before, and what waits for somebody. |
 
 ```ts
-export type DashboardProps = {
+type DashboardDataProps = {
   orders: Order[];
   /** The last day of every period. */
   today: Date;
@@ -176,6 +178,8 @@ export type DashboardProps = {
   statusHref: (status: OrderStatus) => string;
   orderHref: (id: string) => string;
 };
+
+export type DashboardProps = PageStateProps & DashboardDataProps;
 ```
 
 ## Errors
@@ -272,7 +276,7 @@ export type FileKind = 'folder' | 'text' | 'image' | 'table';
 
 export type FileEntry = { id: string; name: string; /** The folder it is in; null at the top. */ parent: string | null; kind: FileKind; /** In bytes; a folder is as large as what is in it. */ size: number; changed: Date; by: string };
 
-export type FilesProps = {
+type FilesDataProps = {
   files: FileEntry[];
   /** How much there is room for, in bytes. */
   room: number;
@@ -282,6 +286,8 @@ export type FilesProps = {
   onCreateFolder: (name: string, parent: string | null) => Promise<unknown>;
   onDelete: (id: string) => Promise<unknown>;
 };
+
+export type FilesProps = PageStateProps & FilesDataProps;
 ```
 
 ## Inbox
@@ -295,13 +301,15 @@ Source: [`kit/src/templates/Inbox.tsx`](../../kit/src/templates/Inbox.tsx)
 ```ts
 export type Conversation = { id: string; name: string; presence?: Presence; /** When it last moved, already written out. */ time: string; unread: number; messages: ChatMessage[] };
 
-export type InboxProps = {
+type InboxDataProps = {
   conversations: Conversation[];
   /** The one that is open at first; none on a phone. */
   defaultOpen?: string | null;
   /** Sends a message. When it fails, the message stays with "Not sent". */
   onSend: (conversation: string, text: string) => Promise<unknown>;
 };
+
+export type InboxProps = PageStateProps & InboxDataProps;
 ```
 
 ## KanbanPage
@@ -317,13 +325,15 @@ export type WorkCard = KanbanCard & { person: string; label?: { text: string; to
 
 export type WorkColumn = KanbanColumn<WorkCard>;
 
-export type KanbanPageProps = {
+type KanbanPageDataProps = {
   title: string;
   columns: WorkColumn[];
   people: string[];
   /** The board after each change, to keep it somewhere. */
   onChange: (columns: WorkColumn[]) => void;
 };
+
+export type KanbanPageProps = PageStateProps & KanbanPageDataProps;
 ```
 
 ## Landing
@@ -358,12 +368,14 @@ Source: [`kit/src/templates/Notifications.tsx`](../../kit/src/templates/Notifica
 ```ts
 export type Notice = { id: string; title: string; text: string; icon: IconName; at: Date; read: boolean; href: string };
 
-export type NotificationsProps = {
+type NotificationsDataProps = {
   notices: Notice[];
   now?: Date;
   /** These were read: one that was opened, or all. */
   onRead: (ids: string[]) => void;
 };
+
+export type NotificationsProps = PageStateProps & NotificationsDataProps;
 ```
 
 ## Onboarding
@@ -396,11 +408,19 @@ Source: [`kit/src/templates/OrderDetail.tsx`](../../kit/src/templates/OrderDetai
 | `OrderDetail` | One order: what is in it, where it goes, how far it is. |
 
 ```ts
-export type OrderDetailProps = {
+type OrderDetailDataProps = {
   order: Order;
   ordersHref: string;
   onStatus: (status: OrderStatus) => void | Promise<unknown>;
 };
+
+type OrderDetailEmptyProps = {
+  order?: undefined;
+  ordersHref?: string;
+  onStatus?: (status: OrderStatus) => void | Promise<unknown>;
+};
+
+export type OrderDetailProps = PageStateProps & (OrderDetailDataProps | OrderDetailEmptyProps);
 ```
 
 ## Orders
@@ -414,13 +434,32 @@ Source: [`kit/src/templates/Orders.tsx`](../../kit/src/templates/Orders.tsx)
 ```ts
 export type StatusFilter = OrderStatus | 'All';
 
-export type OrdersProps = {
+export type OrdersProps = PageStateProps & {
   orders: Order[];
   /** What the page starts with. */
   defaultStatus?: StatusFilter;
   orderHref: (id: string) => string;
   /** Orders were moved on: change them where they are kept. */
   onStatus: (ids: string[], status: OrderStatus) => void;
+};
+```
+
+## PageState
+
+Source: [`kit/src/templates/PageState.tsx`](../../kit/src/templates/PageState.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `PageState` | What a page shows in place of its data while it loads, or when loading it failed. |
+
+```ts
+export type PageStateProps = {
+  /** Whether the page is still waiting for its data. */
+  loading?: boolean;
+  /** Why the data could not be loaded; shows instead of the page. */
+  error?: string | null;
+  /** Tries to load the data again; shows a button when given. */
+  onRetry?: () => void;
 };
 ```
 
@@ -451,12 +490,14 @@ Source: [`kit/src/templates/Reports.tsx`](../../kit/src/templates/Reports.tsx)
 | `Reports` | Sales in a period of one's choice, by category and by product. |
 
 ```ts
-export type ReportsProps = {
+type ReportsDataProps = {
   orders: Order[];
   today: Date;
   /** Gets the table as a CSV file. */
   onExport: (name: string, csv: string) => void;
 };
+
+export type ReportsProps = PageStateProps & ReportsDataProps;
 ```
 
 ## Settings
@@ -720,7 +761,7 @@ export type Member = { id: string; name: string; email: string; role: Role; stat
 
 export type InviteValues = { email: string; role: Role };
 
-export type UsersProps = {
+type UsersDataProps = {
   members: Member[];
   now?: Date;
   /** Sends the invitation and returns who is new, or what is wrong. */
@@ -728,4 +769,6 @@ export type UsersProps = {
   onChange: (id: string, change: Partial<Pick<Member, 'role' | 'state'>>) => Promise<unknown>;
   onRemove: (id: string) => Promise<unknown>;
 };
+
+export type UsersProps = PageStateProps & UsersDataProps;
 ```

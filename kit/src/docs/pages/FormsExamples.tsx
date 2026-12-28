@@ -98,7 +98,7 @@ export function FormsExamples() {
       <Section title="Filters" note="No submit button: a filter works at once. Clear is there only when there is something to clear.">
         <Example layout="column">
           <Stack direction="row" gap={8} wrap align="center" role="search" aria-label="Filter orders">
-            <SearchInput value={query} onChange={setQuery} placeholder="Search orders" style={{ flex: '1 1 200px' }} />
+            <SearchInput value={query} onChange={setQuery} placeholder="Search orders" className="doc-fill" />
             <Select multiple aria-label="Status" options={STATUSES} value={status} onChange={setStatus} placeholder="Any status" className="doc-filter" />
             <DateRangePicker aria-label="Dates" value={dates} onChange={setDates} clearable className="doc-filter" />
             {filters ? (

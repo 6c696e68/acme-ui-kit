@@ -116,7 +116,7 @@
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--duration-200), background-color var(--duration-200);
+  transition: color var(--duration-200), background-color var(--duration-200), box-shadow var(--duration-200);
 }
 
 .ui-sidebar-item .ui-icon {
@@ -144,8 +144,9 @@
 }
 
 @media (hover: hover) {
-  .ui-sidebar-item:not([aria-current=page]):hover {
+  .ui-sidebar-item:not([aria-current=page], [aria-disabled=true]):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
 }
 
@@ -174,6 +175,14 @@
   border-bottom: 1px solid var(--ui-line);
   -webkit-backdrop-filter: var(--ui-glass-blur);
   backdrop-filter: var(--ui-glass-blur);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-topbar {
+    background: var(--ui-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .ui-topbar-start,

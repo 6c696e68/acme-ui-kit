@@ -10,9 +10,10 @@ import { Segmented } from '../components/Segmented';
 import { PageHeader } from '../components/Shell';
 import { addDays } from '../lib/dates';
 import { formatCurrency, formatDate, formatNumber } from '../lib/format';
+import { PageState, type PageStateProps } from './PageState';
 import { changeFrom, kept, orderTotal, placedIn, refundedSum, revenueOf, salesByProduct, spansOf, STATUS_TONES, type Order, type OrderStatus } from './shop';
 
-export type DashboardProps = {
+type DashboardDataProps = {
   orders: Order[];
   /** The last day of every period. */
   today: Date;
@@ -24,13 +25,20 @@ export type DashboardProps = {
   orderHref: (id: string) => string;
 };
 
+export type DashboardProps = PageStateProps & DashboardDataProps;
+
 const PERIODS = [
   { value: '7', label: '7 days' },
   { value: '30', label: '30 days' },
 ];
 
 /** How the shop does: the figures of a period beside the one before, and what waits for somebody. */
-export function Dashboard({ orders, today, name, ordersHref, statusHref, orderHref }: DashboardProps) {
+export function Dashboard({ orders, today, name, ordersHref, statusHref, orderHref, loading, error, onRetry }: DashboardProps) {
+  if (error || loading) return <PageState title={`Hello, ${name.split(' ')[0]}`} loading={loading} error={error} onRetry={onRetry} />;
+  return <DashboardView orders={orders} today={today} name={name} ordersHref={ordersHref} statusHref={statusHref} orderHref={orderHref} />;
+}
+
+function DashboardView({ orders, today, name, ordersHref, statusHref, orderHref }: DashboardDataProps) {
   const [period, setPeriod] = useState('30');
   const days = Number(period);
   const first = addDays(today, 1 - days);
@@ -77,24 +85,30 @@ export function Dashboard({ orders, today, name, ordersHref, statusHref, orderHr
         </Card>
       </div>
       <div className="ui-main-aside">
-        <Card level={2} title="Latest orders" flush action={<Link href={ordersHref}>All orders</Link>}>
-          <List inset>
-            {orders.slice(0, 6).map((order) => (
-              <ListRow
-                key={order.id}
-                href={orderHref(order.id)}
-                leading={<Avatar name={order.customer} decorative />}
-                title={order.customer}
-                description={`#${order.id}, ${formatDate(order.placed)}`}
-                trailing={
-                  <Stack direction="row" gap={10} align="center">
-                    <Badge tone={STATUS_TONES[order.status]}>{order.status}</Badge>
-                    <span className="ui-amount">{formatCurrency(orderTotal(order))}</span>
-                  </Stack>
-                }
-              />
-            ))}
-          </List>
+        <Card level={2} title="Latest orders" flush={orders.length > 0} action={<Link href={ordersHref}>All orders</Link>}>
+          {orders.length ? (
+            <List inset>
+              {orders.slice(0, 6).map((order) => (
+                <ListRow
+                  key={order.id}
+                  href={orderHref(order.id)}
+                  leading={<Avatar name={order.customer} decorative />}
+                  title={order.customer}
+                  description={`#${order.id}, ${formatDate(order.placed)}`}
+                  trailing={
+                    <Stack direction="row" gap={10} align="center">
+                      <Badge tone={STATUS_TONES[order.status]}>{order.status}</Badge>
+                      <span className="ui-amount">{formatCurrency(orderTotal(order))}</span>
+                    </Stack>
+                  }
+                />
+              ))}
+            </List>
+          ) : (
+            <EmptyState size="sm" icon="receipt" title="No orders yet">
+              Orders show up here when they come in.
+            </EmptyState>
+          )}
         </Card>
         <Card level={2} title="Waits for you" flush={waiting.length > 0}>
           {waiting.length ? (

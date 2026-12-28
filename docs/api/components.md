@@ -127,7 +127,12 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
 ```
 
 ```ts
-export type Crumb = { label: string; href?: string };
+export type Crumb = {
+  label: string;
+  href?: string;
+  /** Runs when the entry is chosen; an entry without href is a button. */
+  onClick?: () => void;
+};
 ```
 
 ## Button
@@ -1457,10 +1462,13 @@ export type TileProps = { icon: IconName; size?: 'sm' | 'md' | 'lg'; tone?: 'str
 
 export type SpinnerProps = { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string };
 
-export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
-  underline?: boolean;
-};
+export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'type'> &
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'href' | 'type'> & {
+    /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
+    underline?: boolean;
+    /** An address makes it a link. Without one, and with onClick, it is a button. */
+    href?: string;
+  };
 ```
 
 ## Progress

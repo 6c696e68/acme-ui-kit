@@ -240,7 +240,6 @@
   min-width: 0;
   border-radius: var(--radius-16);
   background: var(--ui-surface);
-  border: 1px solid var(--ui-line);
 }
 
 .ui-surface[data-variant=box] {
@@ -252,23 +251,9 @@
   border-color: transparent;
 }
 
-/* The edge of glass, brighter at the top. One ring with one gradient: a border with its own colour on top
-   would show a cut where the two colours meet on a round corner. */
-.ui-button[data-variant=glass]::before,
-.ui-surface[data-variant=glass]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: var(--ui-glass-line) solid transparent;
-  border-radius: inherit;
-  background: linear-gradient(180deg, var(--frost-border-top), var(--frost-border) 70%) border-box;
-  -webkit-mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
-  mask: linear-gradient(var(--page-text) 0 0) padding-box exclude, linear-gradient(var(--page-text) 0 0) border-box;
-  pointer-events: none;
-}
-
 /* Glass over a coloured backdrop: the frosted controls of the landing page. */
 .ui-surface[data-variant=glass] {
+  --_edge: var(--frost-edge);
   position: relative;
   border: 0;
   background: var(--frost-fill);
@@ -281,13 +266,17 @@
 /* ----- Icon tile: a glyph on a dark rounded square ----- */
 
 .ui-tile {
+  --_tone: var(--ui-tile);
+  --_edge: var(--ui-tone-edge);
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
   width: 36px;
   height: 36px;
   border-radius: var(--radius-10);
-  background: var(--ui-tile);
+  background-color: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-tile);
 }
 
@@ -319,8 +308,17 @@
 }
 
 .ui-tile[data-tone=accent] {
-  background: var(--ui-accent-solid);
+  --_tone: var(--ui-accent-solid);
+  background-color: var(--_tone);
   color: var(--ui-on-accent);
+}
+
+.ui-tile[data-tone=soft],
+.ui-tile[data-tone=danger],
+.ui-tile[data-tone=positive],
+.ui-tile[data-tone=warning] {
+  --_edge: var(--ui-glass-edge-wash);
+  box-shadow: var(--ui-glass-shade-wash);
 }
 
 .ui-tile[data-tone=soft] {

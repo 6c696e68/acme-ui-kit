@@ -154,28 +154,3 @@
 .ui-upload-text .ui-progress {
   margin-top: 4px;
 }
-
-.ui-upload-remove {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-8);
-  background: none;
-  color: var(--ui-text-muted);
-  cursor: pointer;
-  transition: background-color var(--duration-150), color var(--duration-150);
-}
-
-.ui-upload-remove:hover {
-  background: var(--ui-hover);
-  color: var(--ui-text);
-}
-
-.ui-upload-remove .ui-icon {
-  width: 14px;
-  height: 14px;
-}

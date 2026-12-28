@@ -12,6 +12,10 @@
 
 /* ----- Inbox ----- */
 
+.ui-inbox-state {
+  padding: 24px 28px 56px;
+}
+
 .ui-inbox {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
@@ -75,6 +79,10 @@
 }
 
 @media (max-width: 899px) {
+  .ui-inbox-state {
+    padding: 16px 16px 48px;
+  }
+
   .ui-inbox {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -104,19 +112,6 @@
 
 /* ----- Files ----- */
 
-.ui-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: -8px 0 -8px -8px;
-}
-
-.ui-crumbs > :not(:last-child)::after {
-  content: "/";
-  margin-inline-start: 6px;
-  color: var(--ui-text-soft);
-}
-
 .ui-file {
   display: flex;
   align-items: center;
@@ -127,21 +122,11 @@
   text-align: start;
 }
 
-.ui-file > span:last-child {
+.ui-file > :last-child {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-@media (hover: hover) {
-  .ui-file:hover > span:last-child {
-    text-decoration: underline;
-  }
-}
-
-.ui-file-problem {
-  color: var(--ui-danger-text);
-  font-size: var(--font-size-13);
 }
 
 /* ----- Calendar and board ----- */

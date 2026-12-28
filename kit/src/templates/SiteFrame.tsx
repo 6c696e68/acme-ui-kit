@@ -32,7 +32,7 @@ export function SiteHead({ links, current, tone = 'page' }: { links: SiteLinks; 
           <Button variant={over ? 'glass' : 'ghost'} href={links.login}>
             Sign in
           </Button>
-          <Button variant={over ? 'light' : 'primary'} href={links.register}>
+          <Button variant={over ? 'light' : 'secondary'} href={links.register}>
             Start free
           </Button>
         </>

@@ -66,51 +66,15 @@
   margin-top: 10px;
 }
 
-.ui-alert-close {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: -2px -4px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-7);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: background-color var(--duration-150);
-}
-
-.ui-alert-close::before {
+.ui-button.ui-alert-close::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -6px;
 }
 
-.ui-alert-close:hover {
-  background: var(--ui-pressed);
-}
-
-.ui-alert-close .ui-icon {
-  width: 14px;
-  height: 14px;
-}
-
-.ui-alert > .ui-alert-close {
-  margin: -2px -4px -2px 0;
+.ui-alert > .ui-button.ui-alert-close {
+  margin: -4px -6px -4px -2px;
   color: var(--ui-text-muted);
-}
-
-.ui-alert > .ui-alert-close .ui-icon {
-  width: 13px;
-  height: 13px;
-}
-
-.ui-alert > .ui-alert-close:hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
 }
 
 /* ===== Banner ===== */
@@ -178,11 +142,12 @@
   text-underline-offset: 3px;
 }
 
-.ui-banner .ui-alert-close {
-  margin: 0;
+.ui-banner .ui-button.ui-alert-close {
+  margin: -2px;
+  color: inherit;
 }
 
-.ui-banner .ui-alert-close:hover {
+.ui-banner .ui-button.ui-alert-close:hover {
   background: var(--ui-hover-on-fill);
 }
 
@@ -208,7 +173,7 @@
 }
 
 .ui-ring-rail {
-  stroke: var(--ui-neutral-soft);
+  stroke: var(--ui-track);
 }
 
 .ui-ring-fill {

@@ -81,6 +81,18 @@ describe('Accordion', () => {
 });
 
 describe('Breadcrumb and Steps', () => {
+  it('makes a crumb without an address a button when it has onClick', () => {
+    const onSelect = vi.fn();
+    render(<Breadcrumb items={[{ label: 'Files', onClick: onSelect }, { label: 'Pictures', onClick: onSelect }]} />);
+    const button = screen.getByRole('button', { name: 'Files' });
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.classList.contains('ui-crumb')).toBe(true);
+    fireEvent.click(button);
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Pictures').getAttribute('aria-current')).toBe('page');
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
   it('mark where someone is', () => {
     const onSelect = vi.fn();
     render(

@@ -9,10 +9,11 @@ import { List, ListRow } from '../components/List';
 import { Text } from '../components/Primitives';
 import { ChatThread, Composer, type ChatMessage } from '../components/Thread';
 import { foldText } from '../lib/format';
+import { PageState, type PageStateProps } from './PageState';
 
 export type Conversation = { id: string; name: string; presence?: Presence; /** When it last moved, already written out. */ time: string; unread: number; messages: ChatMessage[] };
 
-export type InboxProps = {
+type InboxDataProps = {
   conversations: Conversation[];
   /** The one that is open at first; none on a phone. */
   defaultOpen?: string | null;
@@ -20,13 +21,20 @@ export type InboxProps = {
   onSend: (conversation: string, text: string) => Promise<unknown>;
 };
 
+export type InboxProps = PageStateProps & InboxDataProps;
+
 const lastText = (conversation: Conversation): string => {
   const last = conversation.messages.at(-1);
   return last && typeof last.text === 'string' ? `${last.author ? '' : 'You: '}${last.text}` : 'No messages yet';
 };
 
 /** Conversations on one side, the open one on the other; on a narrow screen one after the other. */
-export function Inbox({ conversations, defaultOpen = null, onSend }: InboxProps) {
+export function Inbox({ conversations, defaultOpen = null, onSend, loading, error, onRetry }: InboxProps) {
+  if (error || loading) return <PageState title="Inbox" loading={loading} error={error} onRetry={onRetry} className="ui-inbox-state" />;
+  return <InboxView conversations={conversations} defaultOpen={defaultOpen} onSend={onSend} />;
+}
+
+function InboxView({ conversations, defaultOpen = null, onSend }: InboxDataProps) {
   const [list, setList] = useState(() => conversations.map((entry) => (entry.id === defaultOpen ? { ...entry, unread: 0 } : entry)));
   const [openId, setOpenId] = useState(defaultOpen);
   const [query, setQuery] = useState('');

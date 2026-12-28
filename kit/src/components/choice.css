@@ -121,6 +121,11 @@
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
+.ui-check[data-invalid] .ui-check-input:is(:checked, :indeterminate) + .ui-check-box {
+  --_tone: var(--ui-danger-solid);
+  color: var(--ui-on-danger);
+}
+
 .ui-check-input:checked + .ui-check-box .ui-check-mark,
 .ui-choice-card[data-checked] .ui-check-mark,
 .ui-check-input:indeterminate + .ui-check-box .ui-check-dash {

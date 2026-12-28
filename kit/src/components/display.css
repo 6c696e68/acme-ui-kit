@@ -506,11 +506,13 @@
 
 .ui-list-row[data-selected] {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
 }
 
 @media (hover: hover) {
-  .ui-list-row[data-interactive]:not([data-selected]):hover {
+  .ui-list-row[data-interactive]:not([data-selected], [aria-disabled=true]):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
 }
 

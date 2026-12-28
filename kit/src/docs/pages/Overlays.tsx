@@ -28,7 +28,7 @@ export function Overlays() {
           <Popover trigger={<Button icon="edit">Rename</Button>} label="Rename">
             {(close) => (
               <form
-                style={{ display: 'grid', gap: 12, width: 260 }}
+                className="doc-popover-form"
                 onSubmit={(event) => {
                   event.preventDefault();
                   close();
@@ -49,12 +49,12 @@ export function Overlays() {
             )}
           </Popover>
           <Popover trigger={<Button icon="info">Details</Button>} label="Details" placement="top">
-            <div style={{ maxWidth: 240 }}>
+            <Stack gap={4} className="doc-narrow" data-width="240">
               <Text weight="semibold">Storage</Text>
-              <Text tone="muted" size="small" as="p" style={{ margin: '4px 0 0' }}>
+              <Text tone="muted" size="small" as="p">
                 38.2 GB of 100 GB used. Files in the bin count until they are removed for good.
               </Text>
-            </div>
+            </Stack>
           </Popover>
           <Popover trigger={<Button>Opens to the right</Button>} label="Side" placement="right-start">
             <Text size="small">Placed beside its trigger, and flipped when the edge is too close.</Text>
@@ -143,7 +143,7 @@ export function Overlays() {
               </>
             }
           >
-            <Surface variant="box" tabIndex={0} style={{ display: 'grid', placeItems: 'center', minHeight: 120, padding: 20, textAlign: 'center' }}>
+            <Surface variant="box" tabIndex={0} padding={20} className="doc-context-target">
               <Text tone="muted">Right click anywhere in this area</Text>
             </Surface>
           </ContextMenu>

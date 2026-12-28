@@ -117,8 +117,6 @@
   max-width: 220px;
   padding: 8px 10px;
   border-radius: var(--radius-10);
-  background: var(--ui-raised);
-  box-shadow: var(--ui-shadow-pop);
   color: var(--ui-text);
   font-size: var(--font-size-12);
   pointer-events: none;
@@ -296,12 +294,13 @@
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-3);
-  background: var(--ui-neutral-soft);
+  background: var(--ui-track);
 }
 
 .ui-bars-rail i {
+  --_tone: var(--ui-chart-1);
   display: block;
   height: 100%;
   border-radius: var(--radius-3);
-  background: var(--ui-chart-1);
+  background: var(--ui-tone-rod);
 }

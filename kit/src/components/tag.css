@@ -79,7 +79,7 @@
   color: inherit;
   opacity: .7;
   cursor: pointer;
-  transition: opacity var(--duration-150), background-color var(--duration-150);
+  transition: opacity var(--duration-150), background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
 .ui-tag-remove::before {
@@ -96,7 +96,8 @@
 
 .ui-tag-remove:not(:disabled):hover,
 .ui-tag-remove:focus-visible {
-  background: var(--ui-pressed);
+  background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
   opacity: 1;
 }
 

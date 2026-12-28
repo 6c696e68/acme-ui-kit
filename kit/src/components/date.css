@@ -32,36 +32,13 @@
 }
 
 .ui-calendar-nav {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 28px;
   height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-8);
-  background: none;
-  color: var(--ui-text-muted);
 }
 
-button.ui-calendar-nav {
-  cursor: pointer;
-  transition: background-color var(--duration-150), color var(--duration-150);
-}
-
-button.ui-calendar-nav:not(:disabled):hover {
-  background: var(--ui-hover);
-  color: var(--ui-text);
-}
-
-button.ui-calendar-nav:disabled {
-  opacity: var(--ui-disabled-opacity);
-  cursor: not-allowed;
-}
-
-.ui-calendar-nav .ui-icon {
-  width: 16px;
-  height: 16px;
+span.ui-calendar-nav {
+  display: block;
 }
 
 .ui-calendar-grid {
@@ -109,8 +86,9 @@ button.ui-calendar-nav:disabled {
 }
 
 @media (hover: hover) {
-  .ui-calendar-day:not([aria-disabled=true], [aria-selected=true]):hover {
+  .ui-calendar-day:not([aria-disabled=true], [aria-selected=true], [data-in-range]):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
 }
 

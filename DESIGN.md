@@ -52,7 +52,7 @@ Trang có hai sản phẩm, đổi bằng tab: Acme ở `/` và Relay ở `/rela
 - Chế độ tối của trang đổi token trong khối `:root.nite`; cửa sổ app tối đổi trong khối `.win[data-theme=dark]`.
 - Cửa sổ Relay có bộ token riêng `--relay-*` ở mục 3b, khai báo trên `.dsim` (sáng) và `.dsim[data-theme=dark]` (tối).
 - Thời lượng mờ của một lớp sản phẩm là `--product-fade-out`, `--product-fade-in`, `--product-fade-in-delay`; lớp cần nhịp riêng gán lại ba token đó trên chính nó trong `tokens.css`.
-- Chuyển động do script điều khiển cũng lấy số từ token: `relay.js` đọc `--relay-page-out-*`, `--relay-rise-*`, `--relay-flight-*` bằng `getComputedStyle`, không viết số trong script.
+- Chuyển động do script điều khiển cũng lấy số từ token: `relay.js` đọc `--relay-page-out-*`, `--relay-rise-*`, `--relay-flight-*` bằng `getComputedStyle`, không viết số trong script; riêng hằng số lò xo (`PAGE_SPRING`, `TILE_SPRING`), số bước (`SPRING_POINTS`, `FLIGHT_STEPS`) và độ đậm bóng của chuyến bay (`FLIGHT_SHADE`) là hằng số đặt đầu `relay.js`.
 - Giá trị do `app.js` đặt lúc chạy khai báo ở mục 6 của `tokens.css`, kèm giá trị mặc định.
 - Stylesheet được gán lại một token đã khai báo bên trong media query hoặc luật trạng thái; biến tính riêng cho một luật đặt tên `--_tên`.
 - Token khai báo ở `:root` mà đọc biến do JS đặt trên phần tử con sẽ không cập nhật theo; giá trị như vậy ghép ngay trong luật.
@@ -163,6 +163,7 @@ Số đo ở kích thước thiết kế, cửa sổ 1056 × khoảng 644.
 - Ô tìm ở cột chat lọc theo tên và dòng xem trước; không thấy thì hiện "No Results"; ⌘K hoặc Ctrl+K đưa con trỏ vào ô.
 - Trong tin nhắn: bấm reaction, bình chọn, đánh dấu việc, phát tin thoại và bài hát, phát video tròn, tải tệp (bấm lần nữa để huỷ), mở chữ bị che, bấm phím của bot.
 - Chuột phải hoặc giữ ngón tay trên một tin: menu Reply, Copy, Delete.
+- Tập trung bằng bàn phím vẽ khung 2px màu `--win-accent` nằm trọn trong phần tử; ô nhập không có khung đó.
 
 ### Bảng tên lớp trong cửa sổ
 
@@ -244,13 +245,13 @@ Mở rộng:
 - Lớp nền `.bgs i` có chỉ số nhỏ hơn hoặc bằng chương hiện tại đều bật `.on`, nên chuyển chương không lộ nền dưới.
 - Màu trang theo chương `--page-tint-1` tới `--page-tint-6`: `app.js` trỏ `--page-tint` trên `:root` vào màu của chương, `styles.css` vẽ nền `html` từ `--page-tint`.
 - Thẻ `meta theme-color` nhận cùng màu đó, để thanh trình duyệt và vùng kéo quá trang cùng màu với nền.
-- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play). Viền là một vòng gradient liền `--frost-edge`, sáng ở đỉnh; `--frost-gleam` cho sáng và tối nhẹ bên trong. Nút `glass` của kit dùng chung các token này.
+- `.frost`: nút và thanh trên nền màu (tab sản phẩm, chấm tour, nút play). Viền là một vòng gradient liền `--frost-edge`, sáng ở đỉnh; `--frost-gleam` cho sáng và tối nhẹ bên trong. `prefers-reduced-transparency: reduce` bỏ mờ nền của `.frost`. Nút `glass` của kit dùng chung các token này.
 - `.glass`: bề mặt kính trong cửa sổ.
 - Màu nhấn của cửa sổ: `--win-accent`; ô chọn `--win-selection`; huy hiệu `--win-badge`.
 
 ## Sáng và tối
 
-- Nút `#theme-toggle` bật lớp `nite` trên `:root` và `data-theme="dark"` trên `#win`.
+- Nút `#theme-toggle` bật lớp `nite` trên `:root` và đặt `data-theme` trên mọi phần tử có thuộc tính đó (`#win`, `#relay`, `#news-card`), không chỉ `#win`.
 - Lựa chọn lưu ở `localStorage`, khoá `theme`.
 - Token tối nằm trong `:root.nite` và `.win[data-theme=dark]` của `tokens.css`.
 - Ở chế độ tối, `:root.nite` trong `styles.css` giữ `--page-night-share` (67.8%) của `--page-tint` cho khớp lớp phủ `--page-night-scrim`.
@@ -329,9 +330,15 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
 - Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.
 - Ô nhập, select, thẻ chọn, vùng thả tệp, nút phụ và nút viền dùng chung một lớp kính ở `kit/src/styles/glass.css`, theo ô soạn tin của cửa sổ app: ánh dọc, viền .75px liền một vòng, sáng và tối nhoè sát mép trong, bóng ngoài gọn trong khoảng 6px (rộng hơn thì thành một vùng mờ quanh nút). Nút tô màu theo đúng công thức đó, tính từ màu nền của nút (`--_tone`, mục K5): nền tối thì viền sáng hơn nền, nền sáng thì viền tối hơn; sáng ở đỉnh, tối ở chân và bóng là các nấc của chính màu đó. Ô đã đánh dấu, công tắc, núm trượt, ô màu, ngày, trang và bước đang chọn, viên trượt của segmented, tab và sidebar dùng cùng công thức; ô chưa đánh dấu là kính trong với viền đậm hơn; thanh mảnh dùng `--ui-tone-rod`. Nhãn không bấm được (badge, bong bóng chat) để phẳng; alert là kính màu với viền theo màu icon, bản trung tính là kính trong, không bóng ngoài vì không nổi; banner cũng là kính màu nhưng không có viền vì chạy hết bề ngang, ánh sáng và bóng chỉ là dải ở mép trên và dưới, mờ hẳn ở hai đầu. Nền nhạt của warning ở theme sáng pha từ vàng `-solid` thay vì màu đánh dấu, vì màu đánh dấu pha loãng trên trắng bị ngả be. Ô đang nhập giữ nguyên viền và bóng, chỉ thân ô đậm hơn một nấc (`--ui-glass-tint-focus`); không viền đậm, không màu nhấn (đã thử viền xanh, viền xám đậm, nhấc nổi, vệt sáng đáy, chỉ con trỏ). Hộp thoại, ngăn kéo, bảng trượt và bảng tìm lệnh là cùng chất kính nhưng đặc hẳn vì đứng trên lớp phủ tối; tooltip là kính màu như nút đen. Bảng xổ xuống (select, menu, popover, lịch) và thông báo nổi là cùng chất kính nhưng gần đặc (`--ui-glass-float`, xuyên 6% và làm nhoè nền sau), mép vẽ bằng bóng để không trôi khi cuộn; dòng đang trỏ đậm hơn một nấc như ô đang nhập. Ô checkbox, radio trống có viền nhạt loang vào trong, khi chọn có lớp chuyển màu như nút chính. Riêng ô nằm trên ảnh hoặc mặt kính vẫn dùng một đường viền theo màu chữ của trang, vì nền đậm hơn sẽ chìm vào ảnh. Màu nhấn dành cho nút chính và thứ đang được chọn. Ô báo lỗi viền đỏ hơi trong, tan dần vào thân ô trong khoảng 3px. Viền kính dựng bằng `border` cộng mask `padding-box`, không dùng `padding`: trình duyệt làm tròn `padding` từng cạnh nên viền dày mỏng không đều. Token là `--ui-glass-*`.
-- Ô một dòng bo viên thuốc; ô cao hơn bo 20px. Focus làm sáng chính viền đó bằng màu nhấn, không thêm vòng ngoài.
+- Ô một dòng bo viên thuốc; ô cao hơn bo 20px. Khi focus, thân ô đậm hơn một nấc như mục trên; không màu nhấn, không vòng ngoài (riêng ô nằm trên ảnh vẫn giữ đường viền, như đã ghi).
 - Link nằm trong câu luôn có gạch chân (`<Link underline>`), vì màu nhấn quá gần màu chữ quanh nó; link đứng riêng chỉ gạch chân khi rê chuột.
 - Trên nền gradient, ô nhập đổi sang kính mờ `--frost-*` như nút của trang.
+- Thẻ (Surface thường, gói giá, thẻ bài viết, trích dẫn, khối mã, thẻ accordion, thẻ kanban) giữ nền phẳng để chữ dễ đọc, chỉ viền là kính: vòng `--ui-glass-edge` vẽ qua `::after`, nên lớp phủ bên trong nằm dưới viền; gói featured sáng lên như thẻ đang chọn.
+- Ô icon tối và ô nhấn là kính màu; ô mềm, ô theo trạng thái, dấu timeline và hốc icon dùng viền wash của tag.
+- Thanh thông báo dùng đúng công thức banner; thanh cookie và chú giải biểu đồ nổi như menu; menu site trên màn hẹp là kính đặc vì header phía trên đã làm mờ nền.
+- Trạng thái lặp một dạng duy nhất: hover của dòng và nút nhỏ là `--ui-hover` cộng `--ui-glass-shade-wash`; dòng đang chọn là `--ui-accent-soft` cộng `--ui-glass-shade-soft`; mục đang mở của sidebar, viên tab, trang và link site là kính `--ui-strong`.
+- Mọi thanh ray (progress, slider, stepper, ring, cột xếp hạng) nằm trên `--ui-track`.
+- Nút nhỏ đóng, xoá hay mũi tên là `IconButton` size sm, không tự vẽ nút; nút nằm trong ô nhập hay tag giữ nhỏ và tròn.
 - Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.
 - `node tools/check-tokens.mjs` kiểm cả trang và kit.
 

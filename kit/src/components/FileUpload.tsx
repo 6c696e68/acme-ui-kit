@@ -2,6 +2,7 @@ import { useId, useRef, useState, type DragEvent, type HTMLAttributes, type Reac
 import { cx } from '../lib/cx';
 import { formatBytes } from '../lib/format';
 import { useControllable } from '../lib/useControllable';
+import { IconButton } from './Button';
 import { useFieldControl } from './Field';
 import { Icon, type IconName } from './Icon';
 import { Progress } from './Progress';
@@ -160,9 +161,7 @@ export function FileUpload({ value, defaultValue, onChange, onAdd, accept, maxSi
                 )}
                 {!item.error && item.progress !== undefined && item.progress < 100 ? <Progress value={item.progress} size="sm" aria-label={`Uploading ${item.file.name}`} /> : null}
               </span>
-              <button type="button" className="ui-upload-remove" aria-label={`Remove ${item.file.name}`} onClick={() => setItems(items.filter((entry) => entry.id !== item.id))}>
-                <Icon name="close" />
-              </button>
+              <IconButton size="sm" icon="close" label={`Remove ${item.file.name}`} onClick={() => setItems(items.filter((entry) => entry.id !== item.id))} />
             </li>
           ))}
         </ul>

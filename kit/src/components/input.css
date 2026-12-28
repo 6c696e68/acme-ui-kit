@@ -142,7 +142,9 @@
 
 @media (hover: hover) {
   .ui-input:where(:not(:focus-within, [data-open])):hover,
-  .ui-textarea:where(:not(:focus-within)):hover {
+  .ui-textarea:where(:not(:focus-within)):hover,
+  .ui-composer:where(:not(:focus-within, [data-disabled], [data-invalid])):hover,
+  .ui-otp:where(:not([data-disabled], [data-invalid])) .ui-otp-cell:where(:not(:focus-within)):hover {
     background-color: var(--ui-glass-tint-hover);
   }
 }
@@ -261,7 +263,7 @@
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;
-  transition: color var(--duration-150), background-color var(--duration-150);
+  transition: color var(--duration-150), background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
 .ui-input-clear {
@@ -283,13 +285,11 @@
 }
 
 @media (hover: hover) {
-  .ui-input-clear:hover,
-  .ui-input-action:not(:disabled):hover {
-    color: var(--ui-text);
-  }
-
+  .ui-input-clear:not(:disabled):hover,
   .ui-input-action:not(:disabled):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
   }
 }
 

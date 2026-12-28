@@ -204,6 +204,7 @@
   --_lit: var(--ui-danger);
   --ui-glass-edge-focus: var(--ui-glass-edge-lit);
   --ui-glass-shadow-focus: var(--ui-glass-shadow-lit);
+  background-color: var(--ui-glass-tint-danger);
   animation: ui-tags-refuse var(--duration-300) var(--ease-out);
 }
 

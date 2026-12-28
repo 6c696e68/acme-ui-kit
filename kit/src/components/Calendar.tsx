@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../lib/cx';
 import { MONTHS, WEEKDAYS, addDays, addMonths, clampDate, compareDays, inRange, isSameDay, isSameMonth, monthGrid, orderRange, startOfDay, startOfMonth, toISODate } from '../lib/dates';
 import { useControllable } from '../lib/useControllable';
-import { Icon } from './Icon';
+import { IconButton } from './Button';
 import './date.css';
 
 export type DateRange = [Date | null, Date | null];
@@ -142,9 +142,7 @@ export function Calendar({
           <div className="ui-calendar-month" key={offset}>
             <div className="ui-calendar-head">
               {offset === 0 ? (
-                <button type="button" className="ui-calendar-nav" aria-label="Previous month" disabled={atStart} onClick={() => turn(-1)}>
-                  <Icon name="chevron-left" />
-                </button>
+                <IconButton className="ui-calendar-nav" size="sm" icon="chevron-left" label="Previous month" disabled={atStart} onClick={() => turn(-1)} />
               ) : (
                 <span className="ui-calendar-nav" aria-hidden="true" />
               )}
@@ -152,9 +150,7 @@ export function Calendar({
                 {MONTHS[month.getMonth()]} {month.getFullYear()}
               </span>
               {offset === months - 1 ? (
-                <button type="button" className="ui-calendar-nav" aria-label="Next month" disabled={atEnd} onClick={() => turn(1)}>
-                  <Icon name="chevron" />
-                </button>
+                <IconButton className="ui-calendar-nav" size="sm" icon="chevron" label="Next month" disabled={atEnd} onClick={() => turn(1)} />
               ) : (
                 <span className="ui-calendar-nav" aria-hidden="true" />
               )}

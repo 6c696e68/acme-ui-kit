@@ -43,7 +43,7 @@ export function FormsButtons() {
   <Button variant="glass" size="lg">Follow updates</Button>
 </Backdrop>`}
         >
-          <Backdrop tint={1} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: 28, flex: 1, justifyContent: 'center' }}>
+          <Backdrop tint={1} className="doc-backdrop-row" data-center="">
             <Button variant="light" size="lg" icon="download">
               Download
             </Button>
@@ -52,7 +52,7 @@ export function FormsButtons() {
             </Button>
             <IconButton variant="glass" size="lg" icon="sun" label="Switch theme" />
           </Backdrop>
-          <Backdrop tint="night" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: 28, flex: 1, justifyContent: 'center' }}>
+          <Backdrop tint="night" className="doc-backdrop-row" data-center="">
             <Button variant="light" size="lg" icon="download">
               Download
             </Button>
@@ -152,7 +152,7 @@ export function FormsButtons() {
 
       <Section title="Long labels and full width" note="A label that does not fit is cut with an ellipsis instead of pushing the layout.">
         <Example layout="column">
-          <Stack gap={10} style={{ maxWidth: 320 }}>
+          <Stack gap={10} className="doc-narrow" data-width="320">
             <Button block variant="primary" size="lg">
               Continue to payment
             </Button>

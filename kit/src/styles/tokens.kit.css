@@ -268,7 +268,11 @@
 .ui-stepper-bar i,
 .ui-modal-grip,
 .ui-tooltip,
-.ui-banner {
+.ui-banner,
+.ui-announce,
+.ui-tile,
+.ui-bars-rail i,
+.ui-site-link[aria-current=page] {
   --ui-tone-edge: linear-gradient(180deg, oklab(from var(--_tone) calc(l + min(.16, .35 - .39 * l)) a b), oklab(from var(--_tone) calc(l + min(.07, .225 - .315 * l)) a b));
   --ui-tone-shade: inset 0 2px 4px -1px oklab(from var(--_tone) calc(l + .25) a b / .45), inset 0 -3px 5px -2px oklab(from var(--_tone) calc(l - .25) a b / .4);
   --ui-tone-cast: 0 1px 1px oklab(from var(--_tone) min(l * .5, .26) a b / .12), 0 2px 4px -2px oklab(from var(--_tone) min(l * .5, .26) a b / .55);
@@ -285,7 +289,8 @@
 .ui-otp-cell,
 .ui-select,
 .ui-choice-card,
-.ui-dropzone {
+.ui-dropzone,
+.ui-plan {
   --ui-glass-edge-lit: linear-gradient(180deg, oklab(from var(--_lit, var(--ui-accent)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_lit, var(--ui-accent)) l a b / .62));
   --ui-glass-shadow-lit: inset 0 0 1.5px .5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_lit, var(--ui-accent)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_lit, var(--ui-accent)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 50%, transparent);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { Alert } from './Alert';
+import { Alert, Banner } from './Alert';
 import { EmptyState } from './EmptyState';
 import { Meter, ProgressRing } from './Meter';
 import { Progress } from './Progress';
@@ -16,7 +16,18 @@ describe('Alert', () => {
     );
     expect(screen.getByRole('alert').textContent).toBe('Payment failed');
     expect(screen.getByRole('status').textContent).toBe('Saved');
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+    expect(dismiss.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(dismiss);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('dismisses a banner with an icon button', () => {
+    const onClose = vi.fn();
+    render(<Banner onClose={onClose}>Trial ends soon</Banner>);
+    const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+    expect(dismiss.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(dismiss);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

@@ -5,6 +5,7 @@ import { TimeInput } from '../components/DatePicker';
 import { Field, FormActions, FormRow } from '../components/Field';
 import { Form } from '../components/Form';
 import { Text } from '../components/Primitives';
+import { Table } from '../components/Table';
 import { useForm, type FormConfig } from '../lib/useForm';
 
 /** What the notices are about, in reading order. */
@@ -42,7 +43,7 @@ export function SettingsNotices({ initial, onSubmit }: { initial: NoticeValues; 
   return (
     <Form form={form} aria-label="Notifications">
       <Card level={2} title="What we tell you about" flush>
-        <table className="ui-table ui-notices">
+        <Table label="Notifications" className="ui-notices">
           <thead>
             <tr>
               <th scope="col">About</th>
@@ -73,7 +74,7 @@ export function SettingsNotices({ initial, onSubmit }: { initial: NoticeValues; 
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </Card>
       <Card level={2} title="Quiet hours" description="Nothing makes a sound in this time. It is all there when you look.">
         <div className="ui-form">

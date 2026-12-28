@@ -118,6 +118,27 @@ describe('toasts', () => {
     });
     expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['Two', 'Three']);
   });
+
+  it('dismisses with its close button and runs its action as buttons', () => {
+    const onAction = vi.fn();
+    render(
+      <ToastProvider>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => void show({ title: 'Saved', action: { label: 'Undo', onClick: onAction } }));
+    const action = screen.getByRole('button', { name: 'Undo' });
+    expect(action.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(action);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Saved')).toBeNull();
+
+    act(() => void show({ title: 'Gone' }));
+    const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+    expect(dismiss.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(dismiss);
+    expect(screen.queryByText('Gone')).toBeNull();
+  });
 });
 
 describe('CommandPalette', () => {
