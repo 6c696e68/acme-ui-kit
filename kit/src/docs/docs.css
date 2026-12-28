@@ -409,6 +409,14 @@
   transform: scale(1.1);
 }
 
+/* Leave room at the end of a template page so its last controls can scroll above the fixed back button;
+   a flushed page (the inbox) fills the screen by itself and keeps its own height. */
+@media (max-width: 899px) {
+  .doc-fullscreen .ui-shell-content:not([data-flush]) {
+    padding-bottom: 80px;
+  }
+}
+
 .doc-back {
   position: fixed;
   z-index: var(--layer-toast);

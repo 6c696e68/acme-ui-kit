@@ -2,7 +2,7 @@ import { useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 
 import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
-import { usePill } from '../lib/usePill';
+import { reveal, usePill } from '../lib/usePill';
 import { Icon, type IconName } from './Icon';
 import './choice.css';
 
@@ -33,8 +33,8 @@ export type SegmentedProps<T extends string = string> = Omit<HTMLAttributes<HTML
 export function Segmented<T extends string = string>({ options, value, defaultValue, onChange, size = 'md', block = false, className, onKeyDown, ...rest }: SegmentedProps<T>) {
   const first = options.find((option) => !option.disabled)?.value;
   const [current, setCurrent] = useControllable<T | undefined>(value, defaultValue ?? first, onChange as ((next: T | undefined) => void) | undefined);
-  const root = useRef<HTMLDivElement>(null);
-  const { rect, ready } = usePill(root, '[aria-checked="true"]');
+  const track = useRef<HTMLDivElement>(null);
+  const { rect, ready } = usePill(track, '[aria-checked="true"]');
   const chosen = options.findIndex((option) => option.value === current);
 
   const handleKey = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -47,35 +47,39 @@ export function Segmented<T extends string = string>({ options, value, defaultVa
     const option = next === null ? undefined : options[next];
     if (next === null || !option) return;
     event.preventDefault();
-    buttons[next]?.focus();
+    const button = buttons[next];
+    button?.focus({ preventScroll: true });
+    reveal(track.current, button);
     setCurrent(option.value);
   };
 
   return (
-    <div {...rest} ref={root} className={cx('ui-segmented', className)} role="radiogroup" data-size={size} data-block={block ? '' : undefined} onKeyDown={handleKey}>
-      {rect ? <span className="ui-segmented-pill" data-ready={ready ? '' : undefined} style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} aria-hidden="true" /> : null}
-      {options.map((option, index) => {
-        const on = index === chosen;
-        // One stop for the Tab key: the chosen option, or the first enabled one when nothing is chosen.
-        const tabStop = on || (chosen < 0 && option.value === first);
-        return (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            className="ui-segmented-item"
-            aria-checked={on}
-            aria-label={option.label === undefined ? option.title : undefined}
-            title={option.title}
-            tabIndex={tabStop ? 0 : -1}
-            disabled={option.disabled}
-            onClick={() => setCurrent(option.value)}
-          >
-            {option.icon ? <Icon name={option.icon} /> : null}
-            {option.label !== undefined ? <span className="ui-segmented-label">{option.label}</span> : null}
-          </button>
-        );
-      })}
+    <div {...rest} className={cx('ui-segmented', className)} role="radiogroup" data-size={size} data-block={block ? '' : undefined} onKeyDown={handleKey}>
+      <div ref={track} className="ui-segmented-track">
+        {rect ? <span className="ui-segmented-pill" data-ready={ready ? '' : undefined} style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} aria-hidden="true" /> : null}
+        {options.map((option, index) => {
+          const on = index === chosen;
+          // One stop for the Tab key: the chosen option, or the first enabled one when nothing is chosen.
+          const tabStop = on || (chosen < 0 && option.value === first);
+          return (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              className="ui-segmented-item"
+              aria-checked={on}
+              aria-label={option.label === undefined ? option.title : undefined}
+              title={option.title}
+              tabIndex={tabStop ? 0 : -1}
+              disabled={option.disabled}
+              onClick={() => setCurrent(option.value)}
+            >
+              {option.icon ? <Icon name={option.icon} /> : null}
+              {option.label !== undefined ? <span className="ui-segmented-label">{option.label}</span> : null}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

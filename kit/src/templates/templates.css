@@ -202,9 +202,8 @@
 
 .ui-blog-topics {
   display: flex;
-  justify-content: safe center;
+  justify-content: center;
   margin-bottom: 28px;
-  overflow-x: auto;
 }
 
 .ui-posts-more {

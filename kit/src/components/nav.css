@@ -6,6 +6,11 @@
   min-width: 0;
 }
 
+.ui-tabs-bar {
+  display: flow-root;
+  min-width: 0;
+}
+
 .ui-tabs-list {
   position: relative;
   display: flex;
@@ -73,7 +78,7 @@
   --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
-  top: 0;
+  top: 4px;
   left: 0;
   height: 36px;
   border-radius: var(--radius-pill);
@@ -106,9 +111,18 @@
   transition: transform var(--duration-420) var(--ease-spring-soft), width var(--duration-420) var(--ease-spring-soft);
 }
 
-.ui-tabs[data-variant=line] > .ui-tabs-list {
+.ui-tabs[data-variant=line] .ui-tabs-list {
   gap: 20px;
+}
+
+.ui-tabs[data-variant=line] .ui-tabs-bar {
   border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-tabs[data-variant=box] .ui-tabs-list,
+.ui-tabs[data-variant=pill] .ui-tabs-list {
+  margin-block: -4px;
+  padding-block: 4px;
 }
 
 .ui-tabs[data-variant=line] .ui-tab {
@@ -117,8 +131,9 @@
   border-radius: var(--radius-4);
 }
 
-.ui-tabs[data-variant=box] > .ui-tabs-list {
+.ui-tabs[data-variant=box] > .ui-tabs-bar {
   width: fit-content;
+  max-width: 100%;
   padding: 3px;
   border-radius: var(--radius-pill);
 }
@@ -132,7 +147,6 @@
 
 .ui-tabs[data-variant=box] .ui-tabs-pill {
   --_tone: var(--ui-segment-on);
-  top: 3px;
   height: 30px;
 }
 

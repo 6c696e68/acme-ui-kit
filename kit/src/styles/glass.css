@@ -10,7 +10,7 @@
 .ui-dropzone,
 .ui-upload-item,
 .ui-segmented,
-.ui-tabs[data-variant=box] > .ui-tabs-list,
+.ui-tabs[data-variant=box] > .ui-tabs-bar,
 .ui-dropzone-button,
 .ui-button:is([data-variant=secondary], [data-variant=outline]) {
   --_edge: var(--ui-glass-edge);
@@ -30,7 +30,7 @@
 .ui-dropzone::before,
 .ui-upload-item::before,
 .ui-segmented::before,
-.ui-tabs[data-variant=box] > .ui-tabs-list::before,
+.ui-tabs[data-variant=box] > .ui-tabs-bar::before,
 .ui-button:not([data-variant=ghost])::before,
 .ui-dropzone-button::before,
 .ui-check-box::before,
@@ -244,7 +244,7 @@
   .ui-dropzone,
   .ui-upload-item,
   .ui-segmented,
-  .ui-tabs[data-variant=box] > .ui-tabs-list,
+  .ui-tabs[data-variant=box] > .ui-tabs-bar,
   .ui-button[data-variant],
   .ui-alert {
     border: 1px solid;
@@ -283,7 +283,7 @@
     outline-offset: -2px;
   }
 
-  :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-list, .ui-button, .ui-alert)::before {
+  :is(.ui-input, .ui-textarea, .ui-composer, .ui-otp-cell, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-segmented, .ui-tabs-bar, .ui-button, .ui-alert)::before {
     border: 0;
   }
 
@@ -318,7 +318,7 @@
 }
 
 /* On a chapter picture or a glass surface the light comes through: the frosted glass of the page buttons. */
-:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input, .ui-textarea, .ui-otp-cell, .ui-segmented, .ui-composer, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-tabs[data-variant=box] > .ui-tabs-list):not(.ui-surface:not([data-variant=glass]) *) {
+:is(.ui-backdrop, .ui-surface[data-variant=glass]) :is(.ui-input, .ui-textarea, .ui-otp-cell, .ui-segmented, .ui-composer, .ui-choice-card, .ui-dropzone, .ui-upload-item, .ui-tabs[data-variant=box] > .ui-tabs-bar):not(.ui-surface:not([data-variant=glass]) *) {
   --ui-glass-sheen: var(--frost-fill);
   --ui-glass-tint: transparent;
   --ui-glass-tint-hover: var(--frost-border);

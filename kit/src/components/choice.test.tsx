@@ -166,4 +166,36 @@ describe('Segmented', () => {
     render(<Segmented aria-label="Empty" options={[]} />);
     expect(screen.getByRole('radiogroup', { name: 'Empty' }).querySelectorAll('[role="radio"]')).toHaveLength(0);
   });
+
+  it('keeps the group on a still shell around the scrolling track', () => {
+    render(<Segmented aria-label="Range" options={options} />);
+    const group = screen.getByRole('radiogroup', { name: 'Range' });
+    const track = group.querySelector('.ui-segmented-track');
+    expect(track).toBeTruthy();
+    expect(track?.querySelectorAll('[role="radio"]')).toHaveLength(3);
+    expect(screen.getByRole('radio', { name: 'Day' }).closest('.ui-segmented-track')).toBe(track);
+  });
+
+  it('reveals the focused option even when a controlled value does not change', () => {
+    render(<Segmented aria-label="Locked" value="day" options={options} />);
+    const track = screen.getByRole('radiogroup', { name: 'Locked' }).querySelector('.ui-segmented-track') as HTMLElement;
+    const day = screen.getByRole('radio', { name: 'Day' });
+    const month = screen.getByRole('radio', { name: 'Month' });
+    const scrollTo = vi.fn();
+    Object.defineProperties(track, {
+      clientWidth: { value: 100, configurable: true },
+      scrollWidth: { value: 300, configurable: true },
+      scrollLeft: { value: 0, configurable: true, writable: true },
+      scrollTo: { value: scrollTo, configurable: true },
+    });
+    Object.defineProperties(month, {
+      offsetLeft: { value: 200, configurable: true },
+      offsetWidth: { value: 50, configurable: true },
+    });
+    day.focus();
+    fireEvent.keyDown(day, { key: 'End' });
+    expect(document.activeElement).toBe(month);
+    expect(day.getAttribute('aria-checked')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith({ left: 174, behavior: 'smooth' });
+  });
 });

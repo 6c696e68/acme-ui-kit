@@ -48,9 +48,7 @@ export function Orders({ orders, defaultStatus = 'All', orderHref, onStatus, loa
     <Stack gap={20}>
       <PageHeader title="Orders" note={`${formatNumber(shown.length)} of ${formatNumber(orders.length)}`} />
       <div className="ui-filters">
-        <div className="ui-filters-choice">
-          <Segmented<StatusFilter> aria-label="Status" value={status} onChange={setStatus} options={(['All', ...STATUSES] as const).map((value) => ({ value, label: value }))} />
-        </div>
+        <Segmented<StatusFilter> aria-label="Status" value={status} onChange={setStatus} options={(['All', ...STATUSES] as const).map((value) => ({ value, label: value }))} />
         <SearchInput aria-label="Search the orders" placeholder="Number, name or email" value={query} onChange={setQuery} />
         {loading ? (
           <VisuallyHidden>

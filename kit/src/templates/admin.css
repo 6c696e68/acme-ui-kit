@@ -26,11 +26,6 @@
   max-width: 360px;
 }
 
-.ui-filters-choice {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 .ui-filters-select {
   flex: none;
   width: 160px;
@@ -86,5 +81,10 @@
 .ui-person > span:last-child {
   display: grid;
   min-width: 0;
-  overflow-wrap: anywhere;
+}
+
+.ui-person > span:last-child > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

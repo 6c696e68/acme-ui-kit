@@ -204,6 +204,16 @@ describe('Users', () => {
     await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Remove' })));
     expect(screen.queryByText('tom@example.com')).toBeNull();
   });
+
+  it('cuts the name and the email with an ellipsis and keeps the full text as title', () => {
+    page();
+    const first = members[0] as Member;
+    for (const text of [first.name, first.email]) {
+      const node = screen.getByText(text);
+      expect(node.hasAttribute('data-truncate')).toBe(true);
+      expect(node.getAttribute('title')).toBe(text);
+    }
+  });
 });
 
 describe('page states', () => {

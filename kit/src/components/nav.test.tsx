@@ -56,6 +56,59 @@ describe('Tabs', () => {
     fireEvent.keyDown(last, { key: 'ArrowRight' });
     expect(document.activeElement).toBe(first);
   });
+
+  it('puts the tab list in a bar and keeps the role, name and keys in a box', () => {
+    render(
+      <Tabs
+        variant="box"
+        label="View"
+        items={[
+          { value: 'list', label: 'List', content: 'Rows' },
+          { value: 'grid', label: 'Grid', content: 'Cards' },
+        ]}
+      />,
+    );
+    const tablist = screen.getByRole('tablist', { name: 'View' });
+    expect(tablist.parentElement?.classList.contains('ui-tabs-bar')).toBe(true);
+    const list = screen.getByRole('tab', { name: 'List' });
+    list.focus();
+    fireEvent.keyDown(list, { key: 'ArrowRight' });
+    const grid = screen.getByRole('tab', { name: 'Grid' });
+    expect(document.activeElement).toBe(grid);
+    expect(grid.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('reveals the focused tab even when a controlled value does not change', () => {
+    render(
+      <Tabs
+        label="Locked"
+        value="one"
+        items={[
+          { value: 'one', label: 'One', content: 'First' },
+          { value: 'two', label: 'Two', content: 'Second' },
+        ]}
+      />,
+    );
+    const list = screen.getByRole('tablist', { name: 'Locked' });
+    const one = screen.getByRole('tab', { name: 'One' });
+    const two = screen.getByRole('tab', { name: 'Two' });
+    const scrollTo = vi.fn();
+    Object.defineProperties(list, {
+      clientWidth: { value: 100, configurable: true },
+      scrollWidth: { value: 300, configurable: true },
+      scrollLeft: { value: 0, configurable: true, writable: true },
+      scrollTo: { value: scrollTo, configurable: true },
+    });
+    Object.defineProperties(two, {
+      offsetLeft: { value: 150, configurable: true },
+      offsetWidth: { value: 50, configurable: true },
+    });
+    one.focus();
+    fireEvent.keyDown(one, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(two);
+    expect(one.getAttribute('aria-selected')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith({ left: 124, behavior: 'smooth' });
+  });
 });
 
 describe('Accordion', () => {

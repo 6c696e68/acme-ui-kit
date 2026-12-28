@@ -330,7 +330,7 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `lib/useFocusTrap.ts`: `focusables`, `useFocusTrap`
 - `lib/useForm.ts`: `useForm`
 - `lib/useMediaQuery.ts`: `useMediaQuery`
-- `lib/usePill.ts`: `usePill`
+- `lib/usePill.ts`: `reveal`, `usePill`
 - `lib/usePosition.ts`: `computePosition`, `usePosition`
 - `lib/useScrollLock.ts`: `useScrollLock`
 - `lib/useWidth.ts`: `useWidth`

@@ -29,6 +29,7 @@ These come from faults that were visible when zooming in on a phone:
 - **No real border on a glass element.** An inset shadow stops at the border, so light inside a 1px border shows a second contour.
 - **One gradient for the whole ring.** Two colours that meet at a rounded corner show a cut.
 - **Focus fills the glass one step deeper.** The field keeps its edge and its shadow; only the body changes, to `--ui-glass-tint-focus`. No line, no ring and no accent: every line we tried around a pale field looked hard. The caret says the rest; a select has none, so from the keyboard it also gets the outline of a button. The one exception is a field on a picture or a glass surface: a fill gets lost there, so it keeps a line in the text colour of the page.
+- **A ring never sits on the element that scrolls.** Its glass stays on the still shell while the inner track or list moves.
 - **Colour on a clear glass edge fades in.** A field with an error, a chosen card and a drop zone with a file over it use the `-lit` tokens: the line lets a third of the field through and its colour runs out over about 3px. A solid line of colour on a pale field is one hard step and looks like a wire.
 
 In forced colours a plain border takes over, and a part that says something by being selected keeps it as a `Highlight` border. A disabled or loading button does not react to the pointer.

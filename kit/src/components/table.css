@@ -175,4 +175,16 @@
   .ui-table [data-optional] {
     display: none;
   }
+
+  .ui-table :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .ui-table :is(th, td):first-child {
+    padding-inline-start: 14px;
+  }
+
+  .ui-table :is(th, td):last-child {
+    padding-inline-end: 14px;
+  }
 }

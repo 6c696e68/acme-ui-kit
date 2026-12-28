@@ -405,7 +405,7 @@
   position: relative;
   display: inline-flex;
   max-width: 100%;
-  padding: 2px;
+  min-width: 0;
   border-radius: var(--radius-pill);
   isolation: isolate;
 }
@@ -415,13 +415,30 @@
   width: 100%;
 }
 
+.ui-segmented-track {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-block: -4px;
+  padding: 6px 2px;
+  border-radius: inherit;
+  isolation: isolate;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ui-segmented-track::-webkit-scrollbar {
+  display: none;
+}
+
 .ui-segmented-pill {
   --_tone: var(--ui-segment-on);
   --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
-  top: 2px;
-  bottom: 2px;
+  top: 6px;
+  bottom: 6px;
   left: 0;
   border-radius: var(--radius-pill);
   background: var(--_tone);

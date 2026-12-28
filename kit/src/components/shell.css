@@ -221,6 +221,11 @@
   margin-bottom: 20px;
 }
 
+/* The gap of the stack already separates the header from what follows. */
+.ui-stack > .ui-page-header {
+  margin-bottom: 0;
+}
+
 .ui-page-header-text {
   display: grid;
   gap: 4px;
