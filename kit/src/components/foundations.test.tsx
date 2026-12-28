@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
-import { Text } from './Primitives';
+import { Link, Text } from './Primitives';
 import { ThemeProvider, useTheme } from './Theme';
 
 describe('Icon', () => {
@@ -26,6 +26,21 @@ describe('Text', () => {
     const long = 'A very long label that will not fit in the space it was given at all';
     render(<Text truncate>{long}</Text>);
     expect(screen.getByText(long).getAttribute('title')).toBe(long);
+  });
+});
+
+describe('Link', () => {
+  it('is underlined only where it is asked for', () => {
+    render(
+      <>
+        <Link href="#terms" underline>
+          Terms
+        </Link>
+        <Link href="#all">All orders</Link>
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Terms' }).hasAttribute('data-underline')).toBe(true);
+    expect(screen.getByRole('link', { name: 'All orders' }).hasAttribute('data-underline')).toBe(false);
   });
 });
 

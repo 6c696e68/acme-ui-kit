@@ -129,7 +129,8 @@
   cursor: pointer;
 }
 
-.ui-link:hover {
+.ui-link:hover,
+.ui-link[data-underline] {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

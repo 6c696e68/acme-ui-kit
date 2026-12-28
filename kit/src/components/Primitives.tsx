@@ -144,9 +144,12 @@ export function Spinner({ size = 'md', label, className }: SpinnerProps) {
   return <span className={cx('ui-spinner', className)} data-size={size} role={label ? 'status' : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
 }
 
-export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
+export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
+  underline?: boolean;
+};
 
 /** A text link in the accent colour. */
-export function Link({ className, ...rest }: LinkProps) {
-  return <a className={cx('ui-link', className)} {...rest} />;
+export function Link({ underline = false, className, ...rest }: LinkProps) {
+  return <a className={cx('ui-link', className)} data-underline={underline ? '' : undefined} {...rest} />;
 }

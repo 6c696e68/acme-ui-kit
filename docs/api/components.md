@@ -1457,7 +1457,10 @@ export type TileProps = { icon: IconName; size?: 'sm' | 'md' | 'lg'; tone?: 'str
 
 export type SpinnerProps = { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string };
 
-export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
+export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
+  underline?: boolean;
+};
 ```
 
 ## Progress

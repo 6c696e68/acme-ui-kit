@@ -76,7 +76,7 @@ export function Login({ onSubmit, onPasskey, links }: { onSubmit: FormConfig<Sig
       points={['On all your devices at once', 'Encrypted from end to end', 'No ads, ever']}
       foot={
         <>
-          New here? <Link href={links.register}>Create an account</Link>
+          New here? <Link href={links.register} underline>Create an account</Link>
         </>
       }
     >
@@ -102,7 +102,7 @@ export function Register({ onSubmit, links }: { onSubmit: FormConfig<RegisterVal
       points={['Free for up to five people', 'Bring your team when you are ready', 'Leave with all your data']}
       foot={
         <>
-          Already with us? <Link href={links.login}>Sign in</Link>
+          Already with us? <Link href={links.login} underline>Sign in</Link>
         </>
       }
     >
