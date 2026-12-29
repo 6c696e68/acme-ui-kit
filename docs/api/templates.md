@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
 
 ## AppFrame
 
@@ -461,6 +461,29 @@ export type LandingProps = {
   quotes: Testimonial[];
   questions: Array<{ question: string; answer: string }>;
   onSubscribe: NewsletterProps['onSubmit'];
+};
+```
+
+## LiveMonitor
+
+Source: [`kit/src/templates/LiveMonitor.tsx`](../../kit/src/templates/LiveMonitor.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `LiveMonitor` | A rolling feed of response times, with the fault of one service easy to single out. |
+
+```ts
+type Service = { id: string; name: string; points: { tick: number; ms: number }[] };
+
+export type LiveMonitorProps = PageStateProps & {
+  /** Each service with its readings, oldest first. */
+  services: Service[];
+  paused: boolean;
+  /** Less motion is asked for: nothing updates by itself. */
+  reduced: boolean;
+  onPause: (paused: boolean) => void;
+  /** One more reading, asked for by hand. */
+  onStep: () => void;
 };
 ```
 
@@ -1006,4 +1029,28 @@ type UsersDataProps = {
 };
 
 export type UsersProps = PageStateProps & UsersDataProps;
+```
+
+## VoucherStudio
+
+Source: [`kit/src/templates/VoucherStudio.tsx`](../../kit/src/templates/VoucherStudio.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `VoucherStudio` | Sets up one fixed discount and tries it on a basket. |
+
+```ts
+type Rule = { code: string; minimum: number; off: number };
+
+export type VoucherStudioProps = PageStateProps & {
+  /** The voucher being edited; `null` when there is none yet. */
+  rule: Rule | null;
+  /** The basket the voucher is tried on, in cents. */
+  subtotal: number;
+  /** What shipping costs below `freeAt`, in cents. */
+  fee: number;
+  /** From this subtotal on, shipping is free; in cents. */
+  freeAt: number;
+  onSave: (rule: Rule) => Promise<void>;
+};
 ```

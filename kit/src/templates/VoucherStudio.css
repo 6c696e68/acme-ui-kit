@@ -1,0 +1,69 @@
+/* The rules and, beside them, what they do. */
+.ui-voucher-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(16 * var(--ui-unit));
+}
+
+@media (min-width: 62em) {
+  .ui-voucher-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* In half a page the title of the section stands above its fields, and the card gives the room around them. */
+.ui-voucher-rules .ui-form-section {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 0;
+}
+
+/* The voucher as it would be handed out: the offer large, the code on a tear-off line. */
+.ui-voucher-face {
+  display: grid;
+  gap: calc(6 * var(--ui-unit));
+  padding: calc(24 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-voucher-brand {
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-voucher-offer {
+  font-size: var(--font-size-28);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.ui-voucher-code {
+  margin-top: calc(14 * var(--ui-unit));
+  padding-top: calc(14 * var(--ui-unit));
+  border-top: 1px dashed currentcolor;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-voucher-saved {
+  margin-inline-end: auto;
+  color: var(--ui-positive-text);
+}
+
+/* A new figure fades in; nothing moves. */
+.ui-voucher-swap {
+  animation: ui-voucher-swap var(--duration-200) ease-out;
+}
+
+@keyframes ui-voucher-swap {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-voucher-swap {
+    animation: none;
+  }
+}

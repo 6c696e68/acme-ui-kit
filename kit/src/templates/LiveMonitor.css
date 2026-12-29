@@ -1,0 +1,42 @@
+.ui-live-banner {
+  border-radius: var(--radius-16);
+}
+
+/* Two cards that share the row, or stand under each other. */
+.ui-live-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(320 * var(--ui-unit))), 1fr));
+  gap: calc(16 * var(--ui-unit));
+}
+
+/* The service picker with its help, and the feed with its ring. */
+.ui-live-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-live-select {
+  flex: 1 1 calc(160 * var(--ui-unit));
+}
+
+.ui-live-feed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-live-controls {
+  display: grid;
+  justify-items: start;
+  gap: calc(10 * var(--ui-unit));
+}
+
+.ui-live-ring {
+  display: grid;
+  justify-items: center;
+  gap: calc(4 * var(--ui-unit));
+}

@@ -291,6 +291,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `KanbanPage`: The work of a team on one board.
 - `templates/Landing.tsx`
   - `Landing`
+- `templates/LiveMonitor.tsx`
+  - `LiveMonitor`: A rolling feed of response times, with the fault of one service easy to single out.
 - `templates/Notifications.tsx`
   - `Notifications`: What happened while somebody was away, today first.
 - `templates/Onboarding.tsx`
@@ -338,6 +340,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `TradeInquiry`: Wholesale: an estimate of an order of packs, and a request for trade terms.
 - `templates/Users.tsx`
   - `Users`: Who is in the workspace, what they may do, and how others get in.
+- `templates/VoucherStudio.tsx`
+  - `VoucherStudio`: Sets up one fixed discount and tries it on a basket.
 
 ## Hooks and helpers
 
