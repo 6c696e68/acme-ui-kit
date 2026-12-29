@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../lib/cx';
+import { IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import './feedback.css';
 
@@ -50,9 +51,5 @@ export function Banner({ tone = 'neutral', icon, action, onClose, className, chi
 }
 
 function CloseButton({ onClose }: { onClose: () => void }) {
-  return (
-    <button type="button" className="ui-alert-close" aria-label="Dismiss" onClick={onClose}>
-      <Icon name="close" />
-    </button>
-  );
+  return <IconButton className="ui-alert-close" size="sm" icon="close" label="Dismiss" onClick={onClose} />;
 }

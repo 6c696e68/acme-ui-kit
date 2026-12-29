@@ -109,6 +109,7 @@ export * from './templates/Notifications';
 export * from './templates/Onboarding';
 export * from './templates/OrderDetail';
 export * from './templates/Orders';
+export * from './templates/PageState';
 export * from './templates/PricingPage';
 export * from './templates/Reports';
 export * from './templates/Settings';

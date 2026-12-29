@@ -36,6 +36,36 @@ describe('Checkbox', () => {
   });
 });
 
+describe('ChoiceCard', () => {
+  it('leaves an aria-invalid of your own as it is', () => {
+    render(<ChoiceCard type="checkbox" value="terms" title="Terms" aria-invalid="true" />);
+    expect(screen.getByRole('checkbox').getAttribute('aria-invalid')).toBe('true');
+  });
+});
+
+describe('CheckboxGroup in a Field', () => {
+  const group = (disabled?: boolean) =>
+    render(
+      <Field label="Add-ons" group disabled>
+        <CheckboxGroup disabled={disabled}>
+          <Checkbox value="email" label="Email" />
+          <ChoiceCard type="checkbox" value="backup" title="Backup" />
+        </CheckboxGroup>
+      </Field>,
+    );
+
+  it('is disabled with the field, cards included', () => {
+    group();
+    expect(screen.getAllByRole('checkbox').map((box) => (box as HTMLInputElement).disabled)).toEqual([true, true]);
+    expect(screen.getByRole('checkbox', { name: 'Backup' }).closest('.ui-choice-card')?.hasAttribute('data-disabled')).toBe(true);
+  });
+
+  it('can overrule the field', () => {
+    group(false);
+    expect(screen.getAllByRole('checkbox').map((box) => (box as HTMLInputElement).disabled)).toEqual([false, false]);
+  });
+});
+
 describe('RadioGroup', () => {
   const group = (onChange = vi.fn()) =>
     render(
@@ -128,6 +158,46 @@ describe('ChoiceCard', () => {
   });
 });
 
+describe('ChoiceCard with an error', () => {
+  const marked = (input: HTMLElement) => [input.getAttribute('aria-invalid'), input.closest('.ui-choice-card')?.hasAttribute('data-invalid')];
+
+  it('takes it from its radio group', () => {
+    render(
+      <RadioGroup aria-label="Plan" invalid>
+        <ChoiceCard value="team" title="Team" />
+      </RadioGroup>,
+    );
+    expect(marked(screen.getByRole('radio', { name: 'Team' }))).toEqual(['true', true]);
+  });
+
+  it('takes it from the field around its group', () => {
+    render(
+      <Field label="Extras" group error="Choose at least one.">
+        <CheckboxGroup>
+          <ChoiceCard type="checkbox" value="backup" title="Backup" />
+        </CheckboxGroup>
+      </Field>,
+    );
+    expect(marked(screen.getByRole('checkbox', { name: 'Backup' }))).toEqual(['true', true]);
+  });
+
+  it('takes it from a field of its own, with the message', () => {
+    render(
+      <Field label="Terms" group error="Accept the terms.">
+        <ChoiceCard type="checkbox" value="terms" title="I accept" />
+      </Field>,
+    );
+    const input = screen.getByRole('checkbox', { name: 'I accept' });
+    expect(marked(input)).toEqual(['true', true]);
+    expect(document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent).toBe('Accept the terms.');
+  });
+
+  it('is quiet without one', () => {
+    render(<ChoiceCard type="checkbox" value="backup" title="Backup" />);
+    expect(marked(screen.getByRole('checkbox', { name: 'Backup' }))).toEqual([null, false]);
+  });
+});
+
 describe('Segmented', () => {
   const options = [
     { value: 'day', label: 'Day' },
@@ -157,35 +227,41 @@ describe('Segmented', () => {
     expect(onChange).toHaveBeenLastCalledWith('month');
   });
 
-  it('keeps the chosen option in view when the bar does not fit', () => {
-    // A bar 100px wide with options of 80px each.
-    const edges = (left: number, width: number) => ({ left, right: left + width, width, top: 0, bottom: 36, height: 36, x: left, y: 0, toJSON: () => '' });
-    const box = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-      const bar = this.closest<HTMLElement>('[role="radiogroup"]');
-      if (!bar || this === bar) return edges(0, 100);
-      return edges(Array.from(bar.querySelectorAll('[role="radio"]')).indexOf(this) * 80 - bar.scrollLeft, 80);
-    });
-    const full = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(options.length * 80);
-    const seen = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100);
-    try {
-      render(<Segmented aria-label="Range" options={options} defaultValue="month" />);
-      const bar = screen.getByRole('radiogroup');
-      expect(bar.scrollLeft).toBe(options.length * 80 - 100);
-      expect(bar.hasAttribute('data-fits')).toBe(false);
-      const month = screen.getByRole('radio', { name: 'Month' });
-      month.focus();
-      fireEvent.keyDown(month, { key: 'ArrowRight' });
-      expect(bar.scrollLeft).toBe(0);
-    } finally {
-      box.mockRestore();
-      full.mockRestore();
-      seen.mockRestore();
-    }
+  it('takes its label and its disabled state from a field', () => {
+    const onChange = vi.fn();
+    render(
+      <Field label="Range" hint="For every chart." disabled>
+        <Segmented options={options} onChange={onChange} />
+      </Field>,
+    );
+    const group = screen.getByRole('radiogroup', { name: 'Range' });
+    expect(group.getAttribute('aria-disabled')).toBe('true');
+    expect(document.getElementById(group.getAttribute('aria-describedby') ?? '')?.textContent).toBe('For every chart.');
+    expect(screen.getAllByRole('radio').every((radio) => (radio as HTMLButtonElement).disabled)).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: 'Month' }));
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('does not clip a bar that fits', () => {
-    render(<Segmented aria-label="Range" options={options} />);
-    expect(screen.getByRole('radiogroup').hasAttribute('data-fits')).toBe(true);
+  it('takes a click on the label of its field to the chosen option', () => {
+    render(
+      <Field label="Range">
+        <Segmented options={options} defaultValue="month" />
+      </Field>,
+    );
+    const label = screen.getByText('Range') as HTMLLabelElement;
+    expect(document.getElementById(label.htmlFor)).toBe(screen.getByRole('radiogroup', { name: 'Range' }));
+    fireEvent.click(label);
+    expect(document.activeElement).toBe(screen.getByRole('radio', { name: 'Month' }));
+  });
+
+  it('keeps its own name and state over those of a field', () => {
+    render(
+      <Field label="Range" disabled>
+        <Segmented aria-label="Period" disabled={false} options={options} />
+      </Field>,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Period' })).toBeTruthy();
+    expect(screen.getAllByRole('radio').map((radio) => (radio as HTMLButtonElement).disabled)).toEqual([false, true, false]);
   });
 
   it('names an option that is only an icon', () => {
@@ -196,5 +272,37 @@ describe('Segmented', () => {
   it('renders nothing chosen for an empty list without throwing', () => {
     render(<Segmented aria-label="Empty" options={[]} />);
     expect(screen.getByRole('radiogroup', { name: 'Empty' }).querySelectorAll('[role="radio"]')).toHaveLength(0);
+  });
+
+  it('keeps the group on a still shell around the scrolling track', () => {
+    render(<Segmented aria-label="Range" options={options} />);
+    const group = screen.getByRole('radiogroup', { name: 'Range' });
+    const track = group.querySelector('.ui-segmented-track');
+    expect(track).toBeTruthy();
+    expect(track?.querySelectorAll('[role="radio"]')).toHaveLength(3);
+    expect(screen.getByRole('radio', { name: 'Day' }).closest('.ui-segmented-track')).toBe(track);
+  });
+
+  it('reveals the focused option even when a controlled value does not change', () => {
+    render(<Segmented aria-label="Locked" value="day" options={options} />);
+    const track = screen.getByRole('radiogroup', { name: 'Locked' }).querySelector('.ui-segmented-track') as HTMLElement;
+    const day = screen.getByRole('radio', { name: 'Day' });
+    const month = screen.getByRole('radio', { name: 'Month' });
+    const scrollTo = vi.fn();
+    Object.defineProperties(track, {
+      clientWidth: { value: 100, configurable: true },
+      scrollWidth: { value: 300, configurable: true },
+      scrollLeft: { value: 0, configurable: true, writable: true },
+      scrollTo: { value: scrollTo, configurable: true },
+    });
+    Object.defineProperties(month, {
+      offsetLeft: { value: 200, configurable: true },
+      offsetWidth: { value: 50, configurable: true },
+    });
+    day.focus();
+    fireEvent.keyDown(day, { key: 'End' });
+    expect(document.activeElement).toBe(month);
+    expect(day.getAttribute('aria-checked')).toBe('true');
+    expect(scrollTo).toHaveBeenCalledWith({ left: 174, behavior: 'smooth' });
   });
 });

@@ -37,6 +37,8 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const frame = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     frame.current = input.current?.parentElement ?? null;
+    // Input owns the frame and hands its other props to the control, so the open state is set here.
+    frame.current?.toggleAttribute('data-open', open);
   });
   const panelId = useId();
   const locked = disabled || Boolean(readOnly);

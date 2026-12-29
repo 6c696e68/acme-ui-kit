@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { Button } from '../components/Button';
-import { Dialog, Drawer } from '../components/Dialog';
+import { ConfirmDialog, Dialog, Drawer } from '../components/Dialog';
 import { Field, FormActions } from '../components/Field';
 import { Form } from '../components/Form';
 import { Input, Textarea } from '../components/Input';
@@ -12,18 +12,21 @@ import { PageHeader } from '../components/Shell';
 import { Tag, type TagTone } from '../components/Tag';
 import { needed } from '../lib/rules';
 import { useForm } from '../lib/useForm';
+import { PageState, type PageStateProps } from './PageState';
 
 export type WorkCard = KanbanCard & { person: string; label?: { text: string; tone: TagTone }; note?: string };
 export type WorkColumn = KanbanColumn<WorkCard>;
 type CardValues = { title: string; person: string; note: string };
 
-export type KanbanPageProps = {
+type KanbanPageDataProps = {
   title: string;
   columns: WorkColumn[];
   people: string[];
   /** The board after each change, to keep it somewhere. */
   onChange: (columns: WorkColumn[]) => void;
 };
+
+export type KanbanPageProps = PageStateProps & KanbanPageDataProps;
 
 function CardForm({ initial, people, action, onSubmit, onCancel }: { initial: CardValues; people: string[]; action: string; onSubmit: (values: CardValues) => void; onCancel: () => void }) {
   const form = useForm<CardValues>({ initial, validate: ({ title }) => ({ title: needed(title, 'what is to be done') }), onSubmit: (values) => onSubmit({ ...values, title: values.title.trim() }) });
@@ -49,10 +52,16 @@ function CardForm({ initial, people, action, onSubmit, onCancel }: { initial: Ca
 }
 
 /** The work of a team on one board. */
-export function KanbanPage({ title, columns, people, onChange }: KanbanPageProps) {
+export function KanbanPage({ title, columns, people, onChange, loading, error, onRetry }: KanbanPageProps) {
+  if (error || loading) return <PageState title={title} loading={loading} error={error} onRetry={onRetry} />;
+  return <KanbanPageView title={title} columns={columns} people={people} onChange={onChange} />;
+}
+
+function KanbanPageView({ title, columns, people, onChange }: KanbanPageDataProps) {
   const [board, setBoard] = useState(columns);
   const [adding, setAdding] = useState<string | null>(null);
   const [open, setOpen] = useState<WorkCard | null>(null);
+  const [leaving, setLeaving] = useState<WorkCard | null>(null);
   const change = (next: WorkColumn[]) => {
     setBoard(next);
     onChange(next);
@@ -105,14 +114,7 @@ export function KanbanPage({ title, columns, people, onChange }: KanbanPageProps
         onClose={() => setOpen(null)}
         title="Card"
         footer={
-          <Button
-            variant="danger"
-            icon="trash"
-            onClick={() => {
-              if (open) edit(open.id, () => []);
-              setOpen(null);
-            }}
-          >
+          <Button variant="danger" icon="trash" onClick={() => setLeaving(open)}>
             Delete the card
           </Button>
         }
@@ -131,6 +133,20 @@ export function KanbanPage({ title, columns, people, onChange }: KanbanPageProps
           />
         ) : null}
       </Drawer>
+      <ConfirmDialog
+        danger
+        open={leaving !== null}
+        onClose={() => setLeaving(null)}
+        title={`Delete ${leaving?.title ?? 'the card'}?`}
+        confirmLabel="Delete"
+        onConfirm={() => {
+          if (!leaving) return;
+          edit(leaving.id, () => []);
+          setOpen(null);
+        }}
+      >
+        This cannot be undone.
+      </ConfirmDialog>
     </Stack>
   );
 }

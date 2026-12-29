@@ -25,6 +25,7 @@ npm run check
 - Token names are written out: `--button-shadow-hover`, not `--btn-sh`.
 - No run-time dependency besides `react` and `react-dom`.
 - Money is an integer in the smallest unit.
+- A small close, remove or arrow button is an `IconButton` with `size="sm"`, never a button of its own.
 - A comment in the code says why, not what. The `/** … */` line above an exported component is its description in the API reference.
 - The brand in examples is "Acme". Texts in the interface are English.
 

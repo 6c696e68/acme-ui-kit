@@ -233,7 +233,7 @@
 .ui-palette-group {
   padding: 10px 10px 4px;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-12);
+  font-size: var(--font-size-11);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -341,43 +341,19 @@
   font-size: var(--font-size-13);
 }
 
-.ui-toast-action,
-.ui-toast-close {
-  position: relative;
-  flex: none;
-  min-height: 1.5rem;
-  border: 0;
-  border-radius: var(--radius-7);
-  background: none;
-  color: var(--ui-text);
-  cursor: pointer;
-  transition: background-color var(--duration-150);
-}
-
-.ui-toast-action {
-  padding: 0 8px;
-  color: var(--ui-accent-text);
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-semibold);
-}
-
-.ui-toast-close {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  padding: 0;
+.ui-button.ui-toast-close {
+  margin: -2px;
   color: var(--ui-text-muted);
 }
 
-.ui-toast-close .ui-icon {
-  width: 0.8125rem;
-  height: 0.8125rem;
+.ui-button.ui-toast-close::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
 }
 
-.ui-toast-action:hover,
-.ui-toast-close:hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
+.ui-button.ui-toast-action {
+  color: var(--ui-accent-text);
 }
 
 @keyframes ui-toast-in {

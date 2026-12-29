@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
 export type ThemeName = 'light' | 'dark';
 
@@ -61,11 +61,12 @@ export function ThemeProvider({ children, defaultTheme = 'light', defaultAccent 
   const [theme, setThemeState] = useState<ThemeName>(() => firstTheme(defaultTheme));
   const [accent, setAccentState] = useState<AccentName>(() => firstAccent(defaultAccent));
 
-  useEffect(() => {
+  // Layout effects: they run before the effects of the children, which may read the new colours.
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-accent', accent);
   }, [accent]);
 

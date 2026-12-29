@@ -14,7 +14,7 @@ export const WorkEmail = ({ error }: { error?: string }) => (
 );
 ```
 
-- `error` with a text marks the control invalid.
+- `error` with a text marks the control invalid. A `ChoiceCard` takes it from its group or its `Field` and shows the red glass edge.
 - `group` is for a label over several controls, such as radios.
 - `FormRow` puts fields side by side and wraps them when they get narrow. `FormSection` gives a group a title. `FormActions` holds the buttons at the end.
 
@@ -61,8 +61,10 @@ How it behaves:
 - Nothing is marked while someone is still typing. The first check is on submit; from then on a marked field is checked again with every change.
 - When a submit is refused, `Form` moves the focus to the first problem.
 - `onSubmit` may return `{ errors, message }`: `errors` belong to single fields, `message` to the whole form. Returning nothing means it worked.
+- A field that changed while the submit was on its way is not marked for its old value. If that leaves nothing to show, the form says that the last change was not sent yet.
 - `check(['name'])` checks some fields without sending, for a form in steps.
-- `dirty`, `saved` and `reset()` help with "unsaved changes".
+- `dirty`, `saved` and `reset()` help with "unsaved changes". `saved` ends with the next change or the next submit.
+- `reset(values)` moves the form on to other values, such as another record or an emptied form. If a submit is still on its way, its answer is left out, an error too; `reset()` without values keeps listening to it.
 
 ## Which control
 

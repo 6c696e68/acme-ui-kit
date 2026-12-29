@@ -9,18 +9,26 @@ import { PageHeader } from '../components/Shell';
 import type { IconName } from '../components/Icon';
 import { isSameDay } from '../lib/dates';
 import { formatRelative } from '../lib/format';
+import { PageState, type PageStateProps } from './PageState';
 
 export type Notice = { id: string; title: string; text: string; icon: IconName; at: Date; read: boolean; href: string };
 
-export type NotificationsProps = {
+type NotificationsDataProps = {
   notices: Notice[];
   now?: Date;
   /** These were read: one that was opened, or all. */
   onRead: (ids: string[]) => void;
 };
 
+export type NotificationsProps = PageStateProps & NotificationsDataProps;
+
 /** What happened while somebody was away, today first. */
-export function Notifications({ notices, now = new Date(), onRead }: NotificationsProps) {
+export function Notifications({ notices, now, onRead, loading, error, onRetry }: NotificationsProps) {
+  if (error || loading) return <PageState title="Notifications" loading={loading} error={error} onRetry={onRetry} className="ui-narrow" />;
+  return <NotificationsView notices={notices} now={now} onRead={onRead} />;
+}
+
+function NotificationsView({ notices, now = new Date(), onRead }: NotificationsDataProps) {
   const [list, setList] = useState(notices);
   const [only, setOnly] = useState<'all' | 'unread'>('all');
   const unread = list.filter((notice) => !notice.read);

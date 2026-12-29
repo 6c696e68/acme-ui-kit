@@ -19,7 +19,7 @@ function InboxPicture() {
   return (
     <div inert>
       <Card title="Today" description="Shop, 9 people" action={<Badge tone="positive" dot>All here</Badge>} flush>
-        <List>
+        <List inset>
           <ListRow leading={<Avatar name="Ines Moreau" presence="online" />} title="Ines Moreau" description="The second box went out this morning." trailing={<Counter value={2} />} />
           <ListRow leading={<Avatar name="Orders" shape="square" />} title="Orders" description="New: 3 × Green tea, to Bremen" trailing={<Counter value={5} />} />
           <ListRow leading={<Avatar name="Tomás Rivera" presence="away" />} title="Tomás Rivera" description="Looks good to me. Shall we print it?" />

@@ -1,8 +1,8 @@
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
-import { usePill } from '../lib/usePill';
+import { reveal, usePill } from '../lib/usePill';
 import { Icon, type IconName } from './Icon';
 import './nav.css';
 
@@ -38,6 +38,10 @@ export function Tabs<T extends string = string>({ items, value, defaultValue, on
   const list = useRef<HTMLDivElement>(null);
   const { rect, ready } = usePill(list, '[aria-selected=true]');
   const id = useId();
+  // The first view appears in place; the fade and slide start only when the tab moves.
+  const [start] = useState(current);
+  const [moved, setMoved] = useState(false);
+  if (!moved && current !== start) setMoved(true);
   const at = items.findIndex((item) => item.value === current);
   const shown = items[at];
   // Tab reaches the current tab, or the first usable one when none is current.
@@ -52,37 +56,39 @@ export function Tabs<T extends string = string>({ items, value, defaultValue, on
     if (!item) return;
     setCurrent(item.value);
     const tab = list.current?.querySelectorAll<HTMLElement>('[role=tab]')[next];
-    tab?.focus();
-    tab?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    tab?.focus({ preventScroll: true });
+    reveal(list.current, tab);
   };
 
   return (
     <div className={cx('ui-tabs', className)} data-variant={variant}>
-      <div ref={list} className="ui-tabs-list" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
-        {rect ? <span className={variant === 'line' ? 'ui-tabs-line' : 'ui-tabs-pill'} data-ready={ready ? '' : undefined} aria-hidden="true" style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} /> : null}
-        {items.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            className="ui-tab"
-            role="tab"
-            id={`${id}-tab-${item.value}`}
-            aria-selected={item.value === current}
-            aria-controls={item.content !== undefined && (keepMounted || item.value === current) ? `${id}-panel-${item.value}` : undefined}
-            tabIndex={item.value === stop ? 0 : -1}
-            disabled={item.disabled}
-            onClick={() => setCurrent(item.value)}
-          >
-            {item.icon ? <Icon name={item.icon} /> : null}
-            <span>{item.label}</span>
-            {item.count !== undefined ? <span className="ui-tab-count">{item.count}</span> : null}
-          </button>
-        ))}
+      <div className="ui-tabs-bar">
+        <div ref={list} className="ui-tabs-list" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+          {rect ? <span className={variant === 'line' ? 'ui-tabs-line' : 'ui-tabs-pill'} data-ready={ready ? '' : undefined} aria-hidden="true" style={{ transform: `translateX(${rect.left}px)`, width: rect.width }} /> : null}
+          {items.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className="ui-tab"
+              role="tab"
+              id={`${id}-tab-${item.value}`}
+              aria-selected={item.value === current}
+              aria-controls={item.content !== undefined && (keepMounted || item.value === current) ? `${id}-panel-${item.value}` : undefined}
+              tabIndex={item.value === stop ? 0 : -1}
+              disabled={item.disabled}
+              onClick={() => setCurrent(item.value)}
+            >
+              {item.icon ? <Icon name={item.icon} /> : null}
+              <span>{item.label}</span>
+              {item.count !== undefined ? <span className="ui-tab-count">{item.count}</span> : null}
+            </button>
+          ))}
+        </div>
       </div>
       {items
         .filter((item) => item.content !== undefined && (keepMounted || item === shown))
         .map((item) => (
-          <div className="ui-tabs-panel" role="tabpanel" id={`${id}-panel-${item.value}`} aria-labelledby={`${id}-tab-${item.value}`} tabIndex={0} hidden={item !== shown} key={item.value}>
+          <div className="ui-tabs-panel" role="tabpanel" id={`${id}-panel-${item.value}`} aria-labelledby={`${id}-tab-${item.value}`} tabIndex={0} hidden={item !== shown} data-ready={moved ? '' : undefined} key={item.value}>
             {item.content}
           </div>
         ))}

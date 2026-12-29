@@ -144,9 +144,26 @@ export function Spinner({ size = 'md', label, className }: SpinnerProps) {
   return <span className={cx('ui-spinner', className)} data-size={size} role={label ? 'status' : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
 }
 
-export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
+export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'type'> &
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'href' | 'type'> & {
+    /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
+    underline?: boolean;
+    /** An address makes it a link. Without one, and with onClick, it is a button. */
+    href?: string;
+  };
 
 /** A text link in the accent colour. */
-export function Link({ className, ...rest }: LinkProps) {
-  return <a className={cx('ui-link', className)} {...rest} />;
+export function Link({ underline = false, className, href, onClick, ...rest }: LinkProps) {
+  const shared = { className: cx('ui-link', className), 'data-underline': underline ? '' : undefined };
+  if (!href && onClick) {
+    return (
+      <button
+        type="button"
+        {...shared}
+        onClick={onClick as React.MouseEventHandler<HTMLButtonElement>}
+        {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+      />
+    );
+  }
+  return <a {...shared} href={href} onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)} />;
 }

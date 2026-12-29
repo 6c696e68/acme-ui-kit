@@ -61,6 +61,7 @@
 .ui-tag-label {
   min-width: 0;
   overflow: hidden;
+  line-height: 1.4; /* room for descenders inside the clipped box */
   text-overflow: ellipsis;
 }
 
@@ -79,7 +80,7 @@
   color: inherit;
   opacity: .7;
   cursor: pointer;
-  transition: opacity var(--duration-150), background-color var(--duration-150);
+  transition: opacity var(--duration-150), background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
 .ui-tag-remove::before {
@@ -94,10 +95,22 @@
   stroke-width: 2.2;
 }
 
-.ui-tag-remove:not(:disabled):hover,
+@media (hover: hover) {
+  .ui-tag-remove:not(:disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    opacity: 1;
+  }
+}
+
 .ui-tag-remove:focus-visible {
-  background: var(--ui-pressed);
+  background: var(--ui-hover);
+  box-shadow: var(--ui-glass-shade-wash);
   opacity: 1;
+}
+
+.ui-tag-remove:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-tag-remove:disabled {

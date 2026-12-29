@@ -6,15 +6,16 @@ import { DataTable } from '../components/DataTable';
 import { EmptyState } from '../components/EmptyState';
 import { SearchInput } from '../components/Input';
 import { Menu, MenuItem } from '../components/Menu';
-import { Link, Stack } from '../components/Primitives';
+import { Link, Stack, VisuallyHidden } from '../components/Primitives';
 import { Segmented } from '../components/Segmented';
 import { PageHeader } from '../components/Shell';
 import { foldText, formatCurrency, formatDate, formatNumber } from '../lib/format';
+import type { PageStateProps } from './PageState';
 import { orderTotal, STATUS_TONES, STATUSES, type Order, type OrderStatus } from './shop';
 
 export type StatusFilter = OrderStatus | 'All';
 
-export type OrdersProps = {
+export type OrdersProps = PageStateProps & {
   orders: Order[];
   /** What the page starts with. */
   defaultStatus?: StatusFilter;
@@ -26,7 +27,7 @@ export type OrdersProps = {
 const NEXT: OrderStatus[] = ['Packing', 'Sent', 'Delivered'];
 
 /** Every order, by status and by text, one or many at a time. */
-export function Orders({ orders, defaultStatus = 'All', orderHref, onStatus }: OrdersProps) {
+export function Orders({ orders, defaultStatus = 'All', orderHref, onStatus, loading, error, onRetry }: OrdersProps) {
   const [status, setStatus] = useState<StatusFilter>(defaultStatus);
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<string[]>([]);
@@ -47,10 +48,13 @@ export function Orders({ orders, defaultStatus = 'All', orderHref, onStatus }: O
     <Stack gap={20}>
       <PageHeader title="Orders" note={`${formatNumber(shown.length)} of ${formatNumber(orders.length)}`} />
       <div className="ui-filters">
-        <div className="ui-filters-choice">
-          <Segmented<StatusFilter> aria-label="Status" value={status} onChange={setStatus} options={(['All', ...STATUSES] as const).map((value) => ({ value, label: value }))} />
-        </div>
+        <Segmented<StatusFilter> aria-label="Status" value={status} onChange={setStatus} options={(['All', ...STATUSES] as const).map((value) => ({ value, label: value }))} />
         <SearchInput aria-label="Search the orders" placeholder="Number, name or email" value={query} onChange={setQuery} />
+        {loading ? (
+          <VisuallyHidden>
+            <span role="status">Loading</span>
+          </VisuallyHidden>
+        ) : null}
       </div>
       <Card flush>
         <DataTable
@@ -58,6 +62,9 @@ export function Orders({ orders, defaultStatus = 'All', orderHref, onStatus }: O
           rows={shown}
           rowKey={(row) => row.id}
           rowLabel={(row) => `order ${row.id}`}
+          loading={loading}
+          error={error}
+          onRetry={onRetry}
           pageSize={10}
           pageSizes={[10, 25, 50]}
           defaultSort={{ key: 'placed', direction: 'desc' }}

@@ -29,8 +29,15 @@ describe('FileUpload', () => {
     const { container } = render(<FileUpload maxFiles={1} />);
     choose(container, [file('a.txt', 'text/plain'), file('b.txt', 'text/plain')]);
     expect(screen.getByRole('alert').textContent).toBe('No more than 1 file.');
-    fireEvent.click(screen.getByRole('button', { name: /a\.txt/ }));
+    const remove = screen.getByRole('button', { name: 'Remove a.txt' });
+    expect(remove.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(remove);
     expect(screen.queryByText('a.txt')).toBeNull();
+  });
+
+  it('does not remove files while disabled', () => {
+    render(<FileUpload disabled defaultValue={[{ id: 'a', file: file('a.txt', 'text/plain') }]} />);
+    expect((screen.getByRole('button', { name: 'Remove a.txt' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('takes nothing while disabled', () => {

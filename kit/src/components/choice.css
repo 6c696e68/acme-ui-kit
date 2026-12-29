@@ -10,12 +10,24 @@
   min-width: 0;
   color: var(--ui-text);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-check[data-disabled] {
   opacity: var(--ui-disabled-opacity);
   cursor: not-allowed;
+}
+
+/* A larger target for a finger than one line of text. The text lies over it, so a link in it still works. */
+@media (pointer: coarse) {
+  .ui-check::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .ui-check-text {
+    position: relative;
+  }
 }
 
 /* As tall as the first line of the label, so the box sits on that line. */
@@ -121,6 +133,11 @@
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
+.ui-check[data-invalid] .ui-check-input:is(:checked, :indeterminate) + .ui-check-box {
+  --_tone: var(--ui-danger-solid);
+  color: var(--ui-on-danger);
+}
+
 .ui-check-input:checked + .ui-check-box .ui-check-mark,
 .ui-choice-card[data-checked] .ui-check-mark,
 .ui-check-input:indeterminate + .ui-check-box .ui-check-dash {
@@ -139,6 +156,11 @@
 .ui-check-input:focus-visible + .ui-check-box {
   outline: 2px solid var(--ui-focus);
   outline-offset: 2px;
+}
+
+/* The ring is drawn beside the focused input, where the page ring of a Backdrop does not reach. */
+.ui-backdrop :is(.ui-check, .ui-choice-card):not(.ui-surface:not([data-variant=glass]) *) {
+  --ui-focus: var(--page-focus-ring);
 }
 
 .ui-check-text {
@@ -189,7 +211,6 @@
   box-shadow: var(--ui-tone-shade);
   cursor: pointer;
   transition: background-color var(--relay-switch-duration) var(--relay-switch-ease);
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* A larger target for a finger than the track shows. */
@@ -205,9 +226,14 @@
   }
 }
 
-.ui-switch[aria-checked=true],
-.ui-switch[aria-checked=true]:not(:disabled):hover {
+.ui-switch[aria-checked=true] {
   --_tone: var(--ui-accent-solid);
+}
+
+@media (hover: hover) {
+  .ui-switch[aria-checked=true]:not(:disabled):hover {
+    --_tone: var(--ui-accent-solid);
+  }
 }
 
 .ui-switch:disabled {
@@ -305,7 +331,6 @@
   border-radius: var(--radius-20);
   color: var(--ui-text);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-choice-card > .ui-check-input {
@@ -316,15 +341,37 @@
 }
 
 @media (hover: hover) {
-  .ui-choice-card:not([data-disabled], [data-checked]):hover {
+  .ui-choice-card:not([data-disabled], [data-checked], [data-invalid]):hover {
     background-color: var(--ui-glass-tint-hover);
   }
+}
+
+.ui-choice-card:not([data-disabled], [data-checked]):active {
+  background-color: var(--ui-glass-tint-focus);
+}
+
+/* A chosen card keeps its fill while pressed. */
+.ui-choice-card[data-checked]:not([data-disabled]):active {
+  background-color: var(--ui-accent-soft);
 }
 
 .ui-choice-card[data-checked] {
   background-color: var(--ui-accent-soft);
   --ui-glass-edge-focus: var(--ui-glass-edge-lit);
   box-shadow: var(--ui-glass-shadow-lit);
+}
+
+/* Red like a field with an error, chosen or not. */
+.ui-choice-card[data-invalid] {
+  --_edge: var(--ui-glass-edge-danger);
+  --ui-glass-shadow: var(--ui-glass-shadow-danger);
+  --_lit: var(--ui-danger);
+  background-color: var(--ui-glass-tint-danger);
+}
+
+/* Pressed in error it stays red, one step deeper, chosen or not. */
+.ui-choice-card[data-invalid]:not([data-disabled]):active {
+  background-color: var(--ui-danger-soft);
 }
 
 .ui-choice-card:has(.ui-check-input:focus-visible) {
@@ -355,6 +402,11 @@
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   color: var(--ui-on-accent);
+}
+
+.ui-choice-card[data-invalid][data-checked] :is(.ui-check-box, .ui-choice-card-icon) {
+  --_tone: var(--ui-danger-solid);
+  color: var(--ui-on-danger);
 }
 
 .ui-choice-card-text {
@@ -399,24 +451,10 @@
 .ui-segmented {
   position: relative;
   display: inline-flex;
-  min-width: 0;
   max-width: 100%;
-  padding: 2px;
+  min-width: 0;
   border-radius: var(--radius-pill);
   isolation: isolate;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.ui-segmented::-webkit-scrollbar {
-  display: none;
-}
-
-/* A row with room for every option does not clip the shadow of its thumb. */
-.ui-segmented[data-fits] {
-  overflow: visible;
 }
 
 .ui-segmented[data-block] {
@@ -424,13 +462,30 @@
   width: 100%;
 }
 
+.ui-segmented-track {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-block: -4px;
+  padding: 6px 2px;
+  border-radius: inherit;
+  isolation: isolate;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ui-segmented-track::-webkit-scrollbar {
+  display: none;
+}
+
 .ui-segmented-pill {
   --_tone: var(--ui-segment-on);
   --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
-  top: 2px;
-  bottom: 2px;
+  top: 6px;
+  bottom: 6px;
   left: 0;
   border-radius: var(--radius-pill);
   background: var(--_tone);
@@ -460,12 +515,10 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--duration-200);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-segmented[data-block] .ui-segmented-item {
-  flex: 1 0 0;
-  min-width: auto;
+  flex: 1;
 }
 
 .ui-segmented[data-size=sm] .ui-segmented-item {
@@ -488,6 +541,8 @@
 
 .ui-segmented-label {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ui-segmented-item[aria-checked=true] {
@@ -500,13 +555,32 @@
   }
 }
 
+.ui-segmented-item:not(:disabled, [aria-disabled=true]):active {
+  color: var(--ui-text);
+}
+
 .ui-segmented-item:disabled {
   opacity: var(--ui-disabled-opacity);
   cursor: not-allowed;
 }
 
+/* Off as a whole: the bar fades once, its options do not fade again. */
+.ui-segmented[data-disabled] {
+  opacity: var(--ui-disabled-opacity);
+}
+
+.ui-segmented[data-disabled] .ui-segmented-item {
+  opacity: 1;
+}
+
 .ui-segmented-item:focus-visible {
   outline-offset: -2px;
+}
+
+/* On the pill the accent, or the page ring of a Backdrop, can be as light or as dark as the pill itself. */
+.ui-segmented-item[aria-checked=true]:focus-visible {
+  outline-color: var(--ui-on-segment);
+  outline-offset: -4px;
 }
 
 /* On a touch screen the rows of checkboxes, radios and switches are as tall as a finger needs; the box stays on the first line. */

@@ -38,7 +38,7 @@ export function ChatThread({ label, messages, className }: { label: string; mess
                   {mine && message.status ? (
                     <>
                       {message.status === 'read' || message.status === 'failed' ? <Icon name={message.status === 'read' ? 'checks' : 'alert'} /> : null}
-                      {STATUS[message.status]}
+                      <span>{STATUS[message.status]}</span>
                     </>
                   ) : null}
                 </span>

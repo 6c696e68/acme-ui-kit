@@ -83,7 +83,6 @@
 
 .dw button {
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .dw button:focus-visible {
@@ -190,6 +189,14 @@
   text-align: start;
   font-size: var(--font-size-13);
   white-space: nowrap;
+}
+
+.dw-nav .dw-item:active {
+  opacity: var(--opacity-60);
+}
+
+.dw-nav .dw-item.dw-on:active {
+  opacity: 1;
 }
 
 .dw-group {
@@ -1125,7 +1132,7 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 10px;
+  gap: inherit;
 }
 
 .dt-buttons {
@@ -1146,8 +1153,7 @@
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200);
+  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-300), filter var(--duration-200);
 }
 
 .dt-btn .ic {
@@ -1173,10 +1179,21 @@
 }
 
 @media (hover: hover) {
+  .dt-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--button-shadow-hover);
+  }
+
   .dt-secondary:hover {
     transform: translateY(-2px);
     background: var(--about-button-fill-hover);
   }
+}
+
+.dt-btn:active {
+  transform: scale(.96);
+  transition-duration: var(--duration-120);
+  filter: var(--button-filter-active);
 }
 
 .dt-req {
@@ -1185,6 +1202,11 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   color: var(--about-text-note);
+}
+
+/* In the stage the buttons are as high as the first product's (styles.css, short viewports). */
+.dt-get .dt-btn {
+  min-height: var(--stage-cta-height);
 }
 
 @media (max-width: 420px) {
@@ -1443,6 +1465,10 @@
   border-radius: var(--radius-14);
 }
 
+.dt-faq summary:active {
+  opacity: var(--opacity-60);
+}
+
 .dt-end {
   display: grid;
   justify-items: center;
@@ -1518,5 +1544,13 @@
   .dt-ready .dt-rise:not(.dt-in) {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ===== Forced colours ===== */
+
+@media (forced-colors: active) {
+  .dt-btn {
+    border: 1px solid;
   }
 }

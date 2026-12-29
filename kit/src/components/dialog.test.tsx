@@ -118,6 +118,150 @@ describe('toasts', () => {
     });
     expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['Two', 'Three']);
   });
+
+  it('keeps more than max while the pointer is on them, then drops the oldest', () => {
+    render(
+      <ToastProvider max={2}>
+        <Grab />
+      </ToastProvider>,
+    );
+    const region = screen.getByRole('region', { name: 'Notifications' });
+    fireEvent.pointerEnter(region);
+    act(() => {
+      for (const title of ['One', 'Two', 'Three']) show({ title });
+    });
+    expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['One', 'Two', 'Three']);
+    fireEvent.pointerLeave(region);
+    expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['Two', 'Three']);
+  });
+
+  it('keeps more than max while the focus is on a toast, then drops the oldest', () => {
+    render(
+      <ToastProvider max={2}>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => {
+      show({ title: 'One' });
+      show({ title: 'Two' });
+    });
+    const first = screen.getAllByRole('button', { name: 'Dismiss' })[0];
+    act(() => first.focus());
+    act(() => void show({ title: 'Three' }));
+    expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['One', 'Two', 'Three']);
+    fireEvent.blur(screen.getByRole('region', { name: 'Notifications' }), { relatedTarget: null });
+    expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['Two', 'Three']);
+  });
+
+  it('drops nothing when focus moves between toast buttons inside the region', () => {
+    render(
+      <ToastProvider max={2}>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => {
+      show({ title: 'One' });
+      show({ title: 'Two' });
+    });
+    const first = screen.getAllByRole('button', { name: 'Dismiss' })[0];
+    act(() => first.focus());
+    act(() => void show({ title: 'Three' }));
+    const buttons = screen.getAllByRole('button', { name: 'Dismiss' });
+    act(() => buttons[1].focus());
+    expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['One', 'Two', 'Three']);
+  });
+
+  it('releases the hold when the focused toast is dismissed', () => {
+    vi.useFakeTimers();
+    render(
+      <ToastProvider>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => {
+      show({ title: 'One', duration: 1000 });
+      show({ title: 'Two', duration: 1000 });
+    });
+    const first = screen.getAllByRole('button', { name: 'Dismiss' })[0];
+    act(() => first.focus());
+    fireEvent.click(first);
+    expect(screen.queryByText('One')).toBeNull();
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(screen.queryByText('Two')).toBeNull();
+  });
+
+  it('releases the hold when the toast under the pointer is dismissed, and trims to max', () => {
+    vi.useFakeTimers();
+    const original = document.elementFromPoint;
+    document.elementFromPoint = () => document.body;
+    try {
+      render(
+        <ToastProvider max={2}>
+          <Grab />
+        </ToastProvider>,
+      );
+      act(() => {
+        show({ title: 'One', duration: 1000 });
+        show({ title: 'Two', duration: 1000 });
+      });
+      const region = screen.getByRole('region', { name: 'Notifications' });
+      fireEvent.pointerEnter(region, { clientX: 10, clientY: 10 });
+      fireEvent.click(screen.getAllByRole('button', { name: 'Dismiss' })[0]);
+      act(() => void vi.advanceTimersByTime(1000));
+      expect(screen.queryByText('Two')).toBeNull();
+      act(() => {
+        for (const title of ['A', 'B', 'C']) show({ title, duration: 0 });
+      });
+      expect(screen.getAllByRole('status').map((node) => node.textContent)).toEqual(['B', 'C']);
+    } finally {
+      if (original) document.elementFromPoint = original;
+      else delete (document as { elementFromPoint?: unknown }).elementFromPoint;
+    }
+  });
+
+  it('releases the hold when a focused toast action shows another toast', () => {
+    vi.useFakeTimers();
+    render(
+      <ToastProvider>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => {
+      show({
+        title: 'Gone',
+        duration: 1000,
+        action: { label: 'Undo', onClick: () => void show({ title: 'Restored', duration: 1000 }) },
+      });
+    });
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    act(() => undo.focus());
+    fireEvent.click(undo);
+    expect(screen.queryByText('Gone')).toBeNull();
+    expect(screen.queryByText('Restored')).toBeTruthy();
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(screen.queryByText('Restored')).toBeNull();
+  });
+
+  it('dismisses with its close button and runs its action as buttons', () => {
+    const onAction = vi.fn();
+    render(
+      <ToastProvider>
+        <Grab />
+      </ToastProvider>,
+    );
+    act(() => void show({ title: 'Saved', action: { label: 'Undo', onClick: onAction } }));
+    const action = screen.getByRole('button', { name: 'Undo' });
+    expect(action.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(action);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Saved')).toBeNull();
+
+    act(() => void show({ title: 'Gone' }));
+    const dismiss = screen.getByRole('button', { name: 'Dismiss' });
+    expect(dismiss.classList.contains('ui-button')).toBe(true);
+    fireEvent.click(dismiss);
+    expect(screen.queryByText('Gone')).toBeNull();
+  });
 });
 
 describe('CommandPalette', () => {

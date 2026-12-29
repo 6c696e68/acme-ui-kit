@@ -68,8 +68,8 @@ export function FormsInputs() {
           </div>
         </Example>
         <Example flush>
-          <Backdrop tint={2} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', padding: 28, flex: 1 }}>
-            <Input iconStart="mail" aria-label="Email for updates" placeholder="name@example.com" style={{ flex: '1 1 220px', width: 'auto' }} />
+          <Backdrop tint={2} className="doc-backdrop-row">
+            <Input iconStart="mail" aria-label="Email for updates" placeholder="name@example.com" className="doc-fill" />
             <Button variant="glass">Follow updates</Button>
             <IconButton variant="glass" icon="sun" label="Switch theme" />
           </Backdrop>
@@ -132,7 +132,7 @@ export function FormsInputs() {
 
       <Section title="Form layout" note="Sections put the title beside the fields on a wide screen and above them on a narrow one. Rows wrap when a field would get too narrow.">
         <Example layout="block" well>
-          <Surface variant="card" style={{ padding: 24 }}>
+          <Surface variant="card" padding={24}>
             <form onSubmit={(event) => event.preventDefault()}>
               <FormSection title="Profile" description="This is how you appear to the rest of your team.">
                 <FormRow>

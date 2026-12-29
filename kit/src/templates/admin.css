@@ -26,14 +26,15 @@
   max-width: 22.5rem;
 }
 
-.ui-filters-choice {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 .ui-filters-select {
   flex: none;
   width: 10rem;
+}
+
+/* A field is as wide as its row; beside buttons in a page header it would push them off the line. */
+.ui-page-header-actions > .ui-date-range {
+  width: 16.875rem;
+  max-width: 100%;
 }
 
 .ui-amount {
@@ -52,7 +53,7 @@
 .ui-sums {
   display: grid;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px 20px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -86,5 +87,34 @@
 .ui-person > span:last-child {
   display: grid;
   min-width: 0;
-  overflow-wrap: anywhere;
+}
+
+.ui-person > span:last-child > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The four KPI tiles as one group: the widest of 1, 2 or 4 columns that still gives each tile 220px,
+   with a 16px gap. 220n + 16(n - 1): n = 2 at 456, n = 4 at 928. The widths stay literal because
+   a container query cannot read a custom property. */
+.ui-kpis {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ui-kpis > .ui-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 28.5rem) {
+  .ui-kpis > .ui-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 58rem) {
+  .ui-kpis > .ui-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

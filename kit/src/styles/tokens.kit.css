@@ -49,6 +49,7 @@
   --ui-line-strong: #d2d2d7;         /* outline buttons, guides of charts and lists */
   --ui-track: #c8c8cc;               /* switch, checkbox or radio that is off, rail of a slider or a meter */
   --ui-segment-on: #fff;             /* chosen option of a segmented control */
+  --ui-on-segment: #0a0a0a;          /* its text, also on a picture, where other text turns white */
   --ui-text: #0a0a0a;
   --ui-text-muted: #66666b;
   --ui-text-soft: #8e8e93;           /* placeholders, disabled text */
@@ -94,6 +95,7 @@
   --ui-line-strong: #3a3a3c;
   --ui-track: #48484a;
   --ui-segment-on: #5a5a5e;
+  --ui-on-segment: #f5f5f7;
   --ui-text: #f5f5f7;
   --ui-text-muted: #98989d;
   --ui-text-soft: #6e6e73;
@@ -182,13 +184,14 @@
 [data-theme],
 [data-accent] {
   --ui-hover: color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --ui-hover-on-fill: color-mix(in srgb, currentColor 16%, transparent);                 /* a button on a solid fill */
   --ui-pressed: color-mix(in srgb, var(--ui-text) 11%, transparent);
   --ui-button-hover: color-mix(in srgb, var(--ui-text) 9%, var(--ui-button));
   --ui-neutral-soft: color-mix(in srgb, var(--ui-text) 7%, transparent);
   --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 13%, transparent);
   --ui-danger-soft: color-mix(in srgb, var(--ui-danger) 12%, transparent);
   --ui-positive-soft: color-mix(in srgb, var(--ui-positive) 14%, transparent);
-  --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 16%, transparent);
+  --ui-warning-soft: light-dark(color-mix(in srgb, var(--ui-warning-solid) 28%, transparent), color-mix(in srgb, var(--ui-warning) 16%, transparent));   /* the mark colour turns beige when thinned on white */
   --ui-focus: var(--ui-accent);                                                          /* outline of the focused element */
   --ui-glass-tint: color-mix(in srgb, var(--ui-surface) 62%, transparent);               /* under the sheen: nothing on a card, a lighter pill on the page */
   --ui-glass-float: color-mix(in srgb, var(--ui-raised) 94%, transparent);                /* menus and popovers: what is behind only tints them, small text keeps its contrast */
@@ -202,6 +205,7 @@
   --ui-glass-shade-soft: inset 0 2px 4px -1px light-dark(#ffffff99, color-mix(in srgb, var(--ui-accent) 26%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--ui-accent) 18%, transparent);
   --ui-glass-edge-wash: linear-gradient(180deg, light-dark(color-mix(in srgb, currentColor 13%, transparent), color-mix(in srgb, currentColor 32%, transparent)), light-dark(color-mix(in srgb, currentColor 26%, transparent), color-mix(in srgb, currentColor 15%, transparent)));   /* a tag: the same edge in the colour of its text */
   --ui-glass-shade-wash: inset 0 -3px 5px -2px color-mix(in srgb, currentColor 12%, transparent);
+  --ui-glass-shade-panel: inset 0 2px 4px -1px light-dark(#ffffff99, color-mix(in srgb, currentColor 26%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, currentColor 18%, transparent);   /* an alert: the shade of the soft button in the colour of its icon */
   --ui-glass-cast-lift: 0 4px 9px -4px #0d1b2a66;                                        /* a large button that lifts under the pointer */
   --ui-track-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-track));             /* a box or switch that is off, under the pointer */
   --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 78%, transparent);               /* bars that blur what scrolls under them */
@@ -218,11 +222,13 @@
   --ui-control-small: 1.75rem;
   --ui-control-medium: 2.25rem;
   --ui-control-large: 2.75rem;
+  --ui-backdrop-ink: #0a0a0a;          /* small text on the light tints of a Backdrop, in both themes */
   --ui-glass-gleam-frost: var(--frost-gleam);   /* light and shade in clear glass on a picture */
   --ui-glass-depth: linear-gradient(180deg, transparent, #0000001a);                /* coloured glass gets deeper downwards, so white text keeps its contrast */
   --ui-glass-line: .75px;              /* edge of the glass, as thin as the field outline of the app window */
   --ui-glass-blur: blur(20px) saturate(1.4);
   --ui-press-scale: .97;               /* a pressed button */
+  --ui-press-opacity: var(--opacity-60);   /* a pressed text link */
   --ui-disabled-opacity: .45;
 
   /* Type that grows with the viewport */
@@ -242,6 +248,17 @@
   --ui-chart-4: light-dark(#f2a600, #d28e05);
   --ui-chart-5: light-dark(#ee7fac, #e24d8b);
   --ui-chart-6: light-dark(#008a17, #0aac23);
+
+  /* Chart lines, one step darker in the light theme so each reaches 3:1 on white. Used by lines, dots and their markers only. */
+  --ui-chart-line-1: light-dark(#257de0, #338ced);
+  --ui-chart-line-2: light-dark(#f36721, #e76624);
+  --ui-chart-line-3: light-dark(#00a584, #00a888);
+  --ui-chart-line-4: light-dark(#c38600, #d28e05);
+  --ui-chart-line-5: light-dark(#ea639a, #e24d8b);
+  --ui-chart-line-6: light-dark(#008a17, #0aac23);
+
+  /* Chart lines: the gaps of a dashed series that stands beside a solid one. */
+  --ui-chart-dash: 6 4;
 
   /* Avatars without a picture: white initials read on each of them */
   --ui-avatar-1: #2f6fae;
@@ -282,11 +299,17 @@
 .ui-strength-bars i,
 .ui-stepper-bar i,
 .ui-modal-grip,
-.ui-tooltip {
+.ui-tooltip,
+.ui-banner,
+.ui-announce,
+.ui-tile,
+.ui-bars-rail i,
+.ui-site-link[aria-current=page] {
   --ui-tone-edge: linear-gradient(180deg, oklab(from var(--_tone) calc(l + min(.16, .35 - .39 * l)) a b), oklab(from var(--_tone) calc(l + min(.07, .225 - .315 * l)) a b));
   --ui-tone-shade: inset 0 2px 4px -1px oklab(from var(--_tone) calc(l + .25) a b / .45), inset 0 -3px 5px -2px oklab(from var(--_tone) calc(l - .25) a b / .4);
   --ui-tone-cast: 0 1px 1px oklab(from var(--_tone) min(l * .5, .26) a b / .12), 0 2px 4px -2px oklab(from var(--_tone) min(l * .5, .26) a b / .55);
   --ui-tone-rod: linear-gradient(180deg, oklab(from var(--_tone) calc(l + .08) a b), oklab(from var(--_tone) calc(l - .04) a b));   /* a bar too thin for an edge */
+  --ui-tone-shade-strip: inset 0 5px 4px -4px oklab(from var(--_tone) calc(l + .25) a b / .45), inset 0 -6px 5px -5px oklab(from var(--_tone) calc(l - .25) a b / .4);   /* a banner runs edge to edge: a strip with nothing at its ends */
 }
 
 /* The clear glass lit in a colour, the accent or --_lit: a chosen card, a drop zone with a file over it, a field with an error.
@@ -298,7 +321,8 @@
 .ui-otp-cell,
 .ui-select,
 .ui-choice-card,
-.ui-dropzone {
+.ui-dropzone,
+.ui-plan {
   --ui-glass-edge-lit: linear-gradient(180deg, oklab(from var(--_lit, var(--ui-accent)) calc(l + min(.15, .35 - .39 * l)) a b / .66), oklab(from var(--_lit, var(--ui-accent)) l a b / .62));
   --ui-glass-shadow-lit: inset 0 0 1.5px .5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 55%, transparent), inset 0 0 5px color-mix(in srgb, var(--_lit, var(--ui-accent)) 40%, transparent), inset 0 3px 4px light-dark(#ffffffd9, color-mix(in srgb, var(--_lit, var(--ui-accent)) 10%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 20%, transparent), 0 0 1px color-mix(in srgb, var(--_lit, var(--ui-accent)) 35%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--_lit, var(--ui-accent)) 50%, transparent);
 }

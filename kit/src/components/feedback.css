@@ -4,14 +4,18 @@
 
 .ui-alert {
   --_ink: var(--ui-text-muted);
+  --_edge: var(--ui-glass-edge-wash);
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
-  padding: 12px 14px;
-  border-radius: var(--radius-12);
-  background: var(--ui-neutral-soft);
-  color: var(--ui-text);
+  padding: 12px 16px;
+  border-radius: var(--radius-20);
+  background: var(--ui-glass-sheen);
+  background-color: var(--ui-glass-tint);
+  box-shadow: var(--ui-glass-shade-panel);
+  color: var(--_ink);
   font-size: var(--font-size-14);
   line-height: 1.45;
 }
@@ -48,6 +52,7 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+  color: var(--ui-text);
 }
 
 .ui-alert-title {
@@ -61,72 +66,56 @@
   margin-top: 10px;
 }
 
-.ui-alert-close {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: -2px -4px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-7);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: background-color var(--duration-150);
-}
-
-.ui-alert-close::before {
+.ui-button.ui-alert-close::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -6px;
 }
 
-.ui-alert-close:hover {
-  background: var(--ui-pressed);
-}
-
-.ui-alert-close .ui-icon {
-  width: 0.875rem;
-  height: 0.875rem;
+.ui-alert > .ui-button.ui-alert-close {
+  margin: -4px -6px -4px -2px;
+  color: var(--ui-text-muted);
 }
 
 /* ===== Banner ===== */
 
 .ui-banner {
+  --_tone: var(--ui-strong);
+  --_on: var(--ui-on-strong);
+  --ui-focus: var(--_on);
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
   min-height: 2.5rem;
   padding: 8px 16px;
-  background: var(--ui-strong);
-  color: var(--ui-on-strong);
+  background: var(--ui-glass-depth);
+  background-color: var(--_tone);
+  box-shadow: var(--ui-tone-shade-strip);
+  color: var(--_on);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
 }
 
 .ui-banner[data-tone=accent] {
-  background: var(--ui-accent-solid);
-  color: var(--ui-on-accent);
+  --_tone: var(--ui-accent-solid);
+  --_on: var(--ui-on-accent);
 }
 
 .ui-banner[data-tone=positive] {
-  background: var(--ui-positive-solid);
-  color: var(--ui-on-positive);
+  --_tone: var(--ui-positive-solid);
+  --_on: var(--ui-on-positive);
 }
 
 .ui-banner[data-tone=warning] {
-  background: var(--ui-warning-solid);
-  color: var(--ui-on-warning);
+  --_tone: var(--ui-warning-solid);
+  --_on: var(--ui-on-warning);
 }
 
 .ui-banner[data-tone=danger] {
-  background: var(--ui-danger-solid);
-  color: var(--ui-on-danger);
+  --_tone: var(--ui-danger-solid);
+  --_on: var(--ui-on-danger);
 }
 
 .ui-banner-text {
@@ -146,6 +135,13 @@
   height: 1rem;
 }
 
+/* The words leave room for the icon and its gap, so only the action wraps to a line of its own.
+   On two lines they start beside the icon: centred, a short line would drift away from it. */
+.ui-banner-text > .ui-icon + span {
+  max-width: calc(100% - 1rem - 10px);
+  text-align: start;
+}
+
 .ui-banner a {
   color: inherit;
   font-weight: var(--font-weight-semibold);
@@ -153,8 +149,15 @@
   text-underline-offset: 3px;
 }
 
-.ui-banner .ui-alert-close {
-  margin: 0;
+.ui-banner .ui-button.ui-alert-close {
+  margin: -2px;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .ui-banner .ui-button.ui-alert-close:hover {
+    background: var(--ui-hover-on-fill);
+  }
 }
 
 /* ===== Ring ===== */
@@ -179,13 +182,13 @@
 }
 
 .ui-ring-rail {
-  stroke: var(--ui-neutral-soft);
+  stroke: var(--ui-track);
 }
 
 .ui-ring-fill {
   stroke: var(--_fill);
   stroke-linecap: round;
-  transition: stroke-dasharray var(--duration-1100) var(--ease-out);
+  transition: stroke-dasharray var(--duration-200) var(--ease-out);
 }
 
 .ui-ring-text {

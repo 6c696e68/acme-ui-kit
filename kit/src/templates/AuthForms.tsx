@@ -79,7 +79,7 @@ export function RegisterForm({ onSubmit, termsHref = '#' }: { onSubmit: FormConf
         <Checkbox
           label={
             <>
-              I accept the <Link href={termsHref}>terms of use</Link>
+              I accept the <Link href={termsHref} underline>terms of use</Link>
             </>
           }
           checked={form.values.terms}

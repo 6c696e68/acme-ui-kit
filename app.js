@@ -67,6 +67,7 @@
   const THEME_KEY = 'theme';
 
   let current = -1;
+  let stageExtra = 0; // px of the stage that do not fit the viewport; chapter 1 scrolls over them
   let product = '';
   let tourTimer = 0;
   let scrollIdleTimer = 0;
@@ -80,19 +81,27 @@
 
   // ----- Chapters -----
 
+  // Where the chapters begin, and how far they reach: after the part of the stage that has to be scrolled to.
+  function storyStart() {
+    return story.offsetTop + stageExtra;
+  }
+
   function storyRange() {
-    return Math.max(1, story.offsetHeight - window.innerHeight);
+    return Math.max(1, story.offsetHeight - window.innerHeight - stageExtra);
+  }
+
+  function chapterTop(index) {
+    return storyStart() + (count > 1 ? index / (count - 1) : 0) * storyRange();
   }
 
   function chapterFromScroll() {
-    const progress = (window.scrollY - story.offsetTop) / storyRange();
+    const progress = (window.scrollY - storyStart()) / storyRange();
     return Math.round(Math.min(1, Math.max(0, progress)) * (count - 1));
   }
 
   function scrollToChapter(index) {
-    const share = count > 1 ? index / (count - 1) : 0;
     window.scrollTo({
-      top: story.offsetTop + share * storyRange(),
+      top: chapterTop(index),
       behavior: reducedMotion.matches ? 'auto' : 'smooth',
     });
   }
@@ -203,6 +212,33 @@
 
   // ----- Laptop fitting -----
 
+  // Narrow screens spend the height in this order: title, laptop, tour and buttons; then the product tabs, the
+  // subtitle and the requirements line, each only while the lid keeps at least `--stage-lid-keep` of its widest; then the 44 px buttons;
+  // then the room between them all (--stage-fit, 0 to 1). Returns the height of all of the stage but the laptop.
+  function arrangeNarrow(viewHeight, widestLid, heightPerWidth, restHeight) {
+    const arrange = (parts, cta, fit) => {
+      stage.dataset.parts = parts;
+      stage.dataset.cta = cta;
+      stage.style.setProperty('--stage-fit', fit);
+      return restHeight();
+    };
+    const keptHeight = token('--stage-lid-keep') * widestLid * heightPerWidth;
+    let parts = 0;
+    while (parts < 3 && viewHeight - arrange(parts + 1, 'compact', 0) >= keptHeight) parts += 1;
+
+    const widestHeight = widestLid * heightPerWidth;
+    let cta = 'full';
+    let tight = arrange(parts, cta, 0);
+    if (viewHeight - tight < widestHeight) {
+      cta = parts ? 'compact' : 'short';
+      tight = arrange(parts, cta, 0);
+    }
+    const regular = arrange(parts, cta, 1);
+    const fit = regular > tight ? Math.min(1, Math.max(0, (viewHeight - tight - widestHeight) / (regular - tight))) : 1;
+    arrange(parts, cta, fit);
+    return tight + fit * (regular - tight);
+  }
+
   function fitDevice() {
     const viewWidth = stage.clientWidth;
     const viewHeight = stage.clientHeight;
@@ -220,21 +256,43 @@
       const style = getComputedStyle(el);
       return style.display === 'none' ? 0 : el.offsetHeight + px(style.marginTop) + px(style.marginBottom);
     };
-    const stageStyle = getComputedStyle(stage);
-    const controlsBelow = getComputedStyle(controls).position === 'absolute' ? 0 : outerHeight(controls);
-    const freeHeight = viewHeight
-      - px(stageStyle.paddingTop)
-      - px(stageStyle.paddingBottom)
-      - outerHeight(tabsNav)
-      - outerHeight(heroCopy)
-      - outerHeight(downloads)
-      - px(getComputedStyle(slot).marginTop)
-      - controlsBelow;
+    // Height of all of the stage but the laptop, as it is styled right now.
+    const restHeight = () => {
+      const stageStyle = getComputedStyle(stage);
+      const controlsBelow = getComputedStyle(controls).position === 'absolute' ? 0 : outerHeight(controls);
+      return px(stageStyle.paddingTop)
+        + px(stageStyle.paddingBottom)
+        + outerHeight(tabsNav)
+        + outerHeight(heroCopy)
+        + outerHeight(downloads)
+        + px(getComputedStyle(slot).marginTop)
+        + controlsBelow;
+    };
 
     // Lid: a share of the viewport width, unless the height runs out first (lid plus base).
     const aspect = token('--device-lid-aspect');
-    const share = token(isNarrow ? '--device-lid-share-narrow' : '--device-lid-share');
-    const lidWidth = Math.max(MIN_LID_WIDTH, Math.min(viewWidth * share, freeHeight / (1 / aspect + token('--device-base-height'))));
+    const heightPerWidth = 1 / aspect + token('--device-base-height');
+    const widestLid = viewWidth * token(isNarrow ? '--device-lid-share-narrow' : '--device-lid-share');
+    let freeHeight;
+    if (isNarrow) {
+      freeHeight = viewHeight - arrangeNarrow(viewHeight, widestLid, heightPerWidth, restHeight);
+    } else {
+      delete stage.dataset.parts;
+      delete stage.dataset.cta;
+      stage.style.removeProperty('--stage-fit');
+      freeHeight = viewHeight - restHeight();
+    }
+    const lidWidth = Math.max(MIN_LID_WIDTH, Math.min(widestLid, freeHeight / heightPerWidth));
+
+    // The floor of the lid can ask for more height than there is: the stage grows and is scrolled to.
+    const excess = lidWidth * heightPerWidth - freeHeight;
+    const extra = excess > .5 ? Math.ceil(excess) : 0;
+    stage.toggleAttribute('data-overflow', extra > 0);
+    if (extra !== stageExtra) {
+      stageExtra = extra;
+      story.style.setProperty('--stage-extra', `${extra}px`);
+    }
+
     slot.style.setProperty('--device-lid-width', `${lidWidth.toFixed(2)}px`);
     slot.style.setProperty('--device-lid-height', `${(lidWidth / aspect).toFixed(2)}px`);
     slot.style.setProperty('--stage-gutter', `${((viewWidth - lidWidth) / 2).toFixed(2)}px`);
@@ -389,7 +447,7 @@
     requestAnimationFrame(() => {
       frameQueued = false;
       // Scrolled past the story (for example by dragging the scrollbar): end the tour.
-      if (window.scrollY > story.offsetTop + storyRange() + 1) stopTour();
+      if (window.scrollY > storyStart() + storyRange() + 1) stopTour();
       showChapter(chapterFromScroll());
     });
   }
@@ -485,7 +543,7 @@
   fitDevice();
   const linkedChapter = chapterNames.indexOf(location.hash.slice(1).toLowerCase());
   if (linkedChapter > 0 && linkedChapter < count) {
-    window.scrollTo({ top: story.offsetTop + (linkedChapter / (count - 1)) * storyRange(), behavior: 'instant' });
+    window.scrollTo({ top: chapterTop(linkedChapter), behavior: 'instant' });
   }
   showChapter(chapterFromScroll());
   void stage.offsetWidth; // settles the styles while transitions are still off

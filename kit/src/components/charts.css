@@ -1,12 +1,12 @@
 /* Line, bar and donut charts, sparkline, ranking. The colour of a series is on its mark, never on its text. */
 
-[data-series="1"] { --_color: var(--ui-chart-1); }
-[data-series="2"] { --_color: var(--ui-chart-2); }
-[data-series="3"] { --_color: var(--ui-chart-3); }
-[data-series="4"] { --_color: var(--ui-chart-4); }
-[data-series="5"] { --_color: var(--ui-chart-5); }
-[data-series="6"] { --_color: var(--ui-chart-6); }
-[data-series=rest] { --_color: var(--ui-text-soft); }
+[data-series="1"] { --_color: var(--ui-chart-1); --_line: var(--ui-chart-line-1); }
+[data-series="2"] { --_color: var(--ui-chart-2); --_line: var(--ui-chart-line-2); }
+[data-series="3"] { --_color: var(--ui-chart-3); --_line: var(--ui-chart-line-3); }
+[data-series="4"] { --_color: var(--ui-chart-4); --_line: var(--ui-chart-line-4); }
+[data-series="5"] { --_color: var(--ui-chart-5); --_line: var(--ui-chart-line-5); }
+[data-series="6"] { --_color: var(--ui-chart-6); --_line: var(--ui-chart-line-6); }
+[data-series=rest] { --_color: var(--ui-text-soft); --_line: var(--ui-text-soft); }
 
 .ui-chart {
   min-width: 0;
@@ -52,6 +52,14 @@
   stroke-linejoin: round;
 }
 
+.ui-chart[data-lines] .ui-chart-line {
+  stroke: var(--_line);
+}
+
+.ui-chart-line[data-dashed] {
+  stroke-dasharray: var(--ui-chart-dash);
+}
+
 .ui-chart-area {
   fill: var(--_color);
   opacity: .1;
@@ -61,6 +69,10 @@
   fill: var(--_color);
   stroke: var(--ui-surface);
   stroke-width: 2;
+}
+
+.ui-chart[data-lines] .ui-chart-dot {
+  fill: var(--_line);
 }
 
 .ui-chart-cross {
@@ -107,6 +119,20 @@
   background: var(--_color);
 }
 
+.ui-chart[data-lines] .ui-chart-legend i,
+.ui-chart[data-lines] .ui-chart-tip-row i {
+  background: var(--_line);
+}
+
+.ui-chart[data-lines] .ui-chart-legend i[data-dashed],
+.ui-chart[data-lines] .ui-chart-tip-row i[data-dashed] {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed var(--_line);
+  border-radius: 0;
+  background: none;
+}
+
 .ui-chart-tip {
   position: absolute;
   z-index: var(--layer-content);
@@ -117,8 +143,6 @@
   max-width: 13.75rem;
   padding: 8px 10px;
   border-radius: var(--radius-10);
-  background: var(--ui-raised);
-  box-shadow: var(--ui-shadow-pop);
   color: var(--ui-text);
   font-size: var(--font-size-12);
   pointer-events: none;
@@ -286,9 +310,15 @@
   text-decoration: none;
 }
 
-.ui-bars-name a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .ui-bars-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.ui-bars-name a:not([aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
 }
 
 .ui-bars b {
@@ -301,12 +331,13 @@
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-3);
-  background: var(--ui-neutral-soft);
+  background: var(--ui-track);
 }
 
 .ui-bars-rail i {
+  --_tone: var(--ui-chart-1);
   display: block;
   height: 100%;
   border-radius: var(--radius-3);
-  background: var(--ui-chart-1);
+  background: var(--ui-tone-rod);
 }

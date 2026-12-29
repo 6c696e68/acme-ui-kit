@@ -74,7 +74,6 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 /* The focused item is the highlighted one, for the pointer and for the keyboard alike. Like a field: the body one step deeper, no line. */
@@ -149,8 +148,6 @@
   color: var(--ui-text-muted);
   font-size: var(--font-size-11);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--ui-tracking-wide);
-  text-transform: uppercase;
 }
 
 /* On a touch screen the items are as tall as a finger needs. */

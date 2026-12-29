@@ -75,6 +75,9 @@ export function Field({ label, hint, error, required = false, optional = false, 
     () => ({ id: group ? undefined : id, labelId, describedBy, invalid: Boolean(error), required, disabled }),
     [id, group, labelId, describedBy, error, required, disabled],
   );
+  // A label reaches a form element by itself. A control of several buttons has the id on its box instead,
+  // and the click goes on to the button that holds its Tab stop.
+  const focusInside = () => document.getElementById(id)?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
   const marks = (
     <>
       {required ? (
@@ -104,7 +107,7 @@ export function Field({ label, hint, error, required = false, optional = false, 
               {marks}
             </span>
           ) : (
-            <label className="ui-field-label" id={labelId} htmlFor={id}>
+            <label className="ui-field-label" id={labelId} htmlFor={id} onClick={focusInside}>
               {label}
               {marks}
             </label>

@@ -69,11 +69,13 @@
 
 .ui-table tbody tr[data-selected] {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
 }
 
 @media (hover: hover) {
   .ui-table tbody tr:not([data-selected], .ui-table-loading):has(> td:not(.ui-table-message)):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
 }
 
@@ -104,9 +106,16 @@
   cursor: pointer;
 }
 
-.ui-table-sort:hover {
-  background: var(--ui-hover);
-  color: var(--ui-text);
+@media (hover: hover) {
+  .ui-table-sort:not(:disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
+  }
+}
+
+.ui-table-sort:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-table-sort[data-direction] {
@@ -171,6 +180,11 @@
 @media (max-width: 40em) {
   .ui-table [data-optional] {
     display: none;
+  }
+
+  /* The outer cells keep their 20px: the card title and the table foot stand on that line. */
+  .ui-table :is(th, td) {
+    padding-inline: 8px;
   }
 }
 

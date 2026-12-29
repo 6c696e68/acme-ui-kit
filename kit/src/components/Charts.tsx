@@ -15,6 +15,8 @@ export type ChartSeries = {
   values: Array<number | null>;
   /** A fixed colour, 1 to 6, so a series keeps it when others are filtered out. Its place in the list by default. */
   color?: number;
+  /** A broken line for the series to compare against, such as the period before. Line charts only. */
+  dashed?: boolean;
 };
 
 const colorOf = (color: number | undefined, index: number): string => {
@@ -23,6 +25,13 @@ const colorOf = (color: number | undefined, index: number): string => {
 };
 
 const isNumber = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value);
+
+/** How many decimals it takes to write a number exactly. */
+const decimals = (value: number): number => {
+  let digits = 0;
+  while (digits < 20 && Number(value.toFixed(digits)) !== value) digits++;
+  return digits;
+};
 
 const TOP = 10;
 const BOTTOM = 26;
@@ -42,25 +51,37 @@ type FrameProps = {
   indexAt: (x: number, plot: Pick<Plot, 'left' | 'right'>) => number;
   empty?: ReactNode;
   className?: string;
+  /** A line chart: its lines, dots and markers use the line colours and honour `dashed`. */
+  line?: boolean;
   children: (plot: Plot) => ReactNode;
 };
 
 /** What the charts with axes share: size, scale, grid, labels, legend, tooltip, and the numbers as a table for assistive technology. */
-function ChartFrame({ label, categories, series, height, format, domain, xOf, indexAt, empty, className, children }: FrameProps) {
+function ChartFrame({ label, categories, series, height, format, domain, xOf, indexAt, empty, className, line, children }: FrameProps) {
   const host = useRef<HTMLDivElement>(null);
   const width = useWidth(host, 600);
   const [active, setActive] = useState<number | null>(null);
   const hasData = categories.length > 0 && series.some((entry) => entry.values.some(isNumber));
+  const lines = line ? '' : undefined;
   if (!hasData) {
     return (
-      <div className={cx('ui-chart', className)} ref={host}>
+      <div className={cx('ui-chart', className)} data-lines={lines} ref={host}>
         {empty ?? <EmptyState size="sm" icon="chart" title={`No data for ${label}`} />}
       </div>
     );
   }
 
   const ticks = niceTicks(Math.min(0, ...domain), Math.max(0, ...domain), height < 160 ? 2 : 4);
-  const names = ticks.map(format);
+  // The default formatter rounds to whole numbers, so it is told what the finest tick needs. One of your own gets the value only.
+  const digits = Math.max(...ticks.map(decimals));
+  // As fine as the axis, and up to two decimals finer where the value has them.
+  const write = (value: number) => {
+    if (format !== formatNumber) return format(value);
+    const exact = Number.isInteger(value) ? value : Number(value.toPrecision(15)); // 0.1 + 0.2 is 0.3
+    const places = Math.max(digits, Math.min(decimals(exact), digits + 2));
+    return formatNumber(Number(exact.toFixed(places)) + 0, places); // + 0: never "-0"
+  };
+  const names = ticks.map(write);
   // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
   const rootSize = typeof document === 'undefined' ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const scale = rootSize / 16;
@@ -94,12 +115,12 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
 
   const at = plot.active === null ? 0 : xOf(plot.active, edges);
   return (
-    <div className={cx('ui-chart', className)}>
+    <div className={cx('ui-chart', className)} data-lines={lines}>
       {series.length > 1 ? (
         <ul className="ui-chart-legend" aria-hidden="true">
           {series.map((entry, index) => (
             <li key={entry.label}>
-              <i data-series={colorOf(entry.color, index)} />
+              <i data-series={colorOf(entry.color, index)} data-dashed={line && entry.dashed ? '' : undefined} />
               {entry.label}
             </li>
           ))}
@@ -144,9 +165,9 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
               const value = entry.values[plot.active as number];
               return (
                 <div className="ui-chart-tip-row" key={entry.label}>
-                  <i data-series={colorOf(entry.color, index)} />
+                  <i data-series={colorOf(entry.color, index)} data-dashed={line && entry.dashed ? '' : undefined} />
                   <span>{entry.label}</span>
-                  <b>{isNumber(value) ? format(value) : '–'}</b>
+                  <b>{isNumber(value) ? write(value) : '–'}</b>
                 </div>
               );
             })}
@@ -172,7 +193,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
                 <th scope="row">{name}</th>
                 {series.map((entry) => {
                   const value = entry.values[row];
-                  return <td key={entry.label}>{isNumber(value) ? format(value) : '–'}</td>;
+                  return <td key={entry.label}>{isNumber(value) ? write(value) : '–'}</td>;
                 })}
               </tr>
             ))}
@@ -224,6 +245,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
       categories={categories}
       format={format}
       height={height}
+      line
       domain={series.flatMap((entry) => entry.values.filter(isNumber))}
       xOf={xOf}
       indexAt={(x, plot) => (categories.length > 1 ? Math.round((x - plot.left - 12) / step(plot)) : 0)}
@@ -241,7 +263,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
                 return (
                   <g key={start.index}>
                     {area ? <path className="ui-chart-area" d={`M${points.join('L')}L${xOf(end.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}L${xOf(start.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}Z`} /> : null}
-                    <path className="ui-chart-line" d={`M${points.join('L')}`} />
+                    <path className="ui-chart-line" data-dashed={entry.dashed ? '' : undefined} d={`M${points.join('L')}`} />
                   </g>
                 );
               })}

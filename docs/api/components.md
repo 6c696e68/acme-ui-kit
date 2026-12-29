@@ -127,7 +127,12 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
 ```
 
 ```ts
-export type Crumb = { label: string; href?: string };
+export type Crumb = {
+  label: string;
+  href?: string;
+  /** Runs when the entry is chosen; an entry without href is a button. */
+  onClick?: () => void;
+};
 ```
 
 ## Button
@@ -152,7 +157,7 @@ type Shared = {
   icon?: IconName;
   /** Icon after the label. */
   iconEnd?: IconName;
-  /** Shows a spinner, sets aria-busy and ignores presses. */
+  /** Shows a spinner in place of the content, sets aria-busy, keeps the width and ignores presses. */
   loading?: boolean;
   /** Takes the whole width of its container. */
   block?: boolean;
@@ -336,6 +341,8 @@ export type ChartSeries = {
   values: Array<number | null>;
   /** A fixed colour, 1 to 6, so a series keeps it when others are filtered out. Its place in the list by default. */
   color?: number;
+  /** A broken line for the series to compare against, such as the period before. Line charts only. */
+  dashed?: boolean;
 };
 
 export type ChartProps = {
@@ -375,11 +382,11 @@ Source: [`kit/src/components/Choice.tsx`](../../kit/src/components/Choice.tsx)
 | Component | What it is |
 | --- | --- |
 | `Checkbox` | A box to tick. Inside a CheckboxGroup it takes its state from the group, by `value`. |
-| `CheckboxGroup` | Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label. |
+| `CheckboxGroup` | Checkboxes that share one list of chosen values. Put it in a `<Field group>` to give it a label; it is disabled with the field. |
 | `Radio` | One option of a RadioGroup. |
 | `RadioGroup` | Options of which one is chosen. Arrow keys move to the next enabled option and choose it, wrapping at the ends. Inside a `<Field group>` it takes its label and its error from the field. |
 | `Switch` | An on/off setting that takes effect at once. |
-| `ChoiceCard` | A whole card as one option: a plan, a shipping method, a role. |
+| `ChoiceCard` | A whole card as one option: a plan, a shipping method, a role. It is disabled and marked invalid by its group or its Field. |
 
 ```ts
 type NativeInput = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'checked' | 'defaultChecked' | 'size'>;
@@ -1457,7 +1464,13 @@ export type TileProps = { icon: IconName; size?: 'sm' | 'md' | 'lg'; tone?: 'str
 
 export type SpinnerProps = { size?: 'sm' | 'md' | 'lg'; label?: string; className?: string };
 
-export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
+export type LinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'type'> &
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'href' | 'type'> & {
+    /** Always underlined, not only under the pointer: for a link inside a sentence, where the colour alone is easy to miss. */
+    underline?: boolean;
+    /** An address makes it a link. Without one, and with onClick, it is a button. */
+    href?: string;
+  };
 ```
 
 ## Progress
@@ -1514,7 +1527,7 @@ Source: [`kit/src/components/Segmented.tsx`](../../kit/src/components/Segmented.
 
 | Component | What it is |
 | --- | --- |
-| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. A bar wider than its place scrolls sideways and keeps the chosen option in view. |
+| `Segmented` | A few options in one bar, one of them chosen; a thumb slides to the chosen one. It is a radio group: arrow keys move and choose, wrapping at the ends and skipping disabled options. Inside a `<Field>` it takes its label and its disabled state from the field. |
 
 ```ts
 export type SegmentedOption<T extends string = string> = {
@@ -1535,6 +1548,7 @@ export type SegmentedProps<T extends string = string> = Omit<HTMLAttributes<HTML
   size?: 'sm' | 'md' | 'lg';
   /** Takes the whole width, with options of equal width. */
   block?: boolean;
+  disabled?: boolean;
 };
 ```
 
@@ -1960,7 +1974,7 @@ export type ToastOptions = {
   duration?: number;
 };
 
-export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way. */ max?: number };
+export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way, but not while the pointer or the focus is on the toasts. */ max?: number };
 ```
 
 ## Tooltip

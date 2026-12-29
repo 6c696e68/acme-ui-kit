@@ -43,6 +43,13 @@ describe('Slider', () => {
 });
 
 describe('RangeSlider', () => {
+  it('gives the formatter only the value, never the place of the thumb', () => {
+    const format = vi.fn((value: number) => `${value} kg`);
+    const { container } = render(<RangeSlider defaultValue={[20, 80]} format={format} showValue />);
+    expect(container.querySelector('output')?.textContent).toBe('20 kg – 80 kg');
+    expect(format.mock.calls.every((call) => call.length === 1)).toBe(true);
+  });
+
   it('does not let its thumbs cross', () => {
     const onChange = vi.fn();
     render(<RangeSlider defaultValue={[40, 45]} step={5} onChange={onChange} />);

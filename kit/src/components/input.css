@@ -142,7 +142,9 @@
 
 @media (hover: hover) {
   .ui-input:where(:not(:focus-within, [data-open])):hover,
-  .ui-textarea:where(:not(:focus-within)):hover {
+  .ui-textarea:where(:not(:focus-within)):hover,
+  .ui-composer:where(:not(:focus-within, [data-disabled], [data-invalid])):hover,
+  .ui-otp:where(:not([data-disabled], [data-invalid])) .ui-otp-cell:where(:not(:focus-within)):hover {
     background-color: var(--ui-glass-tint-hover);
   }
 }
@@ -152,6 +154,12 @@
 .ui-textarea[data-readonly] {
   background: none;
   box-shadow: none;
+}
+
+/* Its text can still be selected and copied, so it shows the focus like any field. */
+.ui-input[data-readonly]:where(:focus-within),
+.ui-textarea[data-readonly]:where(:focus-within) {
+  background-color: var(--ui-glass-tint-focus);
 }
 
 .ui-input[data-invalid],
@@ -188,6 +196,7 @@
 }
 
 .ui-input-control {
+  min-width: 3ch;                                    /* the value stays in view: an affix gives way first */
   height: 100%;
   text-overflow: ellipsis;
 }
@@ -231,7 +240,8 @@
 }
 
 .ui-input-affix {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: 50%;
   overflow: hidden;
   color: var(--ui-text-muted);
@@ -261,7 +271,7 @@
   background: none;
   color: var(--ui-text-muted);
   cursor: pointer;
-  transition: color var(--duration-150), background-color var(--duration-150);
+  transition: color var(--duration-150), background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
 .ui-input-clear {
@@ -283,16 +293,15 @@
 }
 
 @media (hover: hover) {
-  .ui-input-clear:hover,
-  .ui-input-action:not(:disabled):hover {
-    color: var(--ui-text);
-  }
-
+  .ui-input-clear:not(:disabled):hover,
   .ui-input-action:not(:disabled):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
   }
 }
 
+.ui-input-clear:not(:disabled):active,
 .ui-input-action:not(:disabled):active {
   background: var(--ui-pressed);
 }
@@ -300,6 +309,11 @@
 .ui-input-action:disabled {
   opacity: var(--ui-disabled-opacity);
   cursor: not-allowed;
+}
+
+/* The field has faded already. */
+.ui-input[data-disabled] .ui-input-action:disabled {
+  opacity: 1;
 }
 
 .ui-number .ui-input-control {
@@ -310,6 +324,13 @@
   display: flex;
   flex: none;
   gap: 5px;
+}
+
+/* The targets of the two buttons meet in the gap: 24px each for a finger. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-number-steps {
+    gap: 8px;
+  }
 }
 
 /* ===== Textarea ===== */

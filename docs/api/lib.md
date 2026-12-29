@@ -427,7 +427,7 @@ export type FormState<Values extends object> = {
   bind: <Key extends keyof Values>(name: Key) => { value: Values[Key]; onChange: (value: Values[Key]) => void };
   /** Checks some fields without sending: a step of a longer form. Returns whether they are fine. */
   check: (names: Array<keyof Values>) => boolean;
-  /** Back to the saved values, or to new ones. */
+  /** Back to the saved values, or to new ones. With new ones, the answer to a submit still on its way is left out. */
   reset: (values?: Values) => void;
   submit: () => Promise<void>;
 };
@@ -448,10 +448,16 @@ Whether a media query matches now; follows changes.
 Source: [`kit/src/lib/usePill.ts`](../../kit/src/lib/usePill.ts)
 
 ```ts
+export function reveal(host: HTMLElement | null | undefined, current: HTMLElement | null | undefined, instant = false): void
+```
+
+Scrolls only `host`, sideways, so `current` is whole with a little of its neighbour in view.
+
+```ts
 export function usePill(root: RefObject<HTMLElement | null>, selector: string): { rect: PillRect | null; ready: boolean }
 ```
 
-Where a sliding selection pill belongs: the box of the first element in `root` that matches `selector`, measured from `root` (which must be positioned). It follows size changes and attribute changes inside the root. `ready` turns true one frame after the first measure, so the pill appears in place and only slides from its second position on.
+Where a sliding selection pill belongs: the box of the first element in `root` that matches `selector`, measured from `root` (which must be positioned). It follows size changes and attribute changes inside the root. `ready` turns true one frame after the first measure, so the pill appears in place and only slides from its second position on. When the chosen element changes, a host that scrolls sideways scrolls just enough to show the item whole; never the page.
 
 ```ts
 export type PillRect = { left: number; top: number; width: number; height: number };

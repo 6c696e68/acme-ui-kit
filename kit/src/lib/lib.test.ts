@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { act, render, waitFor } from '@testing-library/react';
+import { createElement, useRef } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 import { cx } from './cx';
 import { addMonths, clampDate, day, isSameDay, monthGrid, orderRange, parseISODate, toISODate, weekdayNames } from './dates';
 import { foldText, formatBytes, formatCompact, formatCurrency, formatDate, formatNumber, formatRelative, hashIndex, initials } from './format';
 import { edgeIndex, moveIndex, rovingKey } from './roving';
 import { computePosition } from './usePosition';
+import { usePill } from './usePill';
 
 describe('cx', () => {
   it('joins the names that are set', () => {
@@ -159,5 +162,86 @@ describe('computePosition', () => {
   it('keeps the wanted side when neither side fits but it has more room', () => {
     const at = computePosition({ left: 100, top: 60, width: 80, height: 30 }, { width: 200, height: 760 }, viewport, 'bottom', 6);
     expect(at.placement).toBe('bottom');
+  });
+});
+
+
+describe('usePill', () => {
+  const sizes = (element: Element, values: Record<string, unknown>) => {
+    for (const [name, value] of Object.entries(values)) Object.defineProperty(element, name, { value, configurable: true, writable: true });
+  };
+
+  function Host() {
+    const host = useRef<HTMLDivElement>(null);
+    usePill(host, '[aria-checked="true"]');
+    return createElement(
+      'div',
+      { ref: host },
+      createElement('button', { role: 'radio', 'aria-checked': 'true' }),
+      createElement('button', { role: 'radio', 'aria-checked': 'false' }),
+    );
+  }
+
+  const choose = (host: HTMLElement, index: number) =>
+    act(() => {
+      host.querySelectorAll<HTMLElement>('[role=radio]').forEach((button, at) => button.setAttribute('aria-checked', String(at === index)));
+    });
+
+  it('scrolls only its host sideways when the chosen item is outside', async () => {
+    const { container } = render(createElement(Host));
+    const host = container.firstElementChild as HTMLElement;
+    const scrollTo = vi.fn();
+    sizes(host, { clientWidth: 120, scrollWidth: 400, scrollLeft: 0, scrollTo });
+    sizes(host.querySelectorAll('[role=radio]')[1] as HTMLElement, { offsetLeft: 200, offsetWidth: 50 });
+    await choose(host, 1);
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ left: 154, behavior: 'smooth' }));
+  });
+
+  it('does not scroll when everything fits', async () => {
+    const { container } = render(createElement(Host));
+    const host = container.firstElementChild as HTMLElement;
+    const scrollTo = vi.fn();
+    sizes(host, { clientWidth: 200, scrollWidth: 200, scrollLeft: 0, scrollTo });
+    sizes(host.querySelectorAll('[role=radio]')[1] as HTMLElement, { offsetLeft: 10, offsetWidth: 50 });
+    await choose(host, 1);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('clamps the scroll to the negative range in right-to-left', async () => {
+    const { container } = render(createElement(Host));
+    const host = container.firstElementChild as HTMLElement;
+    host.style.direction = 'rtl';
+    const scrollTo = vi.fn();
+    sizes(host, { clientWidth: 120, scrollWidth: 400, scrollLeft: 0, scrollTo });
+    const buttons = host.querySelectorAll<HTMLElement>('[role=radio]');
+    sizes(buttons[1] as HTMLElement, { offsetLeft: -200, offsetWidth: 50 });
+    await choose(host, 1);
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ left: -224, behavior: 'smooth' }));
+    scrollTo.mockClear();
+    host.scrollLeft = -280;
+    sizes(buttons[0] as HTMLElement, { offsetLeft: 100, offsetWidth: 50 });
+    await choose(host, 0);
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: 'smooth' }));
+  });
+
+  it('scrolls at once on the first measure', () => {
+    const scrollTo = vi.fn();
+    function FirstHost() {
+      const host = useRef<HTMLDivElement>(null);
+      usePill(host, '[aria-checked="true"]');
+      return createElement('div', {
+        ref: (node: HTMLDivElement | null) => {
+          host.current = node;
+          if (!node) return;
+          sizes(node, { clientWidth: 120, scrollWidth: 400, scrollLeft: 0, scrollTo });
+          sizes(node.querySelector('[aria-checked="true"]') as HTMLElement, { offsetLeft: 200, offsetWidth: 50 });
+        },
+      }, createElement('button', { role: 'radio', 'aria-checked': 'true' }));
+    }
+    render(createElement(FirstHost));
+    expect(scrollTo).toHaveBeenCalledWith({ left: 154, behavior: 'auto' });
   });
 });

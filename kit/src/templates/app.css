@@ -12,10 +12,14 @@
 
 /* ----- Inbox ----- */
 
+.ui-inbox-state {
+  padding: 24px 28px 56px;
+}
+
 .ui-inbox {
   display: grid;
   grid-template-columns: 20rem minmax(0, 1fr);
-  height: calc(100dvh - var(--header-height) - 1px);
+  height: calc(100dvh - var(--header-height));
   background: var(--ui-surface);
 }
 
@@ -69,12 +73,21 @@
   padding: 20px;
 }
 
+/* It reaches the edge of the window, where a ring outside it would be cut. */
+.ui-inbox-messages:focus-visible {
+  outline-offset: -2px;
+}
+
 .ui-inbox-write {
   padding: 12px 20px 16px;
   border-top: 1px solid var(--ui-line);
 }
 
 @media (max-width: 56.1875em) {
+  .ui-inbox-state {
+    padding: 16px 16px 48px;
+  }
+
   .ui-inbox {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -104,19 +117,6 @@
 
 /* ----- Files ----- */
 
-.ui-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin: -8px 0 -8px -8px;
-}
-
-.ui-crumbs > :not(:last-child)::after {
-  content: "/";
-  margin-inline-start: 6px;
-  color: var(--ui-text-soft);
-}
-
 .ui-file {
   display: flex;
   align-items: center;
@@ -127,21 +127,19 @@
   text-align: start;
 }
 
-.ui-file > span:last-child {
+.ui-file > :last-child {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-@media (hover: hover) {
-  .ui-file:hover > span:last-child {
-    text-decoration: underline;
+/* The name cuts its own overflow, and with it the larger area a link has for a finger. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-file > .ui-link {
+    padding-block: 5px;
+    margin-block: -5px;
   }
-}
-
-.ui-file-problem {
-  color: var(--ui-danger-text);
-  font-size: var(--font-size-13);
 }
 
 /* ----- Calendar and board ----- */
@@ -152,6 +150,8 @@
   height: 10px;
   border-radius: var(--radius-round);
   background: var(--_color);
+  /* The colour is the key of the calendars; forced colours would wipe it out. */
+  forced-color-adjust: none;
 }
 
 .ui-event-source {

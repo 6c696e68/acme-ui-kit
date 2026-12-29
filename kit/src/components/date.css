@@ -32,36 +32,13 @@
 }
 
 .ui-calendar-nav {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-8);
-  background: none;
-  color: var(--ui-text-muted);
 }
 
-button.ui-calendar-nav {
-  cursor: pointer;
-  transition: background-color var(--duration-150), color var(--duration-150);
-}
-
-button.ui-calendar-nav:not(:disabled):hover {
-  background: var(--ui-hover);
-  color: var(--ui-text);
-}
-
-button.ui-calendar-nav:disabled {
-  opacity: var(--ui-disabled-opacity);
-  cursor: not-allowed;
-}
-
-.ui-calendar-nav .ui-icon {
-  width: 1rem;
-  height: 1rem;
+span.ui-calendar-nav {
+  display: block;
 }
 
 .ui-calendar-grid {
@@ -105,13 +82,26 @@ button.ui-calendar-nav:disabled {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: background-color var(--duration-120), color var(--duration-120);
-  -webkit-tap-highlight-color: transparent;
 }
 
 @media (hover: hover) {
-  .ui-calendar-day:not([aria-disabled=true], [aria-selected=true]):hover {
+  .ui-calendar-day:not([aria-disabled=true], [aria-selected=true], [data-in-range]):hover {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
+}
+
+.ui-calendar-day:not([aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+/* A day in a range or chosen keeps its fill. */
+.ui-calendar-day[data-in-range]:not([aria-disabled=true]):active {
+  background: var(--ui-accent-soft);
+}
+
+.ui-calendar-day[aria-selected=true]:not([aria-disabled=true]):active {
+  background: linear-gradient(var(--_tone) 0 0) padding-box, var(--ui-tone-edge) border-box;
 }
 
 .ui-calendar-day[data-today] {
@@ -162,24 +152,23 @@ button.ui-calendar-nav:disabled {
   border-radius: var(--radius-round);
 }
 
-/* The round end of a range sits on the band, which goes on behind half of it. */
+/* The round end of a range sits on the band, which goes on behind half of it. The band is measured from the middle of
+   the day, because its glass border is rounded to whole device pixels and would leave a seam to the next day. */
 .ui-calendar-day[aria-selected=true][data-range-start]:not([data-range-end])::before,
 .ui-calendar-day[aria-selected=true][data-range-end]:not([data-range-start])::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: 0;
-  width: 50%;
+  inset-block: calc(50% - 18px);
   background: var(--ui-accent-soft);
 }
 
 .ui-calendar-day[aria-selected=true][data-range-start]::before {
-  inset-inline-end: 0;
+  inset-inline: 50% calc(50% - 18px);
 }
 
 .ui-calendar-day[aria-selected=true][data-range-end]::before {
-  inset-inline-start: 0;
+  inset-inline: calc(50% - 18px) 50%;
 }
 
 .ui-calendar-day[aria-disabled=true] {
@@ -190,6 +179,12 @@ button.ui-calendar-nav:disabled {
 
 .ui-calendar-day:focus-visible {
   outline-offset: -2px;
+}
+
+/* On the accent fill a ring in the accent is lost. */
+.ui-calendar-day[aria-selected=true]:focus-visible {
+  outline-color: var(--ui-on-accent);
+  outline-offset: -4px;
 }
 
 /* ===== Pickers ===== */
@@ -237,9 +232,15 @@ button.ui-calendar-nav:disabled {
   transition: background-color var(--duration-150);
 }
 
-.ui-date-preset:hover {
-  background: var(--ui-hover);
-  box-shadow: var(--ui-glass-shade-wash);
+@media (hover: hover) {
+  .ui-date-preset:hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-date-preset:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-date-preset[data-tone=muted] {

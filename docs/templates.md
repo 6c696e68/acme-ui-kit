@@ -34,6 +34,8 @@ A callback that returns a promise makes the button show that it works. A refused
 
 Admin and app pages go inside `AppFrame`, which brings the sidebar and the top bar.
 
+Pages that show data take `loading`, `error` and `onRetry` and render `PageState` in their place while the data is away or failed; `Orders` shows that state in its table. A template mounts its content only after loading, so data that arrives later is still used. One primary button per view, and deleting asks first.
+
 Props of each: [API reference](api/templates.md). Working examples with sample data: `kit/src/docs/pages/Templates*.tsx`, and the data in `kit/src/demo/`.
 
 ## Making one your own

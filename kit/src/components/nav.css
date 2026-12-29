@@ -6,6 +6,11 @@
   min-width: 0;
 }
 
+.ui-tabs-bar {
+  display: flow-root;
+  min-width: 0;
+}
+
 .ui-tabs-list {
   position: relative;
   display: flex;
@@ -38,9 +43,30 @@
   transition: color var(--duration-200);
 }
 
-.ui-tab:not(:disabled):hover,
 .ui-tab[aria-selected=true] {
   color: var(--ui-text);
+}
+
+@media (hover: hover) {
+  .ui-tab:not(:disabled):hover {
+    color: var(--ui-text);
+  }
+}
+
+.ui-tabs[data-variant=line] .ui-tab:not(:disabled, [aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
+}
+
+.ui-tabs[data-variant=line] .ui-tab[aria-selected=true]:active {
+  opacity: 1;
+}
+
+.ui-tabs:is([data-variant=box], [data-variant=pill]) .ui-tab:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-tabs:is([data-variant=box], [data-variant=pill]) .ui-tab[aria-selected=true]:active {
+  background: none;
 }
 
 .ui-tab:disabled {
@@ -69,13 +95,34 @@
 }
 
 .ui-tabs-pill {
+  --_tone: var(--ui-strong);
+  --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
-  top: 0;
+  top: 4px;
   left: 0;
   height: var(--ui-control-medium);
   border-radius: var(--radius-pill);
-  background: var(--ui-neutral-soft);
+  background: var(--_tone);
+  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
+}
+
+.ui-tabs[data-variant=pill] .ui-tab[aria-selected=true] {
+  color: var(--ui-on-strong);
+}
+
+.ui-tabs[data-variant=pill] .ui-tab[aria-selected=true] .ui-tab-count {
+  background: var(--ui-hover-on-fill);
+}
+
+.ui-tabs[data-variant=pill] .ui-tab[aria-selected=true] .ui-icon {
+  color: var(--ui-on-strong);
+}
+
+/* On the pill the accent can be as dark, or as light, as the pill itself. */
+.ui-tabs[data-variant=pill] .ui-tab[aria-selected=true]:focus-visible {
+  outline-color: var(--ui-on-strong);
+  outline-offset: -4px;
 }
 
 .ui-tabs-line {
@@ -91,9 +138,18 @@
   transition: transform var(--duration-420) var(--ease-spring-soft), width var(--duration-420) var(--ease-spring-soft);
 }
 
-.ui-tabs[data-variant=line] > .ui-tabs-list {
+.ui-tabs[data-variant=line] .ui-tabs-list {
   gap: 20px;
+}
+
+.ui-tabs[data-variant=line] .ui-tabs-bar {
   border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-tabs[data-variant=box] .ui-tabs-list,
+.ui-tabs[data-variant=pill] .ui-tabs-list {
+  margin-block: -4px;
+  padding-block: 4px;
 }
 
 .ui-tabs[data-variant=line] .ui-tab {
@@ -102,8 +158,9 @@
   border-radius: var(--radius-4);
 }
 
-.ui-tabs[data-variant=box] > .ui-tabs-list {
+.ui-tabs[data-variant=box] > .ui-tabs-bar {
   width: fit-content;
+  max-width: 100%;
   padding: 3px;
   border-radius: var(--radius-pill);
 }
@@ -117,17 +174,15 @@
 
 .ui-tabs[data-variant=box] .ui-tabs-pill {
   --_tone: var(--ui-segment-on);
-  --_edge: var(--ui-tone-edge);
-  top: 3px;
   height: 1.875rem;
-  border-radius: var(--radius-pill);
-  background: var(--_tone);
-  box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
 }
 
 .ui-tabs-panel {
   min-width: 0;
   padding-top: 18px;
+}
+
+.ui-tabs-panel[data-ready] {
   animation: ui-tab-in var(--duration-220) var(--ease-out);
 }
 
@@ -151,7 +206,6 @@
 }
 
 .ui-accordion[data-variant=card] .ui-accordion-item {
-  border: 1px solid var(--ui-line);
   border-radius: var(--radius-14);
   background: var(--ui-surface);
 }
@@ -167,7 +221,7 @@
   gap: 12px;
   width: 100%;
   min-height: 3.25rem;
-  padding: 12px 4px;
+  padding: 12px 8px;
   border: 0;
   border-radius: var(--radius-8);
   background: none;
@@ -181,12 +235,27 @@
 
 .ui-accordion[data-variant=card] .ui-accordion-button {
   padding-inline: 16px;
-  border-radius: var(--radius-13);
+  border-radius: var(--radius-14);
+}
+
+.ui-accordion[data-variant=card] .ui-accordion-button[aria-expanded=true] {
+  border-radius: var(--radius-14) var(--radius-14) 0 0;
 }
 
 .ui-accordion-button:disabled {
   opacity: var(--ui-disabled-opacity);
   cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .ui-accordion-button:not(:disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-accordion-button:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-accordion-button .ui-icon {
@@ -233,7 +302,7 @@
 
 .ui-accordion-content {
   max-width: 72ch;
-  padding: 0 4px 18px;
+  padding: 0 8px 18px;
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   line-height: 1.6;
@@ -245,6 +314,7 @@
 
 /* ===== Breadcrumb ===== */
 
+/* The text of the first crumb, not its hover shape, stands on the edge of the title. */
 .ui-crumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -252,6 +322,7 @@
   gap: 4px;
   min-width: 0;
   margin: 0;
+  margin-inline-start: -4px;
   padding: 0;
   list-style: none;
 }
@@ -274,7 +345,7 @@
 .ui-crumb {
   max-width: 15rem;
   overflow: hidden;
-  padding: 2px 4px;
+  padding: 3px 4px;
   border-radius: var(--radius-5);
   color: var(--ui-text-muted);
   font-size: var(--font-size-13);
@@ -283,9 +354,20 @@
   white-space: nowrap;
 }
 
-a.ui-crumb:hover {
-  background: var(--ui-hover);
-  color: var(--ui-text);
+:is(a, button).ui-crumb {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  :is(a, button).ui-crumb:not([aria-current], :disabled):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
+  }
+}
+
+:is(a, button).ui-crumb:not([aria-current], :disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-crumb[aria-current] {
@@ -317,11 +399,22 @@ a.ui-crumb:hover {
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color var(--duration-150);
+  transition: background-color var(--duration-150), box-shadow var(--duration-150);
 }
 
-.ui-page:not(:disabled, [aria-current]):hover {
-  background: var(--ui-hover);
+@media (hover: hover) {
+  .ui-page:not(:disabled, [aria-current]):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-page:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-page[aria-current]:active {
+  background: var(--_tone);
 }
 
 .ui-page[aria-current] {
@@ -413,7 +506,7 @@ a.ui-crumb:hover {
   flex: 1;
   align-content: start;
   min-width: 0;
-  padding-top: 3px;
+  padding-top: 1px;
 }
 
 .ui-step-label {
@@ -424,7 +517,7 @@ a.ui-crumb:hover {
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
-  line-height: 1.4;
+  line-height: 1.5rem;
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -439,9 +532,16 @@ button.ui-step-label {
   cursor: pointer;
 }
 
-button.ui-step-label:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  button.ui-step-label:not(:disabled, [aria-disabled=true]):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
+  border-radius: var(--radius-4);
+  background: var(--ui-pressed);
 }
 
 .ui-step-note {
@@ -511,7 +611,7 @@ button.ui-step-label:hover {
   flex: 1;
   height: 4px;
   border-radius: var(--radius-2);
-  background: var(--ui-button);
+  background: var(--ui-track);
   transition: background-color var(--duration-300);
 }
 
@@ -562,7 +662,14 @@ button.ui-step-label:hover {
     transition: none;
   }
 
-  .ui-tabs-panel {
+  .ui-tabs-panel[data-ready] {
     animation: none;
+  }
+}
+
+/* The browser recolours text, not icons. */
+@media (forced-colors: active) {
+  .ui-tabs[data-variant=pill] .ui-tab[aria-selected=true] .ui-icon {
+    color: CanvasText;
   }
 }

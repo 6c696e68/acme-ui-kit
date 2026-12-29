@@ -17,18 +17,21 @@ import { PageHeader } from '../components/Shell';
 import { addMonths, isSameDay, MONTHS, startOfMonth } from '../lib/dates';
 import { needed } from '../lib/rules';
 import { useForm } from '../lib/useForm';
+import { PageState, type PageStateProps } from './PageState';
 
 export type EventColor = NonNullable<CalendarEvent['color']>;
 export type CalendarSource = { id: string; name: string; color: EventColor };
 export type PlannedEvent = CalendarEvent & { source: string };
 export type EventValues = { title: string; date: Date | null; time: string; source: string };
 
-export type CalendarPageProps = {
+type CalendarPageDataProps = {
   events: PlannedEvent[];
   sources: CalendarSource[];
   today: Date;
   onAdd: (event: EventValues) => Promise<unknown>;
 };
+
+export type CalendarPageProps = PageStateProps & CalendarPageDataProps;
 
 /** Whole days first, then by the clock. */
 const byTime = (a: CalendarEvent, b: CalendarEvent): number => (a.time ?? '').localeCompare(b.time ?? '');
@@ -66,7 +69,12 @@ function EventForm({ sources, day, onSubmit, onCancel }: { sources: CalendarSour
 }
 
 /** A month, the day somebody chose, and which calendars are shown. */
-export function CalendarPage({ events, sources, today, onAdd }: CalendarPageProps) {
+export function CalendarPage({ events, sources, today, onAdd, loading, error, onRetry }: CalendarPageProps) {
+  if (error || loading) return <PageState title="Calendar" loading={loading} error={error} onRetry={onRetry} />;
+  return <CalendarPageView events={events} sources={sources} today={today} onAdd={onAdd} />;
+}
+
+function CalendarPageView({ events, sources, today, onAdd }: CalendarPageDataProps) {
   const [list, setList] = useState(events);
   const [month, setMonth] = useState(() => startOfMonth(today));
   const [day, setDay] = useState(today);
@@ -95,7 +103,7 @@ export function CalendarPage({ events, sources, today, onAdd }: CalendarPageProp
           </>
         }
       />
-      <div className="ui-main-aside" data-aside="narrow">
+      <div className="ui-main-aside">
         <CalendarMonth month={month} events={shown} today={today} selected={day} onSelectDay={setDay} onSelectEvent={(event) => setDay(event.date)} />
         <Stack gap={16}>
           <Card level={2} title={dayLabel(day)} flush={ofDay.length > 0}>

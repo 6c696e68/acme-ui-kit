@@ -3,9 +3,17 @@ import { useEffect, type RefObject } from 'react';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// Only the browser knows what the styles hide; without layout, the attribute has to do.
+const visible = (node: HTMLElement) => node.checkVisibility?.({ visibilityProperty: true }) ?? !node.closest('[hidden]');
+
+const isRadio = (node: HTMLElement): node is HTMLInputElement => node instanceof HTMLInputElement && node.type === 'radio' && node.name !== '';
+
 /** The elements of `root` that Tab can reach, in order. */
 export function focusables(root: HTMLElement): HTMLElement[] {
-  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((node) => !node.closest('[inert]') && node.getAttribute('aria-hidden') !== 'true');
+  const nodes = [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((node) => node.tabIndex >= 0 && !node.closest('[inert]') && node.getAttribute('aria-hidden') !== 'true' && visible(node));
+  // Tab stops once in a group of radios: at the chosen one.
+  const chosen = new Set(nodes.filter(isRadio).filter((node) => node.checked).map((node) => node.name));
+  return nodes.filter((node) => !isRadio(node) || node.checked || !chosen.has(node.name));
 }
 
 /**

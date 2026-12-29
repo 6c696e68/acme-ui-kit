@@ -12,17 +12,25 @@ import { toCsv } from '../lib/csv';
 import { addDays, toISODate } from '../lib/dates';
 import { formatCurrency, formatNumber, formatPercent } from '../lib/format';
 import { writeMoney } from '../lib/mask';
+import { PageState, type PageStateProps } from './PageState';
 import { categorySum, goodsSum, placedIn, revenueOf, salesByProduct, shippingSum, spansOf, type Order } from './shop';
 
-export type ReportsProps = {
+type ReportsDataProps = {
   orders: Order[];
   today: Date;
   /** Gets the table as a CSV file. */
   onExport: (name: string, csv: string) => void;
 };
 
+export type ReportsProps = PageStateProps & ReportsDataProps;
+
 /** Sales in a period of one's choice, by category and by product. */
-export function Reports({ orders, today, onExport }: ReportsProps) {
+export function Reports({ orders, today, onExport, loading, error, onRetry }: ReportsProps) {
+  if (error || loading) return <PageState title="Reports" loading={loading} error={error} onRetry={onRetry} />;
+  return <ReportsView orders={orders} today={today} onExport={onExport} />;
+}
+
+function ReportsView({ orders, today, onExport }: ReportsDataProps) {
   const [range, setRange] = useState<DateRange>([addDays(today, -29), today]);
   const first = range[0] ?? today;
   const last = range[1] ?? first;

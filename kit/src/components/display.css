@@ -255,6 +255,12 @@
   padding: 18px 20px 0;
 }
 
+/* With no body under it, the head closes the card itself. */
+.ui-card-head:last-child,
+.ui-card-head:has(+ .ui-card-foot) {
+  padding-bottom: 18px;
+}
+
 .ui-card-heading {
   flex: 1;
   min-width: 0;
@@ -321,7 +327,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px 18px;
+  padding: 16px 20px;
 }
 
 .ui-stat-head {
@@ -372,8 +378,10 @@
   color: var(--ui-text-muted);
 }
 
+/* At the foot of the tile, so charts in one row share a line however long the notes are. */
 .ui-stat-chart {
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .ui-delta {
@@ -415,10 +423,24 @@
   gap: 12px;
   min-height: 3.25rem;
   padding: 8px 0;
+  isolation: isolate;
+}
+
+.ui-list-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px;
+  border-radius: var(--radius-8);
+  pointer-events: none;
 }
 
 .ui-list[data-inset] > .ui-list-row {
   padding-inline: 20px;
+}
+
+.ui-list[data-inset] > .ui-list-row::before {
+  inset: 2px 8px;
 }
 
 .ui-list[data-divided] > .ui-list-row + .ui-list-row {
@@ -504,14 +526,28 @@
   pointer-events: auto;
 }
 
-.ui-list-row[data-selected] {
+.ui-list-row[data-selected]::before {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
 }
 
 @media (hover: hover) {
-  .ui-list-row[data-interactive]:not([data-selected]):hover {
+  .ui-list-row[data-interactive]:not([data-selected], [aria-disabled=true]):hover::before {
     background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
   }
+}
+
+.ui-list-row[data-interactive]:not([data-selected], [aria-disabled=true]):active:not(:has(:is(button, a):active:not(.ui-list-title)))::before {
+  background: var(--ui-pressed);
+}
+
+.ui-list-row:not([data-interactive]) .ui-list-title:not(:disabled, [aria-disabled=true]):active {
+  opacity: var(--ui-press-opacity);
+}
+
+.ui-list-row[data-interactive] .ui-list-title:active {
+  opacity: 1;
 }
 
 /* ===== Facts ===== */

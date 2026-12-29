@@ -63,8 +63,18 @@ describe('Files', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pictures' }));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Pictures');
     expect(screen.getByRole('button', { name: 'broken-cup.jpg' })).toBeTruthy();
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Folders' })).getByRole('button', { name: 'Files' }));
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Breadcrumb' })).getByRole('button', { name: 'Files' }));
     expect(screen.queryByRole('button', { name: 'broken-cup.jpg' })).toBeNull();
+  });
+
+  it('says when the chosen files are more than the room left', () => {
+    const one = { id: 'a', name: 'a.txt', parent: null, kind: 'text' as const, size: 1, changed: new Date(), by: 'Maya' };
+    render(<Files files={[one]} room={10} person="Maya" onUpload={async () => undefined} onCreateFolder={async () => undefined} onDelete={async () => undefined} />, { wrapper: ToastProvider });
+    fireEvent.click(screen.getByRole('button', { name: 'Upload' }));
+    const dialog = screen.getByRole('dialog', { name: 'Upload files' });
+    fireEvent.change(dialog.querySelector('input[type=file]') as Element, { target: { files: [new File(['x'.repeat(20)], 'big.txt', { type: 'text/plain' })] } });
+    expect(screen.getByRole('alert').textContent).toBe(`There is only room for ${formatBytes(9)}.`);
+    expect((within(dialog).getByRole('button', { name: 'Upload' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('refuses a folder name that is taken', async () => {
@@ -129,7 +139,7 @@ describe('CalendarPage', () => {
 });
 
 describe('KanbanPage', () => {
-  it('adds, changes and deletes a card', () => {
+  it('adds, changes and deletes a card after asking', async () => {
     const onChange = vi.fn();
     render(<KanbanPage title="Board" columns={board} people={people} onChange={onChange} />);
     expect(screen.getByText('6 cards')).toBeTruthy();
@@ -142,7 +152,114 @@ describe('KanbanPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     fireEvent.click(screen.getByLabelText('Buy paper string'));
     fireEvent.click(screen.getByRole('button', { name: 'Delete the card' }));
+    const ask = screen.getByRole('alertdialog', { name: 'Delete Buy paper string?' });
+    expect(ask).toBeTruthy();
+    await act(async () => void fireEvent.click(within(ask).getByRole('button', { name: 'Delete' })));
     expect(screen.getByText('6 cards')).toBeTruthy();
     expect(onChange).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps the card and changes nothing when the delete is cancelled', () => {
+    const onChange = vi.fn();
+    render(<KanbanPage title="Board" columns={board} people={people} onChange={onChange} />);
+    fireEvent.click(screen.getByLabelText('Repair the counter light'));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete the card' }));
+    const ask = screen.getByRole('alertdialog', { name: 'Delete Repair the counter light?' });
+    fireEvent.click(within(ask).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(screen.getByText('6 cards')).toBeTruthy();
+    expect(screen.getByLabelText('Repair the counter light')).toBeTruthy();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('page states on app pages', () => {
+  const filesProps = { room: ROOM, person: 'Maya', onUpload: async () => undefined, onCreateFolder: async () => undefined, onDelete: async () => undefined };
+  const inboxProps = { onSend: async () => undefined };
+  const notificationsProps = { onRead: () => undefined };
+  const calendarProps = { sources: calendars, today: TODAY, onAdd: async () => undefined };
+  const kanbanProps = { title: 'Board', people, onChange: () => undefined };
+
+  it('shows loading with no data on every app page', () => {
+    const filesPage = render(<Files files={files} {...filesProps} loading />, { wrapper: ToastProvider });
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Files');
+    expect(screen.queryByRole('button', { name: 'Pictures' })).toBeNull();
+    filesPage.unmount();
+
+    const inboxPage = render(<Inbox conversations={conversations} {...inboxProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Inbox');
+    expect(screen.queryByRole('button', { name: 'Jonas Weber' })).toBeNull();
+    inboxPage.unmount();
+
+    const notificationsPage = render(<Notifications notices={notifications} {...notificationsProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Notifications');
+    expect(screen.queryByText('Jonas wrote to you')).toBeNull();
+    notificationsPage.unmount();
+
+    const calendarPage = render(<CalendarPage events={events} {...calendarProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Calendar');
+    expect(screen.queryByText('Plan next week')).toBeNull();
+    calendarPage.unmount();
+
+    render(<KanbanPage columns={board} {...kanbanProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Board');
+    expect(screen.queryByText('6 cards')).toBeNull();
+  });
+
+  it('shows the error and retries on every app page', () => {
+    const onRetry = vi.fn();
+    const filesPage = render(<Files files={files} {...filesProps} error="The files did not load." onRetry={onRetry} />, { wrapper: ToastProvider });
+    expect(screen.getByRole('alert').textContent).toContain('The files did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    filesPage.unmount();
+
+    const inboxPage = render(<Inbox conversations={conversations} {...inboxProps} error="The conversations did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The conversations did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    inboxPage.unmount();
+
+    const notificationsPage = render(<Notifications notices={notifications} {...notificationsProps} error="The notices did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The notices did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    notificationsPage.unmount();
+
+    const calendarPage = render(<CalendarPage events={events} {...calendarProps} error="The calendar did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The calendar did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    calendarPage.unmount();
+
+    render(<KanbanPage columns={board} {...kanbanProps} error="The board did not load." onRetry={onRetry} />);
+    expect(screen.getByRole('alert').textContent).toContain('The board did not load.');
+    expect(screen.getByRole('alert').textContent).toContain('This page did not load');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(5);
+  });
+
+  it('fills Files, Inbox and KanbanPage when data arrives after loading', () => {
+    const filesPage = render(<Files files={[]} {...filesProps} loading />, { wrapper: ToastProvider });
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    filesPage.rerender(<Files files={files} {...filesProps} />);
+    expect(screen.getByRole('button', { name: 'Pictures' })).toBeTruthy();
+    filesPage.unmount();
+
+    const inboxPage = render(<Inbox conversations={[]} {...inboxProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    inboxPage.rerender(<Inbox conversations={conversations} {...inboxProps} />);
+    expect(screen.getByRole('button', { name: 'Jonas Weber' })).toBeTruthy();
+    inboxPage.unmount();
+
+    const kanbanPage = render(<KanbanPage columns={[]} {...kanbanProps} loading />);
+    expect(screen.getByRole('status').textContent).toBe('Loading');
+    kanbanPage.rerender(<KanbanPage columns={board} {...kanbanProps} />);
+    expect(screen.getByText('6 cards')).toBeTruthy();
   });
 });

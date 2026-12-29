@@ -22,7 +22,6 @@
   padding: calc((1.75rem - 6px) / 2) 0.625rem;
   cursor: pointer;
   touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-slider[data-disabled] .ui-slider-track {
@@ -155,7 +154,6 @@
 button.ui-rating-star {
   cursor: pointer;
   transition: transform var(--duration-150) var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
 }
 
 button.ui-rating-star:disabled {
@@ -175,7 +173,7 @@ button.ui-rating-star:not(:disabled):active {
 /* The full star lies over the empty one and is cut to the part that is earned. */
 .ui-rating-star .ui-rating-on {
   position: absolute;
-  color: var(--ui-warning-solid);
+  color: var(--ui-warning);
   clip-path: inset(0 calc(100% - var(--_fill, 0%)) 0 0);
 }
 
@@ -187,6 +185,19 @@ button.ui-rating-star:not(:disabled):active {
 .ui-rating[data-size=sm] .ui-rating-star .ui-icon {
   width: 0.9375rem;
   height: 0.9375rem;
+}
+
+/* Small stars to be tapped: a 24px target each. A target reaches 3px past its star, so the 8px gap leaves 2px between two. */
+@media (pointer: coarse) {
+  .ui-rating[data-size=sm][role=radiogroup] {
+    gap: 8px;
+  }
+
+  .ui-rating[data-size=sm] button.ui-rating-star::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+  }
 }
 
 .ui-rating[data-size=lg] .ui-rating-star {
@@ -280,7 +291,6 @@ button.ui-rating-star:not(:disabled):active {
   color: var(--ui-on-accent);
   cursor: pointer;
   transition: transform var(--duration-150) var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ui-swatches[data-size=sm] .ui-swatch {
@@ -293,14 +303,23 @@ button.ui-rating-star:not(:disabled):active {
   height: 2.25rem;
 }
 
+/* A larger target for a finger; the swatch keeps its size. */
+@media (pointer: coarse) {
+  .ui-swatches[data-size=sm] .ui-swatch::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+}
+
 .ui-swatch .ui-icon {
   width: 0.875rem;
   height: 0.875rem;
   stroke-width: 2.4;
   opacity: 0;
-  /* Readable on any colour: the tick takes the opposite of what is under it. */
-  mix-blend-mode: difference;
-  color: var(--relay-knob);
+  /* Readable on any colour: white up to a WCAG luminance of .179 (y), where white and black are equally clear, black above. */
+  --_white: clamp(0, (.179 - y) * 1000000, 1);
+  color: color(from var(--_tone) xyz-d65 calc(var(--_white) * .9505) var(--_white) calc(var(--_white) * 1.089) / 1);
 }
 
 .ui-swatches[data-size=sm] .ui-swatch .ui-icon {
@@ -326,6 +345,10 @@ button.ui-rating-star:not(:disabled):active {
   .ui-swatch:not(:disabled):hover {
     transform: scale(1.1);
   }
+}
+
+.ui-swatch:not(:disabled, [aria-disabled=true]):active {
+  transform: scale(var(--ui-press-scale));
 }
 
 .ui-swatch:disabled {

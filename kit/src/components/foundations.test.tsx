@@ -1,8 +1,9 @@
+import { useEffect } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
-import { Text } from './Primitives';
+import { Link, Text } from './Primitives';
 import { ThemeProvider, useTheme } from './Theme';
 
 describe('Icon', () => {
@@ -26,6 +27,32 @@ describe('Text', () => {
     const long = 'A very long label that will not fit in the space it was given at all';
     render(<Text truncate>{long}</Text>);
     expect(screen.getByText(long).getAttribute('title')).toBe(long);
+  });
+});
+
+describe('Link', () => {
+  it('is a button without an address when it has onClick', () => {
+    const onClick = vi.fn();
+    render(<Link onClick={onClick}>Open</Link>);
+    const button = screen.getByRole('button', { name: 'Open' });
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.classList.contains('ui-link')).toBe(true);
+    expect(screen.queryByRole('link')).toBeNull();
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('is underlined only where it is asked for', () => {
+    render(
+      <>
+        <Link href="#terms" underline>
+          Terms
+        </Link>
+        <Link href="#all">All orders</Link>
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Terms' }).hasAttribute('data-underline')).toBe(true);
+    expect(screen.getByRole('link', { name: 'All orders' }).hasAttribute('data-underline')).toBe(false);
   });
 });
 
@@ -54,6 +81,25 @@ describe('ThemeProvider', () => {
     expect(document.documentElement.getAttribute('data-accent')).toBe('violet');
     expect(localStorage.getItem('ui-theme')).toBe('dark');
     expect(screen.getByRole('status').textContent).toBe('dark/violet');
+  });
+
+  it('has written the new theme before a child reads it in its effect', () => {
+    const seen: Array<string | null> = [];
+    function Reader() {
+      const { theme, accent, setTheme, setAccent } = useTheme();
+      useEffect(() => {
+        const root = document.documentElement;
+        seen.push(`${root.getAttribute('data-theme')}/${root.getAttribute('data-accent')}`);
+      }, [theme, accent]);
+      return <button onClick={() => { setTheme('dark'); setAccent('violet'); }}>switch</button>;
+    }
+    render(
+      <ThemeProvider>
+        <Reader />
+      </ThemeProvider>,
+    );
+    act(() => screen.getByText('switch').click());
+    expect(seen.at(-1)).toBe('dark/violet');
   });
 
   it('starts from the stored choice and ignores an unknown accent', () => {
@@ -86,6 +132,26 @@ describe('Button', () => {
     fireEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
     expect(button.getAttribute('aria-busy')).toBe('true');
+  });
+
+  it('keeps icon, label and iconEnd in place while loading', () => {
+    const { container, rerender } = render(
+      <Button icon="plus" iconEnd="arrow-right" loading>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.querySelector('.ui-button-label')?.textContent).toBe('Save');
+    expect(button.querySelectorAll('.ui-icon')).toHaveLength(2);
+    expect(button.querySelectorAll('.ui-spinner')).toHaveLength(1);
+
+    rerender(
+      <Button icon="plus" iconEnd="arrow-right">
+        Save
+      </Button>,
+    );
+    expect(container.querySelectorAll('.ui-spinner')).toHaveLength(0);
+    expect(container.querySelectorAll('.ui-icon')).toHaveLength(2);
   });
 
   it('reports a press when it is enabled', () => {

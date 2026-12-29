@@ -288,6 +288,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `OrderDetail`: One order: what is in it, where it goes, how far it is.
 - `templates/Orders.tsx`
   - `Orders`: Every order, by status and by text, one or many at a time.
+- `templates/PageState.tsx`
+  - `PageState`: What a page shows in place of its data while it loads, or when loading it failed.
 - `templates/PricingPage.tsx`
   - `PricingPage`
 - `templates/Reports.tsx`
@@ -328,7 +330,7 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `lib/useFocusTrap.ts`: `focusables`, `useFocusTrap`
 - `lib/useForm.ts`: `useForm`
 - `lib/useMediaQuery.ts`: `useMediaQuery`
-- `lib/usePill.ts`: `usePill`
+- `lib/usePill.ts`: `reveal`, `usePill`
 - `lib/usePosition.ts`: `computePosition`, `usePosition`
 - `lib/useScrollLock.ts`: `useScrollLock`
 - `lib/useWidth.ts`: `useWidth`

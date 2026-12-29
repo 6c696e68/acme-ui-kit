@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { niceTicks } from '../lib/scale';
 import { BarChart, DonutChart, LineChart, Sparkline, foldParts } from './Charts';
@@ -36,11 +36,72 @@ describe('LineChart', () => {
     expect(container.querySelectorAll('.ui-chart-line')).toHaveLength(2);
   });
 
+  it('marks a dashed series on its line and legend marker, and a solid series on neither', () => {
+    const { container } = render(
+      <LineChart
+        label="Orders"
+        categories={['Jan', 'Feb']}
+        series={[
+          { label: 'This period', values: [3, 4] },
+          { label: 'The one before', values: [1, 2], dashed: true },
+        ]}
+      />,
+    );
+    const lines = [...container.querySelectorAll('.ui-chart-line')];
+    expect(lines).toHaveLength(2);
+    expect(lines[0]?.hasAttribute('data-dashed')).toBe(false);
+    expect(lines[1]?.hasAttribute('data-dashed')).toBe(true);
+    const markers = [...container.querySelectorAll('.ui-chart-legend i')];
+    expect(markers).toHaveLength(2);
+    expect(markers[0]?.hasAttribute('data-dashed')).toBe(false);
+    expect(markers[1]?.hasAttribute('data-dashed')).toBe(true);
+  });
+
   it('gives the numbers as a table, and one at a time to the keyboard', () => {
     render(<LineChart label="Orders" categories={['Jan', 'Feb']} series={[{ label: 'New', values: [3, 4] }, { label: 'Lost', values: [1, null] }]} />);
     expect(screen.getByRole('table', { name: 'Orders' }).textContent).toContain('Feb4–');
     fireEvent.keyDown(screen.getByRole('img', { name: 'Orders' }), { key: 'End' });
     expect(screen.getByRole('status').textContent).toBe('FebNew4Lost–');
+  });
+});
+
+describe('the value axis', () => {
+  const axis = (root: HTMLElement) => [...root.querySelectorAll('text.ui-chart-axis[text-anchor="end"]')].map((node) => node.textContent);
+
+  it('gives every tick one number of decimals', () => {
+    const small = render(<LineChart label="Small" categories={['a', 'b']} series={[{ label: 'A', values: [0, 0.3] }]} />);
+    expect(axis(small.container)).toEqual(['0.0', '0.1', '0.2', '0.3']);
+    const whole = render(<BarChart label="Whole" categories={['a']} series={[{ label: 'A', values: [1000] }]} />);
+    expect(axis(whole.container)).toEqual(['0', '250', '500', '750', '1,000']);
+  });
+
+  it('writes a value in the tip and the table no coarser than the axis', () => {
+    render(<LineChart label="Rate" categories={['a', 'b', 'c']} series={[{ label: 'A', values: [0, 0.25, 0.3] }]} />);
+    expect(screen.getByRole('table', { name: 'Rate' }).textContent).toContain('a0.0b0.25c0.3');
+    fireEvent.keyDown(screen.getByRole('img', { name: 'Rate' }), { key: 'End' });
+    expect(screen.getByRole('status').textContent).toBe('cA0.3');
+  });
+
+  it('writes no more than two decimals beyond those of the axis', () => {
+    render(<BarChart label="Share" categories={['a', 'b']} series={[{ label: 'A', values: [100 / 3, 0.1 + 0.2] }]} />);
+    const cells = [...screen.getByRole('table', { name: 'Share' }).querySelectorAll('td')].map((cell) => cell.textContent);
+    expect(cells).toEqual(['33.33', '0.3']);
+  });
+
+  it('keeps every digit of a large number', () => {
+    render(<BarChart label="Stars" categories={['a']} series={[{ label: 'A', values: [1234567890123] }]} />);
+    expect(screen.getByRole('table', { name: 'Stars' }).querySelector('td')?.textContent).toBe('1,234,567,890,123');
+  });
+
+  it('never writes a zero with a minus', () => {
+    render(<BarChart label="Drift" categories={['a', 'b']} series={[{ label: 'A', values: [100, -0.004] }]} />);
+    expect(screen.getByRole('table', { name: 'Drift' }).textContent).not.toContain('-0.00');
+  });
+
+  it('passes a formatter of your own the value and nothing else', () => {
+    const format = vi.fn((value: number) => `${value} kg`);
+    render(<LineChart label="Weight" categories={['a']} series={[{ label: 'A', values: [100] }]} format={format} />);
+    expect(format.mock.calls.every((call) => call.length === 1)).toBe(true);
   });
 });
 

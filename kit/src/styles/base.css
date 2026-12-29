@@ -9,6 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* the control draws its own pressed look, not the browser square */
 }
 
 body {
@@ -108,6 +109,66 @@ table {
   scrollbar-color: var(--ui-line-strong) transparent;
 }
 
+/* A scrolling bar fades its content at an end where there is more: the mask follows a scroll timeline,
+   and an element that does not scroll has no active timeline, so everything that fits stays whole. */
+@property --_fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes ui-scroll-fade {
+  0% {
+    --_fade-start: 0px;
+    --_fade-end: 24px;
+  }
+
+  12% {
+    --_fade-start: 24px;
+    --_fade-end: 24px;
+  }
+
+  88% {
+    --_fade-start: 24px;
+    --_fade-end: 24px;
+  }
+
+  100% {
+    --_fade-start: 24px;
+    --_fade-end: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  :is(.ui-segmented-track, .ui-tabs-list, .ui-table-scroll) {
+    animation: ui-scroll-fade linear both;
+    animation-timeline: scroll(self inline);
+    mask-image: linear-gradient(to right, transparent 0, var(--page-text) var(--_fade-start), var(--page-text) calc(100% - var(--_fade-end)), transparent 100%);
+  }
+
+  :is(.ui-segmented-track, .ui-tabs-list, .ui-table-scroll):where(:dir(rtl)) {
+    mask-image: linear-gradient(to left, transparent 0, var(--page-text) var(--_fade-start), var(--page-text) calc(100% - var(--_fade-end)), transparent 100%);
+  }
+
+  :is(.ui-segmented-track, .ui-tabs-list, .ui-table-scroll):is(:focus-visible, :has(:focus-visible)) {
+    animation: none;
+    mask-image: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.ui-segmented-track, .ui-tabs-list, .ui-table-scroll) {
+    animation: none;
+    mask-image: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -115,6 +176,7 @@ table {
     animation-duration: var(--duration-none) !important;
     animation-iteration-count: 1 !important;
     transition-duration: var(--duration-none) !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 
@@ -122,5 +184,11 @@ table {
   .ui-spinner {
     animation-duration: var(--duration-1800) !important;
     animation-iteration-count: infinite !important;
+  }
+
+  /* The edge fade is an animation too: it stays off, and the bar is whole. */
+  :is(.ui-segmented-track, .ui-tabs-list, .ui-table-scroll) {
+    animation: none;
+    mask-image: none;
   }
 }

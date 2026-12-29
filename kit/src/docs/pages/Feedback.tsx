@@ -10,6 +10,8 @@ import { DocPage, Example, Section } from '../Demo';
 
 export function Feedback() {
   const [shown, setShown] = useState(true);
+  const [neutralShown, setNeutralShown] = useState(true);
+  const [accentShown, setAccentShown] = useState(true);
   const [sent, setSent] = useState(45);
 
   return (
@@ -38,13 +40,40 @@ export function Feedback() {
           )}
         </Example>
         <Example layout="column" flush>
-          <Banner icon="spark">
-            Your trial ends in 5 days. <a href="#/feedback">Choose a plan</a>
+          {neutralShown ? (
+            <Banner icon="spark" onClose={() => setNeutralShown(false)}>
+              Your trial ends in 5 days. <a href="#/feedback">Choose a plan</a>
+            </Banner>
+          ) : null}
+          {accentShown ? (
+            <Banner tone="accent" icon="spark" onClose={() => setAccentShown(false)}>
+              Export any report as a spreadsheet from the Reports page.
+            </Banner>
+          ) : null}
+          <Banner tone="positive" icon="check-circle">
+            All 48 items were imported.
           </Banner>
           <Banner tone="warning" icon="alert">
             Maintenance tonight from 22:00 to 23:00.
           </Banner>
+          <Banner tone="danger" icon="close-circle">
+            Payment failed. Update your card to keep the workspace open.
+          </Banner>
         </Example>
+        {!neutralShown || !accentShown ? (
+          <Stack direction="row">
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setNeutralShown(true);
+                setAccentShown(true);
+              }}
+            >
+              Show them again
+            </Button>
+          </Stack>
+        ) : null}
       </Section>
 
       <Section title="Progress" note="A bar with a value for work whose length is known, without one while it is not. A meter is for how much is used.">

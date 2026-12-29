@@ -52,9 +52,12 @@
 }
 
 .ui-timeline-mark[data-icon] {
+  --_edge: var(--ui-glass-edge-wash);
+  position: relative;
   height: 1.6875rem;
   border-radius: var(--radius-round);
   background: var(--_soft);
+  box-shadow: var(--ui-glass-shade-wash);
   color: var(--_tone);
   font-size: var(--font-size-14);
 }
@@ -116,12 +119,24 @@
   user-select: none;
 }
 
-.ui-tree-row:hover {
-  background: var(--ui-hover);
+@media (hover: hover) {
+  .ui-tree-row:hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-tree-row:not([aria-selected=true], [aria-disabled=true]):active:not(:has(:is(button, a):active)) {
+  background: var(--ui-pressed);
+}
+
+.ui-tree-row[aria-selected=true]:active {
+  background: var(--ui-accent-soft);
 }
 
 .ui-tree-row[aria-selected=true] {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
   color: var(--ui-accent-text);
 }
 
@@ -167,7 +182,6 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--ui-line);
   border-radius: var(--radius-12);
   background: var(--ui-box);
   color: var(--ui-text);
@@ -192,6 +206,16 @@
   font-size: var(--font-size-13);
   line-height: 1.6;
   tab-size: 2;
+}
+
+/* Inside the edge: the block clips what reaches past it. */
+.ui-code-body:focus-visible {
+  border-radius: 0 0 var(--radius-12) var(--radius-12);
+  outline-offset: -2px;
+}
+
+.ui-code-body:first-child:focus-visible {
+  border-radius: var(--radius-12);
 }
 
 .ui-code-body code {
@@ -262,6 +286,7 @@
 
 .ui-month-grid td[data-selected] {
   background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
 }
 
 .ui-month-day {
@@ -278,8 +303,23 @@
   font-size: var(--font-size-13);
 }
 
-button.ui-month-day:hover {
-  background: var(--ui-hover);
+@media (hover: hover) {
+  button.ui-month-day:hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+button.ui-month-day:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-month-grid td[data-selected] .ui-month-day:active {
+  background: none;
+}
+
+.ui-month-grid td[data-today] .ui-month-day:active {
+  background: var(--_tone);
 }
 
 .ui-month-grid td[data-outside] .ui-month-day {
@@ -324,9 +364,17 @@ button.ui-month-day:hover {
   color: var(--ui-text-muted);
 }
 
-button.ui-month-event:hover,
-.ui-month-more:hover {
-  background: var(--ui-hover);
+@media (hover: hover) {
+  button.ui-month-event:not(:disabled, [aria-disabled=true]):hover,
+  .ui-month-more:not(:disabled, [aria-disabled=true]):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
+.ui-month-more:not(:disabled, [aria-disabled=true]):active {
+  background: var(--ui-pressed);
 }
 
 .ui-month-event i,
@@ -482,6 +530,18 @@ button.ui-month-event:hover,
   box-shadow: var(--ui-shadow-card);
   font-size: var(--font-size-14);
   cursor: grab;
+  transition: background-color var(--duration-150);
+}
+
+@media (hover: hover) {
+  .ui-kanban-card:not([data-dragged], [aria-disabled=true]):hover {
+    background-color: var(--ui-glass-tint-hover);
+  }
+}
+
+.ui-kanban-card:not([data-dragged], [aria-disabled=true]):active:not(:has(button:active, a:active)) {
+  background-color: var(--ui-surface);
+  background-image: linear-gradient(var(--ui-pressed), var(--ui-pressed));   /* over the surface, so the column does not show through */
 }
 
 .ui-kanban-card[data-open] {
@@ -599,7 +659,7 @@ button.ui-month-event:hover,
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 5px;
+  padding: 6px;
   border-radius: var(--radius-21);
 }
 
@@ -607,9 +667,9 @@ button.ui-month-event:hover,
   flex: 1;
   field-sizing: content;
   min-width: 0;
-  min-height: 1.875rem;
+  min-height: 1.75rem;
   max-height: 8.75rem;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border: 0;
   outline: 0;
   background: none;

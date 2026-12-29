@@ -30,7 +30,7 @@ export function FormsChoices() {
         >
           <Stack gap={10} align="start">
             <Checkbox label="All regions" checked={all} indeterminate={regions.length > 0 && !all} onChange={(next) => setRegions(next ? REGIONS : [])} />
-            <CheckboxGroup value={regions} onChange={setRegions} style={{ paddingInlineStart: 28 }}>
+            <CheckboxGroup value={regions} onChange={setRegions} className="doc-indent">
               {REGIONS.map((region) => (
                 <Checkbox key={region} value={region} label={region} />
               ))}
@@ -96,15 +96,15 @@ export function FormsChoices() {
           </Stack>
         </Example>
         <Example title="Settings rows" layout="block" well>
-          <Surface variant="card" style={{ maxWidth: 480, padding: '6px 16px' }}>
+          <Surface variant="card" className="doc-narrow doc-settings" data-width="480">
             <Stack gap={0}>
-              <div style={{ paddingBlock: 12 }}>
+              <div className="doc-settings-row">
                 <Switch labelPosition="start" label="Notifications" description="Sounds and banners for new messages." defaultChecked />
               </div>
-              <div style={{ paddingBlock: 12, borderTop: '1px solid var(--ui-line)' }}>
+              <div className="doc-settings-row">
                 <Switch labelPosition="start" label="Read receipts" description="Let people see when you have read their message." />
               </div>
-              <div style={{ paddingBlock: 12, borderTop: '1px solid var(--ui-line)' }}>
+              <div className="doc-settings-row">
                 <Switch labelPosition="start" label="Two-step sign-in" description="Managed by your administrator." disabled defaultChecked />
               </div>
             </Stack>
@@ -120,12 +120,12 @@ export function FormsChoices() {
 </RadioGroup>`}
         >
           <div className="doc-form" data-wide="">
-            <RadioGroup aria-label="Shipping" defaultValue="standard" style={{ alignItems: 'stretch' }}>
+            <RadioGroup aria-label="Shipping" defaultValue="standard" className="doc-stretch">
               <ChoiceCard value="standard" icon="truck" title="Standard" description="3 to 5 working days" end="Free" />
               <ChoiceCard value="express" icon="bolt" title="Express" description="Next working day, signed for on delivery" end="$12.00" />
               <ChoiceCard value="pickup" icon="box" title="Pick up in store" description="Not available for this order." end="Free" disabled />
             </RadioGroup>
-            <CheckboxGroup aria-label="Add-ons" defaultValue={['backup']} style={{ alignItems: 'stretch' }}>
+            <CheckboxGroup aria-label="Add-ons" defaultValue={['backup']} className="doc-stretch">
               <ChoiceCard type="checkbox" value="backup" title="Daily backup" description="Thirty days of history for every file." end="$4 / mo" />
               <ChoiceCard type="checkbox" value="support" title="Priority support" description="Answers within one hour, every day of the week." end="$9 / mo" />
             </CheckboxGroup>
@@ -176,7 +176,7 @@ export function FormsChoices() {
               Showing the {range} as a {view}.
             </Text>
           </Stack>
-          <div style={{ maxWidth: 420 }}>
+          <div className="doc-narrow" data-width="420">
             <Segmented
               aria-label="Billing"
               block

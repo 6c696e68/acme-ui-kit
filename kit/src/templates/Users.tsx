@@ -17,6 +17,7 @@ import { useToast } from '../components/Toast';
 import { foldText, formatNumber, formatRelative } from '../lib/format';
 import { emailProblem } from '../lib/rules';
 import { useForm, type SubmitProblem } from '../lib/useForm';
+import { PageState, type PageStateProps } from './PageState';
 
 export type Role = 'owner' | 'admin' | 'member' | 'guest';
 export type Member = { id: string; name: string; email: string; role: Role; state: 'active' | 'invited' | 'paused'; seen: Date | null };
@@ -31,7 +32,7 @@ const roleLabel = (role: Role): string => ROLES.find((entry) => entry.value === 
 const roleOf = (value: string): Exclude<Role, 'owner'> => ROLES.find((entry) => entry.value === value)?.value ?? 'member';
 const STATES: Record<Member['state'], { label: string; tone: BadgeTone }> = { active: { label: 'Active', tone: 'positive' }, invited: { label: 'Invited', tone: 'accent' }, paused: { label: 'Paused', tone: 'warning' } };
 
-export type UsersProps = {
+type UsersDataProps = {
   members: Member[];
   now?: Date;
   /** Sends the invitation and returns who is new, or what is wrong. */
@@ -40,7 +41,9 @@ export type UsersProps = {
   onRemove: (id: string) => Promise<unknown>;
 };
 
-function InviteForm({ taken, onInvite, onDone, onCancel }: { taken: string[]; onInvite: UsersProps['onInvite']; onDone: (member: Member) => void; onCancel: () => void }) {
+export type UsersProps = PageStateProps & UsersDataProps;
+
+function InviteForm({ taken, onInvite, onDone, onCancel }: { taken: string[]; onInvite: UsersDataProps['onInvite']; onDone: (member: Member) => void; onCancel: () => void }) {
   const form = useForm<InviteValues>({
     initial: { email: '', role: 'member' },
     validate: ({ email }) => ({ email: emailProblem(email) || (taken.includes(email.trim().toLowerCase()) ? 'This person is already here.' : '') }),
@@ -70,7 +73,12 @@ function InviteForm({ taken, onInvite, onDone, onCancel }: { taken: string[]; on
 }
 
 /** Who is in the workspace, what they may do, and how others get in. */
-export function Users({ members, now, onInvite, onChange, onRemove }: UsersProps) {
+export function Users({ members, now, onInvite, onChange, onRemove, loading, error, onRetry }: UsersProps) {
+  if (error || loading) return <PageState title="People" loading={loading} error={error} onRetry={onRetry} />;
+  return <UsersView members={members} now={now} onInvite={onInvite} onChange={onChange} onRemove={onRemove} />;
+}
+
+function UsersView({ members, now, onInvite, onChange, onRemove }: UsersDataProps) {
   const { toast } = useToast();
   const [list, setList] = useState(members);
   const [query, setQuery] = useState('');
@@ -120,8 +128,10 @@ export function Users({ members, now, onInvite, onChange, onRemove }: UsersProps
                 <span className="ui-person">
                   <Avatar name={row.name} size="sm" decorative />
                   <span>
-                    <b>{row.name}</b>
-                    <Text as="span" size="small" tone="muted">
+                    <Text as="span" weight="medium" truncate>
+                      {row.name}
+                    </Text>
+                    <Text as="span" size="small" tone="muted" truncate>
                       {row.email}
                     </Text>
                   </span>

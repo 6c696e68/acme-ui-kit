@@ -10,8 +10,11 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../lib/cx';
+import { useDismiss } from '../lib/useDismiss';
+import { useFocusTrap } from '../lib/useFocusTrap';
 import { usePill } from '../lib/usePill';
 import { useMediaQuery } from '../lib/useMediaQuery';
+import { useScrollLock } from '../lib/useScrollLock';
 import { IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import './shell.css';
@@ -44,13 +47,18 @@ export function AppShell({ sidebar, topbar, children, flush, className }: AppShe
     if (!compact) setOpen(false);
   }, [compact]);
 
+  useDismiss(open, () => setOpen(false), [], { outside: false });
+
+  // A new page under an open sidebar must not stay locked: Back and a change of address close it.
   useEffect(() => {
     if (!open) return undefined;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+    const close = () => setOpen(false);
+    window.addEventListener('popstate', close);
+    window.addEventListener('hashchange', close);
+    return () => {
+      window.removeEventListener('popstate', close);
+      window.removeEventListener('hashchange', close);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   const value = useMemo(() => ({ open, setOpen, compact }), [open, compact]);
@@ -75,12 +83,22 @@ export type SidebarProps = { label: string; header?: ReactNode; footer?: ReactNo
 
 /** The navigation of an app. A pill slides to the item marked `current`. */
 export function Sidebar({ label, header, footer, children, className }: SidebarProps) {
-  const { open, compact } = useShell();
+  const { open, setOpen, compact } = useShell();
+  const over = compact && open;
+  const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const { rect: selection, ready } = usePill(body, '[aria-current="page"]');
+  // Over the page it behaves like a Drawer.
+  useFocusTrap(panel, over);
+  useScrollLock(over);
+
+  // Any link in the panel leaves the page, and a router that pushes history raises no event for it.
+  const leave = (event: MouseEvent) => {
+    if ((event.target as Element).closest('a[href]')) setOpen(false);
+  };
 
   return (
-    <nav className={cx('ui-sidebar', className)} aria-label={label} inert={compact && !open ? true : undefined}>
+    <nav ref={panel} className={cx('ui-sidebar', className)} aria-label={label} tabIndex={over ? -1 : undefined} inert={compact && !open ? true : undefined} onClick={leave}>
       {header ? <div className="ui-sidebar-header">{header}</div> : null}
       <div className="ui-sidebar-body" ref={body}>
         {selection ? (

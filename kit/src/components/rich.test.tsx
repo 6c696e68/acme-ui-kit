@@ -84,6 +84,16 @@ describe('conversations', () => {
     expect(screen.getByText('Not sent')).toBeTruthy();
   });
 
+  it('keeps the time and the state of a message apart', () => {
+    for (const [status, word] of [['sending', 'Sending'], ['sent', 'Sent']] as const) {
+      const { unmount } = render(<ChatThread label="Chat" messages={[{ id: '1', text: 'Yes', time: 'Now', status }]} />);
+      // Each in a box of its own, so the gap of the row falls between them.
+      expect(screen.getByText(word).textContent).toBe(word);
+      expect(screen.getByText('Now')).not.toBe(screen.getByText(word));
+      unmount();
+    }
+  });
+
   it('sends on Enter, not on Shift and Enter, and never an empty text', () => {
     const onSend = vi.fn();
     render(<Composer label="Message" onSend={onSend} />);
