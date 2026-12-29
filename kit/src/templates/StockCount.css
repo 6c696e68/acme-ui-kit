@@ -1,0 +1,146 @@
+/* Stock count: the bin beside its ring, and a table whose rows become blocks on a phone. */
+
+.ui-stock-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: calc(20 * var(--ui-unit));
+}
+
+.ui-stock-product {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+}
+
+/* The name may wrap, so a long one is not cut. */
+.ui-stock-table .ui-table :is(th, td) {
+  white-space: normal;
+}
+
+.ui-stock-table .ui-table td {
+  overflow: visible;
+}
+
+.ui-stock-actual {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-stock-actual > .ui-field {
+  flex: 0 1 calc(168 * var(--ui-unit));
+  min-width: 0;
+}
+
+.ui-stock-foot {
+  justify-content: flex-end;
+}
+
+.ui-stock-foot > [role=status] {
+  flex: 1;
+}
+
+/* The column heads name the cells; the words inside them are for the narrow layout. */
+.ui-stock-expected {
+  display: none;
+}
+
+.ui-stock-label {
+  position: absolute;
+  width: var(--ui-unit);
+  height: var(--ui-unit);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ui-stock-actual .ui-field-head {
+  position: absolute;
+}
+
+@media (min-width: 40.0625em) {
+  .ui-stock-head {
+    grid-template-columns: minmax(0, 20rem) auto;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 40em) {
+  .ui-stock-table .ui-table,
+  .ui-stock-table .ui-table tbody {
+    display: block;
+  }
+
+  .ui-stock-table .ui-table thead {
+    position: absolute;
+    width: var(--ui-unit);
+    height: var(--ui-unit);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ui-stock-table .ui-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "product expected"
+      "actual actual"
+      "difference difference";
+    align-items: center;
+    gap: calc(8 * var(--ui-unit)) calc(12 * var(--ui-unit));
+    padding: calc(16 * var(--ui-unit)) calc(20 * var(--ui-unit));
+  }
+
+  .ui-stock-table .ui-table tbody tr + tr {
+    border-top: 1px solid var(--ui-line);
+  }
+
+  .ui-stock-table .ui-table tbody tr > * {
+    height: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .ui-stock-table .ui-table tbody th {
+    grid-area: product;
+    height: auto;
+  }
+
+  .ui-stock-table [data-cell=expected] {
+    grid-area: expected;
+    color: var(--ui-text-muted);
+  }
+
+  .ui-stock-table [data-cell=actual] {
+    grid-area: actual;
+  }
+
+  .ui-stock-table [data-cell=difference] {
+    grid-area: difference;
+  }
+
+  .ui-stock-expected {
+    display: inline;
+  }
+
+  .ui-stock-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .ui-stock-actual .ui-field-head {
+    position: static;
+  }
+
+  .ui-stock-actual {
+    align-items: flex-end;
+  }
+
+  .ui-stock-actual > .ui-field {
+    flex: 1;
+  }
+}

@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
 
 ## AppFrame
 
@@ -463,6 +463,22 @@ export type PageStateProps = {
 };
 ```
 
+## PickRun
+
+Source: [`kit/src/templates/PickRun.tsx`](../../kit/src/templates/PickRun.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `PickRun` | - |
+
+```ts
+export type PickRunProps = PageStateProps & {
+  orders: Order[];
+  aisle: Record<string, string>;
+  onFinish: (orderIds: string[]) => Promise<void>;
+};
+```
+
 ## PricingPage
 
 Source: [`kit/src/templates/PricingPage.tsx`](../../kit/src/templates/PricingPage.tsx)
@@ -744,6 +760,23 @@ export function SiteFrame({ links, head, children }: { links: SiteLinks; /** Lea
 export type SiteLinks = { home: string; pricing: string; blog: string; login: string; register: string; article: (slug: string) => string };
 
 export type SitePage = 'home' | 'pricing' | 'blog';
+```
+
+## StockCount
+
+Source: [`kit/src/templates/StockCount.tsx`](../../kit/src/templates/StockCount.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `StockCount` | - |
+
+```ts
+type Bin = { id: string; items: { product: Product; expected: number; actual: number | null }[]; finished: boolean };
+
+export type StockCountProps = PageStateProps & {
+  bins: Bin[];
+  onCount: (next: { bin: string; counts: Record<string, number> }) => Promise<void>;
+};
 ```
 
 ## Users

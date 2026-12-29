@@ -291,6 +291,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `Orders`: Every order, by status and by text, one or many at a time.
 - `templates/PageState.tsx`
   - `PageState`: What a page shows in place of its data while it loads, or when loading it failed.
+- `templates/PickRun.tsx`
+  - `PickRun`
 - `templates/PricingPage.tsx`
   - `PricingPage`
 - `templates/Reports.tsx`
@@ -312,6 +314,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `templates/SiteFrame.tsx`
   - `SiteHead`
   - `SiteFrame`: The page of a website: its head, the content and its foot.
+- `templates/StockCount.tsx`
+  - `StockCount`
 - `templates/Users.tsx`
   - `Users`: Who is in the workspace, what they may do, and how others get in.
 

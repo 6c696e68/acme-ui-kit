@@ -1,0 +1,99 @@
+/* Picking: the progress line, the stop with its drawn goods, and the moves under it. */
+
+.ui-pick-progress {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-pick-progress > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The stop and its orders share one card, parted by a line; the moves are its foot. */
+.ui-pick .ui-main-aside {
+  align-items: stretch;
+  gap: 0;
+}
+
+.ui-pick-splits {
+  border-top: 1px solid var(--ui-line);
+  padding-block: calc(16 * var(--ui-unit)) calc(8 * var(--ui-unit));
+}
+
+.ui-pick-splits > h2 {
+  padding-inline: calc(20 * var(--ui-unit));
+}
+
+@media (min-width: 75em) {
+  .ui-pick-splits {
+    border-top: 0;
+    border-left: 1px solid var(--ui-line);
+  }
+}
+
+.ui-pick-product {
+  padding: calc(20 * var(--ui-unit));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(24 * var(--ui-unit));
+}
+
+.ui-pick-art {
+  flex: 0 0 calc(176 * var(--ui-unit));
+  height: calc(176 * var(--ui-unit));
+}
+
+.ui-pick-art .ui-example-pack {
+  flex: 0 0 calc(96 * var(--ui-unit));
+}
+
+/* A long name breaks into even lines, not one with its unit left over. */
+.ui-pick-facts h2 {
+  text-wrap: balance;
+}
+
+.ui-pick-facts {
+  display: grid;
+  flex: 1 1 calc(160 * var(--ui-unit));
+  justify-items: start;
+  gap: calc(8 * var(--ui-unit));
+  min-width: 0;
+}
+
+.ui-pick-actions {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+  width: 100%;
+  /* The foot of a card is for quiet notes; these are the main moves. */
+  color: var(--ui-text);
+  font-size: var(--font-size-14);
+}
+
+.ui-pick-finish {
+  justify-self: end;
+}
+
+/* On a phone: the tick on its own line, the two moves side by side, then the end of the run. */
+@media (max-width: 40em) {
+  .ui-pick-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ui-pick-check,
+  .ui-pick-finish {
+    grid-column: 1 / -1;
+  }
+
+  .ui-pick-finish {
+    justify-self: stretch;
+  }
+
+  .ui-pick-art {
+    flex: 1 1 100%;
+  }
+}
