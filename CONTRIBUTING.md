@@ -56,7 +56,7 @@ Then `npm run docs`.
 3. A `useSetting` call in `kit/src/components/Theme.tsx`, with the value and setter in the context, the provider prop, and its reset in `resetAppearance`.
 4. The same check in the script of `kit/index.html`, so the first paint is right.
 5. A row in `kit/src/components/AppearancePanel.tsx`.
-6. A row in the table of `docs/theming.md`.
+6. A row in the table of `docs/theming.md`, and the lines on page settings in `docs/getting-started.md`, `README.vi.md` and `.claude/skills/acme-ui-kit/SKILL.md`.
 7. Its attribute is removed after each test in `kit/vitest.setup.ts`.
 
 Then `npm run docs`.
