@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { App } from '../docs/App';
 import { AppearancePanel, type AppearancePanelProps } from './AppearancePanel';
@@ -98,6 +98,72 @@ describe('AppearancePanel', () => {
     expect(screen.queryByText('Use six hex digits, like #2481cc')).toBeNull();
   });
 
+  it('keeps one line under the hex field: the hint, then the error in its place', () => {
+    show();
+    expect(screen.getByText('Any colour, like #2481cc')).toBeTruthy();
+    type('12');
+    fireEvent.blur(hex());
+    expect(screen.queryByText('Any colour, like #2481cc')).toBeNull();
+    expect(screen.getByText('Use six hex digits, like #2481cc')).toBeTruthy();
+  });
+
+  it('drops a wrong draft for good when the accent changes', () => {
+    show();
+    type('red');
+    fireEvent.blur(hex());
+    fireEvent.click(radio('Violet'));
+    fireEvent.click(radio('Blue'));
+    expect(hex().value).toBe('');
+    expect(screen.queryByText('Use six hex digits, like #2481cc')).toBeNull();
+    type('red');
+    act(() => screen.getByText('outside').click());
+    fireEvent.click(radio('Blue'));
+    expect(hex().value).toBe('');
+  });
+
+  it('drops a wrong draft on a click of the chosen swatch or the picker', () => {
+    show();
+    for (const used of [() => radio('Blue'), picker]) {
+      type('red');
+      fireEvent.blur(hex());
+      fireEvent.click(used());
+      expect(hex().value).toBe('');
+      expect(screen.queryByText('Use six hex digits, like #2481cc')).toBeNull();
+    }
+  });
+
+  it('opens the picker on the colour of the accent', () => {
+    show();
+    // jsdom resolves no custom properties, so the computed colour is given here.
+    const computed = vi.spyOn(window, 'getComputedStyle');
+    for (const [open, color, value] of [
+      [fireEvent.focus, 'color(srgb 0.121569 0.470588 0.760784)', '#1f78c2'],
+      [fireEvent.pointerDown, 'color(srgb -0.01 0 1.02)', '#0000ff'],
+    ] as const) {
+      computed.mockReturnValueOnce({ color } as CSSStyleDeclaration);
+      open(picker());
+      expect(picker().value).toBe(value);
+    }
+    computed.mockRestore();
+    expect(localStorage.getItem('ui-accent')).toBeNull();
+  });
+
+  it('keeps labels and ids apart with two panels', () => {
+    render(
+      <ThemeProvider>
+        <AppearancePanel />
+        <AppearancePanel />
+      </ThemeProvider>,
+    );
+    const ids = Array.from(document.querySelectorAll('[id]'), (element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const name of ['Theme', 'Accent', 'Size']) expect(screen.getAllByRole('radiogroup', { name })).toHaveLength(2);
+    const fields = screen.getAllByRole('textbox', { name: 'Hex colour' }) as HTMLInputElement[];
+    expect(fields).toHaveLength(2);
+    fireEvent.change(fields[1]!, { target: { value: '#abcdef' } });
+    expect(fields[0]!.value).toBe('#abcdef');
+  });
+
   it('takes the colour input and follows a change from outside', () => {
     show();
     fireEvent.change(picker(), { target: { value: '#aa0000' } });
@@ -124,6 +190,10 @@ describe('AppearancePanel', () => {
     expect(root().hasAttribute('data-scale')).toBe(false);
     expect(root().hasAttribute('data-screen')).toBe(false);
     for (const key of ['ui-accent', 'ui-scale', 'ui-screen']) expect(localStorage.getItem(key)).toBeNull();
+    expect(hex().value).toBe('');
+    // On the default accent the reset changes no accent, so only the reset itself can clear the field.
+    type('12');
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
     expect(hex().value).toBe('');
   });
 

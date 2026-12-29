@@ -42,6 +42,8 @@
   border-radius: inherit;
   opacity: 0;
   cursor: pointer;
+  color: color-mix(in srgb, var(--ui-accent-solid), var(--ui-accent-solid));   /* not seen; read, as sRGB, to open the picker on the accent */
+  transition: none;
 }
 
 /* Not chosen, it says what it opens; chosen, it is marked as a chosen swatch is. */
@@ -67,5 +69,9 @@
   .ui-appearance-colours {
     --_size: var(--ui-control-medium);
     --_gap: calc(8 * var(--ui-unit));
+  }
+
+  .ui-appearance > .ui-appearance-reset {
+    min-height: var(--ui-control-medium);
   }
 }

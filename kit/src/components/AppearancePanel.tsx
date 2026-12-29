@@ -32,17 +32,28 @@ const PRESETS: Swatch[] = ACCENTS.map((name: AccentName) => ({ value: name, acce
 
 const HEX = /^#?([0-9a-f]{6})$/i;
 
+/** The text colour of an element as #rrggbb, when the browser gives it as color(srgb r g b). */
+const inkOf = (element: Element): `#${string}` | null => {
+  const parts = /^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)\)$/.exec(getComputedStyle(element).color);
+  if (!parts) return null;
+  const byte = (part: string) => Math.round(Math.min(1, Math.max(0, Number(part))) * 255);
+  return `#${parts.slice(1).map((part) => byte(part).toString(16).padStart(2, '0')).join('')}`;
+};
+
 /**
  * The settings of the look in one small panel: theme, accent, size and TV display, with a button that puts all
- * but the theme back. Needs a ThemeProvider above.
+ * but the theme back, the hidden rows' settings too. Needs a ThemeProvider above.
  */
 export function AppearancePanel({ sections = SECTIONS, className, ...rest }: AppearancePanelProps) {
   const { theme, setTheme, accent, setAccent, scale, setScale, screen, setScreen, resetAppearance } = useTheme();
   const custom = accent.startsWith('#') ? accent : null;
-  // What is being typed. It counts only while the accent is the one it was typed over, so a change from
-  // anywhere else shows at once.
+  // What is being typed, and the accent it was typed over. A change of accent from anywhere drops it for good.
   const [draft, setDraft] = useState<{ text: string; over: string; wrong?: boolean } | null>(null);
+  if (draft && draft.over !== accent) setDraft(null);
   const typed = draft?.over === accent ? draft : null;
+  // The colour the picker opens on while the accent is a preset.
+  const [start, setStart] = useState<`#${string}`>('#000000');
+  const seed = (event: { currentTarget: Element }) => setStart(inkOf(event.currentTarget) ?? '#000000');
 
   const type = (text: string) => {
     const digits = HEX.exec(text.trim())?.[1];
@@ -64,14 +75,16 @@ export function AppearancePanel({ sections = SECTIONS, className, ...rest }: App
     ),
     accent: (
       <Field label="Accent" group>
-        <div className="ui-appearance-colours">
+        {/* A click on a colour drops what was typed, the chosen colour included. */}
+        <div className="ui-appearance-colours" onClick={() => setDraft(null)}>
           <ColorSwatches options={PRESETS} value={accent} onChange={(name) => setAccent(name as AccentName)} />
           <label className="ui-swatch ui-appearance-custom" title="Custom colour" data-chosen={custom ? '' : undefined} style={{ ['--_color' as string]: custom ?? 'var(--ui-button)' }}>
-            <input type="color" aria-label="Custom colour" value={custom ?? '#000000'} onChange={(event) => setAccent(event.target.value as `#${string}`)} />
+            <input type="color" aria-label="Custom colour" value={custom ?? start} onFocus={seed} onPointerDown={seed} onChange={(event) => setAccent(event.target.value as `#${string}`)} />
             <Icon name={custom ? 'check' : 'palette'} />
           </label>
         </div>
-        <Field label="Hex colour" error={typed?.wrong ? 'Use six hex digits, like #2481cc' : undefined}>
+        {/* One line is always there, so an error on blur moves nothing under the pointer. */}
+        <Field label="Hex colour" hint={typed?.wrong ? undefined : 'Any colour, like #2481cc'} error={typed?.wrong ? 'Use six hex digits, like #2481cc' : undefined}>
           <Input
             value={typed?.text ?? custom ?? ''}
             placeholder="#rrggbb"
@@ -109,8 +122,6 @@ export function AppearancePanel({ sections = SECTIONS, className, ...rest }: App
           className="ui-appearance-reset"
           variant="ghost"
           size="sm"
-          // The focus stays where it is: a half-typed colour would otherwise show its error and move this button.
-          onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             setDraft(null);
             resetAppearance();

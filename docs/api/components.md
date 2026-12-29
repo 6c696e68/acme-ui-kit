@@ -65,7 +65,7 @@ Source: [`kit/src/components/AppearancePanel.tsx`](../../kit/src/components/Appe
 
 | Component | What it is |
 | --- | --- |
-| `AppearancePanel` | The settings of the look in one small panel: theme, accent, size and TV display, with a button that puts all but the theme back. Needs a ThemeProvider above. |
+| `AppearancePanel` | The settings of the look in one small panel: theme, accent, size and TV display, with a button that puts all but the theme back, the hidden rows' settings too. Needs a ThemeProvider above. |
 
 ```ts
 export type AppearancePanelProps = HTMLAttributes<HTMLDivElement> & {

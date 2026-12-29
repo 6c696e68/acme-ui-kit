@@ -375,6 +375,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Màu nhấn riêng chỉ cần một màu gốc `#rrggbb` (`--ui-accent-seed`): bốn vai (mark, solid, text, chữ trên nền) suy ra theo độ sáng WCAG, giữ sắc độ và giữ tương phản. Cách này không bắt người dùng chọn bốn màu và không để họ chọn ra chữ khó đọc.
 - Mỗi lúc trang chỉ có một màu nhấn, để màu nhấn vẫn mang một nghĩa: hành động chính và thứ đang được chọn.
 - Cỡ giao diện đổi cỡ chữ gốc của `<html>`, không dùng CSS `zoom`: phần tính bằng rem tự theo, còn truy vấn bề rộng, đo vị trí menu và nét mảnh không bị nhân theo. Medium và auto không ghi thuộc tính, để cỡ chữ app tự đặt trên `html` còn nguyên.
+- Thanh trên của trang tài liệu có một nút mở bảng Appearance thay cho dãy chấm màu nhấn: chủ đề, màu nhấn, cỡ và chế độ TV nằm một chỗ, thanh không phải chứa thêm từng lựa chọn.
 - Chế độ TV bật bằng tay: trình duyệt không cho biết người xem ngồi xa bao nhiêu, và TV báo bề rộng như một màn hình máy tính.
 - Khoảng cách viết theo `--ui-unit`, mặc định 1px: điện thoại và máy tính không đổi khi chữ to lên, chỉ màn từ 160em và TV mới cho khoảng cách lớn theo chữ.
 - Sàn chạm 40px giữ ở mọi cỡ giao diện: cỡ small không được làm điều khiển cỡ vừa thấp hơn 40px, cỡ lớn hơn 44px.
