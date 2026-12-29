@@ -359,6 +359,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   display: grid;
   gap: 12px;
   width: 16.25rem;
+  max-width: 100%;
 }
 
 .doc-context-target {
@@ -370,6 +371,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-icon-filter {
   width: 13.75rem;
+  max-width: 100%;
 }
 
 /* ----- Chrome of the docs site ----- */

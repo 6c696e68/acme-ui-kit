@@ -148,6 +148,20 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('lets a wide box in rem shrink to a narrow page', () => {
+    // At a browser font of 24px, 12rem are 288px: all the room a page of 320px has.
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/\{([^{}]*)\}/g)) {
+        const body = match[1] ?? '';
+        const width = /(?<![\w-])width\s*:\s*([\d.]+)rem/.exec(body)?.[1];
+        if (Number(width) >= 12 && !/(?<![\w-])max-width\s*:/.test(body)) problems.push(`${path}:${lineAt(text, match.index)} width of ${width}rem without a max-width`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('matches the Shell and DatePicker queries in their style sheets', () => {
     const problems: string[] = [];
     const conditions = (path: string): string[] => {

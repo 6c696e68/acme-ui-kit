@@ -68,6 +68,7 @@ export const Preview = () => (
 - `size` of `ProgressRing` and `DonutChart` is the diameter at a 16px root; the ring grows with the root font size.
 - In a chart, the value names may take up to half the width at a large root font size and are set smaller when that is not enough; a last category label that would run past the edge ends at it.
 - On touch, the date range presets are at least 2.5rem tall, and up to 48em they sit above the months, so the days keep 40px beside them.
+- A box with a fixed width of 12rem or more also has a `max-width`, so it shrinks on a phone with large text instead of pushing the page sideways.
 - A shape that is round because its radius is half its height uses `--radius-pill` or `--radius-round`: its height is in `rem`, so a fixed radius would stop being round at a larger font size.
 - `--header-height` is 52px and grows only when the controls in the bar no longer fit.
 - Text that does not fit is not cut: a button wraps its label between words, never inside one, so a single long word can make the button wider than its place. `Segmented` and an attached `ButtonGroup` scroll sideways, and `Segmented` and `Tabs` bring the chosen item back into view when their width changes.

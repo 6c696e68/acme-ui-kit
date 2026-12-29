@@ -112,6 +112,7 @@
 
 .ui-text[data-truncate] {
   overflow: hidden;
+  overflow: clip visible; /* large text has a line lower than its letters: cut its end only, not its descenders and accents */
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow-wrap: normal;

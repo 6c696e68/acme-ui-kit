@@ -282,6 +282,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  min-width: 0; /* a wide field in here shrinks to the page instead of pushing it sideways */
 }
 
 /* ----- Narrow screens: the sidebar slides in over the page, in the shape and glass of a left Drawer ----- */

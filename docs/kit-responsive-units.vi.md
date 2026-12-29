@@ -38,7 +38,23 @@ Một phần số hỏng của `main` là nâng cấp chưa có ở đó (ô ch�
 trừ nhãn nút dài nay xuống dòng giữa các từ. Hai agent độc lập đã soi: một đọc toàn bộ khác biệt mã,
 một so 14 cặp ảnh không ghi bên nào mới (12 cặp chọn đúng bản mới, 2 cặp như nhau) và 7 ảnh của đợt sửa cuối.
 
-**Chưa kiểm:** điện thoại thật, Safari và chữ Ả Rập hoặc Do Thái trên biểu đồ.
+### Đợt kiểm thêm sau khi gộp
+
+Đo 42 trang trên Chrome và Firefox ở 320, 390, 820 và 1280px với cỡ chữ mặc định 16, 20 và 24px (504 lượt mỗi trình duyệt),
+trên WebKit ở 16px, và trên Safari của iPhone giả lập (iOS 27, rộng 402px) ở 16 và 24px. Trên Chrome và WebKit còn bấm mở 2.049 lượt
+nút mỗi bên để đo menu, lịch, hộp thoại, kể cả khi xoay ngang. Không có lỗi script. Bốn lỗi tìm thấy đều đã sửa:
+
+| Chỗ sửa | Trước | Sau |
+| --- | --- | --- |
+| Trang Reports rộng 320px, chữ 24px (chữ 20px) | tràn ngang 101px (34px) | không tràn |
+| Bảng tìm lệnh rộng 320px, chữ 24px | cuộn ngang 6px | không cuộn ngang |
+| Form trong Popover của trang tài liệu, 320px, chữ 24px | rộng 418px trong khung 304px | vừa khung |
+| `Text` cỡ display có `truncate` | mất 0,75px đuôi chữ, 2,4px với dấu tiếng Việt | hiện đủ |
+
+Ở cỡ chữ 16px, kích thước phần tử trên cả 42 trang không đổi. `units.test.ts` có thêm một quy tắc: khung có bề rộng cố định từ 12rem
+phải có `max-width`.
+
+**Chưa kiểm:** điện thoại thật, Windows và chữ Ả Rập hoặc Do Thái trên biểu đồ.
 **Có sẵn trên `main`, chưa sửa:** hai thẻ cạnh nhau ở trang Reports lệch 5px; hai khung nền ở ví dụ nút
 cao không bằng nhau trên điện thoại.
 
