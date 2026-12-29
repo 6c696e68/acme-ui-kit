@@ -332,6 +332,10 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `SiteFrame`: The page of a website: its head, the content and its foot.
 - `templates/StockCount.tsx`
   - `StockCount`
+- `templates/TastingEvent.tsx`
+  - `TastingEvent`: A tasting: what is poured, how the session goes, and a seat to reserve.
+- `templates/TradeInquiry.tsx`
+  - `TradeInquiry`: Wholesale: an estimate of an order of packs, and a request for trade terms.
 - `templates/Users.tsx`
   - `Users`: Who is in the workspace, what they may do, and how others get in.
 

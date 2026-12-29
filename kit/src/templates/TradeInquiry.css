@@ -1,0 +1,37 @@
+/* The offer and its estimate on one side, the request on the other. */
+.ui-wholesale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(32 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+/* The split block sits in one half here, so it stays one column. */
+.ui-split.ui-wholesale-offer {
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(24 * var(--ui-unit));
+}
+
+.ui-wholesale-art .ui-example-pack {
+  flex-basis: calc(72 * var(--ui-unit));
+}
+
+.ui-wholesale-art .ui-example-tea {
+  flex-basis: calc(64 * var(--ui-unit));
+}
+
+@media (min-width: 56.25em) {
+  .ui-wholesale {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(48 * var(--ui-unit));
+  }
+}
+
+.ui-wholesale-done {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--ui-unit));
+  padding: calc(12 * var(--ui-unit));
+  border-radius: var(--radius-16);
+}

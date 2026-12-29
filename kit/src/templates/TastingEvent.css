@@ -1,0 +1,55 @@
+/* The flight stays in one row, however narrow the card. */
+.ui-tasting-flight {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: calc(12 * var(--ui-unit));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.ui-tasting-flight li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-tasting-flight .ui-example-art {
+  align-items: center;
+  min-height: calc(112 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit));
+}
+
+/* The agenda is the narrow spine beside the booking. */
+.ui-tasting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(24 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56.25em) {
+  .ui-tasting {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  /* Without an agenda the booking keeps a readable width. */
+  .ui-tasting > :only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, calc(560 * var(--ui-unit)));
+  }
+}
+
+.ui-tasting-done {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--ui-unit));
+  padding: calc(12 * var(--ui-unit));
+  border-radius: var(--radius-16);
+}

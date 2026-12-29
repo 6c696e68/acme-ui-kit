@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users)
 
 ## AppFrame
 
@@ -937,6 +937,47 @@ type Bin = { id: string; items: { product: Product; expected: number; actual: nu
 export type StockCountProps = PageStateProps & {
   bins: Bin[];
   onCount: (next: { bin: string; counts: Record<string, number> }) => Promise<void>;
+};
+```
+
+## TastingEvent
+
+Source: [`kit/src/templates/TastingEvent.tsx`](../../kit/src/templates/TastingEvent.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `TastingEvent` | A tasting: what is poured, how the session goes, and a seat to reserve. |
+
+```ts
+export type TastingEventProps = PageStateProps & {
+  slots: { id: string; at: Date; /** Seats that are still free. */ left: number }[];
+  teas: Product[];
+  agenda: { id: string; time: string; title: string; note: string }[];
+  place: string;
+  /** Reserves one seat at a session; rejects when it could not. */
+  onReserve: (id: string) => Promise<void>;
+};
+```
+
+## TradeInquiry
+
+Source: [`kit/src/templates/TradeInquiry.tsx`](../../kit/src/templates/TradeInquiry.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `TradeInquiry` | Wholesale: an estimate of an order of packs, and a request for trade terms. |
+
+```ts
+type Request = { email: string; volume: string; note: string };
+
+export type TradeInquiryProps = PageStateProps & {
+  points: string[];
+  /** The price of one pack, in cents. */
+  packs: { name: string; price: number }[];
+  steps: { title: string; text: string }[];
+  /** Bands of packs, written "10-24" or "100+". */
+  volumes: string[];
+  onSubmit: FormConfig<Request>['onSubmit'];
 };
 ```
 

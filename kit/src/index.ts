@@ -132,4 +132,6 @@ export * from './templates/shop';
 export * from './templates/ShopFront';
 export * from './templates/SiteFrame';
 export * from './templates/StockCount';
+export * from './templates/TastingEvent';
+export * from './templates/TradeInquiry';
 export * from './templates/Users';
