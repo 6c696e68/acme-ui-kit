@@ -256,6 +256,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `BlogPost`: One article.
 - `templates/CalendarPage.tsx`
   - `CalendarPage`: A month, the day somebody chose, and which calendars are shown.
+- `templates/ChangeHistory.tsx`
+  - `ChangeHistory`: Who changed what on a product, and the value before and after.
 - `templates/Dashboard.tsx`
   - `Dashboard`: How the shop does: the figures of a period beside the one before, and what waits for somebody.
 - `templates/Errors.tsx`
@@ -297,6 +299,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PricingPage`
 - `templates/Reports.tsx`
   - `Reports`: Sales in a period of one's choice, by category and by product.
+- `templates/ReturnIntake.tsx`
+  - `ReturnIntake`: Takes back the goods of a delivered order: choose lines, say how they arrived, record them.
 - `templates/Settings.tsx`
   - `Settings`: The settings of an account.
 - `templates/SettingsBilling.tsx`

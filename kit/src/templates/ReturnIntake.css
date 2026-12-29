@@ -1,0 +1,86 @@
+/* The stages beside what each asks for; on narrow screens one under the other. */
+.ui-return {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(16 * var(--ui-unit));
+  max-width: calc(960 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56.1875em) {
+  .ui-return {
+    grid-template-columns: calc(184 * var(--ui-unit)) minmax(0, 1fr);
+    gap: calc(24 * var(--ui-unit));
+  }
+}
+
+/* The focus ring hugs the title. */
+.ui-return-heading {
+  align-self: flex-start;
+}
+
+.ui-return-lines {
+  display: grid;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-return-line {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+  padding: calc(12 * var(--ui-unit)) calc(16 * var(--ui-unit));
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-14);
+}
+
+.ui-return-line > .ui-check {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-return-worth,
+.ui-return-receipt,
+.ui-return-total {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-return-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(208 * var(--ui-unit))), 1fr));
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-return-receipt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-return-total {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-return-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+  width: 100%;
+}
+
+/* Before there is something to say, the live region takes no place in the row. */
+.ui-return-actions > [role="status"]:empty {
+  position: absolute;
+}
+
+.ui-return-done {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--ui-unit));
+  color: var(--ui-text);
+  font-weight: var(--font-weight-medium);
+}

@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PricingPage](#pricingpage) · [Reports](#reports) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
 
 ## AppFrame
 
@@ -156,6 +156,31 @@ type CalendarPageDataProps = {
 };
 
 export type CalendarPageProps = PageStateProps & CalendarPageDataProps;
+```
+
+## ChangeHistory
+
+Source: [`kit/src/templates/ChangeHistory.tsx`](../../kit/src/templates/ChangeHistory.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ChangeHistory` | Who changed what on a product, and the value before and after. Reads only. |
+
+```ts
+type ChangeHistoryEvent = {
+  id: string;
+  at: Date;
+  actor: string;
+  product: { id: string; name: string };
+  field: string;
+  before: string;
+  after: string;
+};
+
+export type ChangeHistoryProps = PageStateProps & {
+  events: ChangeHistoryEvent[];
+  onInspect: (id: string) => void;
+};
 ```
 
 ## Dashboard
@@ -514,6 +539,23 @@ type ReportsDataProps = {
 };
 
 export type ReportsProps = PageStateProps & ReportsDataProps;
+```
+
+## ReturnIntake
+
+Source: [`kit/src/templates/ReturnIntake.tsx`](../../kit/src/templates/ReturnIntake.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ReturnIntake` | Takes back the goods of a delivered order: choose lines, say how they arrived, record them. |
+
+```ts
+type ReturnIntakeCondition = 'sealed' | 'damaged';
+
+export type ReturnIntakeProps = PageStateProps & {
+  order: Order | null;
+  onReceive: (next: { orderId: string; items: { id: string; condition: ReturnIntakeCondition }[] }) => Promise<void>;
+};
 ```
 
 ## Settings

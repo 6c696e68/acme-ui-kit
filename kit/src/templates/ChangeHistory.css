@@ -1,0 +1,69 @@
+/* The days of the history, and beside them the change being looked at. */
+.ui-history {
+  overflow-wrap: anywhere;
+}
+
+.ui-history-product {
+  flex: 0 1 calc(264 * var(--ui-unit));
+}
+
+.ui-history-search {
+  flex: 1 1 calc(240 * var(--ui-unit));
+  max-width: 22.5rem;
+}
+
+.ui-history-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(10 * var(--ui-unit));
+}
+
+.ui-history-change {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-history-back {
+  justify-self: start;
+  align-self: flex-start;
+  margin-inline-start: calc(-12 * var(--ui-unit));
+}
+
+.ui-history-subject {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-history-title {
+  display: grid;
+  justify-items: start;
+  gap: calc(4 * var(--ui-unit));
+}
+
+.ui-history-value {
+  color: var(--ui-text);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a narrow screen the list and the change take turns. */
+@media (max-width: 74.9375em) {
+  .ui-history:not([data-inspecting]) > .ui-history-detail,
+  .ui-history[data-inspecting] > .ui-history-days {
+    display: none;
+  }
+}
+
+/* Beside the list, the change stays in view while the days scroll. */
+@media (min-width: 75em) {
+  .ui-history-detail {
+    position: sticky;
+    top: calc(var(--header-height) + 16 * var(--ui-unit));
+  }
+}
