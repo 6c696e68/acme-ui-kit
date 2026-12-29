@@ -1,7 +1,7 @@
 # Documentation
 
 - [Getting started](getting-started.md): bring the kit into an app
-- [Theming](theming.md): themes, accents, tokens, your own brand
+- [Theming](theming.md): themes, accents, size, large screens and TVs, tokens, your own brand
 - [Forms](forms.md): fields, state, errors, money, dates
 - [Page templates](templates.md): whole pages, data in and actions out
 - [The glass material](glass.md): how the look is built

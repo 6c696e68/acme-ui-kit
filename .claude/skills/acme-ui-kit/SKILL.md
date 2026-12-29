@@ -44,7 +44,9 @@ React 19 components with a glass look, in TypeScript and plain CSS. The kit is s
 - Use tokens: `var(--ui-surface)`, `var(--ui-text-muted)`, `var(--ui-line)`. No raw colours, radii or shadows.
 - Text in a colour takes the `-text` token (`--ui-danger-text`); a fill under text takes `-solid` with `--ui-on-*`. The plain `--ui-danger` is for icons and edges.
 - Do not restyle `.ui-*` classes from outside, and do not add borders, halos or bevels to glass controls: `docs/glass.md` says why.
-- Themes are `data-theme="light|dark"`, accents `data-accent="blue|violet|green|orange|pink|graphite"`, on `<html>` or on any element.
+- Spacing is `calc(n * var(--ui-unit))`, never a bare `px` length.
+- Themes are `data-theme="light|dark"`, accents `data-accent="blue|violet|green|orange|pink|graphite|teal|indigo|red|amber"`, on `<html>` or on any element. An own colour is `data-accent="custom"` with `--ui-accent-seed: #rrggbb`.
+- Size (`data-scale="small|large"`) and TV screens (`data-screen="tv"`) are set on `<html>` only; for one region use the `size` prop. Details: `docs/theming.md`.
 
 ## Change the kit itself
 

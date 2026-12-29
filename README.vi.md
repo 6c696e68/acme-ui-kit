@@ -50,7 +50,8 @@ Rồi nhập mọi thứ từ `./acme/kit/src`. Ví dụ đầy đủ ở [Getti
 - `useForm` chỉ báo lỗi khi gửi, sau đó kiểm lại ô đã báo lỗi mỗi lần nó đổi.
 - Tiền là số nguyên ở đơn vị nhỏ nhất (cent), từ ô nhập đến bảng.
 - Trang mẫu không tự gọi máy chủ: dữ liệu vào qua props, thao tác ra qua hàm gọi lại.
-- Sáng tối đặt bằng `data-theme`, màu nhấn bằng `data-accent` (blue, violet, green, orange, pink, graphite), trên `<html>` hoặc trên một vùng.
+- Sáng tối đặt bằng `data-theme`, màu nhấn bằng `data-accent` (blue, violet, green, orange, pink, graphite, teal, indigo, red, amber, hoặc `custom` kèm `--ui-accent-seed: #rrggbb`), trên `<html>` hoặc trên một vùng.
+- Cỡ giao diện (`data-scale`: small, medium, large) và màn hình TV (`data-screen="tv"`) chỉ đặt trên `<html>`. Chi tiết ở [Theming](docs/theming.md).
 
 ## Tài liệu
 

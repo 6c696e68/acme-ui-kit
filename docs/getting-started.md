@@ -73,7 +73,11 @@ export function App({ send }: { send: (values: Values) => Promise<void> }) {
 }
 ```
 
-`ThemeProvider` writes `data-theme` and `data-accent` on `<html>` and remembers the choice in `localStorage`. `ToastProvider` is needed only where `useToast` is used.
+`ThemeProvider` takes `defaultTheme`, `defaultAccent`, `defaultScale` and `defaultScreen`. It writes `data-theme`, `data-accent`, `data-scale` and `data-screen` on `<html>` (the last two only when not medium and auto). A choice made with its setters is remembered in `localStorage` under `ui-theme`, `ui-accent`, `ui-scale` and `ui-screen`. See [Theming](theming.md#theme-accent-size-and-screen). `ToastProvider` is needed only where `useToast` is used.
+
+### No flash on load
+
+The provider applies a remembered choice only when the bundle has run, so the page could paint with other colours or sizes first. Copy the `<script>` in the `<head>` of `kit/index.html` into the page of your app. It reads the four keys and sets the attributes before anything is drawn. With nothing remembered, it picks the dark theme when the system asks for it.
 
 ## Conventions of the props
 
@@ -137,4 +141,4 @@ The table sorts and pages the rows it is given. Filter them before they go in.
 
 ## Browsers
 
-The kit uses `light-dark()` and relative colours: Chrome and Edge 123, Firefox 128, Safari 18 or later. In Safari 17.5 filled buttons lose their edge and shadow but keep their colour.
+The kit uses `light-dark()` and relative colours: Chrome and Edge 123, Firefox 128, Safari 18 or later. In Safari 17.5 filled buttons lose their edge and shadow but keep their colour. A TV browser needs Chromium 123 or later.

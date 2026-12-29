@@ -21,7 +21,7 @@ At run time the kit needs only `react` and `react-dom`.
 | Overlays | Dialog, confirm, drawer, sheet, menu, popover, tooltip, command palette, toast |
 | Website blocks | Header, hero, features, proof, prices, questions, newsletter, footer |
 | Page templates | Landing, pricing, blog, sign in and register, dashboard, orders, reports, people, inbox, calendar, board, files, settings, error pages |
-| Foundations | Design tokens, light and dark themes, six accents, icons, hooks for forms, focus and position |
+| Foundations | Design tokens, light and dark themes, ten accents or your own colour, three sizes, a TV mode, icons, hooks for forms, focus and position |
 
 ## Live demo
 
@@ -50,7 +50,7 @@ The kit is not on npm. To use it in your own app, copy two things and keep them 
 | Read | For |
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Bringing the kit into an app, the first form |
-| [Theming](docs/theming.md) | Themes, accents, tokens, your own brand |
+| [Theming](docs/theming.md) | Themes, accents, size, TVs, tokens, your own brand |
 | [Forms](docs/forms.md) | `Field`, `useForm`, errors from a server, money and dates |
 | [Page templates](docs/templates.md) | Whole pages and how data gets in and out |
 | [The glass material](docs/glass.md) | How the look is built, and what keeps it smooth |
