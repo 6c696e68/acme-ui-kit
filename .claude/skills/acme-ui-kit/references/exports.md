@@ -258,6 +258,10 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `CalendarPage`: A month, the day somebody chose, and which calendars are shown.
 - `templates/ChangeHistory.tsx`
   - `ChangeHistory`: Who changed what on a product, and the value before and after.
+- `templates/CollectionEditor.tsx`
+  - `CollectionEditor`: The order in which the products of each shelf are shown.
+- `templates/CustomerProfile.tsx`
+  - `CustomerProfile`: One buyer: who they are, what they ordered and what the team noted about them.
 - `templates/Dashboard.tsx`
   - `Dashboard`: How the shop does: the figures of a period beside the one before, and what waits for somebody.
 - `templates/Errors.tsx`

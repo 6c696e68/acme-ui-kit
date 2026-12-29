@@ -1,0 +1,74 @@
+/* Who the buyer is in a narrow column of a fixed width, what they did beside it. */
+.ui-customer {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ui-customer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(16 * var(--ui-unit));
+}
+
+@container (min-width: 48rem) {
+  .ui-customer-grid {
+    grid-template-columns: minmax(0, calc(304 * var(--ui-unit))) minmax(0, 1fr);
+  }
+}
+
+.ui-customer-activity {
+  min-width: 0;
+}
+
+.ui-customer-who {
+  display: grid;
+  justify-items: center;
+  gap: calc(6 * var(--ui-unit));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ui-customer-who h2 {
+  margin: calc(6 * var(--ui-unit)) 0 0;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-customer-order {
+  display: grid;
+  gap: calc(2 * var(--ui-unit));
+}
+
+.ui-customer-order b {
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-customer-order span {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+}
+
+.ui-customer-form {
+  display: grid;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-customer-send {
+  justify-content: flex-end;
+}
+
+.ui-customer-done {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+}
+
+/* The live region stays for the screen reader, without a gap of its own while it says nothing. */
+.ui-customer-done:empty {
+  position: absolute;
+}
+
+.ui-customer-send .ui-customer-done {
+  margin-inline-end: auto;
+}

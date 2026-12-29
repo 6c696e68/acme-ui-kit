@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
 
 ## AppFrame
 
@@ -180,6 +180,44 @@ type ChangeHistoryEvent = {
 export type ChangeHistoryProps = PageStateProps & {
   events: ChangeHistoryEvent[];
   onInspect: (id: string) => void;
+};
+```
+
+## CollectionEditor
+
+Source: [`kit/src/templates/CollectionEditor.tsx`](../../kit/src/templates/CollectionEditor.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `CollectionEditor` | The order in which the products of each shelf are shown. |
+
+```ts
+type Shelf = { id: string; name: string; ids: string[] };
+
+export type CollectionEditorProps = PageStateProps & {
+  products: Product[];
+  shelves: Shelf[];
+  onSave: (next: { id: string; ids: string[] }) => Promise<void>;
+};
+```
+
+## CustomerProfile
+
+Source: [`kit/src/templates/CustomerProfile.tsx`](../../kit/src/templates/CustomerProfile.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `CustomerProfile` | One buyer: who they are, what they ordered and what the team noted about them. |
+
+```ts
+type Customer = { id: string; name: string; email: string; groups: string[] };
+
+export type CustomerProfileProps = PageStateProps & {
+  customer: Customer | null;
+  orders: Order[];
+  notes: { id: string; author: string; time: string; text: string }[];
+  onNote: (customerId: string, text: string) => Promise<void>;
+  onGroups: (customerId: string, groups: string[]) => Promise<void>;
 };
 ```
 

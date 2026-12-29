@@ -1,0 +1,124 @@
+/* Shelves, search and order side by side once the page is wide; the preview runs under the first two. */
+.ui-collections {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ui-collections-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+}
+
+@container (min-width: 34rem) {
+  .ui-collections-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ui-collections-order,
+  .ui-collections-preview,
+  .ui-collections-save {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (min-width: 56rem) {
+  .ui-collections-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 9fr);
+  }
+
+  .ui-collections-order,
+  .ui-collections-save {
+    grid-column: auto;
+  }
+
+  .ui-collections-preview {
+    grid-column: 1 / 3;
+  }
+}
+
+/* Where a product stands on the shelf. */
+.ui-collections-place {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-text);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-shelf-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(88 * var(--ui-unit))), 1fr));
+  gap: calc(12 * var(--ui-unit));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-shelf-preview li {
+  display: grid;
+  align-content: start;
+  gap: calc(8 * var(--ui-unit));
+  min-width: 0;
+  font-size: var(--font-size-13);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* One drawn thing standing on a wash of the accent. */
+.ui-shelf-art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: calc(104 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit));
+  border-radius: var(--radius-16);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.ui-shelf-art .ui-example-pack {
+  flex-basis: calc(54 * var(--ui-unit));
+}
+
+.ui-shelf-art .ui-example-tea {
+  flex-basis: calc(64 * var(--ui-unit));
+}
+
+.ui-shelf-art .ui-icon {
+  align-self: center;
+  font-size: var(--font-size-28);
+}
+
+/* A short panel level with the top of the preview, not stretched into a blank one. */
+.ui-collections-save {
+  align-self: start;
+}
+
+/* A long name wraps instead of being cut off beside the three buttons. */
+.ui-collections-name {
+  display: block;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.ui-collections-panel {
+  display: grid;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-collections-state {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-14);
+}
+
+.ui-collections-actions {
+  justify-content: flex-end;
+}

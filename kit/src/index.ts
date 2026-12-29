@@ -102,6 +102,8 @@ export * from './templates/AuthForms';
 export * from './templates/Blog';
 export * from './templates/CalendarPage';
 export * from './templates/ChangeHistory';
+export * from './templates/CollectionEditor';
+export * from './templates/CustomerProfile';
 export * from './templates/Dashboard';
 export * from './templates/Errors';
 export * from './templates/ExampleForms';
