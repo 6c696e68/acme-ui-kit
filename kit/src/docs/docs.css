@@ -411,10 +411,23 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 .doc-back-bar {
   display: flex;
   align-items: center;
-  height: var(--_doc-bar-height);
-  padding-inline: calc(16 * var(--ui-unit));
+  position: relative;
+  z-index: var(--layer-menu);          /* over the header of the template, under dialogs */
+  height: calc(var(--_doc-bar-height) + var(--ui-safe-block));
+  padding-block: var(--ui-safe-block) 0;
+  padding-inline: calc(16 * var(--ui-unit) + var(--ui-safe-inline));
   background: var(--ui-page);
   border-bottom: 1px solid var(--ui-line);
+}
+
+/* On a TV the bar keeps the top edge clear. The template below starts with the same room, which goes under the bar;
+   a top bar that sticks to the screen later still has it. */
+.doc-back-bar + * {
+  margin-top: calc(-1 * var(--ui-safe-block));
+}
+
+.doc-back-bar + .ui-auth .ui-auth-side {
+  margin-top: calc(12 * var(--ui-unit) + var(--ui-safe-block));
 }
 
 .doc-fullscreen .ui-shell {

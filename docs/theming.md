@@ -87,12 +87,12 @@ The size applies to the whole page: `data-scale` works on `<html>` only. For one
 
 ## Large screens and TVs
 
-From a width of `160em` (2560px at a 16px browser font) the root font size grows with the screen: 16px at 2560 x 1440 and 24px at 3840 x 2160. The shorter side limits it: the width counts no more than 16:9 of the height, so an ultrawide screen does not grow too much. The content width becomes 96rem. A font size the app sets on `<html>` wins, as long as the size is medium and the screen is auto.
+From a width of `160em` (2560px at a 16px browser font) the root font size grows with the screen: at a 16px browser font, 16px at 2560 x 1440 and 24px at 3840 x 2160. A larger browser font starts later and grows from its own size. The shorter side limits it: the width counts no more than 16:9 of the height, so an ultrawide screen does not grow too much. The content width becomes 96rem. A font size the app sets on `<html>` wins, as long as the size is medium and the screen is auto.
 
 `data-screen="tv"` is for reading from across a room, at any width:
 
 - the root font size is the larger of the browser's and 1/72 of the width of a 16:9 picture;
-- the app frame, dialogs, drawers, sheets and toasts keep 5% of the screen free at each edge, because a TV can cut the picture off;
+- the app frame, dialogs, drawers, sheets, toasts, the website blocks and the auth pages keep 5% of the screen free at each edge, because a TV can cut the picture off; backgrounds still reach the edge;
 - the focus outline is thicker.
 
 It is switched on by hand: `setScreen('tv')`, `defaultScreen="tv"` or the attribute. A browser does not say how far away the reader sits, and a TV reports the same width as a monitor, so the kit cannot detect it.

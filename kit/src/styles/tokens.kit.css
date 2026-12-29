@@ -296,7 +296,7 @@ html[data-scale=large] {
 
   /* What is not sized in rem. K6 changes these on very large screens and TVs. */
   --ui-unit: 1px;                      /* a px length that grows with the text: calc(16 * var(--ui-unit)) */
-  --ui-focus-width: 2px;               /* outline of the focused element */
+  --ui-focus-width: max(2px, calc(2 * var(--ui-unit)));   /* outline of the focused element; never under 2px, as at the small size */
   --ui-safe-inline: 0px;               /* room kept free at the left and right edges of the screen */
   --ui-safe-block: 0px;                /* the same at the top and bottom */
 
@@ -317,7 +317,7 @@ html[data-scale=large] {
   --ui-chart-line-6: light-dark(#008a17, #0aac23);
 
   /* Chart lines: the gaps of a dashed series that stands beside a solid one. */
-  --ui-chart-dash: 6 4;
+  --ui-chart-dash: calc(6 * var(--ui-unit)) calc(4 * var(--ui-unit));
 
   /* Avatars without a picture: white initials read on each of them */
   --ui-avatar-1: #2f6fae;
@@ -403,12 +403,13 @@ html[data-scale=large] {
 
 /* ===== K6. Very large screens and TVs ===== */
 
-/* From 2560px the root grows with the screen, to be read from further away: 16px there, 24px at 3840 x 2160. The
+/* From 160em (2560px) the root grows with the screen, to be read from further away: 16px there, 24px at 3840 x 2160.
+   The start is 160em in the formula too, so a larger browser font starts later and the root does not jump. The
    width counts no more than a 16:9 screen of the same height, so an ultrawide one does not grow too much. :where
    gives the rule no weight: a font size an app sets on html wins. It stands after K4 to beat the content width. */
 @media (min-width: 160em) {
   :root {
-    --ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 2560px) * .00625));
+    --ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 160em) * .00625));
     --ui-content-width: 96rem;
     --ui-unit: .0625rem;
   }

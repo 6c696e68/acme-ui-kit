@@ -26,7 +26,7 @@
 
 .ui-chart-grid {
   stroke: var(--ui-line);
-  stroke-width: 1;
+  stroke-width: 1;                     /* a hairline, on every screen; so is the crosshair */
 }
 
 .ui-chart-grid[data-zero] {
@@ -58,7 +58,7 @@
 .ui-chart-line {
   fill: none;
   stroke: var(--_color);
-  stroke-width: 2;
+  stroke-width: calc(2 * var(--ui-unit));
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -79,7 +79,7 @@
 .ui-chart-dot {
   fill: var(--_color);
   stroke: var(--ui-surface);
-  stroke-width: 2;
+  stroke-width: calc(2 * var(--ui-unit));
 }
 
 .ui-chart[data-lines] .ui-chart-dot {

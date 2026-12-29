@@ -185,6 +185,13 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('takes the focus width from the unit and grows the root from 160em', () => {
+    const text = blankComments(get('kit/src/styles/tokens.kit.css'));
+    expect(text).toContain('--ui-focus-width: max(2px, calc(2 * var(--ui-unit)));');
+    // Not 2560px: that is 160em at a 16px browser font only, and the root would jump at any other.
+    expect(text).toContain('--ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 160em) * .00625));');
+  });
+
   it('uses em for media query strings in TypeScript', () => {
     const problems: string[] = [];
     const query = /(?:max|min)-width\s*:\s*\d*\.?\d+px\b|\(\s*(?:width|inline-size)\s*(?:<=|>=|<|>|:)\s*\d*\.?\d+px\b/gi;

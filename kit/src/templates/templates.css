@@ -15,7 +15,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: calc(28 * var(--ui-unit)) calc(32 * var(--ui-unit)) calc(72 * var(--ui-unit));
+  padding-block: calc(28 * var(--ui-unit) + var(--ui-safe-block)) calc(72 * var(--ui-unit) + var(--ui-safe-block));
+  padding-inline: calc(32 * var(--ui-unit) + var(--ui-safe-inline)) calc(32 * var(--ui-unit));   /* the picture is at the end */
 }
 
 .ui-auth-brand {
@@ -72,7 +73,8 @@
   min-height: calc(100vh - 24 * var(--ui-unit));
   min-height: calc(100dvh - 24 * var(--ui-unit));
   margin: calc(12 * var(--ui-unit)) calc(12 * var(--ui-unit)) calc(12 * var(--ui-unit)) 0;
-  padding: calc(44 * var(--ui-unit));
+  /* The panel stands a little off the edge of the screen, or on it in a right-to-left page. */
+  padding: max(44 * var(--ui-unit), var(--ui-safe-block) - 12 * var(--ui-unit)) max(44 * var(--ui-unit), var(--ui-safe-inline));
 }
 
 .ui-auth-side > p {
@@ -96,7 +98,8 @@
   }
 
   .ui-auth-main {
-    padding: calc(20 * var(--ui-unit)) calc(20 * var(--ui-unit)) calc(72 * var(--ui-unit));
+    padding-block: calc(20 * var(--ui-unit) + var(--ui-safe-block)) calc(72 * var(--ui-unit) + var(--ui-safe-block));
+    padding-inline: calc(20 * var(--ui-unit) + var(--ui-safe-inline));
   }
 
   .ui-auth-side {

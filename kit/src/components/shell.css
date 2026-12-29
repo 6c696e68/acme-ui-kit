@@ -18,11 +18,13 @@
 .ui-shell-content {
   flex: 1;
   min-width: 0;
-  padding: calc(24 * var(--ui-unit)) calc(28 * var(--ui-unit) + var(--ui-safe-inline)) calc(56 * var(--ui-unit) + var(--ui-safe-block)) calc(28 * var(--ui-unit));
+  padding-block: calc(24 * var(--ui-unit)) calc(56 * var(--ui-unit) + var(--ui-safe-block));
+  padding-inline: calc(28 * var(--ui-unit)) calc(28 * var(--ui-unit) + var(--ui-safe-inline));   /* the sidebar is at the start */
 }
 
 .ui-shell-content[data-flush] {
-  padding: 0 var(--ui-safe-inline) var(--ui-safe-block) 0;
+  padding-block: 0 var(--ui-safe-block);
+  padding-inline: 0 var(--ui-safe-inline);
 }
 
 /* Without a top bar the page itself touches the top of the screen. */
@@ -218,7 +220,8 @@
   align-items: center;
   gap: calc(10 * var(--ui-unit));
   min-height: var(--header-height);
-  padding: var(--ui-safe-block) calc(28 * var(--ui-unit) + var(--ui-safe-inline)) 0 calc(28 * var(--ui-unit));
+  padding-block: var(--ui-safe-block) 0;
+  padding-inline: calc(28 * var(--ui-unit)) calc(28 * var(--ui-unit) + var(--ui-safe-inline));
   background: var(--ui-glass-fill);
   border-bottom: 1px solid var(--ui-line);
   -webkit-backdrop-filter: var(--ui-glass-blur);

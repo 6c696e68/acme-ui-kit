@@ -63,7 +63,14 @@
   width: 100%;
   max-width: calc(var(--ui-content-width) + 48 * var(--ui-unit));
   margin-inline: auto;
-  padding-inline: calc(24 * var(--ui-unit));
+  padding-inline: calc(24 * var(--ui-unit) + var(--ui-safe-inline));
+}
+
+/* A TV can cut the edges off: the content of a website keeps clear of them, its backgrounds still reach them. Inside
+   an AppShell the frame has done that already. */
+.ui-shell-content :is(.ui-site-wrap, .ui-site-header, .ui-site-footer) {
+  --ui-safe-inline: 0px;
+  --ui-safe-block: 0px;
 }
 
 .ui-band {
@@ -103,6 +110,7 @@
 .ui-site-header {
   position: relative;
   z-index: var(--layer-header);
+  padding-top: var(--ui-safe-block);
 }
 
 .ui-site-header[data-tone=page] {
@@ -228,8 +236,8 @@
   .ui-site-menu {
     position: absolute;
     top: 100%;
-    right: calc(12 * var(--ui-unit));
-    left: calc(12 * var(--ui-unit));
+    right: calc(12 * var(--ui-unit) + var(--ui-safe-inline));
+    left: calc(12 * var(--ui-unit) + var(--ui-safe-inline));
     display: none;
     padding: calc(12 * var(--ui-unit));
     border-radius: var(--radius-20);
@@ -748,9 +756,9 @@
 .ui-cookies[data-fixed] {
   position: fixed;
   z-index: var(--layer-toast);
-  right: calc(16 * var(--ui-unit));
-  bottom: calc(16 * var(--ui-unit));
-  left: calc(16 * var(--ui-unit));
+  right: calc(16 * var(--ui-unit) + var(--ui-safe-inline));
+  bottom: calc(16 * var(--ui-unit) + var(--ui-safe-block));
+  left: calc(16 * var(--ui-unit) + var(--ui-safe-inline));
   margin-inline: auto;
 }
 
@@ -762,7 +770,7 @@
 /* ----- Foot ----- */
 
 .ui-site-footer {
-  padding-block: calc(56 * var(--ui-unit)) calc(80 * var(--ui-unit));
+  padding-block: calc(56 * var(--ui-unit)) calc(80 * var(--ui-unit) + var(--ui-safe-block));
   border-top: 1px solid var(--ui-line);
 }
 
