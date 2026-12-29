@@ -188,6 +188,25 @@
   background: var(--_tone);
 }
 
+.ui-site-header[data-tone=backdrop] .ui-button.ui-site-toggle {
+  color: inherit;
+}
+
+.ui-site-header[data-tone=backdrop] .ui-button.ui-site-toggle:focus-visible {
+  outline-color: var(--page-focus-ring);
+}
+
+@media (hover: hover) {
+  .ui-site-header[data-tone=backdrop] .ui-button.ui-site-toggle:where(:not(:disabled, [aria-disabled=true])):hover {
+    background-color: var(--frost-fill-hover);
+    box-shadow: none;
+  }
+}
+
+.ui-site-header[data-tone=backdrop] .ui-button.ui-site-toggle:where(:not(:disabled, [aria-disabled=true])):active {
+  background-color: var(--frost-border-top);
+}
+
 .ui-site-actions {
   display: flex;
   gap: 8px;

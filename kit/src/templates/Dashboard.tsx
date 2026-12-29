@@ -53,20 +53,22 @@ function DashboardView({ orders, today, name, ordersHref, statusHref, orderHref 
   return (
     <Stack gap={20}>
       <PageHeader title={`Hello, ${name.split(' ')[0]}`} note="Here is how the shop is doing." actions={<Segmented aria-label="Period" options={PERIODS} value={period} onChange={setPeriod} />} />
-      <Grid min={220}>
-        <StatTile label="Revenue" value={formatCurrency(revenueOf(now))} delta={changeFrom(revenueOf(before), revenueOf(now))} note={note}>
-          <Sparkline label="Revenue for each day" values={revenue} />
-        </StatTile>
-        <StatTile label="Orders" value={formatNumber(now.length)} delta={changeFrom(before.length, now.length)} note={note}>
-          <Sparkline label="Orders for each day" values={perDay(now, 0, (list) => list.length)} />
-        </StatTile>
-        <StatTile label="Average order" value={formatCurrency(average(now))} delta={changeFrom(average(before), average(now))} note={note}>
-          <Sparkline label="Average order for each day" values={perDay(now, 0, average)} />
-        </StatTile>
-        <StatTile label="Refunded" value={formatCurrency(refundedSum(now))} delta={changeFrom(refundedSum(before), refundedSum(now))} invert note={note}>
-          <Sparkline label="Refunds for each day" values={perDay(now, 0, refundedSum)} tone="neutral" />
-        </StatTile>
-      </Grid>
+      <div className="ui-kpis">
+        <Grid min={220}>
+          <StatTile label="Revenue" value={formatCurrency(revenueOf(now))} delta={changeFrom(revenueOf(before), revenueOf(now))} note={note}>
+            <Sparkline label="Revenue for each day" values={revenue} />
+          </StatTile>
+          <StatTile label="Orders" value={formatNumber(now.length)} delta={changeFrom(before.length, now.length)} note={note}>
+            <Sparkline label="Orders for each day" values={perDay(now, 0, (list) => list.length)} />
+          </StatTile>
+          <StatTile label="Average order" value={formatCurrency(average(now))} delta={changeFrom(average(before), average(now))} note={note}>
+            <Sparkline label="Average order for each day" values={perDay(now, 0, average)} />
+          </StatTile>
+          <StatTile label="Refunded" value={formatCurrency(refundedSum(now))} delta={changeFrom(refundedSum(before), refundedSum(now))} invert note={note}>
+            <Sparkline label="Refunds for each day" values={perDay(now, 0, refundedSum)} tone="neutral" />
+          </StatTile>
+        </Grid>
+      </div>
       <div className="ui-main-aside">
         <Card level={2} title="Revenue by day" description="Refunded orders are not counted.">
           <LineChart
@@ -74,7 +76,7 @@ function DashboardView({ orders, today, name, ordersHref, statusHref, orderHref 
             categories={spans.map((span) => span.label)}
             series={[
               { label: 'This period', values: revenue },
-              { label: 'The one before', values: perDay(before, -days, revenueOf) },
+              { label: 'The one before', values: perDay(before, -days, revenueOf), dashed: true },
             ]}
             format={(value) => formatCurrency(value)}
             height={260}

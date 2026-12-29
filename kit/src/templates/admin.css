@@ -94,3 +94,27 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* The four KPI tiles as one group: the widest of 1, 2 or 4 columns that still gives each tile 220px,
+   with a 16px gap. 220n + 16(n - 1): n = 2 at 456, n = 4 at 928. The widths stay literal because
+   a container query cannot read a custom property. */
+.ui-kpis {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ui-kpis > .ui-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 456px) {
+  .ui-kpis > .ui-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 928px) {
+  .ui-kpis > .ui-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

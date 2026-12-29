@@ -341,6 +341,8 @@ export type ChartSeries = {
   values: Array<number | null>;
   /** A fixed colour, 1 to 6, so a series keeps it when others are filtered out. Its place in the list by default. */
   color?: number;
+  /** A broken line for the series to compare against, such as the period before. Line charts only. */
+  dashed?: boolean;
 };
 
 export type ChartProps = {

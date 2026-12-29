@@ -427,20 +427,32 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   scale: var(--ui-press-scale);
 }
 
-/* Leave room at the end of a template page so its last controls can scroll above the fixed back button;
-   a flushed page (the inbox) fills the screen by itself and keeps its own height. */
-@media (max-width: 899px) {
-  .doc-fullscreen .ui-shell-content:not([data-flush]) {
-    padding-bottom: 80px;
-  }
+/* The template sits below a bar in normal flow, so the shell and its fixed-height pages fit the rest of the screen. */
+.doc-fullscreen {
+  --_doc-bar-height: var(--ui-control-large);
 }
 
-.doc-back {
-  position: fixed;
-  z-index: var(--layer-toast);
-  left: 16px;
-  bottom: 16px;
-  box-shadow: var(--ui-shadow-pop);
+.doc-back-bar {
+  display: flex;
+  align-items: center;
+  height: var(--_doc-bar-height);
+  padding-inline: 16px;
+  background: var(--ui-page);
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.doc-fullscreen .ui-shell {
+  min-height: calc(100vh - var(--_doc-bar-height));
+  min-height: calc(100dvh - var(--_doc-bar-height));
+}
+
+.doc-fullscreen .ui-sidebar {
+  height: calc(100vh - var(--_doc-bar-height));
+  height: calc(100dvh - var(--_doc-bar-height));
+}
+
+.doc-fullscreen .ui-inbox {
+  height: calc(100dvh - var(--header-height) - var(--_doc-bar-height));
 }
 
 .doc-cards {

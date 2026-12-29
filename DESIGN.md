@@ -8,7 +8,7 @@ Trang có hai sản phẩm, đổi bằng tab: Acme ở `/` và Relay ở `/rela
 
 - Mục tiêu: bám sát phong cách của trang tham chiếu, rồi cải thiện những chỗ chưa tốt.
 - Số đo lấy từ DOM của trang gốc đang chạy (vị trí, kích thước, cỡ chữ, màu), không ước lượng bằng mắt.
-- Giữ nguyên bảng màu, cỡ chữ, hiệu ứng của trang gốc, kể cả những chỗ tương phản thấp và nút nhấc lên khi rê chuột.
+- Giữ nguyên bảng màu, cỡ chữ, hiệu ứng của trang gốc, kể cả những chỗ tương phản thấp và nút nhấc lên khi rê chuột. Ngoại lệ: phụ đề Acme (`.sub p`) dùng trắng đặc, riêng chương Private ở chế độ sáng dùng `--color-ink`; tỉ lệ tương phản tại điểm mẫu, sáng trước→sau: Fast 2.95→3.96, Secure 5.27→8.01, Powerful 3.89→5.59, Private 1.99→6.06 (chỗ tối nhất của dòng) và khoảng 7.2 tại điểm mẫu, Cloud 3.10→4.15, Creative 2.85→3.78; đêm Private 3.58→4.91. Fast, Cloud, Creative vẫn dưới 4.5:1 ở chế độ sáng vì chủ trang giữ nguyên nền chương.
 - Không dùng tên, logo, ảnh, sticker, hoạ tiết hình nền, nội dung tin nhắn của trang gốc: thương hiệu mẫu là "Acme" và "Relay", tin nhắn tự viết, icon và hoạ tiết tự vẽ.
 - Copy tiếng Anh, theo cấu trúc câu chữ của trang gốc.
 - Mọi link `href="#"` là chỗ giữ chỗ.
@@ -67,18 +67,18 @@ Thêm token:
 
 ## Bố cục
 
-- `.story` cao `calc(var(--chapter-count) * 100svh + 10svh)` và là toàn bộ trang.
+- `.story` cao `calc(var(--chapter-count) * 100svh + 10svh + var(--stage-extra))`; `--stage-extra` bằng 0 trừ màn quá thấp (mục Màn không đủ cao).
 - `.stage-pin` dính ở đầu màn, cao `100svh` cộng `--stage-bleed` ở trên và dưới để nền phủ cả lúc thanh trình duyệt trượt.
 - Dùng `svh` chứ không `dvh`: thanh địa chỉ trên điện thoại ẩn hay hiện thì nội dung trong `.stage` không xê dịch.
 - Sáu chương: Fast, Secure, Powerful, Private, Cloud, Creative; chỉ số chương = `round(tiến độ cuộn * 5)`.
 - Thứ tự trong `.stage`: tab sản phẩm, tiêu đề, phụ đề, laptop, điều khiển tour, nút tải, dòng yêu cầu hệ thống.
 - Header `.top` cao `--header-height` (52px), nút đổi sáng tối `.sunm` neo mép phải.
-- Từ 720px trở lên: cột chấm tour và nút play canh giữa khoảng trống bên phải laptop, canh giữa theo chiều cao nắp.
+- Từ 720px trở lên (và cao trên 330px, xem mục Màn rộng và thấp): cột chấm tour và nút play canh giữa khoảng trống bên phải laptop, canh giữa theo chiều cao nắp.
 - Dưới 720px: thanh chấm nằm ngang dưới laptop, cạnh nút play.
 
 ## Co giãn
 
-`fitDevice()` trong `app.js` dùng đúng công thức của trang gốc.
+`fitDevice()` trong `app.js` dùng công thức của trang gốc cho chữ và laptop. Phần chia chiều cao trên màn hẹp và cuộn khi thiếu chỗ là của bản này.
 
 - `--hero-unit` (đơn vị chữ hero): màn hẹp `min(rộng * .09, 40, cao * .09)`; màn rộng `min(max(36, rộng * .0306), cao * .049)`.
 - Tiêu đề cỡ `--hero-unit * 1.55`, phụ đề `--hero-unit * .5` (màn hẹp cố định 13.5px).
@@ -87,6 +87,35 @@ Thêm token:
 - `--stage-gutter` = nửa khoảng trống hai bên nắp, là bề rộng vùng chứa cột chấm tour.
 - Cửa sổ app giữ bề rộng thiết kế `--win-width` (1056.24) và thu bằng `--win-scale` = bề rộng màn hình laptop / `--win-width`; màn hình rộng hơn thế thì `--win-scale` là 1 và cửa sổ rộng ra.
 - Bề rộng nắp không xuống dưới `MIN_LID_WIDTH` (140px).
+
+### Màn hẹp: chia chiều cao
+
+Gọi `H` là chiều cao khung, `s` là `--device-lid-share-narrow`, `W` là chiều rộng, `k = 1 / --device-lid-aspect + --device-base-height`. Trong cùng một cấu trúc, tăng `H` không làm nắp nhỏ đi.
+
+- Cấu trúc (`data-parts` trên `#stage`): gốc là tiêu đề, laptop, tour và nút tải. Lần lượt trả lại tab sản phẩm, phụ đề, dòng yêu cầu hệ thống; mỗi phần được trả ngay khi nắp còn ít nhất `--stage-lid-keep` (.7) của `s * W`, tính với khoảng cách gọn nhất và nút 38px. Sàn 70% vì chữ mà trang cũ hiện không được biến mất trên màn cỡ điện thoại (như 375×548); khi còn hiện phần nào thì nắp không bao giờ dưới 70%.
+- Nút tải (`data-cta`): 44px ngay khi đặt vừa mà nắp vẫn rộng `s * W`; chưa vừa thì 38px, cấu trúc gốc là 36px. Kích thước vùng chạm không nội suy. Ba cỡ là `--stage-cta-height`, `-compact`, `-short`, dùng chung cho nút của Acme và `.dt-btn` của Relay trong khung; nút cuối phần giới thiệu Relay luôn 44px.
+- Khoảng cách: `--stage-fit` = `t = clamp(0, (H - B0 - k*s*W) / (B1 - B0), 1)`, với `B0`, `B1` là tổng phần ngoài laptop khi `t` bằng 0 và 1. `app.js` đo ở `t` = 0 và `t` = 1 rồi nội suy, không chép số đo; mỗi khoảng trong CSS là `g0 + t * (g1 - g0)`.
+
+| Khoảng | `g0` (t = 0) | `g1` (t = 1) |
+| --- | --- | --- |
+| Đệm đáy `.stage` | 14px | `--stage-pad-bottom` |
+| Lề trên laptop và khối tải | 10px | `--hero-gap` |
+| Lề trên `.ptabs` | 4px | 8px |
+| Lề trên `.sub` | `--hero-unit * .2` | `--hero-unit * .35` |
+| Lề trên điều khiển tour | 6px | 10px |
+| Khe trong khối tải | 6px | 10px |
+
+Đệm đáy không bao giờ nhỏ hơn `env(safe-area-inset-bottom)`.
+
+### Màn không đủ cao
+
+- Khi nắp đã ở 140px mà cấu trúc gốc vẫn không vừa (ví dụ 390×320), `app.js` đặt `--stage-extra` bằng phần thiếu. `.stage-pin` cao thêm chừng đó và dính muộn hơn chừng đó; `.stage` giữ chiều cao màn, nội dung bắt đầu dưới header và tràn xuống (`data-overflow`).
+- Người xem cuộn qua phần thiếu ngay trong chương 1. Ánh xạ cuộn sang chương, `scrollToChapter` và chiều cao `.story` đều lùi thêm `--stage-extra`; từ đó trở đi header cuộn khuất đúng chừng ấy.
+- Giới hạn chấp nhận: khi màn thấp hơn khung nhỏ nhất quá chiều cao header (rộng 390 là khoảng dưới 298px), tiêu đề chương 2 đến 6 bị cắt.
+
+### Màn rộng và thấp
+
+- Rộng ≥ 720px và cao ≤ 330px: chấm chương và nút phát nằm ngang, giữa khoảng trống bên phải laptop, ngang tâm nắp; cột dọc ở đó sẽ đè header và nút tải. Vạch chạy theo chiều ngang, nhãn chương hiện phía trên chấm. Cao hơn 330px vẫn là cột dọc.
 
 ## Laptop
 
@@ -284,7 +313,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 
 - Link "What's new" (`#news-open`) dưới các nút tải mở `<dialog id="news">` bằng `showModal()`.
 - Thẻ `#news-card` dùng chung token của cửa sổ app (lớp `win`, `data-theme` đổi theo chế độ sáng tối), vẽ như một khung chat: thanh trên (avatar, tên, nút đóng), danh sách bản phát hành, thanh dưới.
-- Thẻ rộng `min(440px, 100% - 32px)`, cao `min(680px, 100% - 64px)`, bo `--news-card-radius` (22px), nền `--win-surface` còn `--news-card-fill` (55%, tối 75%), mờ nền `--news-card-blur`.
+- Thẻ rộng `min(440px, 100% - 24px)`, cao `min(680px, 100% - 64px)`, bo `--news-card-radius` (22px), nền `--win-surface` còn `--news-card-fill` (55%, tối 75%), mờ nền `--news-card-blur`.
 - Mỗi bản phát hành là một `.wn-release`: nhãn ngày, rồi một bong bóng gồm tên bản, các dòng thay đổi và số build.
 - Lúc mở, danh sách cuộn sẵn xuống bản mới nhất và nhận focus.
 - Thẻ lớn dần ra từ vị trí link trong `--news-open-duration` (0.52s), lúc đóng thu về lại link trong `--news-close-duration` (0.3s); link không nằm trên màn thì thẻ trượt nhẹ từ dưới lên.
@@ -301,12 +330,13 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 | rộng ≤ 899px | Phần giới thiệu Relay: bốn bước và sáu câu mẫu xếp hai cột, bỏ đường nối các bước |
 | rộng ≤ 819px | Header ẩn `.top-wide` và `.top-label` |
 | rộng ≤ 719px | Bố cục hẹp: điều khiển tour nằm ngang dưới laptop, phụ đề 13.5px |
-| rộng ≤ 560px | Hộp thoại What's new rộng `100% - 24px`, cao `min(680px, 100% - 40px)`, bong bóng tối đa 94%; bước và câu mẫu của Relay xếp một cột |
+| rộng ≤ 560px | Hộp thoại What's new cao `min(680px, 100% - 40px)`, bong bóng tối đa 94%; bước và câu mẫu của Relay xếp một cột |
 | rộng ≤ 479px | Nút tải thành lưới hai cột, nút Beta xuống hàng dưới và canh giữa |
 | rộng ≤ 420px, ≤ 360px | Nút tải thu đệm ngang và cỡ chữ; nút `.dt-btn` của Relay đệm 12px, chữ 13px |
 | rộng ≤ 359px | Header ẩn mục FAQ |
-| rộng ≤ 719px và cao ≤ 620px | Thu khoảng cách quanh laptop, nút tải cao 38px |
-| cao ≤ 480px | Ẩn tab sản phẩm, phụ đề và dòng yêu cầu hệ thống |
+| rộng ≤ 719px | Cấu trúc, cỡ nút tải và khoảng cách theo chiều cao còn lại (mục Màn hẹp: chia chiều cao), không có ngưỡng chiều cao cố định |
+| rộng ≥ 720px và cao ≤ 480px | Ẩn tab sản phẩm, phụ đề và dòng yêu cầu hệ thống; nút tải cao 36px |
+| rộng ≥ 720px và cao ≤ 330px | Chấm chương và nút phát nằm ngang cạnh laptop (mục Màn rộng và thấp) |
 
 ## Chỗ đổi thương hiệu
 
@@ -349,6 +379,12 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Nút nhỏ đóng, xoá hay mũi tên là `IconButton` size sm, không tự vẽ nút; nút nằm trong ô nhập hay tag giữ nhỏ và tròn.
 - Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.
 - `node tools/check-tokens.mjs` kiểm cả trang và kit.
+- Link "UI Kit" của trang tài liệu là thanh `.doc-back-bar` trong dòng chảy của trang template toàn màn hình, cao `--ui-control-large` (44px), đứng trên template ở mọi bề ngang; thanh này trừ vào chiều cao khung app, sidebar và inbox trong `kit/src/docs/docs.css` thôi, thành phần kit không đổi. Trước đây link là viên thuốc cố định đè lên điều khiển của template: ở Orders 390px bấm nút "Previous page" lại trúng link và rời trang, và nó cũng che điều khiển ở 320, 768, 900, 1024 và 1280. Đã bỏ: thanh chỉ hiện trên màn hẹp, link ở footer, thanh dính (đụng thanh trên cùng cũng dính) và các mẹo `pointer-events`.
+- Bốn ô KPI của Dashboard là một nhóm `.ui-kpis` đặt container query: một cột, hai cột từ bề ngang container 456px, bốn cột từ 928px, không bao giờ 3 + 1. Ngưỡng theo công thức 220n + 16(n − 1) (ô tối thiểu 220px, khe 16px) và viết thẳng px trong `kit/src/templates/admin.css`, vì điều kiện container không đọc được biến. Trước đây 768 và 1024 vẫn xếp 3 + 1.
+- Loạt so sánh: `ChartSeries.dashed` vẽ loạt đường nét đứt (`--ui-chart-dash`, 6 4), kèm cả marker của chú giải và tooltip; Dashboard dùng cho kỳ trước. Vì hai đường đứng cạnh nhau không được chỉ khác nhau bằng màu, đường vẫn đặc và chấm vẫn đặc.
+- Màu đường: nét đường, chấm và marker của đường đọc `--ui-chart-line-1..6`, vùng tô giữ `--ui-chart-1..6`. Giá trị sáng `#257de0 #f36721 #00a584 #c38600 #ea639a #008a17`, mỗi màu đạt ít nhất 3:1 trên mặt sáng; màu tô đo trên trắng được 4.13, 2.88, 2.54, 2.05, 2.54 và 4.52, quá thấp cho đường 2px. Giá trị tối bằng `--ui-chart-1..6` của theme tối.
+- Nút menu của header site trên nền backdrop: trong `.ui-site-header[data-tone=backdrop]`, `.ui-site-toggle` lấy màu chữ của header, trắng trên `#0061bf` là 6.07:1 (trước đây rgb(10,10,10) chỉ 3.26:1); hover `--frost-fill-hover`, đang bấm `--frost-border-top` như `.ui-site-link` và vòng focus `--page-focus-ring`.
+- Nhịp khoảng cách: 4/6 cho chi tiết trong một điều khiển, 8 giữa các hành động của cùng một nhóm, 10/12 giữa nội dung gần nhau, 16 giữa các thẻ, 20 trong thẻ, 24/28 cho khung lớn. Chỉ thêm token khi cùng ý nghĩa lặp lại; 210 khai báo `gap` sẵn có trong 27 tệp giữ nguyên, không thay hàng loạt.
 
 ## Khác trang gốc
 
@@ -367,4 +403,4 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Dữ liệu trong mock (tên, tin nhắn, giờ, số chưa đọc) là giả.
 - Ghi chú phát hành trong hộp thoại What's new (phiên bản, ngày, nội dung, số build) là giả.
 - Link `href="#"` chưa dẫn đi đâu; bấm vào không làm trang nhảy lên đầu.
-- Dòng yêu cầu hệ thống ẩn khi màn cao ≤ 480px, nên ở đó không có link mở hộp thoại.
+- Dòng yêu cầu hệ thống ẩn khi màn thấp (mục Ngưỡng màn hình và Màn hẹp: chia chiều cao), nên ở đó không có link mở hộp thoại.

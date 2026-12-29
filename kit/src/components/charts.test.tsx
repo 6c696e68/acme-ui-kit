@@ -36,6 +36,27 @@ describe('LineChart', () => {
     expect(container.querySelectorAll('.ui-chart-line')).toHaveLength(2);
   });
 
+  it('marks a dashed series on its line and legend marker, and a solid series on neither', () => {
+    const { container } = render(
+      <LineChart
+        label="Orders"
+        categories={['Jan', 'Feb']}
+        series={[
+          { label: 'This period', values: [3, 4] },
+          { label: 'The one before', values: [1, 2], dashed: true },
+        ]}
+      />,
+    );
+    const lines = [...container.querySelectorAll('.ui-chart-line')];
+    expect(lines).toHaveLength(2);
+    expect(lines[0]?.hasAttribute('data-dashed')).toBe(false);
+    expect(lines[1]?.hasAttribute('data-dashed')).toBe(true);
+    const markers = [...container.querySelectorAll('.ui-chart-legend i')];
+    expect(markers).toHaveLength(2);
+    expect(markers[0]?.hasAttribute('data-dashed')).toBe(false);
+    expect(markers[1]?.hasAttribute('data-dashed')).toBe(true);
+  });
+
   it('gives the numbers as a table, and one at a time to the keyboard', () => {
     render(<LineChart label="Orders" categories={['Jan', 'Feb']} series={[{ label: 'New', values: [3, 4] }, { label: 'Lost', values: [1, null] }]} />);
     expect(screen.getByRole('table', { name: 'Orders' }).textContent).toContain('Feb4–');

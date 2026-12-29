@@ -232,6 +232,17 @@
   --ui-chart-5: light-dark(#ee7fac, #e24d8b);
   --ui-chart-6: light-dark(#008a17, #0aac23);
 
+  /* Chart lines, one step darker in the light theme so each reaches 3:1 on white. Used by lines, dots and their markers only. */
+  --ui-chart-line-1: light-dark(#257de0, #338ced);
+  --ui-chart-line-2: light-dark(#f36721, #e76624);
+  --ui-chart-line-3: light-dark(#00a584, #00a888);
+  --ui-chart-line-4: light-dark(#c38600, #d28e05);
+  --ui-chart-line-5: light-dark(#ea639a, #e24d8b);
+  --ui-chart-line-6: light-dark(#008a17, #0aac23);
+
+  /* Chart lines: the gaps of a dashed series that stands beside a solid one. */
+  --ui-chart-dash: 6 4;
+
   /* Avatars without a picture: white initials read on each of them */
   --ui-avatar-1: #2f6fae;
   --ui-avatar-2: #7a55b5;

@@ -69,6 +69,21 @@ describe('docs site', () => {
     expect(screen.getByRole('link', { name: 'Back to the overview' }).getAttribute('href')).toBe('#/');
   });
 
+  it('puts a full-screen template below a back bar whose link leads to the overview', () => {
+    render(<App />);
+    go('/templates/orders');
+    const bar = document.querySelector('.doc-back-bar');
+    const template = document.querySelector('.doc-fullscreen > .ui-shell');
+    expect(bar).toBeTruthy();
+    expect(template).toBeTruthy();
+    expect(bar!.compareDocumentPosition(template!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const link = document.querySelector('.doc-back');
+    expect(link?.tagName).toBe('A');
+    expect(bar!.contains(link!)).toBe(true);
+    expect(link?.getAttribute('href')).toBe('#/');
+    expect(link?.textContent).toContain('UI Kit');
+  });
+
   it('renders every page without throwing', () => {
     render(<App />);
     for (const route of routes) {

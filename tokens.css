@@ -137,6 +137,8 @@
   /* Text and lines on the coloured backdrop */
   --page-text: var(--color-white);
   --page-text-soft: #ffffffc2;
+  --page-sub-text: var(--color-white);             /* Acme chapter subtitle on the backdrop */
+  --page-sub-text-private: var(--color-ink);       /* Private subtitle in light */
   --page-text-dim: #ffffffd9;
   --page-text-inverse: var(--color-ink);   /* text on a white control */
   --page-line: #ffffff2e;
@@ -580,6 +582,13 @@
   /* Stage: the pinned scene behind the hero */
   --stage-bleed: max(96px, 12lvh, env(safe-area-inset-top), env(safe-area-inset-bottom)); /* backdrop overscan */
   --chapter-fade-duration: .9s;
+  --stage-fit: 1;                     /* narrow screens: 0 tightest gaps, 1 regular; set by app.js */
+  --stage-extra: 0px;                 /* height the stage needs beyond the viewport; set by app.js */
+  --stage-lid-keep: .7;               /* narrow screens: share of the widest lid that an optional part must leave */
+  --stage-pad-bottom: clamp(22px, 6.7svh, 52px); /* room under the download block */
+  --stage-cta-height: 44px;           /* download buttons in the stage */
+  --stage-cta-height-compact: 38px;
+  --stage-cta-height-short: 36px;
 
   /* Hero copy. The type unit follows the viewport: app.js computes it from the shares below. */
   --hero-unit-narrow-share: .09;      /* narrow screens: share of the viewport width and of its height */
@@ -844,6 +853,7 @@
 /* ===== 5. Night mode: the sun button in the header ===== */
 
 :root.nite {
+  --page-sub-text-private: var(--color-white);
   --scrollbar-ink: #fff;
   --menu-text: #5eb0f3;
   --menu-text-current: #fff;

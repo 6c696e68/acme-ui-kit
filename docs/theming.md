@@ -69,8 +69,12 @@ export const Preview = () => (
 | The same with `-text` | Small text in that colour |
 | The same with `-solid` | A fill that carries text; pair it with `--ui-on-*` |
 | The same with `-soft` | A quiet tint behind text |
+| `--ui-chart-1` to `--ui-chart-6` | Bars, donut parts, area washes and sparklines |
+| `--ui-chart-line-1` to `--ui-chart-line-6` | LineChart strokes, their dots and legend and tooltip markers, at 3:1 on the surface |
 
 The `-text` and `-solid` colours keep a contrast of at least 4.5. The plain ones do not promise that, so never set text in them.
+
+In a `LineChart`, set `dashed: true` on a `ChartSeries` to draw it as a broken line for the series you compare against, such as the period before; its legend and tooltip markers show the same dash, and the line colours come from `--ui-chart-line-1` to `--ui-chart-line-6`.
 
 ## Your own brand
 

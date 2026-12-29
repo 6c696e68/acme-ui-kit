@@ -88,10 +88,12 @@ function Docs() {
   if (route?.fullscreen) {
     return (
       <div className="doc-fullscreen">
+        <div className="doc-back-bar">
+          <Button className="doc-back" variant="ghost" size="sm" icon="arrow-left" href={routeHref('/')}>
+            UI Kit
+          </Button>
+        </div>
         {route.element}
-        <Button className="doc-back" variant="strong" size="sm" icon="arrow-left" href={routeHref('/')}>
-          UI Kit
-        </Button>
         {palette}
       </div>
     );

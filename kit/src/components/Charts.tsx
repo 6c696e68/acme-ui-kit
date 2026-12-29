@@ -15,6 +15,8 @@ export type ChartSeries = {
   values: Array<number | null>;
   /** A fixed colour, 1 to 6, so a series keeps it when others are filtered out. Its place in the list by default. */
   color?: number;
+  /** A broken line for the series to compare against, such as the period before. Line charts only. */
+  dashed?: boolean;
 };
 
 const colorOf = (color: number | undefined, index: number): string => {
@@ -49,18 +51,21 @@ type FrameProps = {
   indexAt: (x: number, plot: Pick<Plot, 'left' | 'right'>) => number;
   empty?: ReactNode;
   className?: string;
+  /** A line chart: its lines, dots and markers use the line colours and honour `dashed`. */
+  line?: boolean;
   children: (plot: Plot) => ReactNode;
 };
 
 /** What the charts with axes share: size, scale, grid, labels, legend, tooltip, and the numbers as a table for assistive technology. */
-function ChartFrame({ label, categories, series, height, format, domain, xOf, indexAt, empty, className, children }: FrameProps) {
+function ChartFrame({ label, categories, series, height, format, domain, xOf, indexAt, empty, className, line, children }: FrameProps) {
   const host = useRef<HTMLDivElement>(null);
   const width = useWidth(host, 600);
   const [active, setActive] = useState<number | null>(null);
   const hasData = categories.length > 0 && series.some((entry) => entry.values.some(isNumber));
+  const lines = line ? '' : undefined;
   if (!hasData) {
     return (
-      <div className={cx('ui-chart', className)} ref={host}>
+      <div className={cx('ui-chart', className)} data-lines={lines} ref={host}>
         {empty ?? <EmptyState size="sm" icon="chart" title={`No data for ${label}`} />}
       </div>
     );
@@ -106,12 +111,12 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
 
   const at = plot.active === null ? 0 : xOf(plot.active, edges);
   return (
-    <div className={cx('ui-chart', className)}>
+    <div className={cx('ui-chart', className)} data-lines={lines}>
       {series.length > 1 ? (
         <ul className="ui-chart-legend" aria-hidden="true">
           {series.map((entry, index) => (
             <li key={entry.label}>
-              <i data-series={colorOf(entry.color, index)} />
+              <i data-series={colorOf(entry.color, index)} data-dashed={line && entry.dashed ? '' : undefined} />
               {entry.label}
             </li>
           ))}
@@ -156,7 +161,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
               const value = entry.values[plot.active as number];
               return (
                 <div className="ui-chart-tip-row" key={entry.label}>
-                  <i data-series={colorOf(entry.color, index)} />
+                  <i data-series={colorOf(entry.color, index)} data-dashed={line && entry.dashed ? '' : undefined} />
                   <span>{entry.label}</span>
                   <b>{isNumber(value) ? write(value) : '–'}</b>
                 </div>
@@ -236,6 +241,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
       categories={categories}
       format={format}
       height={height}
+      line
       domain={series.flatMap((entry) => entry.values.filter(isNumber))}
       xOf={xOf}
       indexAt={(x, plot) => (categories.length > 1 ? Math.round((x - plot.left - 12) / step(plot)) : 0)}
@@ -253,7 +259,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
                 return (
                   <g key={start.index}>
                     {area ? <path className="ui-chart-area" d={`M${points.join('L')}L${xOf(end.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}L${xOf(start.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}Z`} /> : null}
-                    <path className="ui-chart-line" d={`M${points.join('L')}`} />
+                    <path className="ui-chart-line" data-dashed={entry.dashed ? '' : undefined} d={`M${points.join('L')}`} />
                   </g>
                 );
               })}

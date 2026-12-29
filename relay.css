@@ -1132,7 +1132,7 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 10px;
+  gap: inherit;
 }
 
 .dt-buttons {
@@ -1202,6 +1202,11 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
   color: var(--about-text-note);
+}
+
+/* In the stage the buttons are as high as the first product's (styles.css, short viewports). */
+.dt-get .dt-btn {
+  min-height: var(--stage-cta-height);
 }
 
 @media (max-width: 420px) {

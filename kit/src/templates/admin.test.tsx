@@ -60,6 +60,15 @@ describe('Dashboard', () => {
     expect(screen.getByText(formatCurrency(revenueOf(orders.filter((order) => order.placed >= addDays(TODAY, -6)))))).toBeTruthy();
   });
 
+  it('keeps the four KPI tiles in order inside one group', () => {
+    const { container } = render(<Dashboard orders={orders} today={TODAY} name="Maya Lindqvist" ordersHref="#o" statusHref={() => '#'} orderHref={() => '#'} />);
+    const group = container.querySelector('.ui-kpis');
+    expect(group).not.toBeNull();
+    const tiles = [...(group as HTMLElement).querySelectorAll('.ui-stat')];
+    expect(tiles.map((tile) => tile.querySelector('.ui-stat-label')?.textContent)).toEqual(['Revenue', 'Orders', 'Average order', 'Refunded']);
+    expect((group as HTMLElement).querySelector('.ui-grid')?.children).toHaveLength(4);
+  });
+
   it('stands an empty shop', () => {
     render(<Dashboard orders={[]} today={TODAY} name="Maya" ordersHref="#o" statusHref={() => '#'} orderHref={() => '#'} />);
     expect(screen.getByText('Nothing sold yet')).toBeTruthy();
