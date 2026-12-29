@@ -19,7 +19,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
 }
 
 .ui-progress-label {

@@ -88,8 +88,8 @@
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   background: var(--ui-neutral-soft);
-  font-size: var(--font-size-11);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -169,7 +169,6 @@
   height: 1.875rem;
   padding: 0 14px;
   border-radius: var(--radius-pill);
-  font-size: var(--font-size-13);
 }
 
 .ui-tabs[data-variant=box] .ui-tabs-pill {
@@ -226,7 +225,7 @@
   border-radius: var(--radius-8);
   background: none;
   color: var(--ui-text);
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
   text-align: start;
@@ -348,7 +347,7 @@
   padding: 3px 4px;
   border-radius: var(--radius-5);
   color: var(--ui-text-muted);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -395,7 +394,7 @@
   border-radius: var(--radius-9);
   background: none;
   color: var(--ui-text);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -444,7 +443,7 @@
 .ui-pages-note {
   padding: 0 8px;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   font-variant-numeric: tabular-nums;
 }
 
@@ -590,14 +589,14 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
   justify-content: space-between;
   gap: 12px;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
 }
 
 .ui-stepper-text b {
   min-width: 0;
   overflow: hidden;
   color: var(--ui-text);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

@@ -96,7 +96,7 @@
 
 .ui-sidebar-group-label {
   padding: 9px 10px 3px;
-  font-size: var(--font-size-11);
+  font-size: var(--font-size-12);
   font-weight: var(--font-weight-semibold);
   color: var(--ui-text-muted);
 }
@@ -112,8 +112,7 @@
   padding: 5px 10px;
   border-radius: var(--radius-8);
   color: var(--ui-text);
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-14);
   text-align: start;
   text-decoration: none;
   cursor: pointer;
@@ -138,8 +137,8 @@
 .ui-sidebar-item-end {
   flex: none;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-11);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   transition: color var(--duration-200);
 }
@@ -157,6 +156,10 @@
 
 .ui-sidebar-item[aria-current=page]:active {
   background: none;
+}
+
+.ui-sidebar-item[aria-current=page] {
+  font-weight: var(--font-weight-medium);
 }
 
 .ui-sidebar-item[aria-current=page],
@@ -179,7 +182,7 @@
 @media (hover: none) and (pointer: coarse) {
   .ui-sidebar-item {
     min-height: 2.5rem;
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-16);
   }
 }
 
@@ -232,7 +235,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-semibold);
 }
 

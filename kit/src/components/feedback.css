@@ -93,7 +93,7 @@
   background-color: var(--_tone);
   box-shadow: var(--ui-tone-shade-strip);
   color: var(--_on);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
 }
@@ -263,10 +263,6 @@
   font-size: var(--font-size-14);
   line-height: 1.5;
   text-wrap: balance;
-}
-
-.ui-empty[data-size=sm] .ui-empty-text {
-  font-size: var(--font-size-13);
 }
 
 .ui-empty-action {

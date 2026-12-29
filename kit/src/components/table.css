@@ -146,8 +146,8 @@
 
 .ui-table-bulk-count {
   margin-inline-end: auto;
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
 }
 
@@ -159,7 +159,7 @@
   padding: 10px 20px;
   border-top: 1px solid var(--ui-line);
   color: var(--ui-text-muted);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
 }
 
 .ui-table-range {

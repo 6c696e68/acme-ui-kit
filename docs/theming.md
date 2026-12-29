@@ -58,6 +58,22 @@ export const Preview = () => (
 | K3 | Colours mixed from K1 and K2 | The value follows from other theme tokens |
 | K4 | Sizes, motion, constants of components | The value is the same in every theme |
 
+## Type sizes
+
+Text of one rank has one size. Pick the size by what the text does, not by how much room there is.
+
+| Size | Weight | Used for |
+| --- | --- | --- |
+| 12px | regular, medium on tags, semibold on group labels | Times, hints, chart axes, table heads, tags, labels of sidebar and menu groups |
+| 13px | regular, muted | Only the second line right under a title of 14 or 16px; code |
+| 14px | regular; medium on buttons, labels, tabs and the chosen item | Body text, tables, menus, sidebar, controls |
+| 16px | semibold; medium on large controls and accordion questions | Titles of cards, form sections, dialogs and the top bar; accordion questions; large controls |
+| 24px, 28px | bold, semibold | Page title; figures |
+
+- Text under 12px is kept for initials in avatars and counts in round boxes.
+- Website blocks use larger steps for headings and lead text.
+- On touch screens, items of the sidebar, menus and option lists are 16px, like the text in inputs.
+
 ## Units
 
 - `rem` follows the root font size. Type, controls, tags, rows, day cells, icons beside text and the max width of text panels use `rem`, so the kit follows the default font size of the browser. A host page that sets `html { font-size: 62.5% }` changes that base (1rem becomes 10px instead of 16px) and shrinks the kit.

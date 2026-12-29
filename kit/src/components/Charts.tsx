@@ -35,6 +35,9 @@ const decimals = (value: number): number => {
 
 const TOP = 10;
 const BOTTOM = 26;
+// Room per character of the axis text, in px at its size of 12px: value names are digits, category labels are words.
+const NAME_CHAR = 7.4;
+const LABEL_CHAR = 7.2;
 
 type Plot = { width: number; left: number; right: number; top: number; bottom: number; y: (value: number) => number; ticks: number[]; active: number | null };
 
@@ -98,12 +101,12 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const rootSize = typeof document === 'undefined' ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const scale = rootSize / 16;
   const longest = Math.max(...names.map((name) => name.length));
-  const need = (longest * 6.8 + 10) * scale;
+  const need = (longest * NAME_CHAR + 10) * scale;
   // Larger text may take more of a narrow chart for its value names, up to half of it.
   const left = Math.min(width * Math.min(0.5, 0.3 * scale), need);
   // Names that still do not fit are set just small enough to; 8 is their distance from the plot.
   const space = left - 8;
-  const nameWidth = drawn.name || longest * 6.8 * scale;
+  const nameWidth = drawn.name || longest * NAME_CHAR * scale;
   // Small text runs a little wider for its size than large, hence the .95. Rounded as it is written, and never
   // nothing: a chart a few px wide has no room left for names at all.
   const fit = need > left && nameWidth > space ? Math.max(0.1, Number(((space * 0.95) / nameWidth).toFixed(3))) : 1;
@@ -113,10 +116,10 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const plot: Plot = { ...edges, width, top: TOP, bottom, y, ticks, active: active !== null && active < categories.length ? active : null };
 
   // As many category labels as fit without touching.
-  const room = (Math.max(...categories.map((name) => name.length)) * 6.6 + 14) * scale;
+  const room = (Math.max(...categories.map((name) => name.length)) * LABEL_CHAR + 10) * scale;
   const every = Math.max(1, Math.ceil((room * categories.length) / Math.max(1, edges.right - edges.left)));
   const last = categories.length - 1 - ((categories.length - 1) % every);
-  const lastWidth = drawn.tail || (categories[last]?.length ?? 0) * 6.6 * scale;
+  const lastWidth = drawn.tail || (categories[last]?.length ?? 0) * LABEL_CHAR * scale;
   // The last label ends at the edge of the chart where, centred on its category, it would run past it.
   const overhangs = xOf(last, edges) + lastWidth / 2 > width;
 
@@ -174,7 +177,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
           {ticks.map((tick, index) => (
             <g key={tick}>
               <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
-              <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-11) * ${fit})` } : undefined}>
+              <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-12) * ${fit})` } : undefined}>
                 {names[index]}
               </text>
             </g>

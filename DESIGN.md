@@ -356,6 +356,13 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 
 - `kit/src/styles/tokens.kit.css` nhập `tokens.css` và thêm token của kit (`--ui-*` và nhóm của từng thành phần); hai tệp này là nơi duy nhất chứa giá trị thô.
 - Thang chữ, bo góc, chuyển động và lớp xếp chồng dùng chung với trang; riêng các bậc `--font-size-*` của kit được ghi đè trong `tokens.kit.css` bằng rem để chữ theo cỡ mặc định của trình duyệt, còn trang giữ px; thêm bậc mới thì thêm vào `tokens.css`, không đổi bậc đã có.
+- Chữ trong app gán theo vai trò, chữ cùng cấp thì cùng cỡ:
+  - 14px cho chữ nền, bảng, menu, sidebar, nút, nhãn ô nhập, tab và bộ chuyển; chữ để đọc và menu là regular, nút và nhãn là medium.
+  - 13px chỉ cho dòng phụ màu nhạt ngay dưới một tiêu đề 14 hoặc 16px, và cho chữ mã.
+  - 12px cho giờ, gợi ý, trục biểu đồ, nhãn nhóm và thẻ nhỏ; nhỏ hơn 12px chỉ có avatar và số đếm trong ô tròn.
+  - 16px semibold cho tiêu đề thẻ, mục form, thanh trên, hộp thoại, và 16px medium cho câu hỏi trong accordion; 24px cho tiêu đề trang; 28px cho số liệu.
+  - Semibold dành cho tiêu đề, số liệu và nhãn nhóm; giá trị trong danh sách và mục đang chọn dùng medium.
+  - Trên màn cảm ứng, mục menu, sidebar và danh sách chọn là 16px, bằng chữ trong ô nhập.
 - Cỡ chữ, chiều cao điều khiển, thẻ, hàng và ô ngày, icon cạnh chữ và bề rộng tối đa của khung chữ dùng rem; viền, bo góc, bóng, khoảng đệm, khoảng cách và hình học biểu đồ giữ px.
 - Truy vấn bề rộng trong `@media` dùng em để theo cỡ chữ mặc định của trình duyệt (899px = 56.1875em, 720px = 45em, 640px = 40em, 560px = 35em, 1200px = 75em); `@container` dùng rem vì em ở đó theo cỡ chữ của khung.
 - Trên màn cảm ứng (`hover: none` và `pointer: coarse`), điều khiển cao 32/40/48px (2/2.5/3rem), hàng chọn và ô ngày cao ít nhất 40px, ô nhập chữ giữ ít nhất 16px để điện thoại không phóng to; `kit/src/styles/units.test.ts` canh các quy tắc này.
@@ -374,7 +381,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Khung app: đầu sidebar cao đúng bằng top bar; logo, nhãn nhóm và icon mục cùng một trục 18px; mép top bar trùng mép nội dung trang; dòng tiêu đề trang cao tối thiểu 36px để có nút hay không thì chữ vẫn ở một chỗ.
 - Sidebar trên màn hẹp là ngăn kéo trái: cùng chất kính, bo 20px, cách mép 8px, giữ focus và khoá cuộn trang; đổi địa chỉ là đóng.
 - Lớp phủ sau ngăn kéo trái đóng trong 200ms và vẫn nhận chạm tới khi mờ hết. Không dùng `pointer-events: none` lúc đóng: chạm đúp vào nền sẽ bấm trúng thứ nằm bên dưới. Khi giảm chuyển động, độ trễ của transition cũng về 0, không chỉ thời lượng, nên lớp phủ hết chặn ngay khi đã trong suốt; chạm đúp khi đó lọt xuống nội dung bên dưới, giống Dialog và Drawer vốn biến mất ngay khi đóng. Lúc đó ngăn kéo đang mở cũng bỏ hẳn transition: chỉ .01ms là đủ để trình duyệt còn coi nó đang ẩn và không nhận focus.
-- Nhãn nhóm của sidebar, menu và bảng tìm lệnh là một kiểu: 11px, semibold, màu chữ phụ, không viết hoa.
+- Nhãn nhóm của sidebar, menu và bảng tìm lệnh là một kiểu: 12px, semibold, màu chữ phụ, không viết hoa.
 - Nội dung trong thẻ thụt vào 20px ở mọi cỡ màn hình: tiêu đề, dòng danh sách, ô ngoài của bảng, tổng tiền và ô số liệu cùng một mép.
 - Vùng chạm tối thiểu 24px, mục sidebar 40px; phần tử nhỏ hơn mở rộng vùng bấm bằng lớp giả hoặc chiều cao tối thiểu, hình vẽ giữ nguyên (riêng sao đánh giá cỡ nhỏ và nút tăng giảm số giãn ra 8px khi chạm).
 - Dấu tích trên ô màu là đen hoặc trắng, tính theo độ sáng của màu đó; sao đánh giá dùng `--ui-warning`, vì `--ui-warning-solid` chỉ dành cho nền có chữ.

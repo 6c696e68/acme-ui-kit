@@ -102,9 +102,9 @@
   position: absolute;
   top: 0;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-11);
+  font-size: var(--font-size-12);
   font-variant-numeric: tabular-nums;
-  line-height: 1.6364;
+  line-height: 1.5;
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -113,15 +113,15 @@
   flex: none;
   min-width: 3ch;
   color: var(--ui-text);
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
 
 .ui-slider[data-marks] .ui-slider-value {
   align-self: flex-start;
-  line-height: 2.1539;
+  line-height: 2;
 }
 
 /* ===== Rating ===== */

@@ -150,7 +150,7 @@ export function FormsButtons() {
         </Example>
       </Section>
 
-      <Section title="Long labels and full width" note="A label that does not fit is cut with an ellipsis instead of pushing the layout.">
+      <Section title="Long labels and full width" note="A label that does not fit wraps between words, and the button grows taller.">
         <Example layout="column">
           <Stack gap={10} className="doc-narrow" data-width="320">
             <Button block variant="primary" size="lg">

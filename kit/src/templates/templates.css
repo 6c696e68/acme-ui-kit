@@ -25,6 +25,17 @@
   color: var(--ui-text);
 }
 
+.ui-auth-brand b {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* As large as the items of the drawer below it. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-auth-brand b {
+    font-size: var(--font-size-16);
+  }
+}
+
 /* Auto margins keep the form in the middle, and let a long one grow downwards. */
 .ui-auth-body {
   display: grid;

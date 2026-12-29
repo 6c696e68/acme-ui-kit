@@ -141,7 +141,7 @@
 
 .ui-upload-name {
   overflow: hidden;
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
   text-overflow: ellipsis;

@@ -144,7 +144,7 @@ describe('large text in a narrow chart', () => {
       const { container } = render(<LineChart label="Stars" categories={['September']} series={[{ label: 'A', values: [1000000] }]} />);
       const value = container.querySelector<SVGTextElement>('text.ui-chart-axis[text-anchor="end"]');
       expect(Number(value?.getAttribute('x'))).toBe(92);
-      expect(value?.style.fontSize).toMatch(/^calc\(var\(--font-size-11\) \* 0\.\d+\)$/);
+      expect(value?.style.fontSize).toMatch(/^calc\(var\(--font-size-12\) \* 0\.\d+\)$/);
       const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);
       expect([last?.textContent, last?.getAttribute('x'), last?.getAttribute('text-anchor')]).toEqual(['September', '200', 'end']);
     } finally {

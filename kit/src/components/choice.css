@@ -418,7 +418,7 @@
 
 .ui-choice-card-title {
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -437,7 +437,7 @@
 .ui-choice-card-end {
   flex: none;
   font-size: var(--font-size-14);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
@@ -510,8 +510,8 @@
   border-radius: var(--radius-pill);
   background: none;
   color: var(--ui-text-muted);
-  font-size: var(--font-size-13);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--duration-200);
@@ -530,7 +530,7 @@
 .ui-segmented[data-size=lg] .ui-segmented-item {
   height: calc(var(--ui-control-large) - 4px);
   padding: 0 18px;
-  font-size: var(--font-size-14);
+  font-size: var(--font-size-16);
 }
 
 .ui-segmented-item .ui-icon {
