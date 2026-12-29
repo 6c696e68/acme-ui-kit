@@ -1,13 +1,11 @@
 import { createElement, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cx } from '../lib/cx';
+import { length } from '../lib/length';
 import { Icon, type IconName } from './Icon';
 import './primitives.css';
 
 type TextSize = 'display' | 'title' | 'heading' | 'subheading' | 'lead' | 'body' | 'small' | 'caption' | 'eyebrow';
 type Tone = 'muted' | 'accent' | 'danger' | 'positive' | 'warning';
-
-/** A number is px that grows with the text on very large screens and TVs; a string is taken as written. */
-const length = (value: number | string): string => (typeof value === 'number' ? `calc(${value} * var(--ui-unit))` : value);
 
 export type TextProps = HTMLAttributes<HTMLElement> & {
   ref?: Ref<HTMLElement>;

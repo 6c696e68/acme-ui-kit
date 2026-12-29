@@ -503,16 +503,16 @@ export type PillRect = { left: number; top: number; width: number; height: numbe
 Source: [`kit/src/lib/usePosition.ts`](../../kit/src/lib/usePosition.ts)
 
 ```ts
-export function computePosition( anchor: Box, floating: Size, viewport: Size, placement: Placement, offset = 6, margin = 8, kept?: Side, ): { left: number; top: number; placement: Placement }
+export function computePosition( anchor: Box, floating: Size, viewport: Size, placement: Placement, offset = 6, margin = 8, kept?: Side, safe: { inline: number; block: number } = { inline: 0, block: 0 }, ): { left: number; top: number; placement: Placement }
 ```
 
-Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin. A `kept` side on the axis of the placement wins for as long as the panel fits there.
+Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin. A `kept` side on the axis of the placement wins for as long as the panel fits there. `safe` is a wider margin, at the left and right (`inline`) and at the top and bottom (`block`), that holds on an axis only while the panel fits inside it.
 
 ```ts
 export function usePosition( anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null }, ): { style: CSSProperties; placement: Placement; ready: boolean }
 ```
 
-Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the side it is on for as long as it fits there.
+Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the side it is on for as long as it fits there; a `point` that moves chooses the side anew. `offset` and the margin to the window edge are px that grow with --ui-unit, and in TV mode the safe area stays free when the panel fits.
 
 ```ts
 export type Side = 'top' | 'bottom' | 'left' | 'right';
@@ -531,10 +531,10 @@ export function useRootSize(enabled = true): number
 The font size of <html> in px, that is, what 1rem is. It renders again when that changes: with the size of the interface (data-scale, data-screen), with a style or class of <html>, and on a resize of the window. Use it where a drawing is laid out in px and has to follow text that is sized in rem. With `enabled` false it neither listens nor measures, and gives 16.
 
 ```ts
-export function useUnit(): number
+export function useUnit(enabled = true): number
 ```
 
-What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the same changes as useRootSize. Use it for the lengths of a drawing that are given in px.
+What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the same changes as useRootSize. Use it for the lengths of a drawing that are given in px. With `enabled` false it neither listens nor measures, and gives 1.
 
 ## useScrollLock
 

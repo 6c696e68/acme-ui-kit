@@ -74,8 +74,9 @@ export function useRootSize(enabled = true): number {
 
 /**
  * What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the
- * same changes as useRootSize. Use it for the lengths of a drawing that are given in px.
+ * same changes as useRootSize. Use it for the lengths of a drawing that are given in px. With `enabled` false it
+ * neither listens nor measures, and gives 1.
  */
-export function useUnit(): number {
-  return useSyncExternalStore(subscribe, unitSnapshot, serverUnitSnapshot);
+export function useUnit(enabled = true): number {
+  return useSyncExternalStore(enabled ? subscribe : ignore, enabled ? unitSnapshot : serverUnitSnapshot, serverUnitSnapshot);
 }

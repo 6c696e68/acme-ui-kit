@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { useRootSize } from './useRootSize';
+import { useRootSize, useUnit } from './useRootSize';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 export type Placement = Side | `${Side}-start` | `${Side}-end`;
@@ -13,6 +13,8 @@ const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'righ
  * Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side
  * when it does not fit and the other side has more room, and it is pushed back inside the viewport margin.
  * A `kept` side on the axis of the placement wins for as long as the panel fits there.
+ * `safe` is a wider margin, at the left and right (`inline`) and at the top and bottom (`block`), that holds on
+ * an axis only while the panel fits inside it.
  */
 export function computePosition(
   anchor: Box,
@@ -22,18 +24,33 @@ export function computePosition(
   offset = 6,
   margin = 8,
   kept?: Side,
+  safe: { inline: number; block: number } = { inline: 0, block: 0 },
 ): { left: number; top: number; placement: Placement } {
   const [wanted, align = 'center'] = placement.split('-') as [Side, 'start' | 'end' | 'center' | undefined];
-  const room: Record<Side, number> = {
-    top: anchor.top - margin,
-    bottom: viewport.height - (anchor.top + anchor.height) - margin,
-    left: anchor.left - margin,
-    right: viewport.width - (anchor.left + anchor.width) - margin,
-  };
   const vertical = wanted === 'top' || wanted === 'bottom';
   const need = (vertical ? floating.height : floating.width) + offset;
-  const stays = (kept === wanted || kept === OPPOSITE[wanted]) && room[kept] >= need;
-  const side: Side = stays ? kept : room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
+  const inset = (wider: number, size: number, full: number) => (wider > margin && size + 2 * wider <= full ? wider : margin);
+  let marginX = inset(safe.inline, floating.width, viewport.width);
+  let marginY = inset(safe.block, floating.height, viewport.height);
+  const choose = () => {
+    const room: Record<Side, number> = {
+      top: anchor.top - marginY,
+      bottom: viewport.height - (anchor.top + anchor.height) - marginY,
+      left: anchor.left - marginX,
+      right: viewport.width - (anchor.left + anchor.width) - marginX,
+    };
+    const stays = (kept === wanted || kept === OPPOSITE[wanted]) && room[kept] >= need;
+    const side: Side = stays ? kept : room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
+    return { side, fits: room[side] >= need };
+  };
+  let chosen = choose();
+  if (!chosen.fits) {
+    // Next to its anchor the panel has no place inside the wider margin: give that up rather than cover the anchor.
+    if (vertical) marginY = margin;
+    else marginX = margin;
+    chosen = choose();
+  }
+  const { side } = chosen;
 
   let left: number;
   let top: number;
@@ -45,15 +62,29 @@ export function computePosition(
     top = align === 'start' ? anchor.top : align === 'end' ? anchor.top + anchor.height - floating.height : anchor.top + (anchor.height - floating.height) / 2;
   }
   const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), Math.max(low, high));
-  left = clamp(left, margin, viewport.width - floating.width - margin);
-  top = clamp(top, margin, viewport.height - floating.height - margin);
+  left = clamp(left, marginX, viewport.width - floating.width - marginX);
+  top = clamp(top, marginY, viewport.height - floating.height - marginY);
   return { left: Math.round(left), top: Math.round(top), placement: (align === 'center' ? side : `${side}-${align}`) as Placement };
+}
+
+/**
+ * --ui-safe-inline and --ui-safe-block in px at this place: 0 outside TV mode. A custom property is read as it
+ * was written, so a box property of a new element works them out; a new one has no transition to report late.
+ */
+function safeArea(panel: HTMLElement): { inline: number; block: number } {
+  const probe = panel.appendChild(document.createElement('span'));
+  probe.style.cssText = 'position:absolute;scroll-margin-left:var(--ui-safe-inline);scroll-margin-top:var(--ui-safe-block)';
+  const style = getComputedStyle(probe);
+  const safe = { inline: parseFloat(style.scrollMarginLeft) || 0, block: parseFloat(style.scrollMarginTop) || 0 };
+  probe.remove();
+  return safe;
 }
 
 /**
  * Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when
  * the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the
- * side it is on for as long as it fits there.
+ * side it is on for as long as it fits there; a `point` that moves chooses the side anew. `offset` and the margin
+ * to the window edge are px that grow with --ui-unit, and in TV mode the safe area stays free when the panel fits.
  */
 export function usePosition(
   anchor: RefObject<HTMLElement | null>,
@@ -64,8 +95,9 @@ export function usePosition(
   const [state, setState] = useState<{ left: number; top: number; placement: Placement; width?: number } | null>(null);
   // A new root size moves the anchor even where neither box changes its size.
   const rootSize = useRootSize(open);
-  // The side of the current opening, and the placement it was chosen for.
-  const kept = useRef<{ placement: Placement; side: Side } | null>(null);
+  const unit = useUnit(open);
+  // The side of the current opening, and the placement and the point it was chosen for.
+  const kept = useRef<{ placement: Placement; side: Side; x?: number; y?: number } | null>(null);
 
   const update = useCallback(() => {
     const panel = floating.current;
@@ -74,11 +106,13 @@ export function usePosition(
     const width = matchWidth ? rect.width : undefined;
     if (width !== undefined) panel.style.width = `${width}px`;
     const size = { width: panel.offsetWidth, height: panel.offsetHeight };
-    const side = kept.current?.placement === placement ? kept.current.side : undefined;
-    const next = computePosition(rect, size, { width: window.innerWidth, height: window.innerHeight }, placement, offset, undefined, side);
-    kept.current = { placement, side: next.placement.split('-')[0] as Side };
+    const last = kept.current;
+    const side = last && last.placement === placement && last.x === point?.x && last.y === point?.y ? last.side : undefined;
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    const next = computePosition(rect, size, viewport, placement, offset * unit, 8 * unit, side, safeArea(panel));
+    kept.current = { placement, side: next.placement.split('-')[0] as Side, x: point?.x, y: point?.y };
     setState((prev) => (prev && prev.left === next.left && prev.top === next.top && prev.placement === next.placement && prev.width === width ? prev : { ...next, width }));
-  }, [anchor, floating, placement, offset, matchWidth, point]);
+  }, [anchor, floating, placement, offset, matchWidth, point, unit]);
 
   useLayoutEffect(() => {
     if (!open) {

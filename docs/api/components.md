@@ -652,7 +652,7 @@ export type Column<Row> = {
   sortBy?: (row: Row) => string | number | Date | null | undefined;
   /** Figures and amounts stand at the end. */
   align?: 'start' | 'end';
-  /** A CSS width: 120, "30%". */
+  /** A number is px and grows with the text on very large screens and TVs; a string is CSS: "30%". */
   width?: number | string;
   /** Left out on a narrow screen. */
   optional?: boolean;
@@ -887,8 +887,8 @@ export type FormSectionProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 };
 
 export type FormRowProps = HTMLAttributes<HTMLDivElement> & {
-  /** The narrowest a field gets before the row wraps, in px. */
-  minWidth?: number;
+  /** The narrowest a field gets before the row wraps: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  minWidth?: number | string;
 };
 
 export type FormActionsProps = HTMLAttributes<HTMLDivElement> & {
@@ -1723,6 +1723,7 @@ export type SkeletonProps = {
   /** Lines of text; the last of several is shorter. */
   lines?: number;
   width?: number | string;
+  /** A number is px and grows with the text on very large screens and TVs; a string is CSS. A circle takes it for both sides. */
   height?: number | string;
   className?: string;
 };

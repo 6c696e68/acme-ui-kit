@@ -1,5 +1,6 @@
 import { createContext, useContext, useId, useMemo, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
+import { length } from '../lib/length';
 import { Icon } from './Icon';
 import './input.css';
 
@@ -156,14 +157,14 @@ export function FormSection({ title, description, className, children, ...rest }
 }
 
 export type FormRowProps = HTMLAttributes<HTMLDivElement> & {
-  /** The narrowest a field gets before the row wraps, in px. */
-  minWidth?: number;
+  /** The narrowest a field gets before the row wraps: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  minWidth?: number | string;
 };
 
 /** Fields side by side; they wrap when they would get narrower than `minWidth`. */
 export function FormRow({ minWidth = 200, className, style, children, ...rest }: FormRowProps) {
   return (
-    <div {...rest} className={cx('ui-form-row', className)} style={{ ...style, ['--_min' as string]: `${minWidth}px` }}>
+    <div {...rest} className={cx('ui-form-row', className)} style={{ ...style, ['--_min' as string]: length(minWidth) }}>
       {children}
     </div>
   );

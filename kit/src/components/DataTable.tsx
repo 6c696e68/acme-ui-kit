@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
+import { length } from '../lib/length';
 import { formatNumber } from '../lib/format';
 import { useControllable } from '../lib/useControllable';
 import { Button } from './Button';
@@ -23,7 +24,7 @@ export type Column<Row> = {
   sortBy?: (row: Row) => string | number | Date | null | undefined;
   /** Figures and amounts stand at the end. */
   align?: 'start' | 'end';
-  /** A CSS width: 120, "30%". */
+  /** A number is px and grows with the text on very large screens and TVs; a string is CSS: "30%". */
   width?: number | string;
   /** Left out on a narrow screen. */
   optional?: boolean;
@@ -166,7 +167,7 @@ export function DataTable<Row>({
                     scope="col"
                     data-align={column.align}
                     data-optional={column.optional ? '' : undefined}
-                    style={{ width: column.width }}
+                    style={{ width: length(column.width) }}
                     aria-sort={column.sortBy ? (direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none') : undefined}
                   >
                     {column.sortBy ? (

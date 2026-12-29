@@ -4,6 +4,7 @@ import { Alert, Banner } from './Alert';
 import { EmptyState } from './EmptyState';
 import { Meter, ProgressRing } from './Meter';
 import { Progress } from './Progress';
+import { Skeleton } from './Skeleton';
 
 describe('Alert', () => {
   it('interrupts only for danger, and can be dismissed', () => {
@@ -74,5 +75,23 @@ describe('EmptyState', () => {
   it('shows what to do', () => {
     render(<EmptyState title="No orders yet" action={<button>Create order</button>} />);
     expect(screen.getByRole('button', { name: 'Create order' })).toBeTruthy();
+  });
+});
+
+describe('Skeleton', () => {
+  const sizeOf = (element: ReturnType<typeof Skeleton>) => {
+    const { style } = render(element).container.firstElementChild as HTMLElement;
+    return [style.width, style.height];
+  };
+
+  it('writes a number height in units and a string as it is', () => {
+    expect(sizeOf(<Skeleton variant="block" height={80} />)).toEqual(['', 'calc(80 * var(--ui-unit))']);
+    expect(sizeOf(<Skeleton variant="block" height="5rem" />)).toEqual(['', '5rem']);
+  });
+
+  it('keeps a circle round', () => {
+    const side = 'calc(40 * var(--ui-unit))';
+    expect(sizeOf(<Skeleton variant="circle" width={40} />)).toEqual([side, side]);
+    expect(sizeOf(<Skeleton variant="circle" height={40} />)).toEqual([side, side]);
   });
 });

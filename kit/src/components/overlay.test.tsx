@@ -367,7 +367,51 @@ describe('Menu', () => {
   });
 });
 
+describe('a panel with --ui-unit', () => {
+  it.each([
+    ['1px', '138px', '8px'],
+    ['1.5px', '141px', '12px'],
+  ])('keeps its offset and its margin in units of %s', (unit, top, left) => {
+    document.documentElement.style.setProperty('--ui-unit', unit);
+    try {
+      render(
+        <Popover trigger={<Button>Open</Button>} label="Panel">
+          Content
+        </Popover>,
+      );
+      const trigger = screen.getByRole('button', { name: 'Open' });
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 100, width: 80, height: 32 } as DOMRect);
+      fireEvent.click(trigger);
+      const panel = screen.getByRole('dialog');
+      expect([panel.style.top, panel.style.left]).toEqual([top, left]);
+    } finally {
+      document.documentElement.style.removeProperty('--ui-unit');
+      vi.restoreAllMocks();
+    }
+  });
+});
+
 describe('ContextMenu', () => {
+  it('chooses its side anew when it is opened again at another point', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(300);
+    try {
+      render(
+        <ContextMenu items={<MenuItem>Rename</MenuItem>}>
+          <p>File.txt</p>
+        </ContextMenu>,
+      );
+      const area = screen.getByText('File.txt');
+      fireEvent.contextMenu(area, { clientX: 40, clientY: window.innerHeight - 20 });
+      expect(screen.getByRole('menu').getAttribute('data-placement')).toBe('top-start');
+      // Both sides have room here; the side of the first point must not stick.
+      fireEvent.contextMenu(area, { clientX: 40, clientY: 400 });
+      expect(screen.getByRole('menu').getAttribute('data-placement')).toBe('bottom-start');
+      expect(screen.getByRole('menu').style.top).toBe('402px');
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
   it('opens where the pointer is and closes after a choice', () => {
     const onSelect = vi.fn();
     render(

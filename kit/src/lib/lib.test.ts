@@ -163,6 +163,23 @@ describe('computePosition', () => {
     const at = computePosition({ left: 100, top: 60, width: 80, height: 30 }, { width: 200, height: 760 }, viewport, 'bottom', 6);
     expect(at.placement).toBe('bottom');
   });
+
+  it('keeps the safe area free where the panel fits inside it', () => {
+    const safe = { inline: 50, block: 40 };
+    const at = computePosition({ left: 0, top: 0, width: 20, height: 20 }, panel, viewport, 'bottom-start', 6, 8, undefined, safe);
+    expect(at).toMatchObject({ left: 50, top: 40 });
+    // Too wide and too tall to stay clear of it: the plain margin is all that is left.
+    const large = computePosition({ left: 0, top: 0, width: 20, height: 20 }, { width: viewport.width - 60, height: viewport.height - 50 }, viewport, 'bottom-start', 6, 8, undefined, safe);
+    expect(large).toMatchObject({ left: 8, top: 26 });
+  });
+
+  it('gives up the safe area of an axis rather than cover the anchor', () => {
+    const anchor = { left: 100, top: viewport.height - panel.height - 6 - 30, width: 80, height: 20 };
+    const above = { ...anchor, top: 20 };
+    const safe = { inline: 0, block: 40 };
+    expect(computePosition(anchor, panel, viewport, 'bottom-start', 6, 8, undefined, safe).placement).toBe('top-start');
+    expect(computePosition(above, { ...panel, height: viewport.height - 100 }, viewport, 'bottom-start', 6, 8, undefined, safe).top).toBe(46);
+  });
 });
 
 

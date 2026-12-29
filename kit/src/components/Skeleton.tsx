@@ -1,4 +1,5 @@
 import { cx } from '../lib/cx';
+import { length } from '../lib/length';
 import './feedback.css';
 
 export type SkeletonProps = {
@@ -6,6 +7,7 @@ export type SkeletonProps = {
   /** Lines of text; the last of several is shorter. */
   lines?: number;
   width?: number | string;
+  /** A number is px and grows with the text on very large screens and TVs; a string is CSS. A circle takes it for both sides. */
   height?: number | string;
   className?: string;
 };
@@ -16,10 +18,13 @@ export function Skeleton({ variant = 'text', lines = 1, width, height, className
     return (
       <span className={cx('ui-skeleton-lines', className)} aria-hidden="true" style={{ width }}>
         {Array.from({ length: lines }, (_, index) => (
-          <span key={index} className="ui-skeleton" data-variant="text" style={{ width: index === lines - 1 ? '62%' : undefined, height }} />
+          <span key={index} className="ui-skeleton" data-variant="text" style={{ width: index === lines - 1 ? '62%' : undefined, height: length(height) }} />
         ))}
       </span>
     );
   }
-  return <span className={cx('ui-skeleton', className)} data-variant={variant} aria-hidden="true" style={{ width: width ?? (variant === 'circle' ? height : undefined), height: height ?? (variant === 'circle' ? width : undefined) }} />;
+  // A circle grows as a whole: a side left as written would make it an oval.
+  const round = variant === 'circle';
+  const size = round ? { width: length(width ?? height), height: length(height ?? width) } : { width, height: length(height) };
+  return <span className={cx('ui-skeleton', className)} data-variant={variant} aria-hidden="true" style={size} />;
 }

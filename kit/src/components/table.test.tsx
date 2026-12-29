@@ -106,3 +106,11 @@ describe('states', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('column width', () => {
+  it('follows --ui-unit as a number and is taken as written as a string', () => {
+    render(<DataTable label="T" columns={[{ key: 'a', header: 'A', width: 120 }, { key: 'b', header: 'B', width: '30%' }]} rows={[]} rowKey={() => ''} />);
+    expect(screen.getByRole('columnheader', { name: 'A' }).style.width).toBe('calc(120 * var(--ui-unit))');
+    expect(screen.getByRole('columnheader', { name: 'B' }).style.width).toBe('30%');
+  });
+});

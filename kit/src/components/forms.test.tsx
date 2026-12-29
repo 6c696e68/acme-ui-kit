@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { Field } from './Field';
+import { Field, FormRow } from './Field';
 import { Input, NumberInput, PasswordInput, SearchInput, Textarea, clampNumber, roundTo } from './Input';
 
 describe('Field', () => {
@@ -198,5 +198,15 @@ describe('Textarea', () => {
     expect(screen.getByText('12 / 80')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Bio'), { target: { value: 'Hi' } });
     expect(screen.getByText('2 / 80')).toBeTruthy();
+  });
+});
+
+describe('FormRow', () => {
+  it.each([
+    [150, 'calc(150 * var(--ui-unit))'],
+    ['12rem', '12rem'],
+  ])('writes the minimum width %s', (minWidth, written) => {
+    const { container } = render(<FormRow minWidth={minWidth}>x</FormRow>);
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--_min')).toBe(written);
   });
 });
