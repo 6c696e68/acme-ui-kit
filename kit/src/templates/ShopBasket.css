@@ -1,0 +1,72 @@
+/* The basket: its lines beside the way to free shipping and the receipt. */
+.ui-basket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "progress" "lines" "side";
+  align-items: start;
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-basket-head {
+  justify-content: space-between;
+}
+
+.ui-basket-progress {
+  grid-area: progress;
+}
+
+.ui-basket-lines {
+  grid-area: lines;
+}
+
+.ui-basket-side {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+}
+
+/* The card pads its own top and bottom. */
+.ui-basket-row:first-child {
+  padding-top: 0;
+}
+
+.ui-basket-row:last-child {
+  padding-bottom: 0;
+}
+
+/* The quantity moves under the name when the row is too narrow for both. */
+.ui-basket-row {
+  flex-wrap: wrap;
+  padding-block: calc(14 * var(--ui-unit));
+}
+
+.ui-basket-row > .ui-list-text {
+  flex-basis: calc(160 * var(--ui-unit));
+}
+
+.ui-basket-row > .ui-list-trailing {
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+.ui-basket-row .ui-field {
+  width: calc(208 * var(--ui-unit));
+}
+
+/* Beside the field, under its label. */
+.ui-basket-remove {
+  margin-top: calc(1lh + 15 * var(--ui-unit));
+}
+
+.ui-basket-undo[data-shown] {
+  margin-top: calc(12 * var(--ui-unit));
+}
+
+@media (min-width: 56.25em) {
+  .ui-basket {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "lines progress" "lines side";
+  }
+}

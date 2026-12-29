@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
 
 ## AppFrame
 
@@ -647,6 +647,30 @@ export type PricingPageProps = {
 };
 ```
 
+## ProductSpotlight
+
+Source: [`kit/src/templates/ProductSpotlight.tsx`](../../kit/src/templates/ProductSpotlight.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ProductSpotlight` | - |
+
+```ts
+export type ProductSpotlightProps = PageStateProps & {
+  product: Product | null;
+  /** How many more units the basket can take. */
+  available: number;
+  /** How many units of this product the basket already holds. */
+  inBasket: number;
+  facts: { term: string; value: string }[];
+  care: string[];
+  /** Puts units into the basket; reject to say it did not happen. */
+  onAdd: (units: number) => Promise<void>;
+  basketHref: string;
+  shopHref: string;
+};
+```
+
 ## Reports
 
 Source: [`kit/src/templates/Reports.tsx`](../../kit/src/templates/Reports.tsx)
@@ -905,6 +929,29 @@ export type Order = { id: string; customer: string; email: string; address: stri
 export type Span = { label: string; first: Date; last: Date };
 
 export type ProductSales = { product: Product; count: number; revenue: number };
+```
+
+## ShopBasket
+
+Source: [`kit/src/templates/ShopBasket.tsx`](../../kit/src/templates/ShopBasket.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ShopBasket` | - |
+
+```ts
+export type ShopBasketProps = PageStateProps & {
+  lines: OrderLine[];
+  /** How many units of each product there are, by its id. */
+  stock: Record<string, number>;
+  fee: number;
+  /** The amount of goods from which shipping is free. */
+  freeAt: number;
+  shopHref: string;
+  checkoutHref?: string;
+  /** Replaces the saved basket; reject to say it did not happen. */
+  onSave: (lines: OrderLine[]) => Promise<void>;
+};
 ```
 
 ## ShopFront

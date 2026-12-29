@@ -309,6 +309,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PriceBook`: Trade prices beside retail: try a change, watch the margins, then save it.
 - `templates/PricingPage.tsx`
   - `PricingPage`
+- `templates/ProductSpotlight.tsx`
+  - `ProductSpotlight`
 - `templates/Reports.tsx`
   - `Reports`: Sales in a period of one's choice, by category and by product.
 - `templates/ReturnIntake.tsx`
@@ -327,6 +329,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PasswordForm`
   - `SettingsSecurity`: The password, the second step, and where the account is open.
 - `templates/shop.ts`: `STATUSES`, `STATUS_TONES`, `goodsOf`, `orderTotal`, `kept`, `revenueOf`, `goodsSum`, `shippingSum`, `refundedSum`, `placedIn`, `changeFrom`, `spansOf`, `salesByProduct`, `categorySum`
+- `templates/ShopBasket.tsx`
+  - `ShopBasket`
 - `templates/ShopFront.tsx`
   - `ShopFront`: The tea shop: what is in season, and everything on sale by category and price.
 - `templates/SiteFrame.tsx`

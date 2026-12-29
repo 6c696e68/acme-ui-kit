@@ -1,0 +1,125 @@
+/* One product: the pack on its stage beside what is known about it. */
+.ui-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "stage" "body" "care";
+  gap: calc(24 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-spotlight-head {
+  grid-area: head;
+  display: grid;
+  justify-items: start;
+  gap: calc(8 * var(--ui-unit));
+}
+
+/* The way back lines up with the title under it. */
+.ui-spotlight-back {
+  margin-inline-start: calc(-12 * var(--ui-unit));
+}
+
+.ui-spotlight-stage {
+  grid-area: stage;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: calc(16 * var(--ui-unit));
+  padding: calc(20 * var(--ui-unit));
+}
+
+.ui-spotlight-art {
+  overflow: hidden;
+  align-self: stretch;
+  justify-self: stretch;
+  align-items: center;
+  min-height: calc(280 * var(--ui-unit));
+  background: var(--ui-surface);
+}
+
+/* The pack with its cup; the detail is a closer crop of the same drawing. */
+.ui-spotlight-goods {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(16 * var(--ui-unit));
+  transition: transform var(--duration-280) var(--ease-out);
+}
+
+.ui-spotlight-art[data-view=detail] > .ui-spotlight-goods {
+  transform: scale(1.75);
+}
+
+/* The pack stands left of the middle, beside its cup: the closer look brings it to the middle and leaves the cup out. */
+.ui-spotlight-art[data-view=detail] > .ui-spotlight-goods:has(.ui-example-pack) {
+  transform: scale(1.75) translateX(calc(56 * var(--ui-unit)));
+}
+
+.ui-spotlight-art[data-view=detail] .ui-example-pack + .ui-example-tea {
+  visibility: hidden;
+}
+
+.ui-spotlight-body {
+  grid-area: body;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(24 * var(--ui-unit));
+}
+
+/* The button lines up with the field, not with its label or its error. */
+.ui-spotlight-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-spotlight-buy > .ui-field {
+  flex: 0 1 calc(160 * var(--ui-unit));
+}
+
+.ui-spotlight-buy > .ui-button {
+  margin-top: calc(1lh + 8 * var(--ui-unit));
+}
+
+.ui-spotlight-care {
+  grid-area: care;
+}
+
+.ui-spotlight-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--ui-unit)) calc(32 * var(--ui-unit));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-spotlight-notes li {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit));
+}
+
+@media (min-width: 56.25em) {
+  .ui-spotlight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "stage head" "stage body" "care care";
+    column-gap: calc(48 * var(--ui-unit));
+  }
+
+  /* With room to spare the message under the field stays on one line. */
+  .ui-spotlight-buy > .ui-field {
+    flex-basis: calc(208 * var(--ui-unit));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-spotlight-goods {
+    transition: none;
+  }
+}
