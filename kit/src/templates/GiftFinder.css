@@ -1,0 +1,80 @@
+/* The gift finder: a question beside a drawn gift, then the gift that was found. */
+
+.ui-gift {
+  padding-block: calc(56 * var(--ui-unit));
+}
+
+.ui-gift-title {
+  margin-bottom: calc(32 * var(--ui-unit));
+}
+
+.ui-gift-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(48 * var(--ui-unit));
+}
+
+/* On a narrow screen the question has the whole width. */
+.ui-gift-media {
+  display: none;
+}
+
+@media (min-width: 56.25em) {
+  .ui-gift-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .ui-gift-media {
+    display: grid;
+  }
+}
+
+.ui-gift-choices.ui-choice-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  gap: calc(12 * var(--ui-unit));
+}
+
+@media (min-width: 35em) {
+  /* Four kinds make two rows of two; the budgets stay in one column, so none is left alone. */
+  .ui-gift-kinds.ui-choice-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ui-gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-gift-art {
+  align-items: flex-end;
+  min-height: calc(256 * var(--ui-unit));
+}
+
+.ui-gift-art .ui-example-pack {
+  flex-basis: calc(112 * var(--ui-unit));
+}
+
+.ui-gift-art .ui-gift-small {
+  flex-basis: calc(80 * var(--ui-unit));
+}
+
+/* The result takes the focus as a whole; its ring stands clear of the words. */
+.ui-gift-result {
+  border-radius: var(--radius-20);
+}
+
+.ui-gift-result:focus-visible {
+  outline-offset: calc(12 * var(--ui-unit));
+}
+
+.ui-gift-sign {
+  width: calc(88 * var(--ui-unit));
+  height: calc(88 * var(--ui-unit));
+  color: var(--ui-accent);
+}

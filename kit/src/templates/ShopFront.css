@@ -1,0 +1,89 @@
+/* The tea shop: a short season strip, then the filters beside the goods. */
+
+.ui-shop-season,
+.ui-shop-catalogue {
+  padding-block: calc(48 * var(--ui-unit));
+}
+
+.ui-shop-season .ui-section-head:not(:last-child) {
+  margin-bottom: calc(20 * var(--ui-unit));
+}
+
+.ui-shop-season-action {
+  display: flex;
+  justify-content: center;
+}
+
+.ui-shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(28 * var(--ui-unit));
+}
+
+.ui-shop-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(20 * var(--ui-unit));
+}
+
+.ui-shop-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(8 * var(--ui-unit));
+}
+
+@media (min-width: 56.25em) {
+  .ui-shop-layout {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+}
+
+/* A product name is read whole, and the cards of a row end on one line. */
+.ui-shop-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-shop-card .ui-card-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ui-shop-card .ui-card-head {
+  flex: 1;
+}
+
+.ui-shop-art {
+  height: calc(176 * var(--ui-unit));
+  padding: calc(20 * var(--ui-unit));
+}
+
+.ui-shop-art .ui-example-pack {
+  flex-basis: calc(84 * var(--ui-unit));
+}
+
+.ui-shop-art .ui-example-tea {
+  flex-basis: calc(64 * var(--ui-unit));
+}
+
+.ui-shop-art[data-category=Tableware] .ui-example-tea:first-child {
+  flex-basis: calc(104 * var(--ui-unit));
+}
+
+.ui-shop-tool {
+  align-self: center;
+  width: calc(96 * var(--ui-unit));
+  height: calc(96 * var(--ui-unit));
+  color: var(--ui-accent);
+}
+
+.ui-shop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--ui-unit));
+  margin-top: calc(12 * var(--ui-unit));
+}

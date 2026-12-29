@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
 
 ## AppFrame
 
@@ -351,6 +351,26 @@ type FilesDataProps = {
 };
 
 export type FilesProps = PageStateProps & FilesDataProps;
+```
+
+## GiftFinder
+
+Source: [`kit/src/templates/GiftFinder.tsx`](../../kit/src/templates/GiftFinder.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `GiftFinder` | Two questions, and the one gift that answers them best. |
+
+```ts
+export type GiftFinderProps = PageStateProps & {
+  choices: { product: Product; kind: string }[];
+  kinds: { value: string; label: string; icon: IconName }[];
+  /** The budgets on offer, in cents. */
+  limits: number[];
+  itemHref: (id: string) => string;
+  /** Told once for each search what it found. */
+  onMatch: (id: string | null) => void;
+};
 ```
 
 ## Inbox
@@ -862,6 +882,23 @@ export type Order = { id: string; customer: string; email: string; address: stri
 export type Span = { label: string; first: Date; last: Date };
 
 export type ProductSales = { product: Product; count: number; revenue: number };
+```
+
+## ShopFront
+
+Source: [`kit/src/templates/ShopFront.tsx`](../../kit/src/templates/ShopFront.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ShopFront` | The tea shop: what is in season, and everything on sale by category and price. |
+
+```ts
+export type ShopFrontProps = PageStateProps & {
+  products: Product[];
+  /** What the shop is showing off now, and where to read about it. */
+  season: { title: string; note: string; href: string };
+  itemHref: (id: string) => string;
+};
 ```
 
 ## SiteFrame

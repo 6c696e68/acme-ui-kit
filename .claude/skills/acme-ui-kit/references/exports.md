@@ -281,6 +281,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `withContents`: What is in a folder, however deep, with the folder itself.
   - `sizeOf`
   - `pathTo`: From the top down to a folder.
+- `templates/GiftFinder.tsx`
+  - `GiftFinder`: Two questions, and the one gift that answers them best.
 - `templates/Inbox.tsx`
   - `Inbox`: Conversations on one side, the open one on the other; on a narrow screen one after the other.
 - `templates/InvoiceSheet.tsx`
@@ -323,6 +325,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PasswordForm`
   - `SettingsSecurity`: The password, the second step, and where the account is open.
 - `templates/shop.ts`: `STATUSES`, `STATUS_TONES`, `goodsOf`, `orderTotal`, `kept`, `revenueOf`, `goodsSum`, `shippingSum`, `refundedSum`, `placedIn`, `changeFrom`, `spansOf`, `salesByProduct`, `categorySum`
+- `templates/ShopFront.tsx`
+  - `ShopFront`: The tea shop: what is in season, and everything on sale by category and price.
 - `templates/SiteFrame.tsx`
   - `SiteHead`
   - `SiteFrame`: The page of a website: its head, the content and its foot.
