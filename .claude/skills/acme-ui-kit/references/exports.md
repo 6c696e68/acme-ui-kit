@@ -260,10 +260,14 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `ChangeHistory`: Who changed what on a product, and the value before and after.
 - `templates/CollectionEditor.tsx`
   - `CollectionEditor`: The order in which the products of each shelf are shown.
+- `templates/CompanyStory.tsx`
+  - `CompanyStory`
 - `templates/CustomerProfile.tsx`
   - `CustomerProfile`: One buyer: who they are, what they ordered and what the team noted about them.
 - `templates/Dashboard.tsx`
   - `Dashboard`: How the shop does: the figures of a period beside the one before, and what waits for somebody.
+- `templates/DeveloperLanding.tsx`
+  - `DeveloperLanding`
 - `templates/Errors.tsx`
   - `ErrorPage`: A whole page that says what went wrong and what to do now.
   - `NotFound`

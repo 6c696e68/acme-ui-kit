@@ -1,0 +1,74 @@
+/* The company page: the statement beside the years, the team wall, the filter beside the roles. */
+
+.ui-story-lead,
+.ui-story-jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(24 * var(--ui-unit));
+}
+
+.ui-story-statement {
+  display: grid;
+  align-content: end;
+  gap: calc(16 * var(--ui-unit));
+  padding: calc(24 * var(--ui-unit));
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ui-story-years {
+  display: grid;
+  align-content: center;
+  gap: calc(20 * var(--ui-unit));
+}
+
+/* Two in a row, then four: a wall without an empty column. */
+.ui-story-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(16 * var(--ui-unit));
+}
+
+@media (min-width: 60em) {
+  .ui-story-team {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ui-story-statement {
+    padding: calc(32 * var(--ui-unit));
+  }
+
+  .ui-story-lead {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .ui-story-jobs {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: calc(48 * var(--ui-unit));
+  }
+}
+
+.ui-story-figures .ui-site-wrap {
+  display: grid;
+  gap: calc(24 * var(--ui-unit));
+  text-align: center;
+}
+
+.ui-story-person {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: calc(8 * var(--ui-unit));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ui-story-filter {
+  max-width: 100%;
+}
+
+.ui-story-updates {
+  display: grid;
+  justify-items: center;
+}

@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductCatalog](#productcatalog) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [ShopHelp](#shophelp) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CompanyStory](#companystory) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [DeveloperLanding](#developerlanding) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductCatalog](#productcatalog) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [ShopHelp](#shophelp) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
 
 ## AppFrame
 
@@ -201,6 +201,24 @@ export type CollectionEditorProps = PageStateProps & {
 };
 ```
 
+## CompanyStory
+
+Source: [`kit/src/templates/CompanyStory.tsx`](../../kit/src/templates/CompanyStory.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `CompanyStory` | - |
+
+```ts
+export type CompanyStoryProps = PageStateProps & {
+  years: { id: string; year: string; title: string; note: string }[];
+  team: { id: string; name: string; group: string; note: string }[];
+  figures: { value: string; label: string }[];
+  roles: { id: string; title: string; group: string; note: string }[];
+  onSubscribe: NewsletterProps['onSubmit'];
+};
+```
+
 ## CustomerProfile
 
 Source: [`kit/src/templates/CustomerProfile.tsx`](../../kit/src/templates/CustomerProfile.tsx)
@@ -243,6 +261,22 @@ type DashboardDataProps = {
 };
 
 export type DashboardProps = PageStateProps & DashboardDataProps;
+```
+
+## DeveloperLanding
+
+Source: [`kit/src/templates/DeveloperLanding.tsx`](../../kit/src/templates/DeveloperLanding.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `DeveloperLanding` | - |
+
+```ts
+export type DeveloperLandingProps = PageStateProps & {
+  samples: { id: string; label: string; read: string; write: string }[];
+  steps: { title: string; text: string }[];
+  topics: { id: string; question: string; answer: string }[];
+};
 ```
 
 ## Errors

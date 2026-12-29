@@ -1,0 +1,35 @@
+/* The developer page: the key hint under the search, the word that marks the questions beside them. */
+
+/* Read beside Write, halves of the row. */
+.ui-developers-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+}
+
+@media (min-width: 60em) {
+  .ui-developers-code {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A finger has no such keys. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-developers-keys {
+    display: none;
+  }
+}
+
+.ui-developers-topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(16 * var(--ui-unit));
+}
+
+@media (min-width: 60em) {
+  .ui-developers-topics {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: calc(48 * var(--ui-unit));
+  }
+}
