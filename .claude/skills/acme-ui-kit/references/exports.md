@@ -279,6 +279,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `pathTo`: From the top down to a folder.
 - `templates/Inbox.tsx`
   - `Inbox`: Conversations on one side, the open one on the other; on a narrow screen one after the other.
+- `templates/InvoiceSheet.tsx`
+  - `InvoiceSheet`: An invoice on paper: write the lines, check the total and send it.
 - `templates/KanbanPage.tsx`
   - `KanbanPage`: The work of a team on one board.
 - `templates/Landing.tsx`
@@ -295,6 +297,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PageState`: What a page shows in place of its data while it loads, or when loading it failed.
 - `templates/PickRun.tsx`
   - `PickRun`
+- `templates/PriceBook.tsx`
+  - `PriceBook`: Trade prices beside retail: try a change, watch the margins, then save it.
 - `templates/PricingPage.tsx`
   - `PricingPage`
 - `templates/Reports.tsx`

@@ -1,0 +1,80 @@
+/* The invoice is a sheet of paper in the middle of the page: its parts and its table share one edge. */
+
+.ui-invoice {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.ui-invoice-paper {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(20 * var(--ui-unit));
+  padding-block: calc(20 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-invoice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(16 * var(--ui-unit));
+  padding: 0 calc(20 * var(--ui-unit)) calc(16 * var(--ui-unit));
+  border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-invoice-head > div {
+  display: grid;
+}
+
+.ui-invoice-part {
+  padding-inline: calc(20 * var(--ui-unit));
+}
+
+/* A long name wraps in the table instead of pushing the figures out of sight. */
+.ui-invoice-item {
+  white-space: normal;
+}
+
+.ui-invoice-line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-invoice-line > :first-child {
+  grid-column: 1 / -1;
+}
+
+@container (min-width: 36rem) {
+  .ui-invoice-line {
+    grid-template-columns: minmax(0, 1fr) 8rem 9rem;
+  }
+
+  .ui-invoice-line > :first-child {
+    grid-column: auto;
+  }
+}
+
+/* The total closes the table above it, so the gap of the paper is taken back. */
+.ui-invoice-total {
+  margin-top: calc(-16 * var(--ui-unit));
+}
+
+.ui-invoice-total dd {
+  font-size: var(--font-size-24);
+}
+
+.ui-invoice-total > div {
+  align-items: baseline;
+}
+
+.ui-invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+  padding-inline: calc(20 * var(--ui-unit));
+}

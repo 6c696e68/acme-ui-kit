@@ -1,0 +1,99 @@
+/* The price list: stacked rows on a narrow card, columns on a wide one. */
+
+.ui-prices {
+  container-type: inline-size;
+}
+
+.ui-prices ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-prices li,
+.ui-prices-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: calc(8 * var(--ui-unit)) calc(16 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit)) calc(20 * var(--ui-unit));
+}
+
+.ui-prices li + li {
+  border-top: 1px solid var(--ui-line);
+}
+
+.ui-prices-head {
+  display: none;
+  border-bottom: 1px solid var(--ui-line);
+  padding-block: calc(8 * var(--ui-unit));
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-prices-name {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-prices-retail {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ui-prices-term {
+  color: var(--ui-text-muted);
+}
+
+.ui-prices-trade {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.ui-prices-entry {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-prices-entry > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+@container (min-width: 32rem) {
+  .ui-prices li,
+  .ui-prices-head {
+    grid-template-columns: minmax(0, 1fr) 5rem 15rem;
+  }
+
+  .ui-prices-head {
+    display: grid;
+  }
+
+  .ui-prices-head > :nth-child(2) {
+    text-align: end;
+  }
+
+  /* One line of the row is as high as the input beside it. */
+  .ui-prices-retail {
+    line-height: var(--ui-control-medium);
+  }
+
+  .ui-prices-trade {
+    grid-column: auto;
+  }
+
+  /* The column has a head, so the label and the word before the figure are for screen readers. */
+  .ui-prices-trade > :first-child,
+  .ui-prices-term {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [Users](#users)
 
 ## AppFrame
 
@@ -337,6 +337,30 @@ type InboxDataProps = {
 export type InboxProps = PageStateProps & InboxDataProps;
 ```
 
+## InvoiceSheet
+
+Source: [`kit/src/templates/InvoiceSheet.tsx`](../../kit/src/templates/InvoiceSheet.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `InvoiceSheet` | An invoice on paper: write the lines, check the total and send it. |
+
+```ts
+type Invoice = {
+  id: string;
+  buyer: string;
+  due: Date;
+  sent: boolean;
+  lines: { name: string; count: number; price: number }[];
+};
+
+export type InvoiceSheetProps = PageStateProps & {
+  invoice: Invoice | null;
+  /** Takes the finished invoice with its total in cents; rejects to keep the draft. */
+  onSend: (next: Omit<Invoice, 'sent'> & { total: number }) => Promise<void>;
+};
+```
+
 ## KanbanPage
 
 Source: [`kit/src/templates/KanbanPage.tsx`](../../kit/src/templates/KanbanPage.tsx)
@@ -501,6 +525,26 @@ export type PickRunProps = PageStateProps & {
   orders: Order[];
   aisle: Record<string, string>;
   onFinish: (orderIds: string[]) => Promise<void>;
+};
+```
+
+## PriceBook
+
+Source: [`kit/src/templates/PriceBook.tsx`](../../kit/src/templates/PriceBook.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `PriceBook` | Trade prices beside retail: try a change, watch the margins, then save it. |
+
+```ts
+export type PriceBookProps = PageStateProps & {
+  products: Product[];
+  /** The saved trade price of each product id, in cents. */
+  trade: Record<string, number>;
+  /** What each product id costs, in cents. */
+  cost: Record<string, number>;
+  /** Takes only the valid prices that differ from the saved ones; rejects to keep the draft. */
+  onSave: (changed: Record<string, number>) => Promise<void>;
 };
 ```
 
