@@ -1,7 +1,7 @@
 // The settings of the page that a visitor may change, without React. One row per setting: the key it is
 // remembered under, what counts as a valid value, how it is read from the markup and written to <html>.
 
-import { ACCENTS, SCALES, type Accent, type ScaleName, type ThemeName } from './settings';
+import { ACCENTS, SCALES, SCREENS, type Accent, type ScaleName, type ScreenName, type ThemeName } from './settings';
 
 /** The property a custom accent is made from; data-accent="custom" reads it. */
 export const ACCENT_SEED = '--ui-accent-seed';
@@ -23,6 +23,8 @@ const parseHex = (value: unknown): `#${string}` | null =>
 const parseAccent = (value: unknown): Accent | null => ACCENTS.find((name) => name === value) ?? parseHex(value);
 
 const parseScale = (value: unknown): ScaleName | null => SCALES.find((name) => name === value) ?? null;
+
+const parseScreen = (value: unknown): ScreenName | null => SCREENS.find((name) => name === value) ?? null;
 
 const theme: AppearanceSetting<ThemeName> = {
   key: 'ui-theme',
@@ -61,7 +63,18 @@ const scale: AppearanceSetting<ScaleName> = {
   },
 };
 
-export const APPEARANCE = { theme, accent, scale };
+const screen: AppearanceSetting<ScreenName> = {
+  key: 'ui-screen',
+  fallback: 'auto',
+  parse: parseScreen,
+  fromMarkup: (root) => parseScreen(root.getAttribute('data-screen')),
+  apply: (root, value) => {
+    if (value === 'auto') root.removeAttribute('data-screen');
+    else root.setAttribute('data-screen', value);
+  },
+};
+
+export const APPEARANCE = { theme, accent, scale, screen };
 
 /** The value a page starts with: the remembered one, then the one in the markup, then `preferred`. */
 export function firstSetting<Value extends string>(setting: AppearanceSetting<Value>, preferred: unknown): Value {
@@ -80,5 +93,14 @@ export function storeSetting<Value extends string>(setting: AppearanceSetting<Va
     localStorage.setItem(setting.key, value);
   } catch {
     // storage is blocked: the choice lasts for this visit only
+  }
+}
+
+/** Drops the remembered choice: the next visit starts as if none had been made. */
+export function forgetSetting<Value extends string>(setting: AppearanceSetting<Value>) {
+  try {
+    localStorage.removeItem(setting.key);
+  } catch {
+    // storage is blocked: nothing was remembered
   }
 }

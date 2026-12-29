@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import { Link, Text } from './Primitives';
-import { ThemeProvider, useTheme, type Accent, type ScaleName } from './Theme';
+import { ThemeProvider, useTheme, type Accent, type ScaleName, type ScreenName, type ThemeProviderProps } from './Theme';
 import { Portal } from './Portal';
 
 describe('Icon', () => {
@@ -288,6 +288,131 @@ describe('ThemeProvider size', () => {
     expect(shown()).toBe('medium/teal');
     expect(root.getAttribute('data-accent')).toBe('teal');
     expect(localStorage.getItem('ui-accent')).toBe('teal');
+  });
+});
+
+describe('ThemeProvider screen', () => {
+  const root = document.documentElement;
+  const attribute = () => root.getAttribute('data-screen');
+  const shown = () => screen.getByRole('status').textContent;
+
+  function Screens({ next = 'tv', ...defaults }: { next?: string } & Omit<ThemeProviderProps, 'children'>) {
+    function Buttons() {
+      const theme = useTheme();
+      return (
+        <>
+          <button onClick={() => theme.setScreen(next as ScreenName)}>pick</button>
+          <button onClick={() => theme.setScreen('auto')}>auto</button>
+          <button onClick={() => theme.setScale('large')}>large</button>
+          <button onClick={() => theme.setAccent('red')}>red</button>
+          <button onClick={theme.toggleTheme}>toggle</button>
+          <button onClick={theme.resetAppearance}>reset</button>
+          <output>{`${theme.screen}/${theme.scale}/${theme.accent}/${theme.theme}`}</output>
+        </>
+      );
+    }
+    return (
+      <ThemeProvider {...defaults}>
+        <Buttons />
+      </ThemeProvider>
+    );
+  }
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+
+  it('leaves <html> without the attribute on a page nobody changed', () => {
+    render(<Screens />);
+    expect(shown()).toBe('auto/medium/blue/light');
+    expect(attribute()).toBeNull();
+    expect(localStorage.getItem('ui-screen')).toBeNull();
+  });
+
+  it('sets, stores and restores tv', () => {
+    const first = render(<Screens />);
+    press('pick');
+    expect(attribute()).toBe('tv');
+    expect(localStorage.getItem('ui-screen')).toBe('tv');
+    first.unmount();
+    root.removeAttribute('data-screen');
+    render(<Screens />);
+    expect(shown()).toBe('tv/medium/blue/light');
+    expect(attribute()).toBe('tv');
+  });
+
+  it('removes the attribute at auto and remembers it over the default', () => {
+    const first = render(<Screens defaultScreen="tv" />);
+    expect(attribute()).toBe('tv');
+    press('auto');
+    expect(attribute()).toBeNull();
+    expect(localStorage.getItem('ui-screen')).toBe('auto');
+    first.unmount();
+    render(<Screens defaultScreen="tv" />);
+    expect(shown()).toBe('auto/medium/blue/light');
+    expect(attribute()).toBeNull();
+  });
+
+  it('falls back to the default for a stored or picked value it does not know', () => {
+    localStorage.setItem('ui-screen', 'cinema');
+    render(<Screens next="wall" defaultScreen="tv" />);
+    expect(shown()).toBe('tv/medium/blue/light');
+    press('auto');
+    press('pick');
+    expect(shown()).toBe('tv/medium/blue/light');
+    expect(localStorage.getItem('ui-screen')).toBe('tv');
+  });
+
+  it('keeps the screen and the size side by side', () => {
+    render(<Screens />);
+    press('pick');
+    press('large');
+    expect(attribute()).toBe('tv');
+    expect(root.getAttribute('data-scale')).toBe('large');
+    press('auto');
+    expect(attribute()).toBeNull();
+    expect(root.getAttribute('data-scale')).toBe('large');
+  });
+
+  it('resets accent, size and screen to the defaults of the provider and forgets them, but not the theme', () => {
+    render(<Screens next="auto" defaultAccent="teal" defaultScale="small" defaultScreen="tv" />);
+    press('pick');
+    press('large');
+    press('red');
+    press('toggle');
+    expect(shown()).toBe('auto/large/red/dark');
+    press('reset');
+    expect(shown()).toBe('tv/small/teal/dark');
+    expect(attribute()).toBe('tv');
+    expect(root.getAttribute('data-scale')).toBe('small');
+    expect(root.getAttribute('data-accent')).toBe('teal');
+    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(['ui-screen', 'ui-scale', 'ui-accent'].map((key) => localStorage.getItem(key))).toEqual([null, null, null]);
+    expect(localStorage.getItem('ui-theme')).toBe('dark');
+  });
+
+  it('removes a custom accent and both attributes on a reset to the plain defaults', () => {
+    localStorage.setItem('ui-accent', '#ff6600');
+    render(<Screens />);
+    press('pick');
+    press('large');
+    press('reset');
+    expect(shown()).toBe('auto/medium/blue/light');
+    expect(attribute()).toBeNull();
+    expect(root.getAttribute('data-scale')).toBeNull();
+    expect(root.style.getPropertyValue('--ui-accent-seed')).toBe('');
+  });
+
+  it('works when the storage is blocked', () => {
+    const blocked = () => {
+      throw new Error('blocked');
+    };
+    const spies = (['getItem', 'setItem', 'removeItem'] as const).map((method) => vi.spyOn(Storage.prototype, method).mockImplementation(blocked));
+    render(<Screens />);
+    press('pick');
+    expect(shown()).toBe('tv/medium/blue/light');
+    expect(attribute()).toBe('tv');
+    press('reset');
+    expect(shown()).toBe('auto/medium/blue/light');
+    expect(attribute()).toBeNull();
+    spies.forEach((spy) => spy.mockRestore());
   });
 });
 

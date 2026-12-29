@@ -31,14 +31,17 @@
   --font-size-28: 1.75rem;
 }
 
-/* The size of the whole interface: data-scale on <html>, written by ThemeProvider. Medium has no attribute, so the
-   kit sets no root font size there and one an app sets itself stays. */
+/* The size of the whole interface: data-scale and data-screen on <html>, written by ThemeProvider. Medium and auto
+   have no attribute, so below 2560px (K6) the kit sets no root font size there and one an app sets itself stays.
+   --ui-root is the root size before the chosen scale, so size and screen multiply. */
 :root {
   --ui-scale: 1;
+  --ui-root: 100%;
 }
 
-html[data-scale] {
-  font-size: calc(100% * var(--ui-scale));
+html[data-scale],
+html[data-screen=tv] {
+  font-size: calc(var(--ui-root) * var(--ui-scale));
 }
 
 /* At a root of 14.4px the small steps would be too fine to read: they are raised to 10, 11, 12, 12 and 13px. */
@@ -394,4 +397,25 @@ html[data-scale=large] {
     --ui-control-medium: max(2.5rem, 40px);
     --ui-control-large: max(3rem, 44px);
   }
+}
+
+/* ===== K6. Very large screens and TVs ===== */
+
+/* From 2560px the root grows with the screen, to be read from further away: 16px there, 24px at 3840 x 2160. The
+   width counts no more than a 16:9 screen of the same height, so an ultrawide one does not grow too much. :where
+   gives the rule no weight: a font size an app sets on html wins. It stands after K4 to beat the content width. */
+@media (min-width: 160em) {
+  :root {
+    --ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 2560px) * .00625));
+    --ui-content-width: 96rem;
+  }
+
+  :where(html) {
+    font-size: calc(var(--ui-root) * var(--ui-scale));
+  }
+}
+
+/* The TV screen, at any width: 72 characters of the root fit across a 16:9 picture. It beats the block above. */
+html[data-screen=tv] {
+  --ui-root: max(100%, min(100vw, 177.78vh) / 72);
 }

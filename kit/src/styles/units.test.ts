@@ -127,8 +127,9 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
-  it('sets a font-size on html or :root only for the chosen size of the interface', () => {
+  it('sets a font-size on html or :root only for the size of the interface', () => {
     const problems: string[] = [];
+    const size = 'font-size: calc(var(--ui-root) * var(--ui-scale));';
     for (const [path, source] of cssFiles) {
       const text = blankComments(source);
       for (const match of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
@@ -137,9 +138,12 @@ describe('units', () => {
         if (!declaration) continue;
         const targetsRoot = /:root\b/.test(selector) || /(?:^|[^\w.-])html(?![\w-])/i.test(selector);
         if (!targetsRoot) continue;
-        const theScale =
-          path === 'kit/src/styles/tokens.kit.css' && selector.trim() === 'html[data-scale]' && (match[2] ?? '').trim() === 'font-size: calc(100% * var(--ui-scale));';
-        if (theScale) continue;
+        // A chosen size or the TV screen, and on a very wide screen a rule of no weight, which an app's own beats.
+        const wide = text.search(/@media \(min-width: 160em\)/);
+        const name = selector.trim().replace(/\s+/g, ' ');
+        const chosen = name === 'html[data-scale], html[data-screen=tv]';
+        const veryWide = name === ':where(html)' && wide >= 0 && match.index > wide && match.index < blockEnd(text, wide);
+        if (path === 'kit/src/styles/tokens.kit.css' && (match[2] ?? '').trim() === size && (chosen || veryWide)) continue;
         const open = match.index + match[0].indexOf('{') + 1;
         problems.push(`${path}:${lineAt(text, open + declaration.index)} ${selector.trim()} sets a font-size`);
       }

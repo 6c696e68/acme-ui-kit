@@ -12,3 +12,7 @@ export type Accent = AccentName | `#${string}`;
 /** The sizes of the whole interface: data-scale on <html>. Medium is the page without the attribute. */
 export const SCALES = ['small', 'medium', 'large'] as const;
 export type ScaleName = (typeof SCALES)[number];
+
+/** The kind of screen the interface is read on: data-screen on <html>. Auto is the page without the attribute. */
+export const SCREENS = ['auto', 'tv'] as const;
+export type ScreenName = (typeof SCREENS)[number];

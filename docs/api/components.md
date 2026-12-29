@@ -1871,7 +1871,7 @@ Source: [`kit/src/components/Theme.tsx`](../../kit/src/components/Theme.tsx)
 
 | Component | What it is |
 | --- | --- |
-| `ThemeProvider` | Owns the theme, the accent and the size of the page: writes data-theme, data-accent and data-scale on &lt;html> and remembers the choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. The medium size is the page without data-scale. A part of the page that needs its own theme sets data-theme on an element instead. |
+| `ThemeProvider` | Owns the theme, the accent, the size and the screen of the page: writes data-theme, data-accent, data-scale and data-screen on &lt;html> and remembers the choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. The medium size is the page without data-scale, and the auto screen the page without data-screen; the tv screen is for reading from across a room. A part of the page that needs its own theme sets data-theme on an element instead. |
 
 ```ts
 export function useTheme(): ThemeContext
@@ -1880,7 +1880,7 @@ export function useTheme(): ThemeContext
 The theme of the page and the functions that change it. Needs a ThemeProvider above.
 
 ```ts
-export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent; defaultScale?: ScaleName };
+export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent; defaultScale?: ScaleName; defaultScreen?: ScreenName };
 ```
 
 ## Thread

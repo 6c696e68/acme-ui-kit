@@ -23,6 +23,12 @@ export const SCALES = ['small', 'medium', 'large'] as const
 The sizes of the whole interface: data-scale on <html>. Medium is the page without the attribute.
 
 ```ts
+export const SCREENS = ['auto', 'tv'] as const
+```
+
+The kind of screen the interface is read on: data-screen on <html>. Auto is the page without the attribute.
+
+```ts
 export type ThemeName = 'light' | 'dark';
 
 export type AccentName = (typeof ACCENTS)[number];
@@ -31,6 +37,8 @@ export type AccentName = (typeof ACCENTS)[number];
 export type Accent = AccentName | `#${string}`;
 
 export type ScaleName = (typeof SCALES)[number];
+
+export type ScreenName = (typeof SCREENS)[number];
 ```
 
 ## csv

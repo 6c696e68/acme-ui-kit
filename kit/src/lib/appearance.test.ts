@@ -64,6 +64,43 @@ describe('size values', () => {
   });
 });
 
+describe('screen before the first paint', () => {
+  function boot(stored: string | null, markup?: string) {
+    const script = /<script>([\s\S]*?)<\/script>/.exec(page)?.[1];
+    if (!script) throw new Error('no boot script in index.html');
+    const root = document.documentElement;
+    if (markup) root.setAttribute('data-screen', markup);
+    if (stored !== null) localStorage.setItem('ui-screen', stored);
+    new Function(script)();
+    return root.getAttribute('data-screen');
+  }
+
+  it('sets tv', () => {
+    expect(boot('tv')).toBe('tv');
+  });
+
+  it('removes the attribute of the markup for a stored auto', () => {
+    expect(boot('auto', 'tv')).toBeNull();
+  });
+
+  it.each([null, '', 'phone', 'TV', 'null'])('keeps the markup for %j', (bad) => {
+    expect(boot(bad)).toBeNull();
+    expect(boot(bad, 'tv')).toBe('tv');
+  });
+
+  it('leaves window.screen alone', () => {
+    const before = window.screen;
+    boot('tv');
+    expect(window.screen).toBe(before);
+  });
+});
+
+describe('screen values', () => {
+  it.each([null, undefined, 1, {}, '', 'TV'])('rejects %j', (bad) => {
+    expect(APPEARANCE.screen.parse(bad)).toBeNull();
+  });
+});
+
 describe('accent values', () => {
   it.each([null, undefined, 7, {}, '#12345', 'Blue'])('rejects %j', (bad) => {
     expect(APPEARANCE.accent.parse(bad)).toBeNull();
