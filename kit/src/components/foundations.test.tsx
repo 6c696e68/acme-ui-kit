@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import { Link, Text } from './Primitives';
-import { ThemeProvider, useTheme } from './Theme';
+import { ThemeProvider, useTheme, type Accent } from './Theme';
+import { Portal } from './Portal';
 
 describe('Icon', () => {
   it('is decoration unless it has a label', () => {
@@ -113,10 +114,217 @@ describe('ThemeProvider', () => {
     expect(screen.getByRole('status').textContent).toBe('dark/blue');
   });
 
+  function Picker({ next, defaultAccent }: { next: string; defaultAccent?: Accent }) {
+    function Buttons() {
+      const { accent, setAccent } = useTheme();
+      return (
+        <>
+          <button onClick={() => setAccent(next as Accent)}>pick</button>
+          <button onClick={() => setAccent('teal')}>teal</button>
+          <output>{accent}</output>
+        </>
+      );
+    }
+    return (
+      <ThemeProvider defaultAccent={defaultAccent}>
+        <Buttons />
+      </ThemeProvider>
+    );
+  }
+
+  const root = document.documentElement;
+  const page = () => [root.getAttribute('data-accent'), root.style.getPropertyValue('--ui-accent-seed')];
+  const shown = () => screen.getByRole('status').textContent;
+
+  it('writes a custom colour in lower case with its seed, and a preset without one', () => {
+    render(<Picker next="#FF6600" />);
+    act(() => screen.getByText('pick').click());
+    expect(page()).toEqual(['custom', '#ff6600']);
+    expect(localStorage.getItem('ui-accent')).toBe('#ff6600');
+    expect(shown()).toBe('#ff6600');
+    act(() => screen.getByText('teal').click());
+    expect(page()).toEqual(['teal', '']);
+    expect(localStorage.getItem('ui-accent')).toBe('teal');
+  });
+
+  it.each(['#f60', 'ff6600', '#ff66001', '#gg6600', ' #ff6600', 'custom', 'neon', ''])('falls back to the default for %j', (bad) => {
+    localStorage.setItem('ui-accent', bad);
+    render(<Picker next={bad} defaultAccent="pink" />);
+    expect(page()).toEqual(['pink', '']);
+    act(() => screen.getByText('teal').click());
+    act(() => screen.getByText('pick').click());
+    expect(page()).toEqual(['pink', '']);
+    expect(localStorage.getItem('ui-accent')).toBe('pink');
+  });
+
+  it('falls back to blue when the default itself is bad', () => {
+    render(<Picker next="x" defaultAccent={'#nothex' as Accent} />);
+    expect(page()).toEqual(['blue', '']);
+  });
+
+  it('reads a custom colour from the markup on the first render', () => {
+    root.setAttribute('data-accent', 'custom');
+    root.style.setProperty('--ui-accent-seed', '#AB12CD');
+    render(<Picker next="x" />);
+    expect(shown()).toBe('#ab12cd');
+    expect(page()).toEqual(['custom', '#ab12cd']);
+  });
+
+  it('ignores markup that asks for a custom colour without a valid one', () => {
+    root.setAttribute('data-accent', 'custom');
+    root.style.setProperty('--ui-accent-seed', 'tomato');
+    render(<Picker next="x" />);
+    expect(page()).toEqual(['blue', '']);
+  });
+
+  it('works when the storage is blocked', () => {
+    const blocked = () => {
+      throw new Error('blocked');
+    };
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    render(<Picker next="#ff6600" />);
+    expect(shown()).toBe('blue');
+    act(() => screen.getByText('pick').click());
+    expect(page()).toEqual(['custom', '#ff6600']);
+    expect(write).toHaveBeenCalled();
+    read.mockRestore();
+    write.mockRestore();
+  });
+
   it('tells you when the provider is missing', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Probe />)).toThrow(/ThemeProvider/);
     quiet.mockRestore();
+  });
+});
+
+describe('Portal from an accent island', () => {
+  function Island({ accent, seed, page }: { accent: string; seed?: string; page?: string }) {
+    const anchor = useRef<HTMLSpanElement>(null);
+    if (page) {
+      document.documentElement.setAttribute('data-accent', 'custom');
+      document.documentElement.style.setProperty('--ui-accent-seed', page);
+    }
+    return (
+      <div data-accent={accent} style={seed ? ({ '--ui-accent-seed': seed } as CSSProperties) : undefined}>
+        <span ref={anchor} />
+        <Portal anchor={anchor}>
+          <p>content</p>
+        </Portal>
+      </div>
+    );
+  }
+  const wrapper = () => screen.getByText('content').parentElement as HTMLElement;
+
+  it('keeps the attribute and the seed of a custom island', () => {
+    render(<Island accent="custom" seed="#ff6600" />);
+    expect(wrapper().getAttribute('data-accent')).toBe('custom');
+    expect(wrapper().style.getPropertyValue('--ui-accent-seed')).toBe('#ff6600');
+  });
+
+  it('shows the preset of an island on a custom page', () => {
+    render(<Island accent="green" page="#ff6600" />);
+    expect(wrapper().getAttribute('data-accent')).toBe('green');
+    expect(wrapper().style.getPropertyValue('--ui-accent-seed')).toBe('');
+  });
+
+  it('leaves a custom island without a colour of its own following the page', () => {
+    render(<Island accent="custom" page="#ff6600" />);
+    expect(wrapper().style.getPropertyValue('--ui-accent-seed')).toBe('');
+  });
+
+  const seedOf = (element: HTMLElement) => element.style.getPropertyValue('--ui-accent-seed');
+
+  it('follows the island while the content is open', async () => {
+    const { rerender } = render(<Island accent="custom" seed="#ff6600" />);
+    rerender(<Island accent="custom" seed="#00aa55" />);
+    await waitFor(() => expect(seedOf(wrapper())).toBe('#00aa55'));
+    rerender(<Island accent="green" />);
+    await waitFor(() => expect(wrapper().getAttribute('data-accent')).toBe('green'));
+    expect(seedOf(wrapper())).toBe('');
+  });
+
+  it('keeps the colour of an island when the page changes to and from the same one', async () => {
+    render(<Island accent="custom" seed="#ff6600" page="#ff6600" />);
+    act(() => document.documentElement.style.setProperty('--ui-accent-seed', '#000000'));
+    await waitFor(() => expect(seedOf(wrapper())).toBe('#ff6600'));
+  });
+
+  it('keeps the island when the anchor is replaced while the content is open', async () => {
+    function Swapped({ id, seed }: { id: string; seed: string }) {
+      const anchor = useRef<HTMLSpanElement>(null);
+      return (
+        <div data-accent="custom" style={{ '--ui-accent-seed': seed } as CSSProperties}>
+          <span key={id} ref={anchor} />
+          <Portal anchor={anchor}>
+            <p>content</p>
+          </Portal>
+        </div>
+      );
+    }
+    const { rerender } = render(<Swapped id="first" seed="#ff6600" />);
+    rerender(<Swapped id="second" seed="#ff6600" />);
+    rerender(<Swapped id="second" seed="#00aa55" />);
+    await waitFor(() => expect(seedOf(wrapper())).toBe('#00aa55'));
+    expect(wrapper().getAttribute('data-accent')).toBe('custom');
+  });
+
+  it('reaches a portal inside a portal mounted in the same commit', async () => {
+    function Nested() {
+      const outer = useRef<HTMLSpanElement>(null);
+      const inner = useRef<HTMLSpanElement>(null);
+      return (
+        <div data-theme="dark" data-accent="custom" style={{ '--ui-accent-seed': '#ff6600' } as CSSProperties}>
+          <span ref={outer} />
+          <Portal anchor={outer}>
+            <span ref={inner} />
+            <Portal anchor={inner}>
+              <p>content</p>
+            </Portal>
+          </Portal>
+        </div>
+      );
+    }
+    render(<Nested />);
+    await waitFor(() => expect(seedOf(wrapper())).toBe('#ff6600'));
+    expect(wrapper().getAttribute('data-accent')).toBe('custom');
+    expect(wrapper().getAttribute('data-theme')).toBe('dark');
+  });
+
+  it('takes a seed that a style sheet of the app sets', () => {
+    const sheet = document.head.appendChild(document.createElement('style'));
+    sheet.textContent = '.team { --ui-accent-seed: #7700aa; }';
+    render(
+      <div className="team">
+        <Island accent="custom" />
+      </div>,
+    );
+    expect(seedOf(wrapper())).toBe('#7700aa');
+    sheet.remove();
+  });
+
+  it('resolves a seed written as var() where the island is', () => {
+    render(
+      <div style={{ '--_team': '#7700aa' } as CSSProperties}>
+        <Island accent="custom" seed="var(--_team)" />
+      </div>,
+    );
+    expect(seedOf(wrapper())).toBe('#7700aa');
+  });
+
+  it('takes the nearest colour, not one further out', () => {
+    const sheet = document.head.appendChild(document.createElement('style'));
+    sheet.textContent = '[data-accent=teal] { --ui-accent-seed: #0f9f94; }';
+    render(
+      <div data-accent="custom" style={{ '--ui-accent-seed': '#ff6600' } as CSSProperties}>
+        <div data-accent="teal">
+          <Island accent="custom" />
+        </div>
+      </div>,
+    );
+    expect(seedOf(wrapper())).toBe('#0f9f94');
+    sheet.remove();
   });
 });
 

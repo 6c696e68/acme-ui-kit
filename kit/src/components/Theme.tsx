@@ -1,84 +1,50 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Accent, ThemeName } from '../lib/settings';
+import { APPEARANCE, firstSetting, storeSetting, type AppearanceSetting } from '../lib/appearance';
 
-export type ThemeName = 'light' | 'dark';
-
-/** The accent sets declared in tokens.kit.css (section K2). */
-export const ACCENTS = ['blue', 'violet', 'green', 'orange', 'pink', 'graphite'] as const;
-export type AccentName = (typeof ACCENTS)[number];
+export { ACCENTS, type Accent, type AccentName, type ThemeName } from '../lib/settings';
 
 type ThemeContext = {
   theme: ThemeName;
   setTheme: (theme: ThemeName) => void;
   toggleTheme: () => void;
-  accent: AccentName;
-  setAccent: (accent: AccentName) => void;
+  accent: Accent;
+  setAccent: (accent: Accent) => void;
 };
 
 const Context = createContext<ThemeContext | null>(null);
 
-const THEME_KEY = 'ui-theme';
-const ACCENT_KEY = 'ui-accent';
+/** One setting of the page as state: written on <html> and remembered when changed. */
+function useSetting<Value extends string>(setting: AppearanceSetting<Value>, preferred: Value) {
+  const [value, setValue] = useState<Value>(() => firstSetting(setting, preferred));
 
-function stored(key: string): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null; // storage is blocked: the choice lasts for this visit only
-  }
+  // A layout effect: it runs before the effects of the children, which may read the new colours.
+  useLayoutEffect(() => {
+    setting.apply(document.documentElement, value);
+  }, [setting, value]);
+
+  const set = useCallback(
+    (next: Value) => {
+      const valid = setting.parse(next) ?? setting.parse(preferred) ?? setting.fallback;
+      setValue(valid);
+      storeSetting(setting, valid);
+    },
+    [setting, preferred],
+  );
+
+  return [value, set] as const;
 }
 
-function store(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // same as above
-  }
-}
-
-const isAccent = (value: string | null): value is AccentName => ACCENTS.includes(value as AccentName);
-
-function firstTheme(fallback: ThemeName): ThemeName {
-  const saved = stored(THEME_KEY);
-  if (saved === 'light' || saved === 'dark') return saved;
-  const onRoot = document.documentElement.getAttribute('data-theme');
-  return onRoot === 'light' || onRoot === 'dark' ? onRoot : fallback;
-}
-
-function firstAccent(fallback: AccentName): AccentName {
-  const saved = stored(ACCENT_KEY);
-  if (isAccent(saved)) return saved;
-  const onRoot = document.documentElement.getAttribute('data-accent');
-  return isAccent(onRoot) ? onRoot : fallback;
-}
-
-export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: AccentName };
+export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent };
 
 /**
  * Owns the theme and the accent of the page: writes data-theme and data-accent on <html> and remembers the
- * choice. A part of the page that needs its own theme sets data-theme on an element instead.
+ * choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. A part of the page that
+ * needs its own theme sets data-theme on an element instead.
  */
 export function ThemeProvider({ children, defaultTheme = 'light', defaultAccent = 'blue' }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<ThemeName>(() => firstTheme(defaultTheme));
-  const [accent, setAccentState] = useState<AccentName>(() => firstAccent(defaultAccent));
-
-  // Layout effects: they run before the effects of the children, which may read the new colours.
-  useLayoutEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  useLayoutEffect(() => {
-    document.documentElement.setAttribute('data-accent', accent);
-  }, [accent]);
-
-  const setTheme = useCallback((next: ThemeName) => {
-    setThemeState(next);
-    store(THEME_KEY, next);
-  }, []);
-
-  const setAccent = useCallback((next: AccentName) => {
-    setAccentState(next);
-    store(ACCENT_KEY, next);
-  }, []);
+  const [theme, setTheme] = useSetting(APPEARANCE.theme, defaultTheme);
+  const [accent, setAccent] = useSetting(APPEARANCE.accent, defaultAccent);
 
   const value = useMemo<ThemeContext>(
     () => ({ theme, setTheme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'), accent, setAccent }),

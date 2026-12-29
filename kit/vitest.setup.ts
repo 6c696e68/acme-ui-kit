@@ -5,6 +5,7 @@ afterEach(() => {
   cleanup();
   document.documentElement.removeAttribute('data-theme');
   document.documentElement.removeAttribute('data-accent');
+  document.documentElement.removeAttribute('style'); // the seed of a custom accent
   document.body.style.overflow = '';
   localStorage.clear();
 });

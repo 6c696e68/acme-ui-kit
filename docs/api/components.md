@@ -499,10 +499,19 @@ export type Swatch = {
   value: string;
   /** The accessible name and hover text: "Midnight blue". */
   label: string;
-  /** Any CSS colour. It is data (a product colour, a label colour), not part of the kit's own palette. */
-  color: string;
   disabled?: boolean;
-};
+} & (
+  | {
+      /** Any CSS colour. It is data (a product colour, a label colour), not part of the kit's own palette. */
+      color: string;
+      accent?: never;
+    }
+  | {
+      /** A preset of the kit: the swatch takes its colour from the tokens of that accent. */
+      accent: AccentName;
+      color?: never;
+    }
+);
 
 export type ColorSwatchesProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> & {
   options: Swatch[];
@@ -1383,7 +1392,7 @@ Source: [`kit/src/components/Portal.tsx`](../../kit/src/components/Portal.tsx)
 
 | Component | What it is |
 | --- | --- |
-| `Portal` | Renders its children at the end of the body, out of every clipping and stacking context. Content that left a `[data-theme]` or `[data-accent]` island this way would lose it, so the wrapper carries both over. |
+| `Portal` | Renders its children at the end of the body, out of every clipping and stacking context. Content that left a `[data-theme]` or `[data-accent]` island this way would lose it, so the wrapper carries both over, with the colour of a custom accent. |
 
 ```ts
 export type PortalProps = {
@@ -1862,13 +1871,7 @@ Source: [`kit/src/components/Theme.tsx`](../../kit/src/components/Theme.tsx)
 
 | Component | What it is |
 | --- | --- |
-| `ThemeProvider` | Owns the theme and the accent of the page: writes data-theme and data-accent on &lt;html> and remembers the choice. A part of the page that needs its own theme sets data-theme on an element instead. |
-
-```ts
-export const ACCENTS = ['blue', 'violet', 'green', 'orange', 'pink', 'graphite'] as const
-```
-
-The accent sets declared in tokens.kit.css (section K2).
+| `ThemeProvider` | Owns the theme and the accent of the page: writes data-theme and data-accent on &lt;html> and remembers the choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. A part of the page that needs its own theme sets data-theme on an element instead. |
 
 ```ts
 export function useTheme(): ThemeContext
@@ -1877,11 +1880,7 @@ export function useTheme(): ThemeContext
 The theme of the page and the functions that change it. Needs a ThemeProvider above.
 
 ```ts
-export type ThemeName = 'light' | 'dark';
-
-export type AccentName = (typeof ACCENTS)[number];
-
-export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: AccentName };
+export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent };
 ```
 
 ## Thread

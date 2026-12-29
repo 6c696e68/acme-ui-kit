@@ -14,7 +14,14 @@ try {
   var accent = localStorage.getItem('ui-accent');
   if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
   else if (window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
-  if (accent) root.setAttribute('data-accent', accent);
+  // The same check as src/lib/appearance.ts: a preset by name, or a custom colour as # and six hex digits.
+  if (/^#[0-9a-f]{6}$/i.test(accent)) {
+    root.setAttribute('data-accent', 'custom');
+    root.style.setProperty('--ui-accent-seed', accent.toLowerCase());
+  } else if (/^(blue|violet|green|orange|pink|graphite|teal|indigo|red|amber)$/.test(accent)) {
+    root.setAttribute('data-accent', accent);
+    root.style.removeProperty('--ui-accent-seed'); // a seed in the markup would beat the preset
+  }
 } catch (error) { /* storage is blocked: the defaults in the markup stay */ }
 </script>
 </head>

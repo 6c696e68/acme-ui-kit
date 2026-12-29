@@ -4,7 +4,26 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[csv](#csv) · [cx](#cx) · [dates](#dates) · [format](#format) · [mask](#mask) · [mergeRefs](#mergerefs) · [roving](#roving) · [rules](#rules) · [scale](#scale) · [useControllable](#usecontrollable) · [useDismiss](#usedismiss) · [useFocusTrap](#usefocustrap) · [useForm](#useform) · [useMediaQuery](#usemediaquery) · [usePill](#usepill) · [usePosition](#useposition) · [useScrollLock](#usescrolllock) · [useWidth](#usewidth)
+[settings](#settings) · [csv](#csv) · [cx](#cx) · [dates](#dates) · [format](#format) · [mask](#mask) · [mergeRefs](#mergerefs) · [roving](#roving) · [rules](#rules) · [scale](#scale) · [useControllable](#usecontrollable) · [useDismiss](#usedismiss) · [useFocusTrap](#usefocustrap) · [useForm](#useform) · [useMediaQuery](#usemediaquery) · [usePill](#usepill) · [usePosition](#useposition) · [useScrollLock](#usescrolllock) · [useWidth](#usewidth)
+
+## settings
+
+Source: [`kit/src/lib/settings.ts`](../../kit/src/lib/settings.ts)
+
+```ts
+export const ACCENTS = ['blue', 'violet', 'green', 'orange', 'pink', 'graphite', 'teal', 'indigo', 'red', 'amber'] as const
+```
+
+The accent sets declared in tokens.kit.css (section K2).
+
+```ts
+export type ThemeName = 'light' | 'dark';
+
+export type AccentName = (typeof ACCENTS)[number];
+
+/** A preset, or any colour written as # and six hex digits. */
+export type Accent = AccentName | `#${string}`;
+```
 
 ## csv
 

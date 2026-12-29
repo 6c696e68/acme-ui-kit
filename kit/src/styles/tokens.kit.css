@@ -176,6 +176,36 @@
   --ui-on-accent: light-dark(#fff, #0a0a0a);
 }
 
+/* The presets below and a colour the visitor picks (data-accent="custom" with an inline seed) share one rule that
+   makes the four roles from the seed. It works in xyz-d65, where y is the WCAG luminance: x, y and z are scaled
+   together towards black, or mixed towards white, so the hue stays and each role keeps its contrast. */
+:root {
+  --ui-accent-seed: #2481cc;
+}
+
+[data-accent=teal] { --ui-accent-seed: #0f9f94; }
+[data-accent=indigo] { --ui-accent-seed: #4f46e5; }
+[data-accent=red] { --ui-accent-seed: #e5484d; }
+[data-accent=amber] { --ui-accent-seed: #f5b301; }
+
+[data-accent=teal],
+[data-accent=indigo],
+[data-accent=red],
+[data-accent=amber],
+[data-accent=custom] {
+  /* marks: a luminance of at most .24 on light, at least .2 on dark */
+  --ui-accent: light-dark(
+    color(from var(--ui-accent-seed) xyz-d65 calc(x * min(1, .24 / max(y, .0001))) calc(y * min(1, .24 / max(y, .0001))) calc(z * min(1, .24 / max(y, .0001)))),
+    color(from var(--ui-accent-seed) xyz-d65 calc(x + clamp(0, (.2 - y) / max(.0001, 1 - y), 1) * (.9505 - x)) calc(y + clamp(0, (.2 - y) / max(.0001, 1 - y), 1) * (1 - y)) calc(z + clamp(0, (.2 - y) / max(.0001, 1 - y), 1) * (1.089 - z))));
+  --ui-accent-text: light-dark(
+    color(from var(--ui-accent-seed) xyz-d65 calc(x * min(1, .085 / max(y, .0001))) calc(y * min(1, .085 / max(y, .0001))) calc(z * min(1, .085 / max(y, .0001)))),
+    color(from var(--ui-accent-seed) xyz-d65 calc(x + clamp(0, (.52 - y) / max(.0001, 1 - y), 1) * (.9505 - x)) calc(y + clamp(0, (.52 - y) / max(.0001, 1 - y), 1) * (1 - y)) calc(z + clamp(0, (.52 - y) / max(.0001, 1 - y), 1) * (1.089 - z))));
+  /* a light seed (y over .35) stays as it is under dark text, any other is darkened until white reads on it */
+  --ui-accent-solid: color(from var(--ui-accent-seed) xyz-d65 calc(x * min(1, max((y - .35) * 1000000, .175 / max(y, .0001)))) calc(y * min(1, max((y - .35) * 1000000, .175 / max(y, .0001)))) calc(z * min(1, max((y - .35) * 1000000, .175 / max(y, .0001)))));
+  /* white, or #0a0a0a on a light seed */
+  --ui-on-accent: color(from var(--ui-accent-seed) xyz-d65 calc(.0029 + clamp(0, (.35 - y) * 1000000, 1) * .9476) calc(.003 + clamp(0, (.35 - y) * 1000000, 1) * .997) calc(.0033 + clamp(0, (.35 - y) * 1000000, 1) * 1.0857));
+}
+
 /* ===== K3. Derived colours ===== */
 /* A custom property that reads another one is worked out where it is declared, so these are declared on every
    element that may change the theme or the accent. */

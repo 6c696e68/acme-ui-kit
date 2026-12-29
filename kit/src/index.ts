@@ -73,6 +73,7 @@ export * from './components/site/SiteFooter';
 export * from './components/site/SiteHeader';
 
 // Hooks and helpers
+export * from './lib/settings';
 export * from './lib/csv';
 export * from './lib/cx';
 export * from './lib/dates';

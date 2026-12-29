@@ -1,4 +1,5 @@
 import type { HTMLAttributes, KeyboardEvent } from 'react';
+import type { AccentName } from '../lib/settings';
 import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
@@ -10,10 +11,19 @@ export type Swatch = {
   value: string;
   /** The accessible name and hover text: "Midnight blue". */
   label: string;
-  /** Any CSS colour. It is data (a product colour, a label colour), not part of the kit's own palette. */
-  color: string;
   disabled?: boolean;
-};
+} & (
+  | {
+      /** Any CSS colour. It is data (a product colour, a label colour), not part of the kit's own palette. */
+      color: string;
+      accent?: never;
+    }
+  | {
+      /** A preset of the kit: the swatch takes its colour from the tokens of that accent. */
+      accent: AccentName;
+      color?: never;
+    }
+);
 
 export type ColorSwatchesProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> & {
   options: Swatch[];
@@ -58,7 +68,8 @@ export function ColorSwatches({ options, value, defaultValue, onChange, size = '
           type="button"
           role="radio"
           className="ui-swatch"
-          style={{ ['--_color' as string]: option.color }}
+          data-accent={option.accent}
+          style={{ ['--_color' as string]: option.accent ? 'var(--ui-accent-solid)' : option.color }}
           aria-checked={index === chosen}
           aria-label={option.label}
           title={option.label}

@@ -181,4 +181,14 @@ describe('ColorSwatches', () => {
     expect(onChange).toHaveBeenLastCalledWith('ink');
     expect(screen.getByRole('radio', { name: 'Ink' }).getAttribute('aria-checked')).toBe('true');
   });
+
+  it('takes the colour of a preset from its tokens and leaves a plain colour as it is', () => {
+    render(<ColorSwatches aria-label="Accent" options={[{ value: 'teal', label: 'Teal', accent: 'teal' }, options[0]!]} />);
+    const teal = screen.getByRole('radio', { name: 'Teal' });
+    expect(teal.getAttribute('data-accent')).toBe('teal');
+    expect(teal.style.getPropertyValue('--_color')).toBe('var(--ui-accent-solid)');
+    const sand = screen.getByRole('radio', { name: 'Sand' });
+    expect(sand.hasAttribute('data-accent')).toBe(false);
+    expect(sand.style.getPropertyValue('--_color')).toBe('#d8c7a8');
+  });
 });
