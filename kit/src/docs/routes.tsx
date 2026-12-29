@@ -126,6 +126,7 @@ export const routeGroups: RouteGroup[] = [
     ],
   },
 ];
+import { appendExamples } from './exampleRoutes'; appendExamples(routeGroups);
 
 export const routes: Route[] = routeGroups.flatMap((group) => group.routes);
 

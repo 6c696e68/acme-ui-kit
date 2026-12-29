@@ -1,0 +1,51 @@
+/* What the example screens share. The frames keep the TV safe area, so nothing here adds it again. */
+
+/* A column of blocks, and a row of actions that wraps. */
+.ui-example-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--ui-unit));
+}
+
+/* Drawn goods instead of pictures: a tea pack and a cup on a wash of the accent. Hide them from screen readers. */
+.ui-example-art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(16 * var(--ui-unit));
+  padding: calc(24 * var(--ui-unit));
+  border-radius: var(--radius-20);
+  background: var(--ui-accent-soft);
+}
+
+.ui-example-pack {
+  position: relative;
+  flex: 0 1 calc(144 * var(--ui-unit));
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-6) var(--radius-6) var(--radius-16) var(--radius-16);
+  background: var(--ui-accent);
+}
+
+/* The label of the pack. */
+.ui-example-pack::after {
+  content: "";
+  position: absolute;
+  inset: 36% 16% 24%;
+  border-radius: var(--radius-8);
+  background: var(--ui-surface);
+}
+
+.ui-example-tea {
+  flex: 0 1 calc(96 * var(--ui-unit));
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-4) var(--radius-4) var(--radius-pill) var(--radius-pill);
+  background: var(--ui-accent);
+}
