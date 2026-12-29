@@ -309,6 +309,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PriceBook`: Trade prices beside retail: try a change, watch the margins, then save it.
 - `templates/PricingPage.tsx`
   - `PricingPage`
+- `templates/ProductCatalog.tsx`
+  - `ProductCatalog`
 - `templates/ProductSpotlight.tsx`
   - `ProductSpotlight`
 - `templates/Reports.tsx`
@@ -333,6 +335,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `ShopBasket`
 - `templates/ShopFront.tsx`
   - `ShopFront`: The tea shop: what is in season, and everything on sale by category and price.
+- `templates/ShopHelp.tsx`
+  - `ShopHelp`
 - `templates/SiteFrame.tsx`
   - `SiteHead`
   - `SiteFrame`: The page of a website: its head, the content and its foot.

@@ -1,0 +1,47 @@
+/* Help: the search in the middle, then the topics beside the answers. */
+
+.ui-help-head {
+  justify-items: center;
+}
+
+.ui-help-search {
+  display: grid;
+  gap: calc(12 * var(--ui-unit));
+  max-width: 35rem;
+  margin: 0 auto calc(32 * var(--ui-unit));
+  text-align: start;
+}
+
+.ui-help-search > p {
+  text-align: center;
+}
+
+.ui-help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(24 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-help:not([data-narrow]) {
+  grid-template-columns: calc(224 * var(--ui-unit)) minmax(0, 1fr);
+}
+
+.ui-help-answer {
+  display: grid;
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-help-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit)) calc(12 * var(--ui-unit));
+  color: var(--ui-text);
+}
+
+/* The name of the group stands a step off its first choice, as the choices stand off each other. */
+.ui-help-topics [role="radiogroup"] {
+  margin-top: calc(4 * var(--ui-unit));
+}

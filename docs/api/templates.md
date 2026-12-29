@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
+[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductCatalog](#productcatalog) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [ShopHelp](#shophelp) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
 
 ## AppFrame
 
@@ -647,6 +647,23 @@ export type PricingPageProps = {
 };
 ```
 
+## ProductCatalog
+
+Source: [`kit/src/templates/ProductCatalog.tsx`](../../kit/src/templates/ProductCatalog.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ProductCatalog` | - |
+
+```ts
+type ProductCatalogItem = Product & { stock: number; tags: string[] };
+
+export type ProductCatalogProps = PageStateProps & {
+  products: ProductCatalogItem[];
+  onSave: (next: ProductCatalogItem) => Promise<void>;
+};
+```
+
 ## ProductSpotlight
 
 Source: [`kit/src/templates/ProductSpotlight.tsx`](../../kit/src/templates/ProductSpotlight.tsx)
@@ -968,6 +985,24 @@ export type ShopFrontProps = PageStateProps & {
   /** What the shop is showing off now, and where to read about it. */
   season: { title: string; note: string; href: string };
   itemHref: (id: string) => string;
+};
+```
+
+## ShopHelp
+
+Source: [`kit/src/templates/ShopHelp.tsx`](../../kit/src/templates/ShopHelp.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ShopHelp` | - |
+
+```ts
+type ShopHelpAnswer = { id: string; topic: string; question: string; answer: string };
+
+export type ShopHelpProps = PageStateProps & {
+  answers: ShopHelpAnswer[];
+  onOpen: (id: string | null) => void;
+  onRate: (id: string, stars: number) => void;
 };
 ```
 

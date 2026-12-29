@@ -1,0 +1,45 @@
+/* Products: the filters over a gallery of stock cards. */
+
+.ui-catalog-filters {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-catalog-search {
+  flex: 1 1 calc(240 * var(--ui-unit));
+  max-width: 22.5rem;
+}
+
+/* The menu area is the cell of the grid: the card fills it. */
+.ui-catalog > .ui-context-area {
+  display: grid;
+  min-width: 0;
+}
+
+.ui-catalog-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(12 * var(--ui-unit));
+}
+
+.ui-catalog-art {
+  height: calc(144 * var(--ui-unit));
+}
+
+.ui-catalog-art .ui-example-pack {
+  flex: 0 0 calc(72 * var(--ui-unit));
+}
+
+.ui-catalog-price,
+.ui-catalog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--ui-unit));
+}
+
+.ui-catalog-tags {
+  justify-content: flex-start;
+}
