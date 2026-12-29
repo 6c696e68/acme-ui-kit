@@ -355,7 +355,15 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 `kit/` là bộ giao diện React dựng trên hệ token của trang này; cách dùng nằm ở `docs/`, cách thêm thành phần ở `CONTRIBUTING.md`.
 
 - `kit/src/styles/tokens.kit.css` nhập `tokens.css` và thêm token của kit (`--ui-*` và nhóm của từng thành phần); hai tệp này là nơi duy nhất chứa giá trị thô.
-- Thang chữ, bo góc, chuyển động và lớp xếp chồng dùng chung với trang; thêm bậc mới thì thêm vào `tokens.css`, không đổi bậc đã có.
+- Thang chữ, bo góc, chuyển động và lớp xếp chồng dùng chung với trang; riêng các bậc `--font-size-*` của kit được ghi đè trong `tokens.kit.css` bằng rem để chữ theo cỡ mặc định của trình duyệt, còn trang giữ px; thêm bậc mới thì thêm vào `tokens.css`, không đổi bậc đã có.
+- Cỡ chữ, chiều cao điều khiển, thẻ, hàng và ô ngày, icon cạnh chữ và bề rộng tối đa của khung chữ dùng rem; viền, bo góc, bóng, khoảng đệm, khoảng cách và hình học biểu đồ giữ px.
+- Truy vấn bề rộng trong `@media` dùng em để theo cỡ chữ mặc định của trình duyệt (899px = 56.1875em, 720px = 45em, 640px = 40em, 560px = 35em, 1200px = 75em); `@container` dùng rem vì em ở đó theo cỡ chữ của khung.
+- Trên màn cảm ứng (`hover: none` và `pointer: coarse`), điều khiển cao 32/40/48px (2/2.5/3rem), hàng chọn và ô ngày cao ít nhất 40px, ô nhập chữ giữ ít nhất 16px để điện thoại không phóng to; `kit/src/styles/units.test.ts` canh các quy tắc này.
+- Trên màn cảm ứng, nút chọn nhanh khoảng ngày cao ít nhất 2.5rem và đến 48em thì nằm phía trên các tháng, để ô ngày giữ đủ 40px.
+- Hình tròn đầu nhờ bo góc bằng nửa chiều cao thì dùng `--radius-pill` hoặc `--radius-round`: chiều cao tính bằng rem, bo góc cố định sẽ hết tròn khi chữ to lên. `--header-height` là 52px và chỉ cao thêm khi điều khiển trong thanh không còn vừa.
+- Hộp cao bằng rem thì bề rộng tối thiểu cũng bằng rem (số đếm, phím, số trang, ngày trong tháng) để không bao giờ hẹp hơn chiều cao; menu và cột chữ vẫn giữ px. `size` của `ProgressRing` và `DonutChart` là đường kính ở cỡ gốc 16px.
+- Trong biểu đồ, tên giá trị được chiếm tới nửa bề ngang khi chữ to, vẫn thiếu thì thu nhỏ vừa đủ; nhãn danh mục cuối sẽ tràn mép thì kết thúc đúng ở mép.
+- Ở cỡ chữ 16px, những chỗ khác bản dùng px là: nút dài hơn khung thì xuống dòng giữa các từ, không cắt trong một từ (một từ quá dài có thể làm nút rộng hơn khung); `Segmented` (thanh trượt bên trong) và nhóm nút dính liền thì vuốt ngang khi thiếu chỗ, và mục đang chọn được đưa lại vào tầm nhìn khi bề ngang đổi; bảng tìm lệnh thấp lại trên cửa sổ dưới khoảng 553px để đáy không bị cắt; nhãn biểu đồ vốn bị cắt nay nằm trọn.
 - Màu trung tính theo cửa sổ Relay, màu nhấn theo cửa sổ app; đổi bằng `data-theme` và `data-accent` trên trang hoặc trên một vùng.
 - Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
 - Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.

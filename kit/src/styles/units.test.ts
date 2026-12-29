@@ -1,0 +1,176 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error Node builtins are available in the test runner; the kit's browser types do not declare them.
+import { readdirSync, readFileSync } from 'node:fs';
+// @ts-expect-error Node builtins are available in the test runner; the kit's browser types do not declare them.
+import { dirname, join, relative, resolve, sep } from 'node:path';
+// @ts-expect-error Node builtins are available in the test runner; the kit's browser types do not declare them.
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(here, '../../..');
+const srcRoot = join(repoRoot, 'kit/src');
+
+function collect(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry: { name: string; isDirectory(): boolean }) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? collect(path) : [path];
+  });
+}
+
+const files = new Map<string, string>();
+for (const path of collect(srcRoot)) {
+  if (!/\.(css|ts|tsx)$/.test(path)) continue;
+  files.set(relative(repoRoot, path).split(sep).join('/'), readFileSync(path, 'utf8'));
+}
+const tokensCss = readFileSync(join(repoRoot, 'tokens.css'), 'utf8');
+
+const cssFiles = [...files].filter(([path]) => path.endsWith('.css'));
+const scriptFiles = [...files].filter(([path]) => /\.(ts|tsx)$/.test(path));
+
+const PX = /\d*\.?\d+px\b/i;
+const ROOT_FONT_SIZE = /(?<![\w-])font-size\s*:/;
+const blankComments = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\n]/g, ' '));
+const lineAt = (text: string, index: number): number => text.slice(0, index).split('\n').length;
+
+function get(path: string): string {
+  const text = files.get(path);
+  if (text === undefined) throw new Error(`${path} is missing from the scanned sources`);
+  return text;
+}
+
+describe('units', () => {
+  it('keeps type and control tokens in rem', () => {
+    const path = 'kit/src/styles/tokens.kit.css';
+    const text = blankComments(get(path));
+    const problems: string[] = [];
+    for (const match of text.matchAll(/(--(?:font-size|ui-control)-[a-z0-9-]+)\s*:\s*([^;{}]+);/g)) {
+      const value = match[2] ?? '';
+      if (PX.test(value)) problems.push(`${path}:${lineAt(text, match.index)} ${match[1]} is in px`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('overrides every font-size step of tokens.css in tokens.kit.css', () => {
+    const path = 'kit/src/styles/tokens.kit.css';
+    const text = blankComments(get(path));
+    const steps = new Set([...tokensCss.matchAll(/--font-size-(\d+)\s*:/g)].map((match) => match[1]));
+    const overridden = new Set([...text.matchAll(/--font-size-(\d+)\s*:/g)].map((match) => match[1]));
+    const rootAt = text.search(/:root\s*\{/);
+    const line = rootAt >= 0 ? lineAt(text, rootAt) : 1;
+    const problems = [...steps]
+      .filter((step) => !overridden.has(step))
+      .map((step) => `${path}:${line} --font-size-${step} from tokens.css is missing from the override`);
+    expect(problems).toEqual([]);
+  });
+
+  it('uses em for @media width queries', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/@media\b([^{]*)\{/g)) {
+        const query = match[1] ?? '';
+        if (/\b(?:width|inline-size)\b/i.test(query) && PX.test(query)) {
+          problems.push(`${path}:${lineAt(text, match.index)} @media width query uses px`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('uses rem for @container width queries, not em or px', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/@container\b([^{]*)\{/g)) {
+        const query = match[1] ?? '';
+        if (/\b(?:width|inline-size)\b/i.test(query) && /(?:\d*\.?\d+)(?:em|px)\b/i.test(query.replace(/\brem\b/gi, ''))) {
+          problems.push(`${path}:${lineAt(text, match.index)} @container width query uses em or px`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('has no px line-height in style sheets', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/(?<![\w-])line-height\s*:\s*([^;{}]+);/g)) {
+        if (PX.test(match[1] ?? '')) problems.push(`${path}:${lineAt(text, match.index)} line-height is in px`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('never sets a font-size on html or :root', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        const selector = match[1] ?? '';
+        const declaration = ROOT_FONT_SIZE.exec(match[2] ?? '');
+        if (!declaration) continue;
+        const targetsRoot = /:root\b/.test(selector) || /(?:^|[^\w.-])html(?![\w-])/i.test(selector);
+        if (!targetsRoot) continue;
+        const open = match.index + match[0].indexOf('{') + 1;
+        problems.push(`${path}:${lineAt(text, open + declaration.index)} ${selector.trim()} sets a font-size`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('uses em for media query strings in TypeScript', () => {
+    const problems: string[] = [];
+    const query = /(?:max|min)-width\s*:\s*\d*\.?\d+px\b|\(\s*(?:width|inline-size)\s*(?:<=|>=|<|>|:)\s*\d*\.?\d+px\b/gi;
+    for (const [path, text] of scriptFiles) {
+      for (const match of text.matchAll(query)) {
+        problems.push(`${path}:${lineAt(text, match.index)} media query string uses px`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('gives a box with a rem or control height a rem width too', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+        const body = match[2] ?? '';
+        if (!/(?<![\w-])(?:min-)?height\s*:[^;]*(?:\d\s*rem\b|var\(--ui-control-)/.test(body)) continue;
+        for (const width of body.matchAll(/(?<![\w-])(min-width|width)\s*:\s*(\d*\.?\d+)px\b/g)) {
+          const px = Number(width[2]);
+          if (px < 16 || px > 100) continue;
+          const open = match.index + match[0].indexOf('{') + 1;
+          problems.push(`${path}:${lineAt(text, open + width.index)} ${(match[1] ?? '').trim()} has a height that follows the root font size and ${width[1]}: ${width[2]}px; write it as ${px / 16}rem, or the box turns narrow at a large root font size`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it('matches the Shell and DatePicker queries in their style sheets', () => {
+    const problems: string[] = [];
+    const conditions = (path: string): string[] => {
+      const text = blankComments(get(path));
+      return [...text.matchAll(/@media\b([^{]*)\{/g)].map((match) => (match[1] ?? '').replace(/\s+/g, ' ').trim());
+    };
+
+    const shellTsPath = 'kit/src/components/Shell.tsx';
+    const shellCssPath = 'kit/src/components/shell.css';
+    const shellQuery = /SHELL_COMPACT_QUERY\s*=\s*(['"])([^'"]+)\1/.exec(get(shellTsPath))?.[2];
+    if (!shellQuery) problems.push(`${shellTsPath}:1 SHELL_COMPACT_QUERY is not declared`);
+    else if (!conditions(shellCssPath).includes(shellQuery.replace(/\s+/g, ' ').trim())) {
+      problems.push(`${shellCssPath}:1 @media ${shellQuery} from Shell.tsx is missing`);
+    }
+
+    const dateTsPath = 'kit/src/components/DatePicker.tsx';
+    const dateCssPath = 'kit/src/components/date.css';
+    const dateQuery = /const narrow = useMediaQuery\(\s*(['"])([^'"]+)\1\s*\)/.exec(get(dateTsPath))?.[2];
+    if (!dateQuery) problems.push(`${dateTsPath}:1 the DatePicker narrow query is not declared`);
+    else if (!conditions(dateCssPath).some((list) => list.split(', ').includes(dateQuery.replace(/\s+/g, ' ').trim()))) {
+      problems.push(`${dateCssPath}:1 @media ${dateQuery} from DatePicker.tsx is missing`);
+    }
+
+    expect(problems).toEqual([]);
+  });
+});

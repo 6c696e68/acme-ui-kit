@@ -20,6 +20,8 @@ npm run check
 
 - Classes: `ui-<component>-<part>`. Variants are `data-*` attributes; states are ARIA or `data-*`.
 - CSS reads tokens only. Variables private to a rule start with `--_`.
+- Units: type, controls, tags, rows, day cells, icons beside text and max-widths of text panels use `rem`; widths in `@media` use `em` and in `@container` use `rem`. Borders, radii, shadows, padding, gaps and chart geometry stay `px`; no `px` `line-height`.
+- Touch: `--ui-control-*` rises to 32/40/48px and text inputs keep at least 16px on coarse pointers; `kit/src/styles/units.test.ts` guards these unit rules.
 - Token names are written out: `--button-shadow-hover`, not `--btn-sh`.
 - No run-time dependency besides `react` and `react-dom`.
 - Money is an integer in the smallest unit.

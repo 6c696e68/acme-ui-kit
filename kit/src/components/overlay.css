@@ -62,7 +62,7 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 32px;
+  min-height: 2rem;
   padding: 5px 9px;
   border: 0;
   border-radius: var(--radius-9);
@@ -90,8 +90,8 @@
 
 .ui-menu-item .ui-icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   color: var(--ui-text-muted);
 }
 
@@ -129,8 +129,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-menu-check .ui-icon {
@@ -153,7 +153,7 @@
 /* On a touch screen the items are as tall as a finger needs. */
 @media (hover: none) and (pointer: coarse) {
   .ui-menu-item {
-    min-height: 40px;
+    min-height: var(--ui-control-medium);
     font-size: var(--font-size-15);
   }
 }
@@ -165,7 +165,7 @@
   --_edge: var(--ui-tone-edge);
   z-index: var(--layer-tooltip);
   width: max-content;
-  max-width: min(260px, calc(100vw - 16px));
+  max-width: min(16.25rem, calc(100vw - 16px));
   padding: 5px 9px;
   border-radius: var(--radius-8);
   background: var(--ui-glass-depth);

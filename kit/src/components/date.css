@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  height: 32px;
+  min-height: 2rem;
 }
 
 .ui-calendar-title {
@@ -33,8 +33,8 @@
 
 .ui-calendar-nav {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 span.ui-calendar-nav {
@@ -51,28 +51,30 @@ span.ui-calendar-nav {
 
 .ui-calendar-week {
   display: grid;
-  grid-template-columns: repeat(7, 36px);
+  grid-template-columns: repeat(7, 2.25rem);
 }
 
 .ui-calendar-weekday {
   display: grid;
   place-items: center;
-  height: 28px;
+  min-height: 1.75rem;
   color: var(--ui-text-muted);
   font-size: var(--font-size-11);
   font-weight: var(--font-weight-semibold);
 }
 
 .ui-calendar-blank {
-  height: 36px;
+  height: 2.25rem;
 }
 
 .ui-calendar-day {
+  /* Half the height of a day: the band of a range is as tall as the day. */
+  --_half: 1.125rem;
   position: relative;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
   border: 0;
   border-radius: var(--radius-round);
@@ -159,16 +161,16 @@ span.ui-calendar-nav {
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block: calc(50% - 18px);
+  inset-block: calc(50% - var(--_half));
   background: var(--ui-accent-soft);
 }
 
 .ui-calendar-day[aria-selected=true][data-range-start]::before {
-  inset-inline: 50% calc(50% - 18px);
+  inset-inline: 50% calc(50% - var(--_half));
 }
 
 .ui-calendar-day[aria-selected=true][data-range-end]::before {
-  inset-inline: calc(50% - 18px) 50%;
+  inset-inline: calc(50% - var(--_half)) 50%;
 }
 
 .ui-calendar-day[aria-disabled=true] {
@@ -218,7 +220,7 @@ span.ui-calendar-nav {
 }
 
 .ui-date-preset {
-  min-height: 32px;
+  min-height: 2rem;
   padding: 5px 10px;
   border: 0;
   border-radius: var(--radius-8);
@@ -253,7 +255,44 @@ span.ui-calendar-nav {
   cursor: pointer;
 }
 
-@media (max-width: 640px) {
+/* On a touch screen the days and the month arrows are as tall as a finger needs; seven columns still fit 320px. */
+@media (hover: none) and (pointer: coarse) {
+  /* The second selector outranks the size IconButton gives itself. */
+  .ui-calendar-nav,
+  .ui-calendar .ui-button.ui-calendar-nav {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .ui-calendar,
+  .ui-calendar-month {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* A column is 40px and gives way only where the screen cannot hold seven of them. */
+  .ui-calendar-week {
+    grid-template-columns: repeat(7, minmax(0, 2.5rem));
+  }
+
+  .ui-calendar-blank,
+  .ui-calendar-day {
+    width: 100%;
+    height: 2.5rem;
+  }
+
+  .ui-calendar-day {
+    --_half: 1.25rem;
+  }
+
+  .ui-date-preset {
+    min-height: 2.5rem;
+  }
+}
+
+/* The presets go above the months where the screen is narrow, and on a touch screen already where 40px days
+   would not fit beside them. */
+@media (max-width: 40em), (hover: none) and (pointer: coarse) and (max-width: 48em) {
   .ui-date-panel[data-presets] {
     flex-direction: column;
   }

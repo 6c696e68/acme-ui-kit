@@ -42,8 +42,8 @@
 
 .ui-alert > .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   margin-top: 1px;
   color: var(--_ink);
 }
@@ -87,7 +87,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 8px 16px;
   background: var(--ui-glass-depth);
   background-color: var(--_tone);
@@ -131,14 +131,14 @@
 
 .ui-banner-text > .ui-icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 /* The words leave room for the icon and its gap, so only the action wraps to a line of its own.
    On two lines they start beside the icon: centred, a short line would drift away from it. */
 .ui-banner-text > .ui-icon + span {
-  max-width: calc(100% - 16px - 10px);
+  max-width: calc(100% - 1rem - 10px);
   text-align: start;
 }
 

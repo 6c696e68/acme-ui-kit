@@ -135,3 +135,48 @@ describe('parts and trends', () => {
     expect(container.innerHTML).not.toMatch(/NaN/);
   });
 });
+
+describe('large text in a narrow chart', () => {
+  it('gives the value names up to half the width, shrinks them to fit and keeps the last label inside', () => {
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    document.documentElement.style.fontSize = '32px';
+    try {
+      const { container } = render(<LineChart label="Stars" categories={['September']} series={[{ label: 'A', values: [1000000] }]} />);
+      const value = container.querySelector<SVGTextElement>('text.ui-chart-axis[text-anchor="end"]');
+      expect(Number(value?.getAttribute('x'))).toBe(92);
+      expect(value?.style.fontSize).toMatch(/^calc\(var\(--font-size-11\) \* 0\.\d+\)$/);
+      const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);
+      expect([last?.textContent, last?.getAttribute('x'), last?.getAttribute('text-anchor')]).toEqual(['September', '200', 'end']);
+    } finally {
+      width.mockRestore();
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('ends a long last category at the edge of the chart', () => {
+    const { container } = render(<LineChart label="Orders" categories={['Jan', 'The whole of September']} series={[{ label: 'A', values: [1, 2] }]} />);
+    const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);
+    expect([last?.getAttribute('x'), last?.getAttribute('text-anchor')]).toEqual(['600', 'end']);
+  });
+
+  it('settles in a chart with no room for names, with the text measured as it is drawn', () => {
+    const proto = SVGElement.prototype as unknown as { getComputedTextLength?: () => number };
+    // As a browser does, the length follows the size the text is set in.
+    proto.getComputedTextLength = function (this: SVGElement) {
+      return 40 * Number(/\* ([\d.]+)\)/.exec(this.style.fontSize)?.[1] ?? 1);
+    };
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get');
+    try {
+      for (const px of [0, 2, 8, 17, 30, 60]) {
+        width.mockReturnValue(px);
+        const { container, unmount } = render(<BarChart label="Tiny" categories={['Jan', 'Feb']} series={[{ label: 'A', values: [1, 1000000] }]} />);
+        const size = container.querySelector<SVGTextElement>('text.ui-chart-axis[text-anchor="end"]')?.style.fontSize ?? '';
+        expect(size).not.toMatch(/NaN|\* 0\)/);
+        unmount();
+      }
+    } finally {
+      width.mockRestore();
+      delete proto.getComputedTextLength;
+    }
+  });
+});

@@ -36,8 +36,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 18px;
-  height: 20px;
+  width: 1.125rem;
+  height: 1.25rem;
 }
 
 /* The real control lies over the drawing, a little larger, and is not seen. */
@@ -45,8 +45,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   margin: 0;
   opacity: 0;
   transform: translate(-50%, -50%);
@@ -59,8 +59,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: var(--radius-6);
   background: var(--ui-glass-sheen);
   background-color: var(--ui-glass-tint);
@@ -76,8 +76,8 @@
 }
 
 .ui-check-box svg {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
@@ -94,8 +94,8 @@
 }
 
 .ui-check-dot {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: var(--radius-round);
   background: currentColor;
   transform: scale(0);
@@ -171,7 +171,7 @@
 
 .ui-check-label {
   font-size: var(--font-size-14);
-  line-height: 20px;
+  line-height: 1.4286;
   overflow-wrap: anywhere;
 }
 
@@ -202,11 +202,11 @@
   --_edge: var(--ui-tone-edge);
   position: relative;
   flex: none;
-  width: 44px;
-  height: 20px;
+  width: 2.75rem;
+  height: 1.25rem;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-10);
+  border-radius: var(--radius-pill);
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade);
   cursor: pointer;
@@ -256,11 +256,11 @@
 .ui-switch-knob::before {
   content: "";
   position: absolute;
-  inset-inline-start: 2px;
-  top: 2px;
-  width: 26px;
-  height: 16px;
-  border-radius: var(--radius-8);
+  inset-inline-start: 0.125rem;
+  top: 0.125rem;
+  width: 1.625rem;
+  height: 1rem;
+  border-radius: var(--radius-pill);
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
   transition: inset-inline-start var(--duration-200), top var(--duration-200), width var(--duration-200), height var(--duration-200), border-radius var(--duration-200), background-color var(--duration-200), box-shadow var(--duration-200);
@@ -268,41 +268,41 @@
 
 .ui-switch[aria-checked=true] .ui-switch-knob {
   --_tone: var(--ui-on-accent);
-  transform: translateX(14px);
+  transform: translateX(31.8182%);
 }
 
 /* The knob swells into a glass lens while it is held. */
 .ui-switch:not(:disabled):active .ui-switch-knob::before {
-  inset-inline-start: -5px;
-  top: -2px;
-  width: 40px;
-  height: 24px;
-  border-radius: var(--radius-12);
+  inset-inline-start: -0.3125rem;
+  top: -0.125rem;
+  width: 2.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-pill);
   background: var(--relay-knob-pressed);
   box-shadow: var(--relay-knob-pressed-shadow);
 }
 
 .ui-switch[data-size=sm] {
-  width: 34px;
-  height: 16px;
-  border-radius: var(--radius-8);
+  width: 2.125rem;
+  height: 1rem;
+  border-radius: var(--radius-pill);
 }
 
 .ui-switch[data-size=sm] .ui-switch-knob::before {
-  width: 20px;
-  height: 12px;
-  border-radius: var(--radius-6);
+  width: 1.25rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
 }
 
 .ui-switch[data-size=sm][aria-checked=true] .ui-switch-knob {
-  transform: translateX(10px);
+  transform: translateX(29.4118%);
 }
 
 .ui-switch[data-size=sm]:not(:disabled):active .ui-switch-knob::before {
-  inset-inline-start: -4px;
-  width: 30px;
-  height: 20px;
-  border-radius: var(--radius-10);
+  inset-inline-start: -0.25rem;
+  width: 1.875rem;
+  height: 1.25rem;
+  border-radius: var(--radius-pill);
 }
 
 .ui-switch-row {
@@ -389,8 +389,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-10);
   background: var(--ui-neutral-soft);
   color: var(--ui-text);
@@ -535,8 +535,8 @@
 
 .ui-segmented-item .ui-icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-segmented-label {
@@ -581,4 +581,11 @@
 .ui-segmented-item[aria-checked=true]:focus-visible {
   outline-color: var(--ui-on-segment);
   outline-offset: -4px;
+}
+
+/* On a touch screen the rows of checkboxes, radios and switches are as tall as a finger needs; the box stays on the first line. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-check {
+    padding-block: calc((var(--ui-control-medium) - 1.25rem) / 2);
+  }
 }

@@ -30,7 +30,7 @@
   flex: none;
   align-items: center;
   gap: 7px;
-  height: 36px;
+  height: var(--ui-control-medium);
   padding: 0 14px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -79,12 +79,12 @@
 }
 
 .ui-tab .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-tab-count {
-  min-width: 18px;
+  min-width: 1.125rem;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   background: var(--ui-neutral-soft);
@@ -101,7 +101,7 @@
   z-index: -1;
   top: 4px;
   left: 0;
-  height: 36px;
+  height: var(--ui-control-medium);
   border-radius: var(--radius-pill);
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
@@ -153,7 +153,7 @@
 }
 
 .ui-tabs[data-variant=line] .ui-tab {
-  height: 42px;
+  height: 2.625rem;
   padding: 0 2px;
   border-radius: var(--radius-4);
 }
@@ -166,7 +166,7 @@
 }
 
 .ui-tabs[data-variant=box] .ui-tab {
-  height: 30px;
+  height: 1.875rem;
   padding: 0 14px;
   border-radius: var(--radius-pill);
   font-size: var(--font-size-13);
@@ -174,7 +174,7 @@
 
 .ui-tabs[data-variant=box] .ui-tabs-pill {
   --_tone: var(--ui-segment-on);
-  height: 30px;
+  height: 1.875rem;
 }
 
 .ui-tabs-panel {
@@ -220,7 +220,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 52px;
+  min-height: 3.25rem;
   padding: 12px 8px;
   border: 0;
   border-radius: var(--radius-8);
@@ -260,8 +260,8 @@
 
 .ui-accordion-button .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   color: var(--ui-text-muted);
 }
 
@@ -337,13 +337,13 @@
 
 .ui-crumbs .ui-icon {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   color: var(--ui-text-soft);
 }
 
 .ui-crumb {
-  max-width: 240px;
+  max-width: 15rem;
   overflow: hidden;
   padding: 3px 4px;
   border-radius: var(--radius-5);
@@ -388,8 +388,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-width: 32px;
-  height: 32px;
+  min-width: 2rem;
+  min-height: 2rem;
   padding: 0 8px;
   border: 0;
   border-radius: var(--radius-9);
@@ -431,12 +431,12 @@
 }
 
 .ui-page .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-pages-gap {
-  width: 24px;
+  width: 1.5rem;
   color: var(--ui-text-muted);
   text-align: center;
 }
@@ -474,8 +474,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 1.625rem;
+  height: 1.625rem;
   border-radius: var(--radius-round);
   background: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
@@ -496,8 +496,8 @@
 }
 
 .ui-step-mark .ui-icon {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   stroke-width: 2.4;
 }
 
@@ -517,7 +517,7 @@
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
-  line-height: 24px;
+  line-height: 1.5rem;
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -567,9 +567,9 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 .ui-steps[data-orientation=vertical] .ui-step:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 30px;
+  top: calc(1.625rem + 4px);
   bottom: 4px;
-  inset-inline-start: 12px;
+  inset-inline-start: calc(0.8125rem - 1px);
   width: 2px;
   border-radius: var(--radius-1);
   background: var(--ui-line-strong);
@@ -620,14 +620,38 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
   background: var(--ui-tone-rod);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .ui-steps[data-orientation=horizontal] {
     flex-direction: column;
   }
 
   .ui-page {
-    min-width: 36px;
-    height: 36px;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+}
+
+/* On a touch screen the pressed controls are as tall as a finger needs; the rows still fit 320px. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-tabs,
+  .ui-crumbs {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ui-page {
+    min-height: var(--ui-control-medium);
+  }
+
+  .ui-tabs[data-variant=box] .ui-tab,
+  .ui-tabs[data-variant=box] .ui-tabs-pill {
+    height: var(--ui-control-medium);
+  }
+
+  /* The extra height is taken back by the margin, so the label stays beside its number. */
+  button.ui-step-label {
+    min-height: var(--ui-control-medium);
+    margin-block: calc((1.5rem - var(--ui-control-medium)) / 2);
   }
 }
 

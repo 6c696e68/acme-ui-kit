@@ -108,7 +108,7 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 32px;
+  min-height: 2rem;
   padding: 5px 10px;
   border-radius: var(--radius-8);
   color: var(--ui-text);
@@ -121,8 +121,8 @@
 }
 
 .ui-sidebar-item .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   color: var(--ui-text-muted);
   transition: color var(--duration-200);
 }
@@ -178,7 +178,7 @@
 /* On a touch screen the items are as tall as a finger needs. */
 @media (hover: none) and (pointer: coarse) {
   .ui-sidebar-item {
-    min-height: 40px;
+    min-height: 2.5rem;
     font-size: var(--font-size-15);
   }
 }
@@ -286,7 +286,7 @@
 
 /* ----- Narrow screens: the sidebar slides in over the page, in the shape and glass of a left Drawer ----- */
 
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .ui-shell {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -360,14 +360,14 @@
 }
 
 /* The global .01ms transition still leaves the open sidebar hidden to focus for a frame; none keeps focus inside. */
-@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 56.1875em) and (prefers-reduced-motion: reduce) {
   .ui-shell[data-sidebar-open] .ui-sidebar,
   .ui-shell[data-sidebar-open] .ui-sidebar * {
     transition: none !important;
   }
 }
 
-@media (max-width: 899px) and (forced-colors: active) {
+@media (max-width: 56.1875em) and (forced-colors: active) {
   .ui-sidebar {
     border: 1px solid;
   }

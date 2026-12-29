@@ -2,8 +2,8 @@
 
 .ui-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -296,8 +296,8 @@ a:not([class]):not([aria-disabled=true]):active {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-10);
   background-color: var(--_tone);
   box-shadow: var(--ui-tone-shade), var(--ui-tone-cast);
@@ -305,30 +305,30 @@ a:not([class]):not([aria-disabled=true]):active {
 }
 
 .ui-tile .ui-icon {
-  width: 19px;
-  height: 19px;
+  width: 1.1875rem;
+  height: 1.1875rem;
 }
 
 .ui-tile[data-size=sm] {
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: var(--radius-6);
 }
 
 .ui-tile[data-size=sm] .ui-icon {
-  width: 13px;
-  height: 13px;
+  width: 0.8125rem;
+  height: 0.8125rem;
 }
 
 .ui-tile[data-size=lg] {
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   border-radius: var(--radius-13);
 }
 
 .ui-tile[data-size=lg] .ui-icon {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .ui-tile[data-tone=accent] {
@@ -370,8 +370,8 @@ a:not([class]):not([aria-disabled=true]):active {
 .ui-kbd {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
   padding: 0 5px;
   border-radius: var(--radius-5);
   background: var(--ui-neutral-soft);
@@ -387,8 +387,8 @@ a:not([class]):not([aria-disabled=true]):active {
 .ui-spinner {
   display: inline-block;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-round);
@@ -396,14 +396,14 @@ a:not([class]):not([aria-disabled=true]):active {
 }
 
 .ui-spinner[data-size=sm] {
-  width: 12px;
-  height: 12px;
+  width: 0.75rem;
+  height: 0.75rem;
   border-width: 1.5px;
 }
 
 .ui-spinner[data-size=lg] {
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-width: 3px;
 }
 

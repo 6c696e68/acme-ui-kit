@@ -8,7 +8,7 @@
   gap: 16px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .ui-main-aside {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
@@ -23,17 +23,17 @@
 
 .ui-filters > .ui-input {
   flex: 1 1 240px;
-  max-width: 360px;
+  max-width: 22.5rem;
 }
 
 .ui-filters-select {
   flex: none;
-  width: 160px;
+  width: 10rem;
 }
 
 /* A field is as wide as its row; beside buttons in a page header it would push them off the line. */
 .ui-page-header-actions > .ui-date-range {
-  width: 270px;
+  width: 16.875rem;
   max-width: 100%;
 }
 
@@ -107,13 +107,13 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-@container (min-width: 456px) {
+@container (min-width: 28.5rem) {
   .ui-kpis > .ui-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@container (min-width: 928px) {
+@container (min-width: 58rem) {
   .ui-kpis > .ui-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

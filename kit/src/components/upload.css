@@ -38,8 +38,8 @@
 .ui-dropzone-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   margin-bottom: 4px;
   border-radius: var(--radius-10);
   background: var(--ui-neutral-soft);
@@ -58,7 +58,7 @@
 }
 
 .ui-dropzone-button {
-  height: var(--ui-control-small);
+  min-height: var(--ui-control-small);
   margin-top: 8px;
   padding: 0 13px;
   border-radius: var(--radius-pill);
@@ -119,8 +119,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius-10);
   background: var(--ui-neutral-soft);
   color: var(--ui-text);

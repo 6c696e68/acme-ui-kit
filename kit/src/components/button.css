@@ -8,7 +8,8 @@
   justify-content: center;
   gap: 7px;
   flex: none;
-  min-width: 0;
+  min-width: min-content;
+  max-width: 100%;
   min-height: var(--_height);
   padding: 0 16px;
   border: 0;
@@ -19,7 +20,8 @@
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-medium);
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
@@ -34,13 +36,14 @@
 
 .ui-button-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* A label wraps between words; min-width of the button keeps each word whole. */
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .ui-button .ui-icon {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
 }
 
 .ui-button[data-size=sm] {
@@ -51,8 +54,8 @@
 }
 
 .ui-button[data-size=sm] .ui-icon {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .ui-button[data-size=lg] {
@@ -195,13 +198,13 @@
 }
 
 .ui-button[data-icon-only] .ui-icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .ui-button[data-icon-only][data-size=sm] .ui-icon {
-  width: 15px;
-  height: 15px;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 
 /* ----- Group ----- */
@@ -211,11 +214,25 @@
   flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .ui-button-group[data-attached] {
   flex-wrap: nowrap;
   gap: 1px;
+  max-width: calc(100% + 8px);
+  /* It scrolls sideways when it does not fit; the room around it keeps focus rings and shadows whole. */
+  /* More below, where a large filled button casts its shadow when it lifts. */
+  margin: -4px -4px -10px;
+  padding: 4px 4px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.ui-button-group[data-attached]::-webkit-scrollbar {
+  display: none;
 }
 
 .ui-button-group[data-attached] > .ui-button:not(:first-child) {

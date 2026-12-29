@@ -1253,9 +1253,9 @@ export type ProgressRingProps = {
   value: number;
   max?: number;
   tone?: ProgressTone;
-  /** The diameter in px. */
+  /** The diameter in px at a root font size of 16px; it grows with the root font size. */
   size?: number;
-  /** The width of the line in px. */
+  /** The width of the line in px at the same root size. */
   thickness?: number;
   /** In the middle; the percentage by default, `null` for nothing. */
   children?: ReactNode;
@@ -1651,7 +1651,7 @@ export const useShell = (): ShellContext
 The state of the shell: whether the screen is narrow, and whether the sidebar is open over the page.
 
 ```ts
-export const SHELL_COMPACT_QUERY = '(max-width: 899px)'
+export const SHELL_COMPACT_QUERY = '(max-width: 56.1875em)'
 ```
 
 Below this width the sidebar leaves the layout and slides in over the page.

@@ -28,9 +28,9 @@
 .ui-timeline-item:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 28px;
+  top: 1.75rem;
   bottom: 2px;
-  left: 13px;
+  left: 0.8125rem;
   width: 1px;
   background: var(--ui-line-strong);
 }
@@ -39,8 +39,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 27px;
-  height: 24px;
+  width: 1.6875rem;
+  height: 1.5rem;
 }
 
 .ui-timeline-mark:not([data-icon])::before {
@@ -54,7 +54,7 @@
 .ui-timeline-mark[data-icon] {
   --_edge: var(--ui-glass-edge-wash);
   position: relative;
-  height: 27px;
+  height: 1.6875rem;
   border-radius: var(--radius-round);
   background: var(--_soft);
   box-shadow: var(--ui-glass-shade-wash);
@@ -112,7 +112,7 @@
   align-items: center;
   gap: 7px;
   min-width: 0;
-  min-height: 32px;
+  min-height: 2rem;
   padding-inline-end: 8px;
   border-radius: var(--radius-8);
   cursor: default;
@@ -144,7 +144,7 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 14px;
+  width: 0.875rem;
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   transition: transform var(--duration-160) var(--ease-out);
@@ -191,7 +191,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: 4px 6px 4px 14px;
   border-bottom: 1px solid var(--ui-line);
   color: var(--ui-text-muted);
@@ -274,7 +274,7 @@
 }
 
 .ui-month-grid td {
-  height: 112px;
+  height: 7rem;
   padding: 5px;
   border: 1px solid var(--ui-line);
   vertical-align: top;
@@ -292,8 +292,8 @@
 .ui-month-day {
   display: grid;
   place-items: center;
-  min-width: 26px;
-  height: 26px;
+  min-width: 1.625rem;
+  height: 1.625rem;
   padding: 0 4px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -349,7 +349,7 @@ button.ui-month-day:not(:disabled, [aria-disabled=true]):active {
   gap: 5px;
   width: 100%;
   min-width: 0;
-  min-height: 22px;
+  min-height: 1.375rem;
   padding: 0 5px;
   border: 0;
   border-radius: var(--radius-5);
@@ -423,21 +423,21 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   margin-top: 3px;
 }
 
-@container (max-width: 640px) {
+@container (max-width: 40rem) {
   .ui-month-grid th {
     padding: 6px 0;
     text-align: center;
   }
 
   .ui-month-grid td {
-    height: 52px;
+    height: 3.25rem;
     padding: 3px 0;
     border-inline: 0;
   }
 
   .ui-month-day {
-    min-width: 32px;
-    height: 32px;
+    min-width: 2rem;
+    height: 2rem;
     margin: 0 auto;
   }
 
@@ -467,7 +467,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   display: flex;
   flex: 1 0 264px;
   flex-direction: column;
-  max-width: 340px;
+  max-width: 21.25rem;
   padding: 8px;
   border-radius: var(--radius-14);
   background: var(--ui-box);
@@ -482,7 +482,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 34px;
+  min-height: 2.125rem;
   padding: 0 2px 4px 6px;
   font-size: var(--font-size-13);
 }
@@ -498,7 +498,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
 .ui-kanban-cards {
   display: grid;
   gap: 8px;
-  min-height: 60px;
+  min-height: 3.75rem;
   margin: 0;
   padding: 0;
   align-content: start;
@@ -601,13 +601,13 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
 
 .ui-chat-face {
   flex: none;
-  width: 28px;
+  width: 1.75rem;
 }
 
 .ui-chat-stack {
   display: grid;
   justify-items: start;
-  max-width: min(76%, 480px);
+  max-width: min(76%, 30rem);
 }
 
 .ui-chat-row[data-mine] .ui-chat-stack {
@@ -667,8 +667,8 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   flex: 1;
   field-sizing: content;
   min-width: 0;
-  min-height: 28px;
-  max-height: 140px;
+  min-height: 1.75rem;
+  max-height: 8.75rem;
   padding: 4px 8px;
   border: 0;
   outline: 0;
@@ -676,7 +676,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   color: var(--ui-text);
   font: inherit;
   font-size: var(--font-size-14);
-  line-height: 20px;
+  line-height: 1.4286;
   resize: none;
 }
 
@@ -684,9 +684,9 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   color: var(--ui-text-muted);
 }
 
-@media (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   .ui-composer-text {
-    font-size: var(--font-size-16);
+    font-size: max(16px, var(--font-size-16));
   }
 }
 

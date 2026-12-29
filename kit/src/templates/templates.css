@@ -31,7 +31,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   width: 100%;
-  max-width: 400px;
+  max-width: 25rem;
   margin: auto;
   padding-top: 32px;
 }
@@ -52,11 +52,14 @@
 .ui-auth-side {
   position: sticky;
   top: 12px;
+  /* Stretched over the whole row it would have nowhere to stick. */
+  align-self: start;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 20px;
-  height: calc(100vh - 24px);
+  min-height: calc(100vh - 24px);
+  min-height: calc(100dvh - 24px);
   margin: 12px 12px 12px 0;
   padding: 44px;
 }
@@ -76,7 +79,7 @@
   gap: 10px;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .ui-auth {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -107,7 +110,7 @@
 }
 
 .ui-error-page > p {
-  max-width: 440px;
+  max-width: 27.5rem;
 }
 
 .ui-error-page-actions {
@@ -121,7 +124,7 @@
 /* ----- Settings ----- */
 
 .ui-settings {
-  max-width: 760px;
+  max-width: 47.5rem;
   margin-inline: auto;
 }
 
@@ -167,7 +170,7 @@
 }
 
 .ui-notices .ui-table :is(th, td):not(:first-child) {
-  width: 84px;
+  width: 5.25rem;
   text-align: center;
 }
 
@@ -179,6 +182,7 @@
 
 .ui-site {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--ui-page);
   color: var(--ui-text);
 }
@@ -186,7 +190,7 @@
 .ui-page-head {
   display: grid;
   gap: 12px;
-  max-width: 720px;
+  max-width: 45rem;
   margin: 0 auto 36px;
   text-align: center;
   text-wrap: balance;
@@ -216,7 +220,7 @@
   justify-items: start;
   gap: 18px;
   width: 100%;
-  max-width: 720px;
+  max-width: 45rem;
   margin-inline: auto;
 }
 

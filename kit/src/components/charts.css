@@ -33,10 +33,21 @@
   stroke: var(--ui-line-strong);
 }
 
-.ui-chart-axis {
+.ui-chart-axis,
+.ui-chart-sizer {
   fill: var(--ui-text-muted);
   font-size: var(--font-size-11);
   font-variant-numeric: tabular-nums;
+}
+
+/* Anchors are given for left-to-right text; in a right-to-left page `end` would put a label outside the chart. */
+.ui-chart-axis {
+  direction: ltr;
+}
+
+/* The value names at full size, there to be measured. */
+.ui-chart-sizer {
+  visibility: hidden;
 }
 
 .ui-chart-axis[data-active] {
@@ -140,7 +151,7 @@
   display: grid;
   gap: 3px;
   width: max-content;
-  max-width: 220px;
+  max-width: 13.75rem;
   padding: 8px 10px;
   border-radius: var(--radius-10);
   color: var(--ui-text);
@@ -202,10 +213,15 @@
 .ui-donut-ring {
   position: relative;
   flex: none;
+  width: min(var(--_donut-size, 10.5rem), 100%);
+  max-width: 100%;
+  aspect-ratio: 1;
 }
 
 .ui-donut-ring svg {
   display: block;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
 }
 
@@ -253,7 +269,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 28px;
+  min-height: 1.75rem;
 }
 
 .ui-donut-list span {
