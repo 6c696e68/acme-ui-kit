@@ -68,7 +68,7 @@
 
 /* A TV can cut the edges off: the content of a website keeps clear of them, its backgrounds still reach them. Inside
    an AppShell the frame has done that already. */
-.ui-shell-content :is(.ui-site-wrap, .ui-site-header, .ui-site-footer) {
+.ui-shell-content :is(.ui-site-wrap, .ui-site-header, .ui-site-footer, .ui-announce) {
   --ui-safe-inline: 0px;
   --ui-safe-block: 0px;
 }
@@ -707,12 +707,38 @@
   justify-content: center;
   gap: calc(8 * var(--ui-unit));
   min-height: 2.5rem;
-  padding: calc(4 * var(--ui-unit)) calc(12 * var(--ui-unit));
+  padding: calc(4 * var(--ui-unit) + var(--ui-safe-block)) calc(12 * var(--ui-unit) + var(--ui-safe-inline)) calc(4 * var(--ui-unit));
   background: var(--ui-glass-depth);
   background-color: var(--_tone);
   box-shadow: var(--ui-tone-shade-strip);
   color: var(--ui-on-strong);
   font-size: var(--font-size-13);
+}
+
+/* The bar has kept the top edge clear for a head that follows it. A head that stays in view still needs that room once
+   the bar has scrolled away: it sticks below it and fills the strip above itself, which the bar covers until then. All
+   of this is nothing outside TV mode, where the room is 0. */
+.ui-announce:has(+ .ui-site-header[data-tone=page]) {
+  position: relative;
+  z-index: var(--layer-menu);
+}
+
+.ui-announce + .ui-site-header,
+.ui-announce + .ui-hero > .ui-site-header {
+  padding-top: 0;
+}
+
+.ui-announce + .ui-site-header[data-tone=page] {
+  top: var(--ui-safe-block);
+}
+
+.ui-announce + .ui-site-header[data-tone=page]::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--ui-safe-block);
+  background: var(--ui-page);
 }
 
 .ui-announce a {

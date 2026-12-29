@@ -92,7 +92,7 @@ From a width of `160em` (2560px at a 16px browser font) the root font size grows
 `data-screen="tv"` is for reading from across a room, at any width:
 
 - the root font size is the larger of the browser's and 1/72 of the width of a 16:9 picture;
-- the app frame, dialogs, drawers, sheets, toasts, the website blocks and the auth pages keep 5% of the screen free at each edge, because a TV can cut the picture off; backgrounds still reach the edge. Menus and popovers keep it too, where they fit;
+- the app frame, dialogs, drawers, sheets, toasts, the website blocks, the auth pages and the error pages keep 5% of the screen free at each edge, because a TV can cut the picture off; backgrounds still reach the edge. Menus and popovers keep it too, where they fit;
 - the focus outline is thicker.
 
 It is switched on by hand: `setScreen('tv')`, `defaultScreen="tv"` or the attribute. A browser does not say how far away the reader sits, and a TV reports the same width as a monitor, so the kit cannot detect it.
@@ -159,7 +159,7 @@ Text of one rank has one size. Pick the size by what the text does, not by how m
 
 - `rem` follows the root font size. Type, controls, tags, rows, day cells, icons beside text and the max width of text panels use `rem`, so the kit follows the default font size of the browser. A host page that sets `html { font-size: 62.5% }` changes that base (1rem becomes 10px instead of 16px) and shrinks the kit.
 - `em` is relative to the surrounding font size; `@media` width breakpoints use it because there it follows the browser default font size, and letter spacing uses it too. Breakpoints: 560px = 35em, 640px = 40em, 720px = 45em, 899px = 56.1875em, 1200px = 75em. Width queries inside `@container` use `rem`.
-- `px` stays for borders, outlines, hairlines, shadows, blur, radii, the glass material and chart plot geometry, so fine lines stay crisp.
+- `px` stays for borders, hairlines (the grid and crosshair of a chart too), shadows, blur, radii and the glass material, so fine lines stay crisp. The focus outline and the marks of a chart follow `--ui-unit`.
 - Spacing and other fixed lengths are written in `--ui-unit`. It is 1px, so large text does not eat a phone screen, and grows with the root font size from `160em` up and in TV mode. See [Spacing](#spacing).
 - On touch screens (`hover: none` and `pointer: coarse`), controls are 32/40/48px tall (2/2.5/3rem), menu items, options, date cells and calendar arrows at least 40px, checkbox, radio and switch rows at least 2.5rem, and text inputs keep at least 16px so phones do not zoom in.
 - A box with a `rem` height takes a `rem` minimum width too (counters, keys, page numbers, month days), so it never turns narrower than it is tall. Menus and text columns have their width in `--ui-unit`.

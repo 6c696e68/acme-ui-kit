@@ -409,7 +409,7 @@ html[data-scale=large] {
    gives the rule no weight: a font size an app sets on html wins. It stands after K4 to beat the content width. */
 @media (min-width: 160em) {
   :root {
-    --ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 160em) * .00625));
+    --ui-root: calc(100% + max(0px, (min(100vw, 177.7777vh) - 160em) * .00625));
     --ui-content-width: 96rem;
     --ui-unit: .0625rem;
   }
@@ -422,7 +422,7 @@ html[data-scale=large] {
 /* The TV screen, at any width: 72 characters of the root fit across a 16:9 picture. It beats the block above.
    A TV can cut the edges of the picture off, so 5% stays free there; the top bar is that much taller. */
 html[data-screen=tv] {
-  --ui-root: max(100%, min(100vw, 177.78vh) / 72);
+  --ui-root: max(100%, min(100vw, 177.7777vh) / 72);
   --ui-unit: .0625rem;
   --ui-focus-width: calc(3 * var(--ui-unit));
   --ui-safe-inline: 5vw;

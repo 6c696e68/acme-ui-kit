@@ -117,10 +117,16 @@
   gap: calc(12 * var(--ui-unit));
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(32 * var(--ui-unit)) calc(20 * var(--ui-unit)) calc(72 * var(--ui-unit));
+  padding: calc(32 * var(--ui-unit) + var(--ui-safe-block)) calc(20 * var(--ui-unit) + var(--ui-safe-inline)) calc(72 * var(--ui-unit) + var(--ui-safe-block));
   background: var(--ui-page);
   color: var(--ui-text);
   text-align: center;
+}
+
+/* Inside an AppShell the frame keeps clear of the edges already. */
+.ui-shell-content .ui-error-page {
+  --ui-safe-inline: 0px;
+  --ui-safe-block: 0px;
 }
 
 .ui-error-page > p {

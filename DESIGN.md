@@ -363,7 +363,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
   - 16px semibold cho tiêu đề thẻ, mục form, thanh trên, hộp thoại, và 16px medium cho câu hỏi trong accordion; 24px cho tiêu đề trang; 28px cho số liệu.
   - Semibold dành cho tiêu đề, số liệu và nhãn nhóm; giá trị trong danh sách và mục đang chọn dùng medium.
   - Trên màn cảm ứng, mục menu, sidebar và danh sách chọn là 16px, bằng chữ trong ô nhập.
-- Cỡ chữ, chiều cao điều khiển, thẻ, hàng và ô ngày, icon cạnh chữ và bề rộng tối đa của khung chữ dùng rem; viền, bo góc, bóng và hình học biểu đồ giữ px; khoảng đệm và khoảng cách viết theo `--ui-unit` (mục dưới).
+- Cỡ chữ, chiều cao điều khiển, thẻ, hàng và ô ngày, icon cạnh chữ và bề rộng tối đa của khung chữ dùng rem; viền, bo góc, bóng, lưới và vạch dò của biểu đồ giữ px; vòng focus và hình học còn lại của biểu đồ theo `--ui-unit`; khoảng đệm và khoảng cách viết theo `--ui-unit` (mục dưới).
 - Truy vấn bề rộng trong `@media` dùng em để theo cỡ chữ mặc định của trình duyệt (899px = 56.1875em, 720px = 45em, 640px = 40em, 560px = 35em, 1200px = 75em); `@container` dùng rem vì em ở đó theo cỡ chữ của khung.
 - Trên màn cảm ứng (`hover: none` và `pointer: coarse`), điều khiển cao 32/40/48px (2/2.5/3rem), hàng chọn và ô ngày cao ít nhất 40px, ô nhập chữ giữ ít nhất 16px để điện thoại không phóng to; `kit/src/styles/units.test.ts` canh các quy tắc này.
 - Trên màn cảm ứng, nút chọn nhanh khoảng ngày cao ít nhất 2.5rem và đến 48em thì nằm phía trên các tháng, để ô ngày giữ đủ 40px.
@@ -378,6 +378,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Thanh trên của trang tài liệu có một nút mở bảng Appearance thay cho dãy chấm màu nhấn: chủ đề, màu nhấn, cỡ và chế độ TV nằm một chỗ, thanh không phải chứa thêm từng lựa chọn.
 - Chế độ TV bật bằng tay: trình duyệt không cho biết người xem ngồi xa bao nhiêu, và TV báo bề rộng như một màn hình máy tính.
 - Khoảng cách viết theo `--ui-unit`, mặc định 1px: điện thoại và máy tính không đổi khi chữ to lên, chỉ màn từ 160em và TV mới cho khoảng cách lớn theo chữ.
+- Vùng an toàn TV trên website: thanh thông báo tự chừa mép trên, header ngay sau nó không chừa thêm; header dính thì khi cuộn dừng dưới dải an toàn, dải đó tô màu nền trang. Trang lỗi cũng chừa vùng an toàn.
 - Sàn chạm 40px giữ ở mọi cỡ giao diện: cỡ small không được làm điều khiển cỡ vừa thấp hơn 40px, cỡ lớn hơn 44px.
 - Màu có đuôi `-text` và `-solid` dành cho chữ và nền có chữ, tương phản từ 4.5; màu không đuôi chỉ dành cho icon, viền và thanh.
 - Nền gradient dùng lại `--page-tint-*`; chữ trắng nhỏ chỉ đặt trên tint 2, 5 và nền đêm.

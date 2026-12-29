@@ -189,7 +189,15 @@ describe('units', () => {
     const text = blankComments(get('kit/src/styles/tokens.kit.css'));
     expect(text).toContain('--ui-focus-width: max(2px, calc(2 * var(--ui-unit)));');
     // Not 2560px: that is 160em at a 16px browser font only, and the root would jump at any other.
-    expect(text).toContain('--ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 160em) * .00625));');
+    expect(text).toContain('--ui-root: calc(100% + max(0px, (min(100vw, 177.7777vh) - 160em) * .00625));');
+  });
+
+  it('shows a floating panel at once with reduced motion, so it can take focus', () => {
+    const text = blankComments(get('kit/src/styles/base.css'));
+    const reduced = text.search(/@media \(prefers-reduced-motion: reduce\)/);
+    const block = text.slice(reduced, blockEnd(text, reduced)).replace(/\s+/g, ' ');
+    expect(reduced).toBeGreaterThanOrEqual(0);
+    expect(block).toContain('.ui-floating, .ui-floating * { transition-property: all, visibility !important; transition-duration: var(--duration-none), 0s !important; }');
   });
 
   it('uses em for media query strings in TypeScript', () => {
