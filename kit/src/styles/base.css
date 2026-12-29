@@ -180,6 +180,14 @@ table {
     scroll-behavior: auto !important;
   }
 
+  /* A panel is hidden until it is placed, then takes focus at once: a visibility that transitions, however briefly,
+     is still hidden at that moment. It is inherited, so what is inside the panel is named too. */
+  .ui-floating,
+  .ui-floating * {
+    transition-property: all, visibility !important;
+    transition-duration: var(--duration-none), 0s !important;
+  }
+
   /* A spinner is the only sign that work goes on: it keeps turning, slowly. */
   .ui-spinner {
     animation-duration: var(--duration-1800) !important;
