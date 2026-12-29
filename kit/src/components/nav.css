@@ -651,7 +651,7 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
   /* The extra height is taken back by the margin, so the label stays beside its number. */
   button.ui-step-label {
     min-height: var(--ui-control-medium);
-    margin-block: calc((1.4 * var(--font-size-14) - var(--ui-control-medium)) / 2);
+    margin-block: calc((1.5rem - var(--ui-control-medium)) / 2);
   }
 }
 

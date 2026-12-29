@@ -68,6 +68,8 @@ span.ui-calendar-nav {
 }
 
 .ui-calendar-day {
+  /* Half the height of a day: the band of a range is as tall as the day. */
+  --_half: 1.125rem;
   position: relative;
   display: grid;
   place-items: center;
@@ -159,16 +161,16 @@ span.ui-calendar-nav {
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block: calc(50% - 18px);
+  inset-block: calc(50% - var(--_half));
   background: var(--ui-accent-soft);
 }
 
 .ui-calendar-day[aria-selected=true][data-range-start]::before {
-  inset-inline: 50% calc(50% - 18px);
+  inset-inline: 50% calc(50% - var(--_half));
 }
 
 .ui-calendar-day[aria-selected=true][data-range-end]::before {
-  inset-inline: calc(50% - 18px) 50%;
+  inset-inline: calc(50% - var(--_half)) 50%;
 }
 
 .ui-calendar-day[aria-disabled=true] {
@@ -278,9 +280,19 @@ span.ui-calendar-nav {
     width: 100%;
     height: 2.5rem;
   }
+
+  .ui-calendar-day {
+    --_half: 1.25rem;
+  }
+
+  .ui-date-preset {
+    min-height: 2.5rem;
+  }
 }
 
-@media (max-width: 40em) {
+/* The presets go above the months where the screen is narrow, and on a touch screen already where 40px days
+   would not fit beside them. */
+@media (max-width: 40em), (hover: none) and (pointer: coarse) and (max-width: 48em) {
   .ui-date-panel[data-presets] {
     flex-direction: column;
   }

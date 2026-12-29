@@ -130,18 +130,18 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
-  it('gives a box with a rem height a rem width too', () => {
+  it('gives a box with a rem or control height a rem width too', () => {
     const problems: string[] = [];
     for (const [path, source] of cssFiles) {
       const text = blankComments(source);
       for (const match of text.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
         const body = match[2] ?? '';
-        if (!/(?<![\w-])(?:min-)?height\s*:[^;]*\d\s*rem\b/.test(body)) continue;
+        if (!/(?<![\w-])(?:min-)?height\s*:[^;]*(?:\d\s*rem\b|var\(--ui-control-)/.test(body)) continue;
         for (const width of body.matchAll(/(?<![\w-])(min-width|width)\s*:\s*(\d*\.?\d+)px\b/g)) {
           const px = Number(width[2]);
           if (px < 16 || px > 100) continue;
           const open = match.index + match[0].indexOf('{') + 1;
-          problems.push(`${path}:${lineAt(text, open + width.index)} ${(match[1] ?? '').trim()} has a rem height and ${width[1]}: ${width[2]}px; write it as ${px / 16}rem, or the box turns narrow at a large root font size`);
+          problems.push(`${path}:${lineAt(text, open + width.index)} ${(match[1] ?? '').trim()} has a height that follows the root font size and ${width[1]}: ${width[2]}px; write it as ${px / 16}rem, or the box turns narrow at a large root font size`);
         }
       }
     }
@@ -167,7 +167,7 @@ describe('units', () => {
     const dateCssPath = 'kit/src/components/date.css';
     const dateQuery = /const narrow = useMediaQuery\(\s*(['"])([^'"]+)\1\s*\)/.exec(get(dateTsPath))?.[2];
     if (!dateQuery) problems.push(`${dateTsPath}:1 the DatePicker narrow query is not declared`);
-    else if (!conditions(dateCssPath).includes(dateQuery.replace(/\s+/g, ' ').trim())) {
+    else if (!conditions(dateCssPath).some((list) => list.split(', ').includes(dateQuery.replace(/\s+/g, ' ').trim()))) {
       problems.push(`${dateCssPath}:1 @media ${dateQuery} from DatePicker.tsx is missing`);
     }
 

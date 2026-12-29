@@ -359,6 +359,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Cỡ chữ, chiều cao điều khiển, thẻ, hàng và ô ngày, icon cạnh chữ và bề rộng tối đa của khung chữ dùng rem; viền, bo góc, bóng, khoảng đệm, khoảng cách và hình học biểu đồ giữ px.
 - Truy vấn bề rộng trong `@media` dùng em để theo cỡ chữ mặc định của trình duyệt (899px = 56.1875em, 720px = 45em, 640px = 40em, 560px = 35em, 1200px = 75em); `@container` dùng rem vì em ở đó theo cỡ chữ của khung.
 - Trên màn cảm ứng (`hover: none` và `pointer: coarse`), điều khiển cao 32/40/48px (2/2.5/3rem), hàng chọn và ô ngày cao ít nhất 40px, ô nhập chữ giữ ít nhất 16px để điện thoại không phóng to; `kit/src/styles/units.test.ts` canh các quy tắc này.
+- Trên màn cảm ứng, nút chọn nhanh khoảng ngày cao ít nhất 2.5rem và đến 48em thì nằm phía trên các tháng, để ô ngày giữ đủ 40px.
 - Hình tròn đầu nhờ bo góc bằng nửa chiều cao thì dùng `--radius-pill` hoặc `--radius-round`: chiều cao tính bằng rem, bo góc cố định sẽ hết tròn khi chữ to lên. `--header-height` là 52px và chỉ cao thêm khi điều khiển trong thanh không còn vừa.
 - Hộp cao bằng rem thì bề rộng tối thiểu cũng bằng rem (số đếm, phím, số trang, ngày trong tháng) để không bao giờ hẹp hơn chiều cao; menu và cột chữ vẫn giữ px. `size` của `ProgressRing` và `DonutChart` là đường kính ở cỡ gốc 16px.
 - Trong biểu đồ, tên giá trị được chiếm tới nửa bề ngang khi chữ to, vẫn thiếu thì thu nhỏ vừa đủ; nhãn danh mục cuối sẽ tràn mép thì kết thúc đúng ở mép.

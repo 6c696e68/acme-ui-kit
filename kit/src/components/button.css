@@ -222,8 +222,9 @@
   gap: 1px;
   max-width: calc(100% + 8px);
   /* It scrolls sideways when it does not fit; the room around it keeps focus rings and shadows whole. */
-  margin: -4px;
-  padding: 4px;
+  /* More below, where a large filled button casts its shadow when it lifts. */
+  margin: -4px -4px -10px;
+  padding: 4px 4px 10px;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;

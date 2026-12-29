@@ -61,16 +61,16 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const host = useRef<HTMLDivElement>(null);
   const width = useWidth(host, 600);
   const [active, setActive] = useState<number | null>(null);
-  // Widths of the drawn axis text: the widest value name at full size, and the last category label.
-  const axis = useRef<SVGGElement>(null);
+  // Widths of the axis text: the widest value name, measured on a hidden copy that is never shrunk, and the last
+  // category label. Neither width depends on what is made of it, so measuring cannot chase its own result.
+  const sizer = useRef<SVGGElement>(null);
   const tail = useRef<SVGTextElement>(null);
-  const shrunk = useRef(1);
   const [drawn, setDrawn] = useState({ name: 0, tail: 0 });
   useLayoutEffect(() => {
     const widthOf = (node: SVGTextContentElement) => (typeof node.getComputedTextLength === 'function' ? node.getComputedTextLength() : 0);
-    const name = Math.max(0, ...Array.from(axis.current?.querySelectorAll('text') ?? [], widthOf)) / shrunk.current;
+    const name = Math.max(0, ...Array.from(sizer.current?.querySelectorAll('text') ?? [], widthOf));
     const next = { name, tail: tail.current ? widthOf(tail.current) : 0 };
-    // A pixel of hinting is not a change, or a shrunk size could keep measuring itself.
+    // A pixel of hinting is not a change.
     setDrawn((prev) => (Math.abs(prev.name - next.name) <= 1 && Math.abs(prev.tail - next.tail) <= 1 ? prev : next));
   });
   const hasData = categories.length > 0 && series.some((entry) => entry.values.some(isNumber));
@@ -102,8 +102,11 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   // Larger text may take more of a narrow chart for its value names, up to half of it.
   const left = Math.min(width * Math.min(0.5, 0.3 * scale), need);
   // Names that still do not fit are set just small enough to; 8 is their distance from the plot.
-  const fit = need > left ? Math.min(1, (left - 8) / (drawn.name || longest * 6.8 * scale)) : 1;
-  shrunk.current = fit;
+  const space = left - 8;
+  const nameWidth = drawn.name || longest * 6.8 * scale;
+  // Small text runs a little wider for its size than large, hence the .95. Rounded as it is written, and never
+  // nothing: a chart a few px wide has no room left for names at all.
+  const fit = need > left && nameWidth > space ? Math.max(0.1, Number(((space * 0.95) / nameWidth).toFixed(3))) : 1;
   const edges = { left, right: width - 8 * scale };
   const bottom = height - BOTTOM * scale;
   const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, bottom, TOP);
@@ -163,16 +166,19 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
           onBlur={() => setActive(null)}
           onKeyDown={onKeyDown}
         >
-          <g ref={axis}>
-            {ticks.map((tick, index) => (
-              <g key={tick}>
-                <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
-                <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-11) * ${fit.toFixed(3)})` } : undefined}>
-                  {names[index]}
-                </text>
-              </g>
+          <g ref={sizer} className="ui-chart-sizer" aria-hidden="true">
+            {names.map((name, index) => (
+              <text key={index}>{name}</text>
             ))}
           </g>
+          {ticks.map((tick, index) => (
+            <g key={tick}>
+              <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
+              <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-11) * ${fit})` } : undefined}>
+                {names[index]}
+              </text>
+            </g>
+          ))}
           {categories.map((name, index) =>
             index % every === 0 ? (
               <text
