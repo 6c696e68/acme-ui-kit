@@ -182,7 +182,10 @@ describe('Textarea', () => {
       });
       expect(control.style.height).toBe('120px');
       height.mockReturnValue(130);
-      fireEvent.transitionEnd(control);
+      // A change of theme ends a transition of every other property.
+      fireEvent.transitionEnd(control, { propertyName: 'color' });
+      expect(control.style.height).toBe('120px');
+      fireEvent.transitionEnd(control, { propertyName: 'font-size' });
       expect(control.style.height).toBe('130px');
     } finally {
       height.mockRestore();

@@ -8,6 +8,8 @@
 
 .ui-floating {
   z-index: var(--layer-overlay);
+  /* Not the room right of its left edge: at the edge of the screen a panel that grows would widen in steps. */
+  width: max-content;
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 16px);
   overflow: auto;

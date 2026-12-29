@@ -307,8 +307,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     };
     grow();
     // Its own text can reach the new size after the root has: the reduced motion rule gives it a short transition.
-    node.addEventListener('transitionend', grow);
-    return () => node.removeEventListener('transitionend', grow);
+    // Every property gets that transition, so a change of theme would otherwise measure once for each.
+    const settled = (event: TransitionEvent) => {
+      if (event.propertyName === 'font-size') grow();
+    };
+    node.addEventListener('transitionend', settled);
+    return () => node.removeEventListener('transitionend', settled);
   }, [autoGrow, current, rootSize]);
   return (
     <div

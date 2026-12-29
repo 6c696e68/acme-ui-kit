@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Button } from './Button';
 import { ContextMenu, Menu, MenuItem, MenuLabel, MenuSeparator } from './Menu';
 import { Popover } from './Popover';
+import { Select } from './Select';
 import { Tooltip } from './Tooltip';
 
 describe('Popover', () => {
@@ -158,6 +159,102 @@ describe('usePosition', () => {
       disconnect.mockClear();
       fireEvent.click(trigger);
       expect(disconnect).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+describe('usePosition while open', () => {
+  const panelAt = (height: () => number, top: () => number) => {
+    let resized = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(height);
+    render(
+      <Popover trigger={<Button>Open</Button>} label="Panel">
+        Content
+      </Popover>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    vi.spyOn(trigger, 'getBoundingClientRect').mockImplementation(() => ({ left: 100, top: top(), width: 80, height: 32 }) as DOMRect);
+    return { trigger, resize: () => resized() };
+  };
+
+  it('keeps the side it is on while the panel fits there, and chooses anew on the next opening', async () => {
+    let height = 300;
+    let top = window.innerHeight - 200;
+    try {
+      const { trigger, resize } = panelAt(() => height, () => top);
+      fireEvent.click(trigger);
+      const panel = () => screen.getByRole('dialog');
+      expect(panel().getAttribute('data-placement')).toBe('top-start');
+      height = 60;
+      act(() => resize());
+      await waitFor(() => expect(panel().style.top).toBe(`${top - 66}px`));
+      expect(panel().getAttribute('data-placement')).toBe('top-start');
+      fireEvent.click(trigger);
+      fireEvent.click(trigger);
+      expect(panel().getAttribute('data-placement')).toBe('bottom-start');
+      // Where the kept side no longer holds it, the other one takes over.
+      height = 300;
+      act(() => resize());
+      await waitFor(() => expect(panel().getAttribute('data-placement')).toBe('top-start'));
+      top = 40;
+      fireEvent.scroll(window);
+      expect(panel().getAttribute('data-placement')).toBe('bottom-start');
+    } finally {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('does not listen or measure while closed', () => {
+    const listen = vi.spyOn(window, 'addEventListener');
+    try {
+      render(
+        <Popover trigger={<Button>Open</Button>} label="Panel">
+          Content
+        </Popover>,
+      );
+      expect(listen.mock.calls.map((call) => call[0])).not.toContain('resize');
+    } finally {
+      listen.mockRestore();
+    }
+  });
+
+  it('opens where there is no ResizeObserver', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    try {
+      render(
+        <>
+          <Popover trigger={<Button>Filters</Button>} label="Panel">
+            Content
+          </Popover>
+          <Menu trigger={<Button>Actions</Button>}>
+            <MenuItem>Edit</MenuItem>
+          </Menu>
+          <Tooltip label="Hint">
+            <Button>Help</Button>
+          </Tooltip>
+          <Select aria-label="Size" options={[{ value: 'a', label: 'Small' }]} />
+        </>,
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+      expect(screen.getByRole('dialog').style.visibility).toBe('');
+      fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+      expect(screen.getByRole('menu')).toBeTruthy();
+      fireEvent.focus(screen.getByRole('button', { name: 'Help' }));
+      fireEvent.click(screen.getByRole('combobox', { name: 'Size' }));
+      expect(screen.getByRole('listbox')).toBeTruthy();
     } finally {
       vi.unstubAllGlobals();
     }

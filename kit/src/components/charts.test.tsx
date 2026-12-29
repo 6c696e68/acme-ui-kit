@@ -163,6 +163,27 @@ describe('large text in a narrow chart', () => {
     }
   });
 
+  it('measures the names again when the hidden copy reaches its new size', () => {
+    const proto = SVGElement.prototype as unknown as { getComputedTextLength?: () => number };
+    let measured = 40;
+    proto.getComputedTextLength = () => measured;
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(120);
+    try {
+      const { container } = render(<LineChart label="Stars" categories={['Jan']} series={[{ label: 'A', values: [1000000] }]} />);
+      const size = () => container.querySelector<SVGTextElement>('text.ui-chart-axis[text-anchor="end"]')?.style.fontSize;
+      const before = size();
+      measured = 80;
+      const copy = container.querySelector('.ui-chart-sizer text') as Element;
+      fireEvent.transitionEnd(copy, { propertyName: 'fill' });
+      expect(size()).toBe(before);
+      fireEvent.transitionEnd(copy, { propertyName: 'font-size' });
+      expect(size()).not.toBe(before);
+    } finally {
+      width.mockRestore();
+      delete proto.getComputedTextLength;
+    }
+  });
+
   it('ends a long last category at the edge of the chart', () => {
     const { container } = render(<LineChart label="Orders" categories={['Jan', 'The whole of September']} series={[{ label: 'A', values: [1, 2] }]} />);
     const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);

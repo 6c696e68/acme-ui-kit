@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { formatNumber, formatPercent } from '../lib/format';
 import { niceTicks, scaleLinear } from '../lib/scale';
@@ -72,12 +72,20 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const sizer = useRef<SVGGElement>(null);
   const tail = useRef<SVGTextElement>(null);
   const [drawn, setDrawn] = useState({ name: 0, tail: 0 });
+  const [, measureAgain] = useReducer((count: number) => count + 1, 0);
   useLayoutEffect(() => {
     const widthOf = (node: SVGTextContentElement) => (typeof node.getComputedTextLength === 'function' ? node.getComputedTextLength() : 0);
     const name = Math.max(0, ...Array.from(sizer.current?.querySelectorAll('text') ?? [], widthOf));
     const next = { name, tail: tail.current ? widthOf(tail.current) : 0 };
     // A pixel of hinting is not a change.
     setDrawn((prev) => (Math.abs(prev.name - next.name) <= 1 && Math.abs(prev.tail - next.tail) <= 1 ? prev : next));
+    // The hidden copy can reach a new text size after the root has: the reduced motion rule gives it a short transition.
+    const node = sizer.current;
+    const settled = (event: TransitionEvent) => {
+      if (event.propertyName === 'font-size') measureAgain();
+    };
+    node?.addEventListener('transitionend', settled);
+    return () => node?.removeEventListener('transitionend', settled);
   });
   const hasData = categories.length > 0 && series.some((entry) => entry.values.some(isNumber));
   const lines = line ? '' : undefined;

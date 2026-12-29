@@ -75,6 +75,40 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('raises the small type steps at the small size, whose root is 14.4px', () => {
+    const block = /html\[data-scale=small\]\s*\{([^{}]*)\}/.exec(blankComments(get('kit/src/styles/tokens.kit.css')))?.[1] ?? '';
+    const px = Object.fromEntries([...block.matchAll(/--font-size-(\d+)\s*:\s*([\d.]+)rem/g)].map((match) => [match[1], Math.round(Number(match[2]) * 14.4 * 100) / 100]));
+    expect(px).toEqual({ 10: 10, 11: 11, 12: 12, 13: 12, 14: 13 });
+  });
+
+  it('gives a finger its floor in every touch block that needs one', () => {
+    const floors: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const block of text.matchAll(/@media[^{]*\(hover: none\) and \(pointer: coarse\)[^{]*\{/g)) {
+        for (const rule of text.slice(block.index + block[0].length, blockEnd(text, block.index)).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+          for (const [declaration] of (rule[2] ?? '').matchAll(/[\w-]+\s*:[^;]*max\(\s*[\d.]+rem\s*,\s*[\d.]+px\s*\)/g)) {
+            floors.push(`${path.split('/').pop()} ${(rule[1] ?? '').trim().split(/\s*,\s*/).pop()} { ${declaration} }`);
+          }
+        }
+      }
+    }
+    expect(floors.sort()).toEqual([
+      'date.css .ui-calendar .ui-button.ui-calendar-nav { height: max(2.5rem, 40px) }',
+      'date.css .ui-calendar .ui-button.ui-calendar-nav { width: max(2.5rem, 40px) }',
+      'date.css .ui-calendar-day { --_half: max(1.25rem, 20px) }',
+      'date.css .ui-calendar-day { height: max(2.5rem, 40px) }',
+      'date.css .ui-calendar-week { grid-template-columns: repeat(7, minmax(0, max(2.5rem, 40px) }',
+      'date.css .ui-date-preset { min-height: max(2.5rem, 40px) }',
+      'dialog.css .ui-palette-item { min-height: max(2.5rem, 40px) }',
+      'nav.css .ui-tabs[data-variant=line] .ui-tab { height: max(2.625rem, 40px) }',
+      'select.css .ui-option { min-height: max(2.5rem, 40px) }',
+      'shell.css .ui-sidebar-item { min-height: max(2.5rem, 40px) }',
+      'tokens.kit.css html[data-scale=small] { --ui-control-large: max(3rem, 44px) }',
+      'tokens.kit.css html[data-scale=small] { --ui-control-medium: max(2.5rem, 40px) }',
+    ]);
+  });
+
   it('overrides every font-size step of tokens.css in tokens.kit.css', () => {
     const path = 'kit/src/styles/tokens.kit.css';
     const text = blankComments(get(path));

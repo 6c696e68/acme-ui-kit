@@ -503,16 +503,16 @@ export type PillRect = { left: number; top: number; width: number; height: numbe
 Source: [`kit/src/lib/usePosition.ts`](../../kit/src/lib/usePosition.ts)
 
 ```ts
-export function computePosition( anchor: Box, floating: Size, viewport: Size, placement: Placement, offset = 6, margin = 8, ): { left: number; top: number; placement: Placement }
+export function computePosition( anchor: Box, floating: Size, viewport: Size, placement: Placement, offset = 6, margin = 8, kept?: Side, ): { left: number; top: number; placement: Placement }
 ```
 
-Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin.
+Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin. A `kept` side on the axis of the placement wins for as long as the panel fits there.
 
 ```ts
 export function usePosition( anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null }, ): { style: CSSProperties; placement: Placement; ready: boolean }
 ```
 
-Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes.
+Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the side it is on for as long as it fits there.
 
 ```ts
 export type Side = 'top' | 'bottom' | 'left' | 'right';

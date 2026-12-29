@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useState, type CSSProperties, type RefObject } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { useRootSize } from './useRootSize';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
@@ -12,6 +12,7 @@ const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'righ
 /**
  * Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side
  * when it does not fit and the other side has more room, and it is pushed back inside the viewport margin.
+ * A `kept` side on the axis of the placement wins for as long as the panel fits there.
  */
 export function computePosition(
   anchor: Box,
@@ -20,6 +21,7 @@ export function computePosition(
   placement: Placement,
   offset = 6,
   margin = 8,
+  kept?: Side,
 ): { left: number; top: number; placement: Placement } {
   const [wanted, align = 'center'] = placement.split('-') as [Side, 'start' | 'end' | 'center' | undefined];
   const room: Record<Side, number> = {
@@ -30,7 +32,8 @@ export function computePosition(
   };
   const vertical = wanted === 'top' || wanted === 'bottom';
   const need = (vertical ? floating.height : floating.width) + offset;
-  const side: Side = room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
+  const stays = (kept === wanted || kept === OPPOSITE[wanted]) && room[kept] >= need;
+  const side: Side = stays ? kept : room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
 
   let left: number;
   let top: number;
@@ -49,7 +52,8 @@ export function computePosition(
 
 /**
  * Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when
- * the anchor or the panel changes size and when the root font size changes.
+ * the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the
+ * side it is on for as long as it fits there.
  */
 export function usePosition(
   anchor: RefObject<HTMLElement | null>,
@@ -59,7 +63,9 @@ export function usePosition(
   const { open, placement = 'bottom-start', offset = 6, matchWidth = false, point = null } = options;
   const [state, setState] = useState<{ left: number; top: number; placement: Placement; width?: number } | null>(null);
   // A new root size moves the anchor even where neither box changes its size.
-  const rootSize = useRootSize();
+  const rootSize = useRootSize(open);
+  // The side of the current opening, and the placement it was chosen for.
+  const kept = useRef<{ placement: Placement; side: Side } | null>(null);
 
   const update = useCallback(() => {
     const panel = floating.current;
@@ -68,12 +74,15 @@ export function usePosition(
     const width = matchWidth ? rect.width : undefined;
     if (width !== undefined) panel.style.width = `${width}px`;
     const size = { width: panel.offsetWidth, height: panel.offsetHeight };
-    const next = computePosition(rect, size, { width: window.innerWidth, height: window.innerHeight }, placement, offset);
+    const side = kept.current?.placement === placement ? kept.current.side : undefined;
+    const next = computePosition(rect, size, { width: window.innerWidth, height: window.innerHeight }, placement, offset, undefined, side);
+    kept.current = { placement, side: next.placement.split('-')[0] as Side };
     setState((prev) => (prev && prev.left === next.left && prev.top === next.top && prev.placement === next.placement && prev.width === width ? prev : { ...next, width }));
   }, [anchor, floating, placement, offset, matchWidth, point]);
 
   useLayoutEffect(() => {
     if (!open) {
+      kept.current = null;
       setState(null);
       return undefined;
     }
@@ -82,13 +91,17 @@ export function usePosition(
     window.addEventListener('resize', update);
     // In the next frame: a matched width set from inside the observer would be a resize loop.
     let frame = 0;
-    const sizes = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    });
-    for (const node of [anchor.current, floating.current]) if (node) sizes.observe(node, { box: 'border-box' });
+    // An older test environment has no ResizeObserver; the panel then follows scrolling and the window only.
+    const sizes =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(update);
+          });
+    for (const node of [anchor.current, floating.current]) if (node) sizes?.observe(node, { box: 'border-box' });
     return () => {
-      sizes.disconnect();
+      sizes?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', update, true);
       window.removeEventListener('resize', update);
