@@ -334,6 +334,6 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `lib/useMediaQuery.ts`: `useMediaQuery`
 - `lib/usePill.ts`: `reveal`, `usePill`
 - `lib/usePosition.ts`: `computePosition`, `usePosition`
-- `lib/useRootSize.ts`: `useRootSize`, `useUnit`
+- `lib/useRootSize.ts`: `useRootSize`, `useUnit`, `useScreenMode`
 - `lib/useScrollLock.ts`: `useScrollLock`
 - `lib/useWidth.ts`: `useWidth`

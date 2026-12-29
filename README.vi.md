@@ -51,7 +51,7 @@ Rồi nhập mọi thứ từ `./acme/kit/src`. Ví dụ đầy đủ ở [Getti
 - Tiền là số nguyên ở đơn vị nhỏ nhất (cent), từ ô nhập đến bảng.
 - Trang mẫu không tự gọi máy chủ: dữ liệu vào qua props, thao tác ra qua hàm gọi lại.
 - Sáng tối đặt bằng `data-theme`, màu nhấn bằng `data-accent` (blue, violet, green, orange, pink, graphite, teal, indigo, red, amber, hoặc `custom` kèm `--ui-accent-seed: #rrggbb`), trên `<html>` hoặc trên một vùng.
-- Cỡ giao diện (`data-scale`: small, medium, large) và màn hình TV (`data-screen="tv"`) chỉ đặt trên `<html>`. Chi tiết ở [Theming](docs/theming.md).
+- Cỡ giao diện (`data-scale`: small hoặc large; medium là khi không có thuộc tính này) và màn hình TV (`data-screen="tv"`) chỉ đặt trên `<html>`. Chi tiết ở [Theming](docs/theming.md).
 
 ## Tài liệu
 

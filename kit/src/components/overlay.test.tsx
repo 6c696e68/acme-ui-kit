@@ -434,6 +434,15 @@ describe('a panel on a TV', () => {
     }
   });
 
+  it('places an open panel anew when TV is turned on or off, at the same root size and unit', async () => {
+    const { panel } = open(null);
+    expect([panel.style.left, panel.style.top]).toEqual(['8px', '26px']);
+    await act(async () => document.documentElement.setAttribute('data-screen', 'tv'));
+    expect([panel.style.left, panel.style.top]).toEqual(['50px', '40px']);
+    await act(async () => document.documentElement.removeAttribute('data-screen'));
+    expect([panel.style.left, panel.style.top]).toEqual(['8px', '26px']);
+  });
+
   it('measures nothing on another screen', () => {
     const { panel, reads } = open(null);
     fireEvent.scroll(window);

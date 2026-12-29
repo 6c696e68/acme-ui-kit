@@ -715,24 +715,24 @@
   font-size: var(--font-size-13);
 }
 
-/* The bar has kept the top edge clear for a head that follows it. A head that stays in view still needs that room once
-   the bar has scrolled away: it sticks below it and fills the strip above itself, which the bar covers until then. All
-   of this is nothing outside TV mode, where the room is 0. */
-.ui-announce:has(+ .ui-site-header[data-tone=page]) {
+/* In TV mode the bar has kept the top edge clear for a head that follows it. A head that stays in view still needs that
+   room once the bar has scrolled away: it sticks below it and fills the strip above itself, which the bar covers until
+   then. A Banner across the top is such a bar too. */
+html[data-screen=tv] :is(.ui-announce, .ui-banner):has(+ .ui-site-header[data-tone=page]) {
   position: relative;
   z-index: var(--layer-menu);
 }
 
-.ui-announce + .ui-site-header,
-.ui-announce + .ui-hero > .ui-site-header {
+html[data-screen=tv] :is(.ui-announce, .ui-banner) + .ui-site-header,
+html[data-screen=tv] :is(.ui-announce, .ui-banner) + .ui-hero > .ui-site-header {
   padding-top: 0;
 }
 
-.ui-announce + .ui-site-header[data-tone=page] {
+html[data-screen=tv] :is(.ui-announce, .ui-banner) + .ui-site-header[data-tone=page] {
   top: var(--ui-safe-block);
 }
 
-.ui-announce + .ui-site-header[data-tone=page]::before {
+html[data-screen=tv] :is(.ui-announce, .ui-banner) + .ui-site-header[data-tone=page]::before {
   content: '';
   position: absolute;
   inset-inline: 0;

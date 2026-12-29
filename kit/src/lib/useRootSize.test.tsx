@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, render, renderHook } from '@testing-library/react';
-import { useRootSize, useUnit } from './useRootSize';
+import { useRootSize, useScreenMode, useUnit } from './useRootSize';
 
 const root = document.documentElement;
 /** Lets the MutationObserver report, and React render what follows from it. */
@@ -82,6 +82,16 @@ describe('useUnit', () => {
     expect(result.current).toBe(1);
   });
 
+  it('takes the larger length of max()', async () => {
+    const { result } = renderHook(() => useUnit());
+    await change(() => root.style.setProperty('--ui-unit', 'max(1px, .0625rem)'));
+    await change(() => (root.style.fontSize = '10px'));
+    expect(result.current).toBe(1);
+    await change(() => (root.style.fontSize = '24px'));
+    expect(result.current).toBe(1.5);
+    await change(() => root.removeAttribute('style'));
+  });
+
   it('follows data-screen where the root size stays', async () => {
     const sheet = document.head.appendChild(document.createElement('style'));
     sheet.textContent = 'html { --ui-unit: 1px } html[data-screen=tv] { --ui-unit: 3px }';
@@ -95,5 +105,16 @@ describe('useUnit', () => {
     } finally {
       sheet.remove();
     }
+  });
+});
+
+describe('useScreenMode', () => {
+  it('follows data-screen where the root size and the unit both stay', async () => {
+    const { result } = renderHook(() => useScreenMode());
+    expect(result.current).toBeNull();
+    await change(() => root.setAttribute('data-screen', 'tv'));
+    expect(result.current).toBe('tv');
+    await change(() => root.removeAttribute('data-screen'));
+    expect(result.current).toBeNull();
   });
 });

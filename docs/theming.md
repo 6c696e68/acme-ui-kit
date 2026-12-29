@@ -127,6 +127,7 @@ Menus, popovers and dialogs opened from such a region take its theme and accent 
 - The `160em` query follows the browser's default font size: at 20px the growth starts at 3200px.
 - `data-screen` or another attribute written in the HTML beats the provider prop on the next load, also after a reset.
 - While a menu is open, a change of `--ui-accent-seed` made by swapping a class is not picked up.
+- `useTheme().accent` is an `Accent`, which may be a `#rrggbb` colour, so a variable typed `AccentName` does not take it.
 - A TV browser needs Chromium 123 or later, for `light-dark()`.
 - `Swatch` is a union type. Extend it with `type ProductSwatch = Swatch & { … }`; an `interface` cannot extend it.
 

@@ -88,7 +88,7 @@
   gap: calc(12 * var(--ui-unit));
   min-width: 0;
   min-height: 2.5rem;
-  padding: calc(8 * var(--ui-unit)) calc(16 * var(--ui-unit));
+  padding: calc(8 * var(--ui-unit) + var(--ui-safe-block)) calc(16 * var(--ui-unit) + var(--ui-safe-inline)) calc(8 * var(--ui-unit));
   background: var(--ui-glass-depth);
   background-color: var(--_tone);
   box-shadow: var(--ui-tone-shade-strip);
@@ -96,6 +96,13 @@
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
+}
+
+/* The banner lies across the top of the screen, so it keeps the edges a TV can cut off clear. Inside a frame, a card or
+   a panel it is nowhere near them. */
+:is(.ui-shell-content, .ui-card, [role=dialog], [role=alertdialog]) .ui-banner {
+  --ui-safe-inline: 0px;
+  --ui-safe-block: 0px;
 }
 
 .ui-banner[data-tone=accent] {

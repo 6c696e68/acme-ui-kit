@@ -190,6 +190,8 @@ describe('units', () => {
     expect(text).toContain('--ui-focus-width: max(2px, calc(2 * var(--ui-unit)));');
     // Not 2560px: that is 160em at a 16px browser font only, and the root would jump at any other.
     expect(text).toContain('--ui-root: calc(100% + max(0px, (min(100vw, 177.7777vh) - 160em) * .00625));');
+    // With html { font-size: 62.5% } a bare .0625rem is .625px, and spacing would shrink on the large screen.
+    expect(text).toContain('--ui-unit: max(1px, .0625rem);');
   });
 
   it('shows a floating panel at once with reduced motion, so it can take focus', () => {

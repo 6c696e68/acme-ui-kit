@@ -411,7 +411,7 @@ html[data-scale=large] {
   :root {
     --ui-root: calc(100% + max(0px, (min(100vw, 177.7777vh) - 160em) * .00625));
     --ui-content-width: 96rem;
-    --ui-unit: .0625rem;
+    --ui-unit: max(1px, .0625rem);   /* never under 1px, also where an app sets a small root font size */
   }
 
   :where(html) {

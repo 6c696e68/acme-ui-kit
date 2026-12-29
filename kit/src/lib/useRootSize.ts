@@ -9,22 +9,26 @@ const measure = (): number =>
 const listeners = new Set<() => void>();
 let observer: MutationObserver | null = null;
 /** The size as last measured, while somebody listens; null otherwise. */
-let current: { size: number; unit: number } | null = null;
+let current: { size: number; unit: number; screen: string | null } | null = null;
 
 /** --ui-unit of <html> in px. A custom property is read as it was written, so rem is worked out here. */
 function measureUnit(): number {
   if (typeof document === 'undefined') return 1;
   const written = getComputedStyle(document.documentElement).getPropertyValue('--ui-unit').trim();
-  const value = parseFloat(written);
-  if (!value) return 1;
-  return written.endsWith('rem') ? value * measure() : value;
+  // The tokens write a length, or the larger of two: max(1px, .0625rem).
+  const list = /^max\((.*)\)$/.exec(written)?.[1] ?? written;
+  const lengths = list.split(',').map((length) => (parseFloat(length) || 0) * (length.trim().endsWith('rem') ? measure() : 1));
+  return Math.max(...lengths) || 1;
 }
+
+const measureScreen = (): string | null => (typeof document === 'undefined' ? null : document.documentElement.getAttribute('data-screen'));
 
 function check(): void {
   const size = measure();
   const unit = measureUnit();
-  if (size === current?.size && unit === current.unit) return;
-  current = { size, unit };
+  const screen = measureScreen();
+  if (size === current?.size && unit === current.unit && screen === current.screen) return;
+  current = { size, unit, screen };
   listeners.forEach((listener) => listener());
 }
 
@@ -38,7 +42,7 @@ function settled(event: Event): void {
 
 function subscribe(listener: () => void): () => void {
   if (listeners.size === 0) {
-    current = { size: measure(), unit: measureUnit() };
+    current = { size: measure(), unit: measureUnit(), screen: measureScreen() };
     observer = new MutationObserver(check);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-scale', 'data-screen', 'style', 'class'] });
     window.addEventListener('resize', check);
@@ -60,6 +64,8 @@ const snapshot = (): number => current?.size ?? measure();
 const serverSnapshot = (): number => DEFAULT_SIZE;
 const unitSnapshot = (): number => current?.unit ?? measureUnit();
 const serverUnitSnapshot = (): number => 1;
+const screenSnapshot = (): string | null => (current ? current.screen : measureScreen());
+const serverScreenSnapshot = (): null => null;
 const ignore = (): (() => void) => () => {};
 
 /**
@@ -79,4 +85,12 @@ export function useRootSize(enabled = true): number {
  */
 export function useUnit(enabled = true): number {
   return useSyncExternalStore(enabled ? subscribe : ignore, enabled ? unitSnapshot : serverUnitSnapshot, serverUnitSnapshot);
+}
+
+/**
+ * data-screen of <html>. The TV screen moves things even where the root size and the unit stay as they were: its
+ * safe area pushes them away from the edges.
+ */
+export function useScreenMode(enabled = true): string | null {
+  return useSyncExternalStore(enabled ? subscribe : ignore, enabled ? screenSnapshot : serverScreenSnapshot, serverScreenSnapshot);
 }

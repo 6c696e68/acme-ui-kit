@@ -20,7 +20,7 @@ npm run check
 
 - Classes: `ui-<component>-<part>`. Variants are `data-*` attributes; states are ARIA or `data-*`.
 - CSS reads tokens only. Variables private to a rule start with `--_`.
-- Units: type, controls, tags, rows, day cells, icons beside text and max-widths of text panels use `rem`; widths in `@media` use `em` and in `@container` use `rem`. Borders, radii, shadows and chart geometry stay `px`; no `px` `line-height`.
+- Units: type, controls, tags, rows, day cells, icons beside text and max-widths of text panels use `rem`; widths in `@media` use `em` and in `@container` use `rem`. `px` stays for borders, hairlines (the grid and crosshair of a chart too), shadows, blur, radii and the glass material; no `px` `line-height`. The focus outline and the marks of a chart follow `--ui-unit`.
 - Spacing: `padding: calc(12 * var(--ui-unit))`, not `padding: 12px`. `--ui-unit` is 1px and grows on very large screens and TVs; other fixed lengths that should grow with the text use it too.
 - Touch: `--ui-control-*` rises to 32/40/48px and text inputs keep at least 16px on coarse pointers; `kit/src/styles/units.test.ts` guards these unit rules.
 - Token names are written out: `--button-shadow-hover`, not `--btn-sh`.
@@ -45,6 +45,7 @@ npm run check
 2. `[data-accent=name]` in the selector list of the shared block below it, which makes the four roles from the seed.
 3. The name in `ACCENTS` in `kit/src/lib/settings.ts`.
 4. The name in the list in the script of `kit/index.html`.
+5. The name in the lists of `docs/theming.md`, `.claude/skills/acme-ui-kit/SKILL.md` and `README.vi.md`.
 
 Then `npm run docs`.
 
@@ -54,6 +55,11 @@ Then `npm run docs`.
 2. Its public names and values in `kit/src/lib/settings.ts`.
 3. A `useSetting` call in `kit/src/components/Theme.tsx`, with the value and setter in the context, the provider prop, and its reset in `resetAppearance`.
 4. The same check in the script of `kit/index.html`, so the first paint is right.
+5. A row in `kit/src/components/AppearancePanel.tsx`.
+6. A row in the table of `docs/theming.md`.
+7. Its attribute is removed after each test in `kit/vitest.setup.ts`.
+
+Then `npm run docs`.
 
 ## The landing page
 

@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { useRootSize, useUnit } from './useRootSize';
+import { useRootSize, useScreenMode, useUnit } from './useRootSize';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 export type Placement = Side | `${Side}-start` | `${Side}-end`;
@@ -91,7 +91,7 @@ function safeArea(panel: HTMLElement): { inline: number; block: number } {
 
 /**
  * Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when
- * the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the
+ * the anchor or the panel changes size, when the root font size changes and when TV mode is turned on or off. While it stays open it keeps to the
  * side it is on for as long as it fits there; a `point` that moves chooses the side anew. `offset` and the margin
  * to the window edge are px that grow with --ui-unit, and in TV mode the safe area stays free when the panel fits.
  */
@@ -105,6 +105,7 @@ export function usePosition(
   // A new root size moves the anchor even where neither box changes its size.
   const rootSize = useRootSize(open);
   const unit = useUnit(open);
+  const screenMode = useScreenMode(open);
   // The side of the current opening, and the placement and the point it was chosen for.
   const kept = useRef<{ placement: Placement; side: Side; x?: number; y?: number } | null>(null);
   // The safe area as last measured, and the window and root size it was measured at.
@@ -121,7 +122,7 @@ export function usePosition(
     const side = last && last.placement === placement && last.x === point?.x && last.y === point?.y ? last.side : undefined;
     const viewport = { width: window.innerWidth, height: window.innerHeight };
     // Only the TV screen has a safe area, and it follows the window and the root size: no need to ask on every scroll.
-    if (document.documentElement.getAttribute('data-screen') !== 'tv') measured.current = null;
+    if (screenMode !== 'tv') measured.current = null;
     else {
       const at = `${viewport.width} ${viewport.height} ${rootSize}`;
       if (measured.current?.at !== at) measured.current = { at, safe: safeArea(panel) };
@@ -129,7 +130,7 @@ export function usePosition(
     const next = computePosition(rect, size, viewport, placement, offset * unit, 8 * unit, side, measured.current?.safe);
     kept.current = { placement, side: next.placement.split('-')[0] as Side, x: point?.x, y: point?.y };
     setState((prev) => (prev && prev.left === next.left && prev.top === next.top && prev.placement === next.placement && prev.width === width ? prev : { ...next, width }));
-  }, [anchor, floating, placement, offset, matchWidth, point, unit, rootSize]);
+  }, [anchor, floating, placement, offset, matchWidth, point, unit, rootSize, screenMode]);
 
   useLayoutEffect(() => {
     if (!open) {

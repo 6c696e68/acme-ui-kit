@@ -512,7 +512,7 @@ Where a floating panel goes next to its anchor, in viewport coordinates. The pan
 export function usePosition( anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null }, ): { style: CSSProperties; placement: Placement; ready: boolean }
 ```
 
-Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes. While it stays open it keeps to the side it is on for as long as it fits there; a `point` that moves chooses the side anew. `offset` and the margin to the window edge are px that grow with --ui-unit, and in TV mode the safe area stays free when the panel fits.
+Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size, when the root font size changes and when TV mode is turned on or off. While it stays open it keeps to the side it is on for as long as it fits there; a `point` that moves chooses the side anew. `offset` and the margin to the window edge are px that grow with --ui-unit, and in TV mode the safe area stays free when the panel fits.
 
 ```ts
 export type Side = 'top' | 'bottom' | 'left' | 'right';
@@ -535,6 +535,12 @@ export function useUnit(enabled = true): number
 ```
 
 What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the same changes as useRootSize. Use it for the lengths of a drawing that are given in px. With `enabled` false it neither listens nor measures, and gives 1.
+
+```ts
+export function useScreenMode(enabled = true): string | null
+```
+
+data-screen of <html>. The TV screen moves things even where the root size and the unit stay as they were: its safe area pushes them away from the edges.
 
 ## useScrollLock
 
