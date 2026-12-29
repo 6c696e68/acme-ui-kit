@@ -4,7 +4,31 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CompanyStory](#companystory) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [DeveloperLanding](#developerlanding) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductCatalog](#productcatalog) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [ShopHelp](#shophelp) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
+[AppDownload](#appdownload) · [AppFrame](#appframe) · [Auth](#auth) · [AuthForms](#authforms) · [Blog](#blog) · [CalendarPage](#calendarpage) · [ChangeHistory](#changehistory) · [CollectionEditor](#collectioneditor) · [CompanyStory](#companystory) · [CustomerProfile](#customerprofile) · [Dashboard](#dashboard) · [DeveloperLanding](#developerlanding) · [Errors](#errors) · [ExampleForms](#exampleforms) · [Files](#files) · [GiftFinder](#giftfinder) · [Inbox](#inbox) · [InvoiceSheet](#invoicesheet) · [KanbanPage](#kanbanpage) · [Landing](#landing) · [LiveMonitor](#livemonitor) · [Notifications](#notifications) · [Onboarding](#onboarding) · [OrderDetail](#orderdetail) · [Orders](#orders) · [PageState](#pagestate) · [PickRun](#pickrun) · [PriceBook](#pricebook) · [PricingPage](#pricingpage) · [ProductCatalog](#productcatalog) · [ProductLaunch](#productlaunch) · [ProductSpotlight](#productspotlight) · [Reports](#reports) · [ReturnIntake](#returnintake) · [Settings](#settings) · [SettingsBilling](#settingsbilling) · [SettingsKeys](#settingskeys) · [SettingsNotices](#settingsnotices) · [SettingsSecurity](#settingssecurity) · [shop](#shop) · [ShopBasket](#shopbasket) · [ShopFront](#shopfront) · [ShopHelp](#shophelp) · [SiteFrame](#siteframe) · [StockCount](#stockcount) · [TastingEvent](#tastingevent) · [TradeInquiry](#tradeinquiry) · [Users](#users) · [VoucherStudio](#voucherstudio)
+
+## AppDownload
+
+Source: [`kit/src/templates/AppDownload.tsx`](../../kit/src/templates/AppDownload.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `AppDownload` | - |
+
+```ts
+export type AppDownloadProps = PageStateProps & {
+  /** The conversation in the phone. */
+  messages: ChatMessage[];
+  /** The shape of the voice note, 0 to 1. */
+  levels: number[];
+  /** What the voice note says; it is read out by a voice of this device. */
+  transcript: string;
+  chapters: { id: string; title: string; note: string; icon: IconName }[];
+  /** Colours of the phone; the first one that is available is chosen at the start. */
+  swatches: Swatch[];
+  /** Where "Get started" goes. */
+  appHref: string;
+};
+```
 
 ## AppFrame
 
@@ -695,6 +719,28 @@ type ProductCatalogItem = Product & { stock: number; tags: string[] };
 export type ProductCatalogProps = PageStateProps & {
   products: ProductCatalogItem[];
   onSave: (next: ProductCatalogItem) => Promise<void>;
+};
+```
+
+## ProductLaunch
+
+Source: [`kit/src/templates/ProductLaunch.tsx`](../../kit/src/templates/ProductLaunch.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ProductLaunch` | - |
+
+```ts
+export type ProductLaunchProps = PageStateProps & {
+  /** Monthly prices per person, in cents. The estimate reads the plan named "Team". */
+  plans: { name: string; monthly: number }[];
+  /** The stops of the tour; the text of each is shown in its preview. */
+  features: Feature[];
+  /** Names of the example team; their number is where the team size starts. */
+  people: string[];
+  links: SiteLinks;
+  /** The answer to the cookie question, once. */
+  onConsent: (accepted: boolean) => void;
 };
 ```
 

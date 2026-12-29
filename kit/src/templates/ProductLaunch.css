@@ -1,0 +1,78 @@
+/* The tour of ProductLaunch, its price and the answer to the cookie question. */
+
+.ui-launch-empty .ui-site-wrap {
+  display: grid;
+  justify-items: center;
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-launch-tabs .ui-tabs-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.ui-launch-tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+  padding-top: calc(12 * var(--ui-unit));
+  overflow-wrap: anywhere;
+}
+
+.ui-launch-preview,
+.ui-launch-tile,
+.ui-launch-seats {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: calc(10 * var(--ui-unit));
+  padding: calc(20 * var(--ui-unit));
+}
+
+.ui-launch-art {
+  justify-self: stretch;
+  align-items: center;
+  min-height: calc(176 * var(--ui-unit));
+}
+
+.ui-launch-tile {
+  align-content: center;
+}
+
+.ui-launch-cost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(16 * var(--ui-unit));
+}
+
+.ui-launch-seats {
+  justify-items: stretch;
+  align-content: center;
+}
+
+.ui-launch-consent {
+  justify-self: center;
+}
+
+.ui-launch-note {
+  text-align: center;
+}
+
+.ui-launch-note:empty {
+  position: absolute;
+}
+
+@media (min-width: 45em) {
+  .ui-launch-tour {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ui-launch-preview {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .ui-launch-cost {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

@@ -96,6 +96,7 @@ export * from './lib/useScrollLock';
 export * from './lib/useWidth';
 
 // Page templates
+export * from './templates/AppDownload';
 export * from './templates/AppFrame';
 export * from './templates/Auth';
 export * from './templates/AuthForms';
@@ -125,6 +126,7 @@ export * from './templates/PickRun';
 export * from './templates/PriceBook';
 export * from './templates/PricingPage';
 export * from './templates/ProductCatalog';
+export * from './templates/ProductLaunch';
 export * from './templates/ProductSpotlight';
 export * from './templates/Reports';
 export * from './templates/ReturnIntake';

@@ -234,6 +234,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 
 ## Page templates
 
+- `templates/AppDownload.tsx`
+  - `AppDownload`
 - `templates/AppFrame.tsx`
   - `AppFrame`: The frame the app templates share: the navigation, the top bar and the page.
 - `templates/Auth.tsx`
@@ -315,6 +317,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `PricingPage`
 - `templates/ProductCatalog.tsx`
   - `ProductCatalog`
+- `templates/ProductLaunch.tsx`
+  - `ProductLaunch`
 - `templates/ProductSpotlight.tsx`
   - `ProductSpotlight`
 - `templates/Reports.tsx`
