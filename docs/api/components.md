@@ -1253,9 +1253,9 @@ export type ProgressRingProps = {
   value: number;
   max?: number;
   tone?: ProgressTone;
-  /** The diameter in px. */
+  /** The diameter in px at a root font size of 16px; it grows with the root font size. */
   size?: number;
-  /** The width of the line in px. */
+  /** The width of the line in px at the same root size. */
   thickness?: number;
   /** In the middle; the percentage by default, `null` for nothing. */
   children?: ReactNode;

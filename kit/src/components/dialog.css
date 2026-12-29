@@ -202,8 +202,8 @@
 
 .ui-palette-input {
   flex: 1;
+  align-self: stretch;
   min-width: 0;
-  height: 100%;
   padding: 0;
   border: 0;
   outline: none;
@@ -216,6 +216,13 @@
 .ui-palette-input::placeholder {
   color: var(--ui-text-muted);
   opacity: 1;
+}
+
+/* A phone zooms into a field whose text is smaller than 16px. */
+@media (hover: none) and (pointer: coarse) {
+  .ui-palette-input {
+    font-size: max(16px, var(--font-size-16));
+  }
 }
 
 .ui-palette-list {

@@ -457,7 +457,7 @@ Scrolls only `host`, sideways, so `current` is whole with a little of its neighb
 export function usePill(root: RefObject<HTMLElement | null>, selector: string): { rect: PillRect | null; ready: boolean }
 ```
 
-Where a sliding selection pill belongs: the box of the first element in `root` that matches `selector`, measured from `root` (which must be positioned). It follows size changes and attribute changes inside the root. `ready` turns true one frame after the first measure, so the pill appears in place and only slides from its second position on. When the chosen element changes, a host that scrolls sideways scrolls just enough to show the item whole; never the page.
+Where a sliding selection pill belongs: the box of the first element in `root` that matches `selector`, measured from `root` (which must be positioned). It follows size changes and attribute changes inside the root. `ready` turns true one frame after the first measure, so the pill appears in place and only slides from its second position on. When the chosen element changes, a host that scrolls sideways scrolls just enough to show the item whole; never the page. It does so again when the host's own width changes, and leaves a scroll by hand alone otherwise.
 
 ```ts
 export type PillRect = { left: number; top: number; width: number; height: number };

@@ -130,6 +130,24 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('gives a box with a rem height a rem width too', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      for (const match of text.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+        const body = match[2] ?? '';
+        if (!/(?<![\w-])(?:min-)?height\s*:[^;]*\d\s*rem\b/.test(body)) continue;
+        for (const width of body.matchAll(/(?<![\w-])(min-width|width)\s*:\s*(\d*\.?\d+)px\b/g)) {
+          const px = Number(width[2]);
+          if (px < 16 || px > 100) continue;
+          const open = match.index + match[0].indexOf('{') + 1;
+          problems.push(`${path}:${lineAt(text, open + width.index)} ${(match[1] ?? '').trim()} has a rem height and ${width[1]}: ${width[2]}px; write it as ${px / 16}rem, or the box turns narrow at a large root font size`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('matches the Shell and DatePicker queries in their style sheets', () => {
     const problems: string[] = [];
     const conditions = (path: string): string[] => {

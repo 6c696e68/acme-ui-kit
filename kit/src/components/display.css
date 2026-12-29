@@ -96,7 +96,7 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  min-width: 18px;
+  min-width: 1.125rem;
   min-height: 1.125rem;
   padding: 0 5px;
   border-radius: var(--radius-pill);

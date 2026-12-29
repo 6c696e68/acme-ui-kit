@@ -45,9 +45,9 @@ export type ProgressRingProps = {
   value: number;
   max?: number;
   tone?: ProgressTone;
-  /** The diameter in px. */
+  /** The diameter in px at a root font size of 16px; it grows with the root font size. */
   size?: number;
-  /** The width of the line in px. */
+  /** The width of the line in px at the same root size. */
   thickness?: number;
   /** In the middle; the percentage by default, `null` for nothing. */
   children?: ReactNode;
@@ -61,8 +61,8 @@ export function ProgressRing({ label, value, max = 100, tone = 'accent', size = 
   const percent = Math.round(ratio * 100);
   const shape = { cx: size / 2, cy: size / 2, r: radius, fill: 'none', strokeWidth: thickness };
   return (
-    <span className={cx('ui-ring', className)} data-tone={tone} style={{ width: size, height: size }} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={ratio * max} aria-valuetext={`${percent}%`}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+    <span className={cx('ui-ring', className)} data-tone={tone} style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={ratio * max} aria-valuetext={`${percent}%`}>
+      <svg width="100%" height="100%" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle className="ui-ring-rail" {...shape} />
         {ratio > 0 ? <circle className="ui-ring-fill" {...shape} pathLength={100} strokeDasharray={`${ratio * 100} 100`} /> : null}
       </svg>

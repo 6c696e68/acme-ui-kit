@@ -255,22 +255,22 @@ span.ui-calendar-nav {
 
 /* On a touch screen the days and the month arrows are as tall as a finger needs; seven columns still fit 320px. */
 @media (hover: none) and (pointer: coarse) {
-  .ui-calendar-nav {
+  /* The second selector outranks the size IconButton gives itself. */
+  .ui-calendar-nav,
+  .ui-calendar .ui-button.ui-calendar-nav {
     width: 2.5rem;
     height: 2.5rem;
   }
 
-  .ui-calendar {
-    width: 100%;
-  }
-
+  .ui-calendar,
   .ui-calendar-month {
-    flex: 1 1 0;
     min-width: 0;
+    max-width: 100%;
   }
 
+  /* A column is 40px and gives way only where the screen cannot hold seven of them. */
   .ui-calendar-week {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 2.5rem));
   }
 
   .ui-calendar-blank,

@@ -52,6 +52,8 @@
 .ui-auth-side {
   position: sticky;
   top: 12px;
+  /* Stretched over the whole row it would have nowhere to stick. */
+  align-self: start;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;

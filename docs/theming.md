@@ -64,9 +64,12 @@ export const Preview = () => (
 - `em` is relative to the surrounding font size; `@media` width breakpoints use it because there it follows the browser default font size, and letter spacing uses it too. Breakpoints: 560px = 35em, 640px = 40em, 720px = 45em, 899px = 56.1875em, 1200px = 75em. Width queries inside `@container` use `rem`.
 - `px` stays for borders, outlines, hairlines, shadows, blur, radii, transforms, padding, gaps, the glass material and chart plot geometry, so large text does not eat a phone screen and fine lines stay crisp.
 - On touch screens (`hover: none` and `pointer: coarse`), controls are 32/40/48px tall (2/2.5/3rem), menu items, options, date cells and calendar arrows at least 40px, checkbox, radio and switch rows at least 2.5rem, and text inputs keep at least 16px so phones do not zoom in.
+- A box with a `rem` height takes a `rem` minimum width too (counters, keys, page numbers, month days), so it never turns narrower than it is tall. Menus and text columns keep `px`.
+- `size` of `ProgressRing` and `DonutChart` is the diameter at a 16px root; the ring grows with the root font size.
+- In a chart, the value names may take up to half the width at a large root font size and are set smaller when that is not enough; a last category label that would run past the edge ends at it.
 - A shape that is round because its radius is half its height uses `--radius-pill` or `--radius-round`: its height is in `rem`, so a fixed radius would stop being round at a larger font size.
 - `--header-height` is 52px and grows only when the controls in the bar no longer fit.
-- Text that does not fit is not cut: a button wraps its label, and `Segmented` and an attached `ButtonGroup` scroll sideways.
+- Text that does not fit is not cut: a button wraps its label between words, never inside one, so a single long word can make the button wider than its place. `Segmented` and an attached `ButtonGroup` scroll sideways, and `Segmented`, `Tabs` and the sidebar bring the chosen item back into view when their width changes.
 - The command palette is at most 460px tall and always ends 16px above the bottom of the window, so it gets shorter on windows under about 553px tall.
 
 ## Colour roles

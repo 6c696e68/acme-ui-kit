@@ -41,13 +41,15 @@ export function reveal(host: HTMLElement | null | undefined, current: HTMLElemen
  * measured from `root` (which must be positioned). It follows size changes and attribute changes inside the
  * root. `ready` turns true one frame after the first measure, so the pill appears in place and only slides
  * from its second position on. When the chosen element changes, a host that scrolls sideways scrolls just
- * enough to show the item whole; never the page.
+ * enough to show the item whole; never the page. It does so again when the host's own width changes, and leaves
+ * a scroll by hand alone otherwise.
  */
 export function usePill(root: RefObject<HTMLElement | null>, selector: string): { rect: PillRect | null; ready: boolean } {
   const [rect, setRect] = useState<PillRect | null>(null);
   const [ready, setReady] = useState(false);
   const chosen = useRef<HTMLElement | null>(null);
   const first = useRef(true);
+  const hostWidth = useRef(0);
 
   const measure = useCallback(() => {
     const host = root.current;
@@ -58,11 +60,13 @@ export function usePill(root: RefObject<HTMLElement | null>, selector: string): 
       let top = 0;
       for (let node: HTMLElement | null = current; node && node !== host; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
       next = { left, top, width: current.offsetWidth, height: current.offsetHeight };
+      const resized = host.clientWidth !== hostWidth.current;
+      hostWidth.current = host.clientWidth;
       if (current !== chosen.current) {
         chosen.current = current;
         reveal(host, current, first.current);
         first.current = false;
-      }
+      } else if (resized) reveal(host, current, true);
     }
     setRect((prev) => (same(prev, next) ? prev : next));
   }, [root, selector]);

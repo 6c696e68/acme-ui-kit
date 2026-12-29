@@ -44,6 +44,13 @@ describe('Progress', () => {
     expect(screen.getByRole('progressbar', { name: 'Working' }).hasAttribute('aria-valuenow')).toBe(false);
   });
 
+  it('sizes the ring in rem, so it grows with its text', () => {
+    render(<ProgressRing label="Seats" value={3} max={4} size={80} />);
+    const ring = screen.getByRole('progressbar', { name: 'Seats' });
+    expect([ring.style.width, ring.style.height]).toEqual(['5rem', '5rem']);
+    expect(ring.querySelector('svg')?.getAttribute('width')).toBe('100%');
+  });
+
   it('survives a maximum of zero', () => {
     render(<ProgressRing label="Seats" value={3} max={0} />);
     expect(screen.getByRole('progressbar', { name: 'Seats' }).textContent).toBe('0%');

@@ -8,8 +8,7 @@
   justify-content: center;
   gap: 7px;
   flex: none;
-  width: max-content;
-  min-width: 0;
+  min-width: min-content;
   max-width: 100%;
   min-height: var(--_height);
   padding: 0 16px;
@@ -37,7 +36,8 @@
 
 .ui-button-label {
   min-width: 0;
-  overflow-wrap: anywhere;
+  /* A label wraps between words; min-width of the button keeps each word whole. */
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 

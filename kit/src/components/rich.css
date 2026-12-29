@@ -292,7 +292,7 @@
 .ui-month-day {
   display: grid;
   place-items: center;
-  min-width: 26px;
+  min-width: 1.625rem;
   height: 1.625rem;
   padding: 0 4px;
   border: 0;
@@ -436,7 +436,7 @@ button.ui-month-event:not(:disabled, [aria-disabled=true]):active,
   }
 
   .ui-month-day {
-    min-width: 32px;
+    min-width: 2rem;
     height: 2rem;
     margin: 0 auto;
   }

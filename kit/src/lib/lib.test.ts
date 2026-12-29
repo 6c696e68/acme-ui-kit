@@ -244,4 +244,24 @@ describe('usePill', () => {
     render(createElement(FirstHost));
     expect(scrollTo).toHaveBeenCalledWith({ left: 154, behavior: 'auto' });
   });
+
+  it('brings the chosen item back when the host width changes, and leaves a scroll by hand alone', async () => {
+    const { container } = render(createElement(Host));
+    const host = container.firstElementChild as HTMLElement;
+    const scrollTo = vi.fn();
+    const second = host.querySelectorAll<HTMLElement>('[role=radio]')[1] as HTMLElement;
+    sizes(host, { clientWidth: 400, scrollWidth: 400, scrollLeft: 0, scrollTo });
+    sizes(second, { offsetLeft: 200, offsetWidth: 50 });
+    await choose(host, 1);
+    expect(scrollTo).not.toHaveBeenCalled();
+    // Any mutation the hook watches measures again; here it stands in for the ResizeObserver.
+    const remeasure = () => act(() => second.setAttribute('data-state', String(Math.random())));
+    sizes(host, { clientWidth: 120 });
+    await remeasure();
+    expect(scrollTo).toHaveBeenCalledWith({ left: 154, behavior: 'auto' });
+    scrollTo.mockClear();
+    host.scrollLeft = 40;
+    await remeasure();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
 });

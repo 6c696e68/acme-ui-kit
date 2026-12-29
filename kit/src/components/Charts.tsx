@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { formatNumber, formatPercent } from '../lib/format';
 import { niceTicks, scaleLinear } from '../lib/scale';
@@ -61,6 +61,18 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const host = useRef<HTMLDivElement>(null);
   const width = useWidth(host, 600);
   const [active, setActive] = useState<number | null>(null);
+  // Widths of the drawn axis text: the widest value name at full size, and the last category label.
+  const axis = useRef<SVGGElement>(null);
+  const tail = useRef<SVGTextElement>(null);
+  const shrunk = useRef(1);
+  const [drawn, setDrawn] = useState({ name: 0, tail: 0 });
+  useLayoutEffect(() => {
+    const widthOf = (node: SVGTextContentElement) => (typeof node.getComputedTextLength === 'function' ? node.getComputedTextLength() : 0);
+    const name = Math.max(0, ...Array.from(axis.current?.querySelectorAll('text') ?? [], widthOf)) / shrunk.current;
+    const next = { name, tail: tail.current ? widthOf(tail.current) : 0 };
+    // A pixel of hinting is not a change, or a shrunk size could keep measuring itself.
+    setDrawn((prev) => (Math.abs(prev.name - next.name) <= 1 && Math.abs(prev.tail - next.tail) <= 1 ? prev : next));
+  });
   const hasData = categories.length > 0 && series.some((entry) => entry.values.some(isNumber));
   const lines = line ? '' : undefined;
   if (!hasData) {
@@ -85,8 +97,14 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
   const rootSize = typeof document === 'undefined' ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const scale = rootSize / 16;
-  const left = Math.min(width * 0.3, (Math.max(...names.map((name) => name.length)) * 6.8 + 10) * scale);
-  const edges = { left, right: width - 8 };
+  const longest = Math.max(...names.map((name) => name.length));
+  const need = (longest * 6.8 + 10) * scale;
+  // Larger text may take more of a narrow chart for its value names, up to half of it.
+  const left = Math.min(width * Math.min(0.5, 0.3 * scale), need);
+  // Names that still do not fit are set just small enough to; 8 is their distance from the plot.
+  const fit = need > left ? Math.min(1, (left - 8) / (drawn.name || longest * 6.8 * scale)) : 1;
+  shrunk.current = fit;
+  const edges = { left, right: width - 8 * scale };
   const bottom = height - BOTTOM * scale;
   const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, bottom, TOP);
   const plot: Plot = { ...edges, width, top: TOP, bottom, y, ticks, active: active !== null && active < categories.length ? active : null };
@@ -94,6 +112,10 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   // As many category labels as fit without touching.
   const room = (Math.max(...categories.map((name) => name.length)) * 6.6 + 14) * scale;
   const every = Math.max(1, Math.ceil((room * categories.length) / Math.max(1, edges.right - edges.left)));
+  const last = categories.length - 1 - ((categories.length - 1) % every);
+  const lastWidth = drawn.tail || (categories[last]?.length ?? 0) * 6.6 * scale;
+  // The last label ends at the edge of the chart where, centred on its category, it would run past it.
+  const overhangs = xOf(last, edges) + lastWidth / 2 > width;
 
   const onPointer = (event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -141,17 +163,27 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
           onBlur={() => setActive(null)}
           onKeyDown={onKeyDown}
         >
-          {ticks.map((tick, index) => (
-            <g key={tick}>
-              <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
-              <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end">
-                {names[index]}
-              </text>
-            </g>
-          ))}
+          <g ref={axis}>
+            {ticks.map((tick, index) => (
+              <g key={tick}>
+                <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
+                <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-11) * ${fit.toFixed(3)})` } : undefined}>
+                  {names[index]}
+                </text>
+              </g>
+            ))}
+          </g>
           {categories.map((name, index) =>
             index % every === 0 ? (
-              <text key={index} className="ui-chart-axis" x={xOf(index, edges)} y={height - 7} textAnchor="middle" data-active={plot.active === index ? '' : undefined}>
+              <text
+                key={index}
+                ref={index === last ? tail : undefined}
+                className="ui-chart-axis"
+                x={index === last && overhangs ? width : xOf(index, edges)}
+                y={height - 7}
+                textAnchor={index === last && overhangs ? 'end' : 'middle'}
+                data-active={plot.active === index ? '' : undefined}
+              >
                 {name}
               </text>
             ) : null,

@@ -370,7 +370,7 @@ a:not([class]):not([aria-disabled=true]):active {
 .ui-kbd {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
+  min-width: 1.25rem;
   min-height: 1.25rem;
   padding: 0 5px;
   border-radius: var(--radius-5);

@@ -135,3 +135,27 @@ describe('parts and trends', () => {
     expect(container.innerHTML).not.toMatch(/NaN/);
   });
 });
+
+describe('large text in a narrow chart', () => {
+  it('gives the value names up to half the width, shrinks them to fit and keeps the last label inside', () => {
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    document.documentElement.style.fontSize = '32px';
+    try {
+      const { container } = render(<LineChart label="Stars" categories={['Jan', 'September']} series={[{ label: 'A', values: [0, 1000000] }]} />);
+      const value = container.querySelector<SVGTextElement>('text.ui-chart-axis[text-anchor="end"]');
+      expect(Number(value?.getAttribute('x'))).toBe(92);
+      expect(value?.style.fontSize).toMatch(/^calc\(var\(--font-size-11\) \* 0\.\d+\)$/);
+      const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);
+      expect(last?.textContent).toBe('Jan');
+    } finally {
+      width.mockRestore();
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('ends a long last category at the edge of the chart', () => {
+    const { container } = render(<LineChart label="Orders" categories={['Jan', 'The whole of September']} series={[{ label: 'A', values: [1, 2] }]} />);
+    const last = [...container.querySelectorAll('text.ui-chart-axis')].at(-1);
+    expect([last?.getAttribute('x'), last?.getAttribute('text-anchor')]).toEqual(['600', 'end']);
+  });
+});
