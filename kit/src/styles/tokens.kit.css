@@ -266,10 +266,6 @@ html[data-scale=large] {
   --ui-glass-cast-lift: 0 4px 9px -4px #0d1b2a66;                                        /* a large button that lifts under the pointer */
   --ui-track-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-track));             /* a box or switch that is off, under the pointer */
   --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 78%, transparent);               /* bars that blur what scrolls under them */
-
-  /* Docs site: the accent dots in its top bar */
-  --doc-accent-ring: 0 0 0 1px var(--ui-line-strong);
-  --doc-accent-ring-current: 0 0 0 2px var(--ui-text);
 }
 
 /* ===== K4. Components ===== */

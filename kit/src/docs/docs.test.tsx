@@ -98,9 +98,10 @@ describe('docs site', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Switch to dark' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(screen.getByRole('button', { name: 'Switch to light' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Green accent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Appearance' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Green' }));
     expect(document.documentElement.dataset.accent).toBe('green');
-    expect(screen.getByRole('button', { name: 'Green accent' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Blue accent' }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('radio', { name: 'Green' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('radio', { name: 'Blue' }).getAttribute('aria-checked')).toBe('false');
   });
 });

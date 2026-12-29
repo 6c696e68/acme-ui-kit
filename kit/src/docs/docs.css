@@ -403,32 +403,6 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   opacity: var(--ui-press-opacity);
 }
 
-.doc-accents {
-  display: flex;
-  align-items: center;
-  gap: calc(6 * var(--ui-unit));
-}
-
-.doc-accent {
-  width: calc(18 * var(--ui-unit));
-  height: calc(18 * var(--ui-unit));
-  border-radius: var(--radius-round);
-  background: var(--ui-accent);
-  border: calc(2 * var(--ui-unit)) solid var(--ui-surface);
-  box-shadow: var(--doc-accent-ring);
-  cursor: pointer;
-  transition: transform var(--duration-200) var(--ease-back);
-}
-
-.doc-accent[aria-pressed=true] {
-  box-shadow: var(--doc-accent-ring-current);
-  transform: scale(1.1);
-}
-
-.doc-accent:not(:disabled, [aria-disabled=true]):active {
-  scale: var(--ui-press-scale);
-}
-
 /* The template sits below a bar in normal flow, so the shell and its fixed-height pages fit the rest of the screen. */
 .doc-fullscreen {
   --_doc-bar-height: var(--ui-control-large);
@@ -506,10 +480,6 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   .doc-scale-row {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(4 * var(--ui-unit));
-  }
-
-  .doc-accents {
-    display: none;
   }
 }
 

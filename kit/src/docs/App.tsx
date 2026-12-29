@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AppearancePanel } from '../components/AppearancePanel';
 import { Button, IconButton } from '../components/Button';
 import { CommandPalette, type Command } from '../components/CommandPalette';
+import { Popover } from '../components/Popover';
 import { Stack, Text, Tile } from '../components/Primitives';
 import { AppShell, Sidebar, SidebarGroup, SidebarItem, Topbar } from '../components/Shell';
-import { ACCENTS, ThemeProvider, useTheme } from '../components/Theme';
+import { ThemeProvider, useTheme } from '../components/Theme';
 import { ToastProvider } from '../components/Toast';
 import { Overview } from './pages/Overview';
 import { routeHref, useHashRoute } from './router';
@@ -24,25 +26,14 @@ function Brand() {
   );
 }
 
-/** The accent dots and the light/dark button of the top bar. */
+/** The appearance panel and the light/dark button of the top bar. */
 function ThemeControls() {
-  const { theme, toggleTheme, accent, setAccent } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   return (
     <>
-      <div className="doc-accents" role="group" aria-label="Accent colour">
-        {ACCENTS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className="doc-accent"
-            data-accent={name}
-            aria-pressed={accent === name}
-            aria-label={`${name[0]?.toUpperCase()}${name.slice(1)} accent`}
-            title={name}
-            onClick={() => setAccent(name)}
-          />
-        ))}
-      </div>
+      <Popover label="Appearance" placement="bottom-end" trigger={<IconButton icon="palette" label="Appearance" />}>
+        <AppearancePanel />
+      </Popover>
       <IconButton icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} onClick={toggleTheme} />
     </>
   );

@@ -7,6 +7,7 @@ import './styles/glass.css';
 // Components
 export * from './components/Accordion';
 export * from './components/Alert';
+export * from './components/AppearancePanel';
 export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/Breadcrumb';

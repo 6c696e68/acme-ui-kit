@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[Accordion](#accordion) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Calendar](#calendar) · [CalendarMonth](#calendarmonth) · [Card](#card) · [Charts](#charts) · [Choice](#choice) · [Code](#code) · [ColorSwatches](#colorswatches) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Dialog](#dialog) · [EmptyState](#emptystate) · [Field](#field) · [FileUpload](#fileupload) · [Form](#form) · [Icon](#icon) · [icons](#icons) · [Input](#input) · [Kanban](#kanban) · [List](#list) · [MaskedInput](#maskedinput) · [Menu](#menu) · [Meter](#meter) · [OtpInput](#otpinput) · [Pagination](#pagination) · [Popover](#popover) · [Portal](#portal) · [Primitives](#primitives) · [Progress](#progress) · [Rating](#rating) · [Segmented](#segmented) · [Select](#select) · [Shell](#shell) · [Skeleton](#skeleton) · [Slider](#slider) · [Steps](#steps) · [Table](#table) · [Tabs](#tabs) · [Tag](#tag) · [Theme](#theme) · [Thread](#thread) · [Timeline](#timeline) · [Toast](#toast) · [Tooltip](#tooltip) · [Tree](#tree) · [WaveBars](#wavebars)
+[Accordion](#accordion) · [Alert](#alert) · [AppearancePanel](#appearancepanel) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Calendar](#calendar) · [CalendarMonth](#calendarmonth) · [Card](#card) · [Charts](#charts) · [Choice](#choice) · [Code](#code) · [ColorSwatches](#colorswatches) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Dialog](#dialog) · [EmptyState](#emptystate) · [Field](#field) · [FileUpload](#fileupload) · [Form](#form) · [Icon](#icon) · [icons](#icons) · [Input](#input) · [Kanban](#kanban) · [List](#list) · [MaskedInput](#maskedinput) · [Menu](#menu) · [Meter](#meter) · [OtpInput](#otpinput) · [Pagination](#pagination) · [Popover](#popover) · [Portal](#portal) · [Primitives](#primitives) · [Progress](#progress) · [Rating](#rating) · [Segmented](#segmented) · [Select](#select) · [Shell](#shell) · [Skeleton](#skeleton) · [Slider](#slider) · [Steps](#steps) · [Table](#table) · [Tabs](#tabs) · [Tag](#tag) · [Theme](#theme) · [Thread](#thread) · [Timeline](#timeline) · [Toast](#toast) · [Tooltip](#tooltip) · [Tree](#tree) · [WaveBars](#wavebars)
 
 ## Accordion
 
@@ -57,6 +57,21 @@ type Shared = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 export type AlertProps = Shared & { title?: ReactNode };
 
 export type BannerProps = Shared;
+```
+
+## AppearancePanel
+
+Source: [`kit/src/components/AppearancePanel.tsx`](../../kit/src/components/AppearancePanel.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `AppearancePanel` | The settings of the look in one small panel: theme, accent, size and TV display, with a button that puts all but the theme back. Needs a ThemeProvider above. |
+
+```ts
+export type AppearancePanelProps = HTMLAttributes<HTMLDivElement> & {
+  /** The rows to show, in this order. Without `accent`, `scale` and `screen` there is no reset button. */
+  sections?: readonly ('theme' | 'accent' | 'scale' | 'screen')[];
+};
 ```
 
 ## Avatar

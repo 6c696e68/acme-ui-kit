@@ -11,6 +11,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `components/Alert.tsx`
   - `Alert`: A message inside a page about what is next to it.
   - `Banner`: One line across the top of an app or a site: a trial that ends, maintenance, news.
+- `components/AppearancePanel.tsx`
+  - `AppearancePanel`: The settings of the look in one small panel: theme, accent, size and TV display, with a button that puts all but the theme back.
 - `components/Avatar.tsx`
   - `Avatar`: A picture of a person or a team; without one, or when it does not load, their initials on a steady tint.
   - `AvatarGroup`: Avatars that overlap, with a count of those left out.

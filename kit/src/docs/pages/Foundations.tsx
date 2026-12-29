@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AppearancePanel } from '../../components/AppearancePanel';
 import { Icon } from '../../components/Icon';
 import { SearchInput } from '../../components/Input';
 import { iconNames } from '../../components/icons';
@@ -146,6 +147,12 @@ export function Foundations() {
           </div>
         </Section>
       ))}
+
+      <Section title="Appearance" note="AppearancePanel lets a visitor set the theme, the accent, the size and the TV display of the page. It needs a ThemeProvider; the top bar of this site opens the same panel.">
+        <Example layout="block">
+          <AppearancePanel />
+        </Example>
+      </Section>
 
       <Section title="Type" note="One family for text, rounded for display, mono for code. --font-size-* steps are rem: the number is the px size at the default font size.">
         <Example layout="column">
