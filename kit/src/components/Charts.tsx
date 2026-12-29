@@ -2,7 +2,7 @@ import { useLayoutEffect, useReducer, useRef, useState, type CSSProperties, type
 import { cx } from '../lib/cx';
 import { formatNumber, formatPercent } from '../lib/format';
 import { niceTicks, scaleLinear } from '../lib/scale';
-import { useRootSize } from '../lib/useRootSize';
+import { useRootSize, useUnit } from '../lib/useRootSize';
 import { useWidth } from '../lib/useWidth';
 import { EmptyState } from './EmptyState';
 import './charts.css';
@@ -40,7 +40,7 @@ const BOTTOM = 26;
 const NAME_CHAR = 7.4;
 const LABEL_CHAR = 7.2;
 
-type Plot = { width: number; left: number; right: number; top: number; bottom: number; y: (value: number) => number; ticks: number[]; active: number | null };
+type Plot = { unit: number; width: number; left: number; right: number; top: number; bottom: number; y: (value: number) => number; ticks: number[]; active: number | null };
 
 type FrameProps = {
   label: string;
@@ -66,6 +66,9 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   const width = useWidth(host, 600);
   // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
   const scale = useRootSize() / 16;
+  // The drawing itself is in px; on very large screens and TVs a px of it grows, so the chart keeps its proportions.
+  const unit = useUnit();
+  const drawnHeight = height * unit;
   const [active, setActive] = useState<number | null>(null);
   // Widths of the axis text: the widest value name, measured on a hidden copy that is never shrunk, and the last
   // category label. Neither width depends on what is made of it, so measuring cannot chase its own result.
@@ -113,15 +116,16 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
   // Larger text may take more of a narrow chart for its value names, up to half of it.
   const left = Math.min(width * Math.min(0.5, 0.3 * scale), need);
   // Names that still do not fit are set just small enough to; 8 is their distance from the plot.
-  const space = left - 8;
+  const space = left - 8 * unit;
   const nameWidth = drawn.name || longest * NAME_CHAR * scale;
   // Small text runs a little wider for its size than large, hence the .95. Rounded as it is written, and never
   // nothing: a chart a few px wide has no room left for names at all.
   const fit = need > left && nameWidth > space ? Math.max(0.1, Number(((space * 0.95) / nameWidth).toFixed(3))) : 1;
   const edges = { left, right: width - 8 * scale };
-  const bottom = height - BOTTOM * scale;
-  const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, bottom, TOP);
-  const plot: Plot = { ...edges, width, top: TOP, bottom, y, ticks, active: active !== null && active < categories.length ? active : null };
+  const top = TOP * unit;
+  const bottom = drawnHeight - BOTTOM * scale;
+  const y = scaleLinear(ticks[0] as number, ticks[ticks.length - 1] as number, bottom, top);
+  const plot: Plot = { ...edges, unit, width, top, bottom, y, ticks, active: active !== null && active < categories.length ? active : null };
 
   // As many category labels as fit without touching.
   const room = (Math.max(...categories.map((name) => name.length)) * LABEL_CHAR + 10) * scale;
@@ -166,8 +170,8 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
         <svg
           className="ui-chart-svg"
           width={width}
-          height={height}
-          viewBox={`0 0 ${width} ${height}`}
+          height={drawnHeight}
+          viewBox={`0 0 ${width} ${drawnHeight}`}
           role="img"
           aria-label={label}
           tabIndex={0}
@@ -185,7 +189,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
           {ticks.map((tick, index) => (
             <g key={tick}>
               <line className="ui-chart-grid" data-zero={tick === 0 ? '' : undefined} x1={left} x2={edges.right} y1={Math.round(y(tick)) + 0.5} y2={Math.round(y(tick)) + 0.5} />
-              <text className="ui-chart-axis" x={left - 8} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-12) * ${fit})` } : undefined}>
+              <text className="ui-chart-axis" x={left - 8 * unit} y={y(tick)} dy=".34em" textAnchor="end" style={fit < 1 ? { fontSize: `calc(var(--font-size-12) * ${fit})` } : undefined}>
                 {names[index]}
               </text>
             </g>
@@ -197,7 +201,7 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
                 ref={index === last ? tail : undefined}
                 className="ui-chart-axis"
                 x={index === last && overhangs ? width : xOf(index, edges)}
-                y={height - 7}
+                y={drawnHeight - 7 * unit}
                 textAnchor={index === last && overhangs ? 'end' : 'middle'}
                 data-active={plot.active === index ? '' : undefined}
               >
@@ -285,8 +289,10 @@ function runs(values: Array<number | null>): Array<Array<{ index: number; value:
 
 /** Change over time, for up to about four series. A missing value leaves a gap; a point on its own is a dot. */
 export function LineChart({ series, categories, area = false, format = formatNumber, height = 240, ...rest }: ChartProps & { /** A wash of colour under the line; for one series. */ area?: boolean }) {
-  const step = (plot: Pick<Plot, 'left' | 'right'>) => (categories.length > 1 ? (plot.right - plot.left - 24) / (categories.length - 1) : 0);
-  const xOf = (index: number, plot: Pick<Plot, 'left' | 'right'>) => (categories.length > 1 ? plot.left + 12 + index * step(plot) : (plot.left + plot.right) / 2);
+  const unit = useUnit();
+  const inset = 12 * unit;
+  const step = (plot: Pick<Plot, 'left' | 'right'>) => (categories.length > 1 ? (plot.right - plot.left - 2 * inset) / (categories.length - 1) : 0);
+  const xOf = (index: number, plot: Pick<Plot, 'left' | 'right'>) => (categories.length > 1 ? plot.left + inset + index * step(plot) : (plot.left + plot.right) / 2);
   return (
     <ChartFrame
       {...rest}
@@ -297,7 +303,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
       line
       domain={series.flatMap((entry) => entry.values.filter(isNumber))}
       xOf={xOf}
-      indexAt={(x, plot) => (categories.length > 1 ? Math.round((x - plot.left - 12) / step(plot)) : 0)}
+      indexAt={(x, plot) => (categories.length > 1 ? Math.round((x - plot.left - inset) / step(plot)) : 0)}
     >
       {(plot) => (
         <>
@@ -308,7 +314,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
                 const points = run.map((point) => `${xOf(point.index, plot).toFixed(1)} ${plot.y(point.value).toFixed(1)}`);
                 const start = run[0] as { index: number; value: number };
                 const end = run[run.length - 1] as { index: number; value: number };
-                if (run.length === 1) return <circle key={start.index} className="ui-chart-dot" cx={xOf(start.index, plot)} cy={plot.y(start.value)} r={4} />;
+                if (run.length === 1) return <circle key={start.index} className="ui-chart-dot" cx={xOf(start.index, plot)} cy={plot.y(start.value)} r={4 * plot.unit} />;
                 return (
                   <g key={start.index}>
                     {area ? <path className="ui-chart-area" d={`M${points.join('L')}L${xOf(end.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}L${xOf(start.index, plot).toFixed(1)} ${plot.y(0).toFixed(1)}Z`} /> : null}
@@ -316,7 +322,7 @@ export function LineChart({ series, categories, area = false, format = formatNum
                   </g>
                 );
               })}
-              {plot.active !== null && isNumber(entry.values[plot.active]) ? <circle className="ui-chart-dot" cx={xOf(plot.active, plot)} cy={plot.y(entry.values[plot.active] as number)} r={4.5} /> : null}
+              {plot.active !== null && isNumber(entry.values[plot.active]) ? <circle className="ui-chart-dot" cx={xOf(plot.active, plot)} cy={plot.y(entry.values[plot.active] as number)} r={4.5 * plot.unit} /> : null}
             </g>
           ))}
         </>
@@ -325,10 +331,10 @@ export function LineChart({ series, categories, area = false, format = formatNum
   );
 }
 
-/** A bar from `base` to `end` in px, round at its far end and square where it stands. */
-function barPath(x: number, width: number, base: number, end: number, round: boolean): string {
+/** A bar from `base` to `end` in px, with its far end round by up to `radius` and square where it stands. */
+function barPath(x: number, width: number, base: number, end: number, radius: number): string {
   const size = Math.abs(end - base);
-  const r = round ? Math.min(4, size, width / 2) : 0;
+  const r = Math.min(radius, size, width / 2);
   const turn = end <= base ? r : -r;
   return `M${x} ${base}V${end + turn}Q${x} ${end} ${x + r} ${end}H${x + width - r}Q${x + width} ${end} ${x + width} ${end + turn}V${base}Z`;
 }
@@ -354,8 +360,8 @@ export function BarChart({ series, categories, stacked = false, format = formatN
       {(plot) => {
         const slot = band(plot);
         const columns = stacked ? 1 : series.length;
-        const gap = 2;
-        const thick = Math.max(1, Math.min(24, (slot * 0.72 - gap * (columns - 1)) / columns));
+        const gap = 2 * plot.unit;
+        const thick = Math.max(1, Math.min(24 * plot.unit, (slot * 0.72 - gap * (columns - 1)) / columns));
         const group = thick * columns + gap * (columns - 1);
         return categories.map((_, index) => {
           const x = plot.left + (index + 0.5) * slot - group / 2;
@@ -369,9 +375,9 @@ export function BarChart({ series, categories, stacked = false, format = formatN
           const lastDown = drawn.findLast((bar) => bar.value < 0)?.at;
           return (
             <g key={index} data-dim={plot.active !== null && plot.active !== index ? '' : undefined}>
-              {plot.active === index ? <rect className="ui-chart-band" x={plot.left + index * slot} y={plot.top} width={slot} height={plot.bottom - plot.top} rx={6} /> : null}
+              {plot.active === index ? <rect className="ui-chart-band" x={plot.left + index * slot} y={plot.top} width={slot} height={plot.bottom - plot.top} rx={6 * plot.unit} /> : null}
               {drawn.map(({ at, value, color }) => {
-                if (!stacked) return <path key={at} className="ui-chart-bar" data-series={color} d={barPath(x + at * (thick + gap), thick, plot.y(0), plot.y(value), true)} />;
+                if (!stacked) return <path key={at} className="ui-chart-bar" data-series={color} d={barPath(x + at * (thick + gap), thick, plot.y(0), plot.y(value), 4 * plot.unit)} />;
                 const from = value > 0 ? up : down;
                 if (value > 0) up += value;
                 else down += value;
@@ -379,7 +385,7 @@ export function BarChart({ series, categories, stacked = false, format = formatN
                 const end = plot.y(from + value);
                 // A part thinner than the gap has no room left to be drawn; its value stays in the tooltip and the table.
                 if (value > 0 ? end >= base : end <= base) return null;
-                return <path key={at} className="ui-chart-bar" data-series={color} d={barPath(x, thick, base, end, at === (value > 0 ? lastUp : lastDown))} />;
+                return <path key={at} className="ui-chart-bar" data-series={color} d={barPath(x, thick, base, end, at === (value > 0 ? lastUp : lastDown) ? 4 * plot.unit : 0)} />;
               })}
             </g>
           );
@@ -393,17 +399,21 @@ export type SparklineProps = { label: string; values: number[]; width?: number; 
 
 /** The shape of a trend in a row or a tile. It stretches to the width it is given. */
 export function Sparkline({ label, values, width = 120, height = 32, tone = 'accent', className }: SparklineProps) {
+  const unit = useUnit();
   const known = values.filter(isNumber);
   if (!known.length) return null;
+  const wide = width * unit;
+  const tall = height * unit;
+  const edge = 4 * unit;
   const low = Math.min(...known);
   const high = Math.max(...known);
-  const y = (value: number) => (high === low ? height / 2 : scaleLinear(low, high, height - 4, 4)(value));
-  const x = (index: number) => (known.length > 1 ? scaleLinear(0, known.length - 1, 4, width - 4)(index) : width / 2);
+  const y = (value: number) => (high === low ? tall / 2 : scaleLinear(low, high, tall - edge, edge)(value));
+  const x = (index: number) => (known.length > 1 ? scaleLinear(0, known.length - 1, edge, wide - edge)(index) : wide / 2);
   const last = known.length - 1;
   return (
-    <svg className={cx('ui-spark', className)} data-tone={tone} viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={label}>
+    <svg className={cx('ui-spark', className)} data-tone={tone} viewBox={`0 0 ${wide} ${tall}`} width={wide} height={tall} role="img" aria-label={label}>
       {last > 0 ? <path className="ui-chart-line" d={`M${known.map((value, index) => `${x(index).toFixed(1)} ${y(value).toFixed(1)}`).join('L')}`} /> : null}
-      <circle className="ui-spark-dot" cx={x(last)} cy={y(known[last] as number)} r={2.5} />
+      <circle className="ui-spark-dot" cx={x(last)} cy={y(known[last] as number)} r={2.5 * unit} />
     </svg>
   );
 }

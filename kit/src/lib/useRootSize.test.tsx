@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, render, renderHook } from '@testing-library/react';
-import { useRootSize } from './useRootSize';
+import { useRootSize, useUnit } from './useRootSize';
 
 const root = document.documentElement;
 /** Lets the MutationObserver report, and React render what follows from it. */
@@ -65,5 +65,35 @@ describe('useRootSize', () => {
     expect(disconnect).not.toHaveBeenCalled();
     view.unmount();
     expect(disconnect).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useUnit', () => {
+  it('is 1 without the token, and reads it in px and in rem', async () => {
+    const { result } = renderHook(() => useUnit());
+    expect(result.current).toBe(1);
+    await change(() => root.style.setProperty('--ui-unit', '2px'));
+    expect(result.current).toBe(2);
+    await change(() => root.style.setProperty('--ui-unit', '.0625rem'));
+    expect(result.current).toBe(1);
+    await change(() => (root.style.fontSize = '24px'));
+    expect(result.current).toBe(1.5);
+    await change(() => root.removeAttribute('style'));
+    expect(result.current).toBe(1);
+  });
+
+  it('follows data-screen where the root size stays', async () => {
+    const sheet = document.head.appendChild(document.createElement('style'));
+    sheet.textContent = 'html { --ui-unit: 1px } html[data-screen=tv] { --ui-unit: 3px }';
+    try {
+      const { result } = renderHook(() => useUnit());
+      expect(result.current).toBe(1);
+      await change(() => root.setAttribute('data-screen', 'tv'));
+      expect(result.current).toBe(3);
+      await change(() => root.removeAttribute('data-screen'));
+      expect(result.current).toBe(1);
+    } finally {
+      sheet.remove();
+    }
   });
 });

@@ -3,7 +3,7 @@
 
 .ui-shell {
   display: grid;
-  grid-template-columns: var(--ui-sidebar-width) minmax(0, 1fr);
+  grid-template-columns: calc(var(--ui-sidebar-width) + var(--ui-safe-inline)) minmax(0, 1fr);
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--ui-page);
@@ -18,11 +18,20 @@
 .ui-shell-content {
   flex: 1;
   min-width: 0;
-  padding: 24px 28px 56px;
+  padding: 24px calc(28px + var(--ui-safe-inline)) calc(56px + var(--ui-safe-block)) 28px;
 }
 
 .ui-shell-content[data-flush] {
-  padding: 0;
+  padding: 0 var(--ui-safe-inline) var(--ui-safe-block) 0;
+}
+
+/* Without a top bar the page itself touches the top of the screen. */
+.ui-shell-content:first-child {
+  padding-top: calc(24px + var(--ui-safe-block));
+}
+
+.ui-shell-content[data-flush]:first-child {
+  padding-top: var(--ui-safe-block);
 }
 
 .ui-shell-scrim {
@@ -39,6 +48,8 @@
   height: 100vh;
   height: 100dvh;
   min-width: 0;
+  padding-bottom: var(--ui-safe-block);
+  padding-inline-start: var(--ui-safe-inline);
   background: var(--ui-surface);
   border-inline-end: 1px solid var(--ui-line);
 }
@@ -51,7 +62,7 @@
 
 /* As high as the top bar beside it; the brand stands on the axis of the item icons. */
 .ui-sidebar-header {
-  padding-block: 0;
+  padding-block: var(--ui-safe-block) 0;
   min-height: var(--header-height);
   display: flex;
   align-items: center;
@@ -68,6 +79,10 @@
   padding: 4px 8px 16px;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.ui-sidebar-body:first-child {
+  margin-top: var(--ui-safe-block);
 }
 
 .ui-sidebar-selection {
@@ -203,7 +218,7 @@
   align-items: center;
   gap: 10px;
   min-height: var(--header-height);
-  padding: 0 28px;
+  padding: var(--ui-safe-block) calc(28px + var(--ui-safe-inline)) 0 28px;
   background: var(--ui-glass-fill);
   border-bottom: 1px solid var(--ui-line);
   -webkit-backdrop-filter: var(--ui-glass-blur);
@@ -298,21 +313,31 @@
   .ui-sidebar {
     position: fixed;
     z-index: var(--layer-overlay);
-    inset-block: 8px;
-    inset-inline-start: 8px;
+    inset-block: calc(8px + var(--ui-safe-block));
+    inset-inline-start: calc(8px + var(--ui-safe-inline));
     width: min(var(--ui-sidebar-width), 86vw);
     height: auto;
     overflow: hidden;
+    padding: 0; /* the drawer floats inside the safe area, so nothing in it keeps that free again */
     border: 0;
     border-radius: var(--radius-20);
     background: var(--ui-glass-sheen);
     background-color: var(--ui-raised);
     box-shadow: var(--ui-shadow-modal);
-    transform: translateX(calc(-100% - 32px));
+    transform: translateX(calc(-100% - 32px - var(--ui-safe-inline)));
     visibility: hidden;
     transition:
       transform var(--duration-350) var(--ease-out),
       visibility 0s var(--duration-350);
+  }
+
+  .ui-sidebar-header {
+    padding-top: 0;
+    min-height: calc(var(--header-height) - var(--ui-safe-block));
+  }
+
+  .ui-sidebar-body:first-child {
+    margin-top: 0;
   }
 
   .ui-sidebar:focus {
@@ -349,7 +374,7 @@
   }
 
   .ui-topbar {
-    padding: 0 16px;
+    padding-inline: calc(16px + var(--ui-safe-inline));
   }
 
   /* The glyph, not the empty button around it, stands on the edge of the page. */
@@ -359,7 +384,20 @@
   }
 
   .ui-shell-content {
-    padding: 16px 16px 48px;
+    padding: 16px calc(16px + var(--ui-safe-inline)) calc(48px + var(--ui-safe-block));
+  }
+
+  /* No sidebar beside it here: a flush page touches both sides. */
+  .ui-shell-content[data-flush] {
+    padding: 0 var(--ui-safe-inline) var(--ui-safe-block);
+  }
+
+  .ui-shell-content:first-child {
+    padding-top: calc(16px + var(--ui-safe-block));
+  }
+
+  .ui-shell-content[data-flush]:first-child {
+    padding-top: var(--ui-safe-block);
   }
 }
 

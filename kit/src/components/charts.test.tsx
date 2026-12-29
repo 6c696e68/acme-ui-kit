@@ -211,3 +211,21 @@ describe('large text in a narrow chart', () => {
     }
   });
 });
+
+describe('a unit other than 1', () => {
+  it('draws the chart and the sparkline that much larger', () => {
+    document.documentElement.style.setProperty('--ui-unit', '1.5px');
+    try {
+      const { container } = render(<BarChart label="Big" categories={['a']} series={[{ label: 'A', values: [100] }]} height={200} />);
+      const svg = container.querySelector('.ui-chart-svg');
+      expect(svg?.getAttribute('height')).toBe('300');
+      expect(svg?.getAttribute('viewBox')).toBe('0 0 600 300');
+      // The bar is 24 units thick and its far end round by 4 of them, from 10 units below the top.
+      expect(container.querySelector('.ui-chart-bar')?.getAttribute('d')).toMatch(/V21Q[\d.]+ 15 [\d.]+ 15H/);
+      const spark = render(<Sparkline label="Trend" values={[1, 2]} />).container.querySelector('.ui-spark');
+      expect([spark?.getAttribute('width'), spark?.getAttribute('height')]).toEqual(['180', '48']);
+    } finally {
+      document.documentElement.style.removeProperty('--ui-unit');
+    }
+  });
+});

@@ -1445,8 +1445,8 @@ export type TextProps = HTMLAttributes<HTMLElement> & {
 export type StackProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   direction?: 'row' | 'column';
-  /** Space between children in px. */
-  gap?: number;
+  /** Space between children: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  gap?: number | string;
   align?: 'start' | 'center' | 'end' | 'baseline' | 'stretch';
   justify?: 'start' | 'center' | 'end' | 'between';
   wrap?: boolean;
@@ -1455,9 +1455,10 @@ export type StackProps = HTMLAttributes<HTMLElement> & {
 };
 
 export type GridProps = HTMLAttributes<HTMLDivElement> & {
-  /** The smallest width of a column in px; the grid fits as many as it can. */
-  min?: number;
-  gap?: number;
+  /** The smallest width of a column; the grid fits as many as it can. A number is px and grows like `gap`. */
+  min?: number | string;
+  /** Space between the cells: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  gap?: number | string;
 };
 
 export type DividerProps = { orientation?: 'horizontal' | 'vertical'; label?: ReactNode; className?: string };
@@ -1465,8 +1466,8 @@ export type DividerProps = { orientation?: 'horizontal' | 'vertical'; label?: Re
 export type SurfaceProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   variant?: 'card' | 'box' | 'plain' | 'glass';
-  /** Inner space in px. */
-  padding?: number;
+  /** Inner space: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  padding?: number | string;
 };
 
 export type TileProps = { icon: IconName; size?: 'sm' | 'md' | 'lg'; tone?: 'strong' | 'accent' | 'soft' | 'danger' | 'positive' | 'warning'; className?: string };

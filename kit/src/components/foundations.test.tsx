@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
-import { Link, Text } from './Primitives';
+import { Grid, Link, Stack, Surface, Text } from './Primitives';
 import { ThemeProvider, useTheme, type Accent, type ScaleName, type ScreenName, type ThemeProviderProps } from './Theme';
 import { Portal } from './Portal';
 
@@ -28,6 +28,25 @@ describe('Text', () => {
     const long = 'A very long label that will not fit in the space it was given at all';
     render(<Text truncate>{long}</Text>);
     expect(screen.getByText(long).getAttribute('title')).toBe(long);
+  });
+});
+
+describe('Stack, Grid and Surface', () => {
+  const styleOf = (ui: Parameters<typeof render>[0]) => (render(ui).container.firstElementChild as HTMLElement).getAttribute('style') ?? '';
+  const units = (n: number) => `calc(${n} * var(--ui-unit))`;
+
+  it('takes a number as px that grows with the unit', () => {
+    expect(styleOf(<Stack />)).toBe(`gap: ${units(12)};`);
+    expect(styleOf(<Stack gap={0} />)).toBe(`gap: ${units(0)};`);
+    expect(styleOf(<Grid />)).toBe(`--_min: ${units(240)}; gap: ${units(16)};`);
+    expect(styleOf(<Surface padding={20} />)).toBe(`padding: ${units(20)};`);
+    expect(styleOf(<Surface />)).toBe('');
+  });
+
+  it('takes a string as written', () => {
+    expect(styleOf(<Stack gap="2em" />)).toBe('gap: 2em;');
+    expect(styleOf(<Grid min="20ch" gap="1rem" />)).toBe('--_min: 20ch; gap: 1rem;');
+    expect(styleOf(<Surface padding="4px 8px" />)).toBe('padding: 4px 8px;');
   });
 });
 

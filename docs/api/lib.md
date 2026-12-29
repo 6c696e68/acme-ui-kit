@@ -530,6 +530,12 @@ export function useRootSize(enabled = true): number
 
 The font size of <html> in px, that is, what 1rem is. It renders again when that changes: with the size of the interface (data-scale, data-screen), with a style or class of <html>, and on a resize of the window. Use it where a drawing is laid out in px and has to follow text that is sized in rem. With `enabled` false it neither listens nor measures, and gives 16.
 
+```ts
+export function useUnit(): number
+```
+
+What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the same changes as useRootSize. Use it for the lengths of a drawing that are given in px.
+
 ## useScrollLock
 
 Source: [`kit/src/lib/useScrollLock.ts`](../../kit/src/lib/useScrollLock.ts)

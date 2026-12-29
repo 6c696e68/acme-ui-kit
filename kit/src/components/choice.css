@@ -154,7 +154,7 @@
 }
 
 .ui-check-input:focus-visible + .ui-check-box {
-  outline: 2px solid var(--ui-focus);
+  outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: 2px;
 }
 
@@ -375,7 +375,7 @@
 }
 
 .ui-choice-card:has(.ui-check-input:focus-visible) {
-  outline: 2px solid var(--ui-focus);
+  outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: 2px;
 }
 

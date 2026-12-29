@@ -9,12 +9,22 @@ const measure = (): number =>
 const listeners = new Set<() => void>();
 let observer: MutationObserver | null = null;
 /** The size as last measured, while somebody listens; null otherwise. */
-let current: number | null = null;
+let current: { size: number; unit: number } | null = null;
+
+/** --ui-unit of <html> in px. A custom property is read as it was written, so rem is worked out here. */
+function measureUnit(): number {
+  if (typeof document === 'undefined') return 1;
+  const written = getComputedStyle(document.documentElement).getPropertyValue('--ui-unit').trim();
+  const value = parseFloat(written);
+  if (!value) return 1;
+  return written.endsWith('rem') ? value * measure() : value;
+}
 
 function check(): void {
-  const next = measure();
-  if (next === current) return;
-  current = next;
+  const size = measure();
+  const unit = measureUnit();
+  if (size === current?.size && unit === current.unit) return;
+  current = { size, unit };
   listeners.forEach((listener) => listener());
 }
 
@@ -28,7 +38,7 @@ function settled(event: Event): void {
 
 function subscribe(listener: () => void): () => void {
   if (listeners.size === 0) {
-    current = measure();
+    current = { size: measure(), unit: measureUnit() };
     observer = new MutationObserver(check);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-scale', 'data-screen', 'style', 'class'] });
     window.addEventListener('resize', check);
@@ -46,8 +56,10 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-const snapshot = (): number => current ?? measure();
+const snapshot = (): number => current?.size ?? measure();
 const serverSnapshot = (): number => DEFAULT_SIZE;
+const unitSnapshot = (): number => current?.unit ?? measureUnit();
+const serverUnitSnapshot = (): number => 1;
 const ignore = (): (() => void) => () => {};
 
 /**
@@ -58,4 +70,12 @@ const ignore = (): (() => void) => () => {};
  */
 export function useRootSize(enabled = true): number {
   return useSyncExternalStore(enabled ? subscribe : ignore, enabled ? snapshot : serverSnapshot, serverSnapshot);
+}
+
+/**
+ * What --ui-unit of <html> is in px: 1, and on very large screens and TVs what grows with the text. It follows the
+ * same changes as useRootSize. Use it for the lengths of a drawing that are given in px.
+ */
+export function useUnit(): number {
+  return useSyncExternalStore(subscribe, unitSnapshot, serverUnitSnapshot);
 }

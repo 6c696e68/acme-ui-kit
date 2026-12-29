@@ -298,6 +298,12 @@ html[data-scale=large] {
   --ui-sidebar-width: 15.5rem;
   --ui-content-width: 70rem;                    /* widest a page of text and cards grows */
 
+  /* What is not sized in rem. K6 changes these on very large screens and TVs. */
+  --ui-unit: 1px;                      /* a px length that grows with the text: calc(16 * var(--ui-unit)) */
+  --ui-focus-width: 2px;               /* outline of the focused element */
+  --ui-safe-inline: 0px;                    /* room kept free at the left and right edges of the screen */
+  --ui-safe-block: 0px;                    /* the same at the top and bottom */
+
   /* Chart series, in this order: neighbours stay apart for colour-blind readers. Checked on --ui-surface in both themes. */
   --ui-chart-1: light-dark(#257de0, #338ced);
   --ui-chart-2: light-dark(#f47230, #e76624);
@@ -408,6 +414,7 @@ html[data-scale=large] {
   :root {
     --ui-root: calc(100% + max(0px, (min(100vw, 177.78vh) - 2560px) * .00625));
     --ui-content-width: 96rem;
+    --ui-unit: .0625rem;
   }
 
   :where(html) {
@@ -415,7 +422,13 @@ html[data-scale=large] {
   }
 }
 
-/* The TV screen, at any width: 72 characters of the root fit across a 16:9 picture. It beats the block above. */
+/* The TV screen, at any width: 72 characters of the root fit across a 16:9 picture. It beats the block above.
+   A TV can cut the edges of the picture off, so 5% stays free there; the top bar is that much taller. */
 html[data-screen=tv] {
   --ui-root: max(100%, min(100vw, 177.78vh) / 72);
+  --ui-unit: .0625rem;
+  --ui-focus-width: calc(3 * var(--ui-unit));
+  --ui-safe-inline: 5vw;
+  --ui-safe-block: 5vh;
+  --header-height: calc(max(52px, calc(var(--ui-control-medium) + 8px)) + var(--ui-safe-block));
 }

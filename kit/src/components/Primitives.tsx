@@ -6,6 +6,9 @@ import './primitives.css';
 type TextSize = 'display' | 'title' | 'heading' | 'subheading' | 'lead' | 'body' | 'small' | 'caption' | 'eyebrow';
 type Tone = 'muted' | 'accent' | 'danger' | 'positive' | 'warning';
 
+/** A number is px that grows with the text on very large screens and TVs; a string is taken as written. */
+const length = (value: number | string): string => (typeof value === 'number' ? `calc(${value} * var(--ui-unit))` : value);
+
 export type TextProps = HTMLAttributes<HTMLElement> & {
   ref?: Ref<HTMLElement>;
   as?: ElementType;
@@ -51,8 +54,8 @@ export function Text({ as, size = 'body', tone, weight, truncate, mono, classNam
 export type StackProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   direction?: 'row' | 'column';
-  /** Space between children in px. */
-  gap?: number;
+  /** Space between children: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  gap?: number | string;
   align?: 'start' | 'center' | 'end' | 'baseline' | 'stretch';
   justify?: 'start' | 'center' | 'end' | 'between';
   wrap?: boolean;
@@ -69,20 +72,21 @@ export function Stack({ as = 'div', direction = 'column', gap = 12, align, justi
     'data-justify': justify,
     'data-wrap': wrap ? '' : undefined,
     'data-grow': grow ? '' : undefined,
-    style: { gap, ...style },
+    style: { gap: length(gap), ...style },
     ...rest,
   });
 }
 
 export type GridProps = HTMLAttributes<HTMLDivElement> & {
-  /** The smallest width of a column in px; the grid fits as many as it can. */
-  min?: number;
-  gap?: number;
+  /** The smallest width of a column; the grid fits as many as it can. A number is px and grows like `gap`. */
+  min?: number | string;
+  /** Space between the cells: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  gap?: number | string;
 };
 
 /** A grid that fills each row with as many equal columns as fit. */
 export function Grid({ min = 240, gap = 16, className, style, ...rest }: GridProps) {
-  return <div className={cx('ui-grid', className)} style={{ '--_min': `${min}px`, gap, ...style } as CSSProperties} {...rest} />;
+  return <div className={cx('ui-grid', className)} style={{ '--_min': length(min), gap: length(gap), ...style } as CSSProperties} {...rest} />;
 }
 
 export type DividerProps = { orientation?: 'horizontal' | 'vertical'; label?: ReactNode; className?: string };
@@ -102,8 +106,8 @@ export function Divider({ orientation = 'horizontal', label, className }: Divide
 export type SurfaceProps = HTMLAttributes<HTMLElement> & {
   as?: ElementType;
   variant?: 'card' | 'box' | 'plain' | 'glass';
-  /** Inner space in px. */
-  padding?: number;
+  /** Inner space: a number is px and grows with the text on very large screens and TVs, a string is CSS. */
+  padding?: number | string;
 };
 
 /** A bordered area: a card, a grouped box, or frosted glass for coloured backdrops. */
@@ -111,7 +115,7 @@ export function Surface({ as = 'div', variant = 'card', padding, className, styl
   return createElement(as, {
     className: cx('ui-surface', className),
     'data-variant': variant,
-    style: padding === undefined ? style : { padding, ...style },
+    style: padding === undefined ? style : { padding: length(padding), ...style },
     ...rest,
   });
 }

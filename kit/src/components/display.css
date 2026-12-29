@@ -511,7 +511,7 @@
 
 .ui-list-row[data-interactive]:has(.ui-list-title:focus-visible) {
   border-radius: var(--radius-8);
-  outline: 2px solid var(--ui-focus);
+  outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: -2px;
 }
 
