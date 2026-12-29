@@ -1,8 +1,7 @@
-/* The rules and, beside them, what they do. */
+/* The rules beside the voucher they make, then the basket under test beside its shipping. */
 .ui-voucher-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
   gap: calc(16 * var(--ui-unit));
 }
 
@@ -21,6 +20,7 @@
 /* The voucher as it would be handed out: the offer large, the code on a tear-off line. */
 .ui-voucher-face {
   display: grid;
+  grid-template-rows: auto auto auto 1fr;
   gap: calc(6 * var(--ui-unit));
   padding: calc(24 * var(--ui-unit));
   overflow-wrap: anywhere;
@@ -38,6 +38,7 @@
 }
 
 .ui-voucher-code {
+  align-self: end;
   margin-top: calc(14 * var(--ui-unit));
   padding-top: calc(14 * var(--ui-unit));
   border-top: 1px dashed currentcolor;

@@ -104,7 +104,7 @@ function Groups({ customer, onGroups }: Pick<ViewProps, 'customer' | 'onGroups'>
             disabled={pending}
             placeholder="Add a group"
             onChange={(next) => void submit(next)}
-            onReject={() => setChange((current) => ({ ...current, duplicate: true }))}
+            onReject={() => setChange((current) => ({ ...current, done: false, duplicate: true }))}
           />
         </Field>
         {refused ? (

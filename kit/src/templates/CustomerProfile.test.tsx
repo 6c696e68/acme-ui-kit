@@ -94,6 +94,9 @@ describe('CustomerProfile', () => {
     await addGroup(' Cafe ');
     expect(onGroups).toHaveBeenCalledWith('b1', ['Trade', 'Cafe']);
     expect(screen.getByText('Groups updated.')).toBeTruthy();
+    await addGroup('cafe');
+    expect(screen.getByText('Group already added.')).toBeTruthy();
+    expect(screen.queryByText('Groups updated.')).toBeNull();
     screen.getByRole('button', { name: 'Remove Trade' }).focus();
     await act(async () => press('Remove Trade'));
     expect(onGroups).toHaveBeenLastCalledWith('b1', ['Cafe']);

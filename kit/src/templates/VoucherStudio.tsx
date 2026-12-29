@@ -148,19 +148,19 @@ function VoucherView({ rule, subtotal, fee, freeAt, onSave }: Omit<VoucherStudio
             </FormSection>
           </Form>
         </Card>
+        <Backdrop tint={5} rounded className="ui-voucher-face" role="group" aria-label="Voucher preview">
+          <span className="ui-voucher-brand">Acme voucher</span>
+          <span key={offer} className="ui-voucher-offer ui-voucher-swap">
+            {offer}
+          </span>
+          <span key={terms} className="ui-voucher-swap">
+            {terms}
+          </span>
+          <span key={code} className="ui-voucher-code ui-voucher-swap">
+            {code}
+          </span>
+        </Backdrop>
         <div className="ui-example-stack">
-          <Backdrop tint={5} rounded className="ui-voucher-face" role="group" aria-label="Voucher preview">
-            <span className="ui-voucher-brand">Acme voucher</span>
-            <span key={offer} className="ui-voucher-offer ui-voucher-swap">
-              {offer}
-            </span>
-            <span key={terms} className="ui-voucher-swap">
-              {terms}
-            </span>
-            <span key={code} className="ui-voucher-code ui-voucher-swap">
-              {code}
-            </span>
-          </Backdrop>
           <Field label="Test basket" error={basket === null ? 'Enter a nonnegative subtotal.' : undefined}>
             <MoneyInput key={round} value={test} onChange={setTest} onBlur={commitTest} onKeyDown={(event) => event.key === 'Enter' && commitTest()} />
           </Field>
@@ -172,8 +172,8 @@ function VoucherView({ rule, subtotal, fee, freeAt, onSave }: Omit<VoucherStudio
               </span>
             )}
           </Alert>
-          <StatTile label="Shipping" value={rates && basket !== null ? formatCurrency(shipping) : '—'} note={rates ? `Free from ${formatCurrency(freeAt)} before the discount` : 'Shipping amounts are not valid.'} />
         </div>
+        <StatTile label="Shipping" value={rates && basket !== null ? formatCurrency(shipping) : '—'} note={rates ? `Free from ${formatCurrency(freeAt)} before the discount` : 'Shipping amounts are not valid.'} />
       </div>
       <FormActions align="end">
         <span role="status" className="ui-voucher-saved">
