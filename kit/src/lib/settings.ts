@@ -8,3 +8,7 @@ export type AccentName = (typeof ACCENTS)[number];
 
 /** A preset, or any colour written as # and six hex digits. */
 export type Accent = AccentName | `#${string}`;
+
+/** The sizes of the whole interface: data-scale on <html>. Medium is the page without the attribute. */
+export const SCALES = ['small', 'medium', 'large'] as const;
+export type ScaleName = (typeof SCALES)[number];

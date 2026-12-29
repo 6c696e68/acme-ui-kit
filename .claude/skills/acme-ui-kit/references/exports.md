@@ -178,7 +178,7 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `components/Tag.tsx`
   - `Tag`: A small label for a value someone picked or typed: a filter, a recipient, a keyword.
 - `components/Theme.tsx`
-  - `ThemeProvider`: Owns the theme and the accent of the page: writes data-theme and data-accent on <html> and remembers the choice.
+  - `ThemeProvider`: Owns the theme, the accent and the size of the page: writes data-theme, data-accent and data-scale on <html> and remembers the choice.
   - `useTheme`: The theme of the page and the functions that change it.
 - `components/Thread.tsx`
   - `ChatThread`: A conversation.
@@ -315,7 +315,7 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 
 ## Hooks and helpers
 
-- `lib/settings.ts`: `ACCENTS`
+- `lib/settings.ts`: `ACCENTS`, `SCALES`
 - `lib/csv.ts`: `toCsv`, `saveText`
 - `lib/cx.ts`: `cx`
 - `lib/dates.ts`: `day`, `startOfDay`, `startOfMonth`, `daysInMonth`, `addDays`, `addMonths`, `isSameDay`, `isSameMonth`, `compareDays`, `inRange`, `clampDate`, `monthGrid`, `toISODate`, `parseISODate`, `orderRange`, `WEEKDAYS`, `MONTHS`, `weekdayNames`

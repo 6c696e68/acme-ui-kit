@@ -32,6 +32,16 @@ const ROOT_FONT_SIZE = /(?<![\w-])font-size\s*:/;
 const blankComments = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\n]/g, ' '));
 const lineAt = (text: string, index: number): number => text.slice(0, index).split('\n').length;
 
+/** Where the block that opens at or after `from` closes. */
+function blockEnd(text: string, from: number): number {
+  let depth = 0;
+  for (let at = text.indexOf('{', from); at >= 0 && at < text.length; at++) {
+    if (text[at] === '{') depth++;
+    else if (text[at] === '}' && --depth === 0) return at;
+  }
+  return text.length;
+}
+
 function get(path: string): string {
   const text = files.get(path);
   if (text === undefined) throw new Error(`${path} is missing from the scanned sources`);
@@ -43,8 +53,11 @@ describe('units', () => {
     const path = 'kit/src/styles/tokens.kit.css';
     const text = blankComments(get(path));
     const problems: string[] = [];
+    // The touch block alone may give a control a floor in px: max(2.5rem, 40px).
+    const coarse = text.search(/@media \(hover: none\) and \(pointer: coarse\)/);
     for (const match of text.matchAll(/(--(?:font-size|ui-control)-[a-z0-9-]+)\s*:\s*([^;{}]+);/g)) {
-      const value = match[2] ?? '';
+      const floored = coarse >= 0 && match.index > coarse && match.index < blockEnd(text, coarse) && /^--ui-control-/.test(match[1] ?? '');
+      const value = floored ? (match[2] ?? '').replace(/max\([\d.]+rem,\s*[\d.]+px\)/g, '') : (match[2] ?? '');
       if (PX.test(value)) problems.push(`${path}:${lineAt(text, match.index)} ${match[1]} is in px`);
     }
     expect(problems).toEqual([]);
@@ -102,7 +115,7 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
-  it('never sets a font-size on html or :root', () => {
+  it('sets a font-size on html or :root only for the chosen size of the interface', () => {
     const problems: string[] = [];
     for (const [path, source] of cssFiles) {
       const text = blankComments(source);
@@ -112,6 +125,9 @@ describe('units', () => {
         if (!declaration) continue;
         const targetsRoot = /:root\b/.test(selector) || /(?:^|[^\w.-])html(?![\w-])/i.test(selector);
         if (!targetsRoot) continue;
+        const theScale =
+          path === 'kit/src/styles/tokens.kit.css' && selector.trim() === 'html[data-scale]' && (match[2] ?? '').trim() === 'font-size: calc(100% * var(--ui-scale));';
+        if (theScale) continue;
         const open = match.index + match[0].indexOf('{') + 1;
         problems.push(`${path}:${lineAt(text, open + declaration.index)} ${selector.trim()} sets a font-size`);
       }

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Accent, ThemeName } from '../lib/settings';
+import type { Accent, ScaleName, ThemeName } from '../lib/settings';
 import { APPEARANCE, firstSetting, storeSetting, type AppearanceSetting } from '../lib/appearance';
 
-export { ACCENTS, type Accent, type AccentName, type ThemeName } from '../lib/settings';
+export { ACCENTS, SCALES, type Accent, type AccentName, type ScaleName, type ThemeName } from '../lib/settings';
 
 type ThemeContext = {
   theme: ThemeName;
@@ -10,6 +10,8 @@ type ThemeContext = {
   toggleTheme: () => void;
   accent: Accent;
   setAccent: (accent: Accent) => void;
+  scale: ScaleName;
+  setScale: (scale: ScaleName) => void;
 };
 
 const Context = createContext<ThemeContext | null>(null);
@@ -35,20 +37,22 @@ function useSetting<Value extends string>(setting: AppearanceSetting<Value>, pre
   return [value, set] as const;
 }
 
-export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent };
+export type ThemeProviderProps = { children: ReactNode; defaultTheme?: ThemeName; defaultAccent?: Accent; defaultScale?: ScaleName };
 
 /**
- * Owns the theme and the accent of the page: writes data-theme and data-accent on <html> and remembers the
- * choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. A part of the page that
- * needs its own theme sets data-theme on an element instead.
+ * Owns the theme, the accent and the size of the page: writes data-theme, data-accent and data-scale on <html>
+ * and remembers the choice. A custom accent is data-accent="custom" with its colour in --ui-accent-seed. The
+ * medium size is the page without data-scale. A part of the page that needs its own theme sets data-theme on an
+ * element instead.
  */
-export function ThemeProvider({ children, defaultTheme = 'light', defaultAccent = 'blue' }: ThemeProviderProps) {
+export function ThemeProvider({ children, defaultTheme = 'light', defaultAccent = 'blue', defaultScale = 'medium' }: ThemeProviderProps) {
   const [theme, setTheme] = useSetting(APPEARANCE.theme, defaultTheme);
   const [accent, setAccent] = useSetting(APPEARANCE.accent, defaultAccent);
+  const [scale, setScale] = useSetting(APPEARANCE.scale, defaultScale);
 
   const value = useMemo<ThemeContext>(
-    () => ({ theme, setTheme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'), accent, setAccent }),
-    [theme, setTheme, accent, setAccent],
+    () => ({ theme, setTheme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark'), accent, setAccent, scale, setScale }),
+    [theme, setTheme, accent, setAccent, scale, setScale],
   );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

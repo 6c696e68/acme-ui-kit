@@ -17,12 +17,20 @@ export const ACCENTS = ['blue', 'violet', 'green', 'orange', 'pink', 'graphite',
 The accent sets declared in tokens.kit.css (section K2).
 
 ```ts
+export const SCALES = ['small', 'medium', 'large'] as const
+```
+
+The sizes of the whole interface: data-scale on <html>. Medium is the page without the attribute.
+
+```ts
 export type ThemeName = 'light' | 'dark';
 
 export type AccentName = (typeof ACCENTS)[number];
 
 /** A preset, or any colour written as # and six hex digits. */
 export type Accent = AccentName | `#${string}`;
+
+export type ScaleName = (typeof SCALES)[number];
 ```
 
 ## csv

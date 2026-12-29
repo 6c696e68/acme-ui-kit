@@ -1,7 +1,7 @@
 // The settings of the page that a visitor may change, without React. One row per setting: the key it is
 // remembered under, what counts as a valid value, how it is read from the markup and written to <html>.
 
-import { ACCENTS, type Accent, type ThemeName } from './settings';
+import { ACCENTS, SCALES, type Accent, type ScaleName, type ThemeName } from './settings';
 
 /** The property a custom accent is made from; data-accent="custom" reads it. */
 export const ACCENT_SEED = '--ui-accent-seed';
@@ -21,6 +21,8 @@ const parseHex = (value: unknown): `#${string}` | null =>
   typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? (value.toLowerCase() as `#${string}`) : null;
 
 const parseAccent = (value: unknown): Accent | null => ACCENTS.find((name) => name === value) ?? parseHex(value);
+
+const parseScale = (value: unknown): ScaleName | null => SCALES.find((name) => name === value) ?? null;
 
 const theme: AppearanceSetting<ThemeName> = {
   key: 'ui-theme',
@@ -47,7 +49,19 @@ const accent: AppearanceSetting<Accent> = {
   },
 };
 
-export const APPEARANCE = { theme, accent };
+const scale: AppearanceSetting<ScaleName> = {
+  key: 'ui-scale',
+  fallback: 'medium',
+  parse: parseScale,
+  fromMarkup: (root) => parseScale(root.getAttribute('data-scale')),
+  // No attribute at medium: the kit then sets no root font size, and one an app sets itself stays.
+  apply: (root, value) => {
+    if (value === 'medium') root.removeAttribute('data-scale');
+    else root.setAttribute('data-scale', value);
+  },
+};
+
+export const APPEARANCE = { theme, accent, scale };
 
 /** The value a page starts with: the remembered one, then the one in the markup, then `preferred`. */
 export function firstSetting<Value extends string>(setting: AppearanceSetting<Value>, preferred: unknown): Value {

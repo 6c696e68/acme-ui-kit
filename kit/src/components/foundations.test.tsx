@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Button, ButtonGroup, IconButton } from './Button';
 import { Icon, type IconName } from './Icon';
 import { Link, Text } from './Primitives';
-import { ThemeProvider, useTheme, type Accent } from './Theme';
+import { ThemeProvider, useTheme, type Accent, type ScaleName } from './Theme';
 import { Portal } from './Portal';
 
 describe('Icon', () => {
@@ -196,6 +196,98 @@ describe('ThemeProvider', () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Probe />)).toThrow(/ThemeProvider/);
     quiet.mockRestore();
+  });
+});
+
+describe('ThemeProvider size', () => {
+  const root = document.documentElement;
+  const attribute = () => root.getAttribute('data-scale');
+  const shown = () => screen.getByRole('status').textContent;
+
+  function Sizes({ next = 'large', defaultScale }: { next?: string; defaultScale?: ScaleName }) {
+    function Buttons() {
+      const { scale, setScale, accent, setAccent } = useTheme();
+      return (
+        <>
+          <button onClick={() => setScale(next as ScaleName)}>pick</button>
+          <button onClick={() => setScale('medium')}>medium</button>
+          <button onClick={() => setAccent('teal')}>teal</button>
+          <output>{`${scale}/${accent}`}</output>
+        </>
+      );
+    }
+    return (
+      <ThemeProvider defaultScale={defaultScale}>
+        <Buttons />
+      </ThemeProvider>
+    );
+  }
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+
+  it('leaves <html> without the attribute on a page nobody changed', () => {
+    render(<Sizes />);
+    expect(shown()).toBe('medium/blue');
+    expect(attribute()).toBeNull();
+    expect(localStorage.getItem('ui-scale')).toBeNull();
+  });
+
+  it.each(['small', 'large'])('sets, stores and restores %s', (name) => {
+    const first = render(<Sizes next={name} />);
+    press('pick');
+    expect(attribute()).toBe(name);
+    expect(localStorage.getItem('ui-scale')).toBe(name);
+    first.unmount();
+    root.removeAttribute('data-scale');
+    render(<Sizes />);
+    expect(shown()).toBe(`${name}/blue`);
+    expect(attribute()).toBe(name);
+  });
+
+  it('removes the attribute at medium and remembers it over the default', () => {
+    const first = render(<Sizes defaultScale="small" />);
+    expect(attribute()).toBe('small');
+    press('medium');
+    expect(attribute()).toBeNull();
+    expect(localStorage.getItem('ui-scale')).toBe('medium');
+    first.unmount();
+    render(<Sizes defaultScale="small" />);
+    expect(shown()).toBe('medium/blue');
+    expect(attribute()).toBeNull();
+  });
+
+  it('falls back to the default for a stored or picked value it does not know', () => {
+    localStorage.setItem('ui-scale', 'huge');
+    render(<Sizes next="giant" defaultScale="large" />);
+    expect(shown()).toBe('large/blue');
+    press('medium');
+    press('pick');
+    expect(shown()).toBe('large/blue');
+    expect(localStorage.getItem('ui-scale')).toBe('large');
+  });
+
+  it('works when the storage is blocked', () => {
+    const blocked = () => {
+      throw new Error('blocked');
+    };
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    render(<Sizes />);
+    press('pick');
+    expect(shown()).toBe('large/blue');
+    expect(attribute()).toBe('large');
+    read.mockRestore();
+    write.mockRestore();
+  });
+
+  it('keeps the size and the accent apart', () => {
+    render(<Sizes />);
+    press('pick');
+    press('teal');
+    expect(shown()).toBe('large/teal');
+    press('medium');
+    expect(shown()).toBe('medium/teal');
+    expect(root.getAttribute('data-accent')).toBe('teal');
+    expect(localStorage.getItem('ui-accent')).toBe('teal');
   });
 });
 

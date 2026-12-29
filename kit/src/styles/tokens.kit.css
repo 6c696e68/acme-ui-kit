@@ -31,6 +31,30 @@
   --font-size-28: 1.75rem;
 }
 
+/* The size of the whole interface: data-scale on <html>, written by ThemeProvider. Medium has no attribute, so the
+   kit sets no root font size there and one an app sets itself stays. */
+:root {
+  --ui-scale: 1;
+}
+
+html[data-scale] {
+  font-size: calc(100% * var(--ui-scale));
+}
+
+/* At a root of 14.4px the small steps would be too fine to read: they are raised to 10, 11, 12, 12 and 13px. */
+html[data-scale=small] {
+  --ui-scale: .9;
+  --font-size-10: .6945rem;
+  --font-size-11: .7639rem;
+  --font-size-12: .8334rem;
+  --font-size-13: .8334rem;
+  --font-size-14: .9028rem;
+}
+
+html[data-scale=large] {
+  --ui-scale: 1.125;
+}
+
 /* ===== K1. Theme ===== */
 /* Neutrals follow the Relay window (--relay-*), the accent follows the app window (--win-accent).
    "-solid" carries text of the matching --ui-on-* colour, "-text" is that colour as text on a surface;
@@ -363,5 +387,11 @@
     --ui-control-small: 2rem;
     --ui-control-medium: 2.5rem;
     --ui-control-large: 3rem;
+  }
+
+  /* Small: a finger keeps its 40px, and a large control 44px, as its inner parts are 4px shorter. */
+  html[data-scale=small] {
+    --ui-control-medium: max(2.5rem, 40px);
+    --ui-control-large: max(3rem, 44px);
   }
 }

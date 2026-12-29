@@ -33,6 +33,37 @@ describe('accent before the first paint', () => {
   });
 });
 
+describe('size before the first paint', () => {
+  function boot(stored: string | null, markup?: string) {
+    const script = /<script>([\s\S]*?)<\/script>/.exec(page)?.[1];
+    if (!script) throw new Error('no boot script in index.html');
+    const root = document.documentElement;
+    if (markup) root.setAttribute('data-scale', markup);
+    if (stored !== null) localStorage.setItem('ui-scale', stored);
+    new Function(script)();
+    return root.getAttribute('data-scale');
+  }
+
+  it.each(['small', 'large'])('sets %s', (name) => {
+    expect(boot(name)).toBe(name);
+  });
+
+  it('removes the attribute of the markup for a stored medium', () => {
+    expect(boot('medium', 'large')).toBeNull();
+  });
+
+  it.each([null, '', 'huge', 'Small', 'null'])('keeps the markup for %j', (bad) => {
+    expect(boot(bad)).toBeNull();
+    expect(boot(bad, 'large')).toBe('large');
+  });
+});
+
+describe('size values', () => {
+  it.each([null, undefined, 1, {}, '', 'Large'])('rejects %j', (bad) => {
+    expect(APPEARANCE.scale.parse(bad)).toBeNull();
+  });
+});
+
 describe('accent values', () => {
   it.each([null, undefined, 7, {}, '#12345', 'Blue'])('rejects %j', (bad) => {
     expect(APPEARANCE.accent.parse(bad)).toBeNull();
