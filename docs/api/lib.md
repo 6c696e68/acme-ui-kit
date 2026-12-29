@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[settings](#settings) · [csv](#csv) · [cx](#cx) · [dates](#dates) · [format](#format) · [mask](#mask) · [mergeRefs](#mergerefs) · [roving](#roving) · [rules](#rules) · [scale](#scale) · [useControllable](#usecontrollable) · [useDismiss](#usedismiss) · [useFocusTrap](#usefocustrap) · [useForm](#useform) · [useMediaQuery](#usemediaquery) · [usePill](#usepill) · [usePosition](#useposition) · [useScrollLock](#usescrolllock) · [useWidth](#usewidth)
+[settings](#settings) · [csv](#csv) · [cx](#cx) · [dates](#dates) · [format](#format) · [mask](#mask) · [mergeRefs](#mergerefs) · [roving](#roving) · [rules](#rules) · [scale](#scale) · [useControllable](#usecontrollable) · [useDismiss](#usedismiss) · [useFocusTrap](#usefocustrap) · [useForm](#useform) · [useMediaQuery](#usemediaquery) · [usePill](#usepill) · [usePosition](#useposition) · [useRootSize](#userootsize) · [useScrollLock](#usescrolllock) · [useWidth](#usewidth)
 
 ## settings
 
@@ -504,13 +504,23 @@ Where a floating panel goes next to its anchor, in viewport coordinates. The pan
 export function usePosition( anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null }, ): { style: CSSProperties; placement: Placement; ready: boolean }
 ```
 
-Keeps a floating panel next to its anchor while it is open: on open, on scroll and on resize.
+Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when the anchor or the panel changes size and when the root font size changes.
 
 ```ts
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 
 export type Placement = Side | `${Side}-start` | `${Side}-end`;
 ```
+
+## useRootSize
+
+Source: [`kit/src/lib/useRootSize.ts`](../../kit/src/lib/useRootSize.ts)
+
+```ts
+export function useRootSize(enabled = true): number
+```
+
+The font size of <html> in px, that is, what 1rem is. It renders again when that changes: with the size of the interface (data-scale, data-screen), with a style or class of <html>, and on a resize of the window. Use it where a drawing is laid out in px and has to follow text that is sized in rem. With `enabled` false it neither listens nor measures, and gives 16.
 
 ## useScrollLock
 

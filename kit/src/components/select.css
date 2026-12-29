@@ -187,7 +187,7 @@
 
 @media (hover: none) and (pointer: coarse) {
   .ui-option {
-    min-height: 2.5rem;
+    min-height: max(2.5rem, 40px);
     font-size: var(--font-size-16);
   }
 }

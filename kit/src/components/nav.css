@@ -642,6 +642,10 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
     min-height: var(--ui-control-medium);
   }
 
+  .ui-tabs[data-variant=line] .ui-tab {
+    height: max(2.625rem, 40px);
+  }
+
   .ui-tabs[data-variant=box] .ui-tab,
   .ui-tabs[data-variant=box] .ui-tabs-pill {
     height: var(--ui-control-medium);

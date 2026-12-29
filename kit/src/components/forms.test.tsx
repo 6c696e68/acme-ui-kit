@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { Field } from './Field';
 import { Input, NumberInput, PasswordInput, SearchInput, Textarea, clampNumber, roundTo } from './Input';
@@ -166,6 +166,30 @@ describe('NumberInput', () => {
 });
 
 describe('Textarea', () => {
+  it('grows again when the root size changes, and listens only when it grows', async () => {
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    const height = vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(100);
+    try {
+      const fixed = render(<Textarea aria-label="Note" />);
+      expect(observe).not.toHaveBeenCalled();
+      fixed.unmount();
+      render(<Textarea aria-label="Bio" autoGrow />);
+      const control = screen.getByRole('textbox', { name: 'Bio' });
+      expect(control.style.height).toBe('100px');
+      height.mockReturnValue(120);
+      await act(async () => {
+        document.documentElement.style.fontSize = '18px';
+      });
+      expect(control.style.height).toBe('120px');
+      height.mockReturnValue(130);
+      fireEvent.transitionEnd(control);
+      expect(control.style.height).toBe('130px');
+    } finally {
+      height.mockRestore();
+      observe.mockRestore();
+    }
+  });
+
   it('counts what was typed against the limit', () => {
     render(<Textarea aria-label="Bio" defaultValue="Hello there." maxLength={80} showCount />);
     expect(screen.getByText('12 / 80')).toBeTruthy();

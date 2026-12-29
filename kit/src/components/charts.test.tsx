@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { niceTicks } from '../lib/scale';
 import { BarChart, DonutChart, LineChart, Sparkline, foldParts } from './Charts';
 
@@ -34,6 +34,16 @@ describe('LineChart', () => {
   it('leaves a gap for a missing value', () => {
     const { container } = render(<LineChart label="Gap" categories={['a', 'b', 'c', 'd', 'e']} series={[{ label: 'A', values: [1, 2, null, 3, 4] }]} />);
     expect(container.querySelectorAll('.ui-chart-line')).toHaveLength(2);
+  });
+
+  it('makes room for its labels again when the root size changes at the same width', async () => {
+    const { container } = render(<LineChart label="Sized" categories={['Jan', 'Feb']} series={[{ label: 'A', values: [1000, 2000] }]} />);
+    const plotFrom = () => Number(container.querySelector('.ui-chart-grid')?.getAttribute('x1'));
+    const before = plotFrom();
+    await act(async () => {
+      document.documentElement.style.fontSize = '24px';
+    });
+    expect(plotFrom()).toBeCloseTo(before * 1.5);
   });
 
   it('marks a dashed series on its line and legend marker, and a solid series on neither', () => {

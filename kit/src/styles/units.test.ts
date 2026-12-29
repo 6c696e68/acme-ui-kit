@@ -63,6 +63,18 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('keeps a px floor of a size in the touch blocks', () => {
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      const text = blankComments(source);
+      const touch = [...text.matchAll(/@media[^{]*\(hover: none\) and \(pointer: coarse\)[^{]*\{/g)].map((match) => [match.index, blockEnd(text, match.index)] as const);
+      for (const match of text.matchAll(/max\(\s*[\d.]+rem\s*,\s*[\d.]+px\s*\)/g)) {
+        if (!touch.some(([from, to]) => match.index > from && match.index < to)) problems.push(`${path}:${lineAt(text, match.index)} ${match[0]} outside a touch block`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('overrides every font-size step of tokens.css in tokens.kit.css', () => {
     const path = 'kit/src/styles/tokens.kit.css';
     const text = blankComments(get(path));

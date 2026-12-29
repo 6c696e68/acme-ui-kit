@@ -90,6 +90,7 @@ export * from './lib/useForm';
 export * from './lib/useMediaQuery';
 export * from './lib/usePill';
 export * from './lib/usePosition';
+export * from './lib/useRootSize';
 export * from './lib/useScrollLock';
 export * from './lib/useWidth';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Button } from './Button';
 import { ContextMenu, Menu, MenuItem, MenuLabel, MenuSeparator } from './Menu';
 import { Popover } from './Popover';
@@ -114,6 +114,53 @@ describe('Popover', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(onOpenChange.mock.calls.map((call) => call[0])).toEqual([true, false]);
+  });
+});
+
+describe('usePosition', () => {
+  it('places an open panel again when a box changes size or the root size changes, and lets go on close', async () => {
+    const observed: Element[] = [];
+    let resized = () => {};
+    const disconnect = vi.fn();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe(node: Element) {
+          observed.push(node);
+        }
+        disconnect = disconnect;
+      },
+    );
+    try {
+      render(
+        <Popover trigger={<Button>Open</Button>} label="Panel">
+          Content
+        </Popover>,
+      );
+      const trigger = screen.getByRole('button', { name: 'Open' });
+      const at = (top: number) => vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({ left: 100, top, width: 80, height: 32 } as DOMRect);
+      at(100);
+      fireEvent.click(trigger);
+      const panel = screen.getByRole('dialog');
+      expect(panel.style.top).toBe('138px');
+      expect(observed).toEqual([trigger, panel]);
+      at(200);
+      act(() => resized());
+      await waitFor(() => expect(panel.style.top).toBe('238px'));
+      at(300);
+      await act(async () => {
+        document.documentElement.style.fontSize = '20px';
+      });
+      expect(panel.style.top).toBe('338px');
+      disconnect.mockClear();
+      fireEvent.click(trigger);
+      expect(disconnect).toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

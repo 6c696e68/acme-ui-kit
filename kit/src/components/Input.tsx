@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { cx } from '../lib/cx';
 import { useControllable } from '../lib/useControllable';
+import { useRootSize } from '../lib/useRootSize';
 import { useFieldControl } from './Field';
 import { Icon, type IconName } from './Icon';
 import { Kbd, Spinner } from './Primitives';
@@ -295,12 +296,20 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const [current, setCurrent] = useControllable(value, defaultValue ?? '', onChange);
   const control = useRef<HTMLTextAreaElement>(null);
   useImperativeHandle(ref, () => control.current as HTMLTextAreaElement);
+  // Text in rem takes another height at another root size.
+  const rootSize = useRootSize(autoGrow);
   useLayoutEffect(() => {
     const node = control.current;
-    if (!autoGrow || !node) return;
-    node.style.height = 'auto';
-    node.style.height = `${node.scrollHeight}px`;
-  }, [autoGrow, current]);
+    if (!autoGrow || !node) return undefined;
+    const grow = () => {
+      node.style.height = 'auto';
+      node.style.height = `${node.scrollHeight}px`;
+    };
+    grow();
+    // Its own text can reach the new size after the root has: the reduced motion rule gives it a short transition.
+    node.addEventListener('transitionend', grow);
+    return () => node.removeEventListener('transitionend', grow);
+  }, [autoGrow, current, rootSize]);
   return (
     <div
       className={cx('ui-textarea', className)}

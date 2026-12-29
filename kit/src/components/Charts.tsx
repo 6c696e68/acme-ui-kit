@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEve
 import { cx } from '../lib/cx';
 import { formatNumber, formatPercent } from '../lib/format';
 import { niceTicks, scaleLinear } from '../lib/scale';
+import { useRootSize } from '../lib/useRootSize';
 import { useWidth } from '../lib/useWidth';
 import { EmptyState } from './EmptyState';
 import './charts.css';
@@ -63,6 +64,8 @@ type FrameProps = {
 function ChartFrame({ label, categories, series, height, format, domain, xOf, indexAt, empty, className, line, children }: FrameProps) {
   const host = useRef<HTMLDivElement>(null);
   const width = useWidth(host, 600);
+  // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
+  const scale = useRootSize() / 16;
   const [active, setActive] = useState<number | null>(null);
   // Widths of the axis text: the widest value name, measured on a hidden copy that is never shrunk, and the last
   // category label. Neither width depends on what is made of it, so measuring cannot chase its own result.
@@ -97,9 +100,6 @@ function ChartFrame({ label, categories, series, height, format, domain, xOf, in
     return formatNumber(Number(exact.toFixed(places)) + 0, places); // + 0: never "-0"
   };
   const names = ticks.map(write);
-  // Axis text is sized in rem, so the room kept for it beside and below the plot follows the root font size too.
-  const rootSize = typeof document === 'undefined' ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const scale = rootSize / 16;
   const longest = Math.max(...names.map((name) => name.length));
   const need = (longest * NAME_CHAR + 10) * scale;
   // Larger text may take more of a narrow chart for its value names, up to half of it.

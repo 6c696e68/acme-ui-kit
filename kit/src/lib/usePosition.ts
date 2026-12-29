@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useState, type CSSProperties, type RefObject } from 'react';
+import { useRootSize } from './useRootSize';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 export type Placement = Side | `${Side}-start` | `${Side}-end`;
@@ -46,7 +47,10 @@ export function computePosition(
   return { left: Math.round(left), top: Math.round(top), placement: (align === 'center' ? side : `${side}-${align}`) as Placement };
 }
 
-/** Keeps a floating panel next to its anchor while it is open: on open, on scroll and on resize. */
+/**
+ * Keeps a floating panel next to its anchor while it is open: on open, on scroll, on resize of the window, when
+ * the anchor or the panel changes size and when the root font size changes.
+ */
 export function usePosition(
   anchor: RefObject<HTMLElement | null>,
   floating: RefObject<HTMLElement | null>,
@@ -54,6 +58,8 @@ export function usePosition(
 ): { style: CSSProperties; placement: Placement; ready: boolean } {
   const { open, placement = 'bottom-start', offset = 6, matchWidth = false, point = null } = options;
   const [state, setState] = useState<{ left: number; top: number; placement: Placement; width?: number } | null>(null);
+  // A new root size moves the anchor even where neither box changes its size.
+  const rootSize = useRootSize();
 
   const update = useCallback(() => {
     const panel = floating.current;
@@ -74,11 +80,20 @@ export function usePosition(
     update();
     window.addEventListener('scroll', update, true);
     window.addEventListener('resize', update);
+    // In the next frame: a matched width set from inside the observer would be a resize loop.
+    let frame = 0;
+    const sizes = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
+    for (const node of [anchor.current, floating.current]) if (node) sizes.observe(node, { box: 'border-box' });
     return () => {
+      sizes.disconnect();
+      cancelAnimationFrame(frame);
       window.removeEventListener('scroll', update, true);
       window.removeEventListener('resize', update);
     };
-  }, [open, update]);
+  }, [open, update, anchor, floating, rootSize]);
 
   return {
     // Until it has been measured the panel is laid out off screen, so its size is real but nothing flashes.
