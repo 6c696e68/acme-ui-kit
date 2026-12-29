@@ -92,7 +92,7 @@ From a width of `160em` (2560px at a 16px browser font) the root font size grows
 `data-screen="tv"` is for reading from across a room, at any width:
 
 - the root font size is the larger of the browser's and 1/72 of the width of a 16:9 picture;
-- the app frame, dialogs, drawers, sheets, toasts, the website blocks and the auth pages keep 5% of the screen free at each edge, because a TV can cut the picture off; backgrounds still reach the edge;
+- the app frame, dialogs, drawers, sheets, toasts, the website blocks and the auth pages keep 5% of the screen free at each edge, because a TV can cut the picture off; backgrounds still reach the edge. Menus and popovers keep it too, where they fit;
 - the focus outline is thicker.
 
 It is switched on by hand: `setScreen('tv')`, `defaultScreen="tv"` or the attribute. A browser does not say how far away the reader sits, and a TV reports the same width as a monitor, so the kit cannot detect it.

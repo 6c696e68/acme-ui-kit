@@ -1722,8 +1722,9 @@ export type SkeletonProps = {
   variant?: 'text' | 'block' | 'circle';
   /** Lines of text; the last of several is shorter. */
   lines?: number;
+  /** A number is px and grows with the text on very large screens and TVs; a string is CSS. A circle takes one side for both. */
   width?: number | string;
-  /** A number is px and grows with the text on very large screens and TVs; a string is CSS. A circle takes it for both sides. */
+  /** As `width`. */
   height?: number | string;
   className?: string;
 };

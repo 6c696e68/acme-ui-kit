@@ -89,6 +89,13 @@ describe('Skeleton', () => {
     expect(sizeOf(<Skeleton variant="block" height="5rem" />)).toEqual(['', '5rem']);
   });
 
+  it('writes a number width of a block and of lines in units', () => {
+    const width = 'calc(120 * var(--ui-unit))';
+    expect(sizeOf(<Skeleton variant="block" width={120} />)).toEqual([width, '']);
+    expect(sizeOf(<Skeleton lines={3} width={120} />)).toEqual([width, '']);
+    expect(sizeOf(<Skeleton lines={3} width="60%" />)).toEqual(['60%', '']);
+  });
+
   it('keeps a circle round', () => {
     const side = 'calc(40 * var(--ui-unit))';
     expect(sizeOf(<Skeleton variant="circle" width={40} />)).toEqual([side, side]);

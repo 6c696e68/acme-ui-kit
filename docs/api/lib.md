@@ -506,7 +506,7 @@ Source: [`kit/src/lib/usePosition.ts`](../../kit/src/lib/usePosition.ts)
 export function computePosition( anchor: Box, floating: Size, viewport: Size, placement: Placement, offset = 6, margin = 8, kept?: Side, safe: { inline: number; block: number } = { inline: 0, block: 0 }, ): { left: number; top: number; placement: Placement }
 ```
 
-Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin. A `kept` side on the axis of the placement wins for as long as the panel fits there. `safe` is a wider margin, at the left and right (`inline`) and at the top and bottom (`block`), that holds on an axis only while the panel fits inside it.
+Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side when it does not fit and the other side has more room, and it is pushed back inside the viewport margin. A `kept` side on the axis of the placement wins for as long as the panel fits there, if need be at the plain margin. `safe` is a wider margin, at the left and right (`inline`) and at the top and bottom (`block`), that holds on an axis only while the panel fits inside it.
 
 ```ts
 export function usePosition( anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options: { open: boolean; placement?: Placement; offset?: number; matchWidth?: boolean; point?: { x: number; y: number } | null }, ): { style: CSSProperties; placement: Placement; ready: boolean }

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Button } from './Button';
 import { ContextMenu, Menu, MenuItem, MenuLabel, MenuSeparator } from './Menu';
@@ -391,7 +391,78 @@ describe('a panel with --ui-unit', () => {
   });
 });
 
+describe('a panel on a TV', () => {
+  /** jsdom does not work out var(): the probe's computed values are given here. Returns how often it was read. */
+  const open = (screenMode: string | null) => {
+    if (screenMode) document.documentElement.setAttribute('data-screen', screenMode);
+    const real = window.getComputedStyle.bind(window);
+    let reads = 0;
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      if (element.tagName !== 'SPAN' || !element.parentElement?.classList.contains('ui-floating')) return real(element, pseudo);
+      reads += 1;
+      return { scrollMarginLeft: '50px', scrollMarginTop: '40px' } as CSSStyleDeclaration;
+    });
+    render(
+      <Popover trigger={<Button>Open</Button>} label="Panel">
+        Content
+      </Popover>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 80, height: 20 } as DOMRect);
+    fireEvent.click(trigger);
+    return { panel: screen.getByRole('dialog'), reads: () => reads };
+  };
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-screen');
+    vi.restoreAllMocks();
+  });
+
+  it('stands at the edge of the safe area, measured again only for another window', () => {
+    const { panel, reads } = open('tv');
+    expect([panel.style.left, panel.style.top]).toEqual(['50px', '40px']);
+    const opened = reads();
+    fireEvent.scroll(window);
+    fireEvent.scroll(window);
+    expect(reads()).toBe(opened);
+    const width = window.innerWidth;
+    try {
+      window.innerWidth = width - 100;
+      fireEvent(window, new Event('resize'));
+      expect(reads()).toBe(opened + 1);
+    } finally {
+      window.innerWidth = width;
+    }
+  });
+
+  it('measures nothing on another screen', () => {
+    const { panel, reads } = open(null);
+    fireEvent.scroll(window);
+    expect([panel.style.left, panel.style.top, reads()]).toEqual(['8px', '26px', 0]);
+  });
+});
+
 describe('ContextMenu', () => {
+  it.each([
+    ['1px', '112px'],
+    ['1.5px', '118px'],
+  ])('opens from the menu key a way into the element, in units of %s', (unit, left) => {
+    document.documentElement.style.setProperty('--ui-unit', unit);
+    try {
+      render(
+        <ContextMenu items={<MenuItem>Rename</MenuItem>}>
+          <p>File.txt</p>
+        </ContextMenu>,
+      );
+      const area = screen.getByText('File.txt');
+      vi.spyOn(area, 'getBoundingClientRect').mockReturnValue({ left: 100, top: 100, width: 80, height: 20 } as DOMRect);
+      fireEvent.contextMenu(area, { clientX: 0, clientY: 0 });
+      expect(screen.getByRole('menu').style.left).toBe(left);
+    } finally {
+      document.documentElement.style.removeProperty('--ui-unit');
+      vi.restoreAllMocks();
+    }
+  });
+
   it('chooses its side anew when it is opened again at another point', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(300);
     try {

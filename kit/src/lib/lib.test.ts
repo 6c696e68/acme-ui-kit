@@ -180,6 +180,21 @@ describe('computePosition', () => {
     expect(computePosition(anchor, panel, viewport, 'bottom-start', 6, 8, undefined, safe).placement).toBe('top-start');
     expect(computePosition(above, { ...panel, height: viewport.height - 100 }, viewport, 'bottom-start', 6, 8, undefined, safe).top).toBe(46);
   });
+
+  // A TV at 1920 x 1080: 54px of safe area above and below, so 456px fit below the anchor, 494px at the margin.
+  const tv = (height: number, kept: 'top' | 'bottom') =>
+    computePosition({ left: 200, top: 530, width: 100, height: 40 }, { width: 300, height }, { width: 1920, height: 1080 }, 'bottom-start', 12, 16, kept, { inline: 96, block: 54 });
+
+  it('keeps the side it is on while the panel fits there inside the safe area', () => {
+    expect(tv(300, 'top')).toMatchObject({ placement: 'top-start', top: 218 });
+    expect(tv(300, 'bottom')).toMatchObject({ placement: 'bottom-start', top: 582 });
+  });
+
+  it('keeps the side it is on at the plain margin rather than flip for the safe area', () => {
+    // The other side would hold both of these inside the safe area.
+    expect(tv(458, 'bottom')).toMatchObject({ placement: 'bottom-start', top: 582 });
+    expect(tv(448, 'bottom')).toMatchObject({ placement: 'bottom-start', top: 582 });
+  });
 });
 
 

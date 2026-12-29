@@ -11,11 +11,13 @@ import {
   type MouseEvent,
   type ReactNode,
   type RefObject,
+  useMemo,
 } from 'react';
 import { cx } from '../lib/cx';
 import { chain, mergeRefs } from '../lib/mergeRefs';
 import { moveIndex } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
+import { useUnit } from '../lib/useRootSize';
 import type { Placement } from '../lib/usePosition';
 import { Icon, type IconName } from './Icon';
 import { FloatingPanel, type TriggerElement } from './Popover';
@@ -247,7 +249,11 @@ export type ContextMenuProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> 
 
 /** A menu that opens where the pointer is. */
 export function ContextMenu({ items, label = 'Context menu', disabled = false, className, children, onContextMenu, ...rest }: ContextMenuProps) {
-  const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number; fromKey: boolean } | null>(null);
+  // Only while open: a closed menu does not listen for the size.
+  const unit = useUnit(spot !== null);
+  // From the menu key the menu stands a little way into the element, by a px length that grows with the text.
+  const point = useMemo(() => spot && { x: spot.fromKey ? spot.x + 12 * unit : spot.x, y: spot.y }, [spot, unit]);
   const area = useRef<HTMLDivElement>(null);
   const before = useRef<HTMLElement | null>(null);
   return (
@@ -264,7 +270,7 @@ export function ContextMenu({ items, label = 'Context menu', disabled = false, c
           // The menu key reports no pointer position: open at the element it was pressed on.
           const box = (event.target as HTMLElement).getBoundingClientRect();
           const fromKey = event.clientX === 0 && event.clientY === 0;
-          setPoint(fromKey ? { x: box.left + 12, y: box.top + box.height / 2 } : { x: event.clientX, y: event.clientY });
+          setSpot(fromKey ? { x: box.left, y: box.top + box.height / 2, fromKey } : { x: event.clientX, y: event.clientY, fromKey });
         }}
       >
         {children}
@@ -276,7 +282,7 @@ export function ContextMenu({ items, label = 'Context menu', disabled = false, c
         focusOn="first"
         label={label}
         onClose={(reason) => {
-          setPoint(null);
+          setSpot(null);
           if (reason !== 'outside' && reason !== 'tab') before.current?.focus?.({ preventScroll: true });
         }}
       >

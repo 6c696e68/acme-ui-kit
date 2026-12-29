@@ -12,7 +12,8 @@ const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'righ
 /**
  * Where a floating panel goes next to its anchor, in viewport coordinates. The panel flips to the other side
  * when it does not fit and the other side has more room, and it is pushed back inside the viewport margin.
- * A `kept` side on the axis of the placement wins for as long as the panel fits there.
+ * A `kept` side on the axis of the placement wins for as long as the panel fits there, if need be at the plain
+ * margin.
  * `safe` is a wider margin, at the left and right (`inline`) and at the top and bottom (`block`), that holds on
  * an axis only while the panel fits inside it.
  */
@@ -32,25 +33,33 @@ export function computePosition(
   const inset = (wider: number, size: number, full: number) => (wider > margin && size + 2 * wider <= full ? wider : margin);
   let marginX = inset(safe.inline, floating.width, viewport.width);
   let marginY = inset(safe.block, floating.height, viewport.height);
-  const choose = () => {
-    const room: Record<Side, number> = {
+  const room = (side: Side): number =>
+    ({
       top: anchor.top - marginY,
       bottom: viewport.height - (anchor.top + anchor.height) - marginY,
       left: anchor.left - marginX,
       right: viewport.width - (anchor.left + anchor.width) - marginX,
-    };
-    const stays = (kept === wanted || kept === OPPOSITE[wanted]) && room[kept] >= need;
-    const side: Side = stays ? kept : room[wanted] < need && room[OPPOSITE[wanted]] > room[wanted] ? OPPOSITE[wanted] : wanted;
-    return { side, fits: room[side] >= need };
-  };
-  let chosen = choose();
-  if (!chosen.fits) {
-    // Next to its anchor the panel has no place inside the wider margin: give that up rather than cover the anchor.
+    })[side];
+  // Next to its anchor the panel has no place inside the wider margin: give that up rather than move or cover it.
+  const narrow = () => {
     if (vertical) marginY = margin;
     else marginX = margin;
-    chosen = choose();
+  };
+  const choose = (): Side => (room(wanted) < need && room(OPPOSITE[wanted]) > room(wanted) ? OPPOSITE[wanted] : wanted);
+  const held = kept === wanted || kept === OPPOSITE[wanted] ? kept : undefined;
+  // What the wider margin of this axis takes from the room of a side.
+  const spared = (vertical ? marginY : marginX) - margin;
+  let side: Side;
+  if (held && room(held) + spared >= need) {
+    if (room(held) < need) narrow();
+    side = held;
+  } else {
+    side = choose();
+    if (room(side) < need) {
+      narrow();
+      side = choose();
+    }
   }
-  const { side } = chosen;
 
   let left: number;
   let top: number;
@@ -98,6 +107,8 @@ export function usePosition(
   const unit = useUnit(open);
   // The side of the current opening, and the placement and the point it was chosen for.
   const kept = useRef<{ placement: Placement; side: Side; x?: number; y?: number } | null>(null);
+  // The safe area as last measured, and the window and root size it was measured at.
+  const measured = useRef<{ at: string; safe: { inline: number; block: number } } | null>(null);
 
   const update = useCallback(() => {
     const panel = floating.current;
@@ -109,14 +120,21 @@ export function usePosition(
     const last = kept.current;
     const side = last && last.placement === placement && last.x === point?.x && last.y === point?.y ? last.side : undefined;
     const viewport = { width: window.innerWidth, height: window.innerHeight };
-    const next = computePosition(rect, size, viewport, placement, offset * unit, 8 * unit, side, safeArea(panel));
+    // Only the TV screen has a safe area, and it follows the window and the root size: no need to ask on every scroll.
+    if (document.documentElement.getAttribute('data-screen') !== 'tv') measured.current = null;
+    else {
+      const at = `${viewport.width} ${viewport.height} ${rootSize}`;
+      if (measured.current?.at !== at) measured.current = { at, safe: safeArea(panel) };
+    }
+    const next = computePosition(rect, size, viewport, placement, offset * unit, 8 * unit, side, measured.current?.safe);
     kept.current = { placement, side: next.placement.split('-')[0] as Side, x: point?.x, y: point?.y };
     setState((prev) => (prev && prev.left === next.left && prev.top === next.top && prev.placement === next.placement && prev.width === width ? prev : { ...next, width }));
-  }, [anchor, floating, placement, offset, matchWidth, point, unit]);
+  }, [anchor, floating, placement, offset, matchWidth, point, unit, rootSize]);
 
   useLayoutEffect(() => {
     if (!open) {
       kept.current = null;
+      measured.current = null;
       setState(null);
       return undefined;
     }
@@ -140,7 +158,7 @@ export function usePosition(
       window.removeEventListener('scroll', update, true);
       window.removeEventListener('resize', update);
     };
-  }, [open, update, anchor, floating, rootSize]);
+  }, [open, update, anchor, floating]);
 
   return {
     // Until it has been measured the panel is laid out off screen, so its size is real but nothing flashes.
