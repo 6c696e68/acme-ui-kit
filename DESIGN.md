@@ -414,6 +414,26 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Nút menu của header site trên nền backdrop: trong `.ui-site-header[data-tone=backdrop]`, `.ui-site-toggle` lấy màu chữ của header, trắng trên `#0061bf` là 6.07:1 (trước đây rgb(10,10,10) chỉ 3.26:1); hover `--frost-fill-hover`, đang bấm `--frost-border-top` như `.ui-site-link` và vòng focus `--page-focus-ring`.
 - Nhịp khoảng cách: 4/6 cho chi tiết trong một điều khiển, 8 giữa các hành động của cùng một nhóm, 10/12 giữa nội dung gần nhau, 16 giữa các thẻ, 20 trong thẻ, 24/28 cho khung lớn. Chỉ thêm token khi cùng ý nghĩa lặp lại; 210 khai báo `gap` sẵn có trong 27 tệp giữ nguyên, không thay hàng loạt.
 
+## Màn ví dụ: xưởng hàng, tiệm trà và trang sản phẩm
+
+22 màn (11 màn quản trị, 7 màn tiệm trà, 4 màn trang sản phẩm) cho thấy bộ kit làm được gì ngoài các trang đã có. Mỗi màn phải khác các màn còn lại về việc cần làm, hoặc về bố cục và thành phần chính; chỉ đổi màu, chữ hay khung thì không tính là màn mới. Trang cũ giữ nguyên.
+
+- Dùng chung một tiệm: các màn quản trị và tiệm trà lấy sản phẩm, thành viên và đơn hàng từ `kit/src/demo/`, khách, tồn kho, giá sỉ và phí giao nằm ở `examples.ts`, nên cùng một món có cùng tên và cùng giá ở mọi nơi. Tiền là số nguyên tính bằng cent. Chỉ giỏ hàng được giữ chung giữa trang sản phẩm và trang giỏ, trong bộ nhớ, tải lại là mất.
+- Mẫu trang không đọc dữ liệu mẫu: chỉ tệp `…Demo.tsx` đọc, còn mẫu nhận qua props và trả hành động qua callback, để chép ra dự án khác dùng được.
+- Hình được vẽ, không dùng ảnh: hộp trà và chén là vài khối CSS trên nền màu nhấn nhạt (`templates/examples.css`), nên đi theo chủ đề và màu nhấn, và được ẩn với trình đọc màn hình.
+- Ba khung: màn quản trị trong `AppFrame` thêm nhóm "Shop floor" dưới các mục của app mẫu; tiệm trà có header và footer riêng của trang tài liệu; bốn trang sản phẩm dùng `SiteFrame` như website.
+- Trạng thái xem qua địa chỉ (`?state=loading|error|empty|denied`). "Try again" chỉ bỏ `state`, để `id` của sản phẩm còn lại. Bị từ chối thì trả trang 403 trước khi dựng khung hay dữ liệu.
+- Trang lập trình viên giữ ⌘K cho bảng tìm chủ đề của chính nó, để không mở cùng lúc bảng tìm của trang tài liệu; rời trang thì phím trở lại như cũ.
+
+Luật rút ra khi làm, áp dụng cho màn sau:
+
+- Bản nháp, lựa chọn và khoá sau khi lưu phải gắn với danh tính của dữ liệu; props đổi bản ghi thì xoá đi, và không được sống lại khi bản ghi cũ quay về.
+- Lần lưu xong muộn không được đè lên dữ liệu mới hơn.
+- Nút đang giữ focus mà bị khoá hay biến mất thì chuyển focus sang ô liên quan hoặc mục kế tiếp.
+- Kiểm số lượng, giá và tổng bằng `Number.isSafeInteger` trước khi cho làm; kiểm từng dòng trước khi cộng.
+- Tra theo id bằng `Map` hoặc `Object.hasOwn`, không đọc thẳng object (`constructor` sẽ lọt qua).
+- `EmptyState` chỉ dành cho dữ liệu rỗng; câu nhắc như "chưa chọn gì" là chữ thường. Ô lọc có nhãn nhìn thấy được.
+
 ## Khác trang gốc
 
 - Trang gốc là SPA dựng bằng JS; bản này là HTML tĩnh.

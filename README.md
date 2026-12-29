@@ -20,7 +20,7 @@ At run time the kit needs only `react` and `react-dom`.
 | Data | Table with sorting, selection and pages, charts, cards, lists, board, month, timeline, tree, chat, comments |
 | Overlays | Dialog, confirm, drawer, sheet, menu, popover, tooltip, command palette, toast |
 | Website blocks | Header, hero, features, proof, prices, questions, newsletter, footer |
-| Page templates | Landing, pricing, blog, sign in and register, dashboard, orders, reports, people, inbox, calendar, board, files, settings, error pages |
+| Page templates | Landing, pricing, blog, sign in and register, dashboard, orders, reports, people, inbox, calendar, board, files, settings, error pages, shop floor work (stock, picking, returns, prices, invoices), a tea shop with basket and booking, product, developer and company pages |
 | Foundations | Design tokens, light and dark themes, ten accents or your own colour, three sizes, a TV mode, icons, hooks for forms, focus and position |
 
 ## Live demo
