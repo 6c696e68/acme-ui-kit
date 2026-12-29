@@ -10,3 +10,4 @@ coverage/
 .claude/settings.local.json
 # Working notes of the first build
 docs/superpowers/
+/.reports/
