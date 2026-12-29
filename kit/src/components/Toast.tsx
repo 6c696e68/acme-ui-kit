@@ -35,42 +35,82 @@ export function useToast(): ToastContext {
 
 const ICONS: Record<ToastTone, IconName | null> = { neutral: null, positive: 'check-circle', warning: 'alert', danger: 'close-circle' };
 
-export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way. */ max?: number };
+export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way, but not while the pointer or the focus is on the toasts. */ max?: number };
 
 /** Holds the short messages that confirm what someone just did. Put it once, around the app. */
 export function ToastProvider({ children, max = 3 }: ToastProviderProps) {
   const [items, setItems] = useState<Shown[]>([]);
   const [held, setHeld] = useState(false);
+  const heldRef = useRef(false);
+  const point = useRef<{ x: number; y: number } | null>(null);
+  const region = useRef<HTMLDivElement>(null);
   const serial = useRef(0);
+  const hold = (next: boolean) => {
+    heldRef.current = next;
+    setHeld(next);
+  };
   const dismiss = useCallback((id: number) => setItems((now) => now.filter((item) => item.id !== id)), []);
   const toast = useCallback(
     (options: ToastOptions) => {
       serial.current += 1;
       const id = serial.current;
-      setItems((now) => [...now, { ...options, id }].slice(-max));
+      setItems((now) => {
+        const next = [...now, { ...options, id }];
+        return heldRef.current ? next : next.slice(-max);
+      });
       return id;
     },
     [max],
   );
   const context = useMemo(() => ({ toast, dismiss }), [toast, dismiss]);
 
-  // The region that held the pointer is gone with its last toast and sends no leave event.
+  // Once the hold ends, trim what piled up while it lasted.
   useEffect(() => {
-    if (!items.length) setHeld(false);
-  }, [items.length]);
+    if (held) return;
+    setItems((now) => (now.length > max ? now.slice(-max) : now));
+  }, [held, max]);
+
+  // A removed toast sends no leave and no blur, so look again when the toasts change.
+  useEffect(() => {
+    if (!items.length) {
+      point.current = null;
+      heldRef.current = false;
+      setHeld(false);
+      return;
+    }
+    if (!heldRef.current || !region.current) return;
+    if (point.current && typeof document.elementFromPoint === 'function') {
+      const under = document.elementFromPoint(point.current.x, point.current.y);
+      if (!region.current.contains(under)) point.current = null;
+    }
+    hold(point.current !== null || region.current.contains(document.activeElement));
+  }, [items]);
 
   return (
     <Context.Provider value={context}>
       {children}
       <Portal>
         <div
+          ref={region}
           className="ui-toasts"
           role="region"
           aria-label="Notifications"
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
+          onPointerEnter={(event) => {
+            point.current = { x: event.clientX, y: event.clientY };
+            hold(true);
+          }}
+          onPointerMove={(event) => {
+            point.current = { x: event.clientX, y: event.clientY };
+            if (!heldRef.current) hold(true);
+          }}
+          onPointerLeave={(event) => {
+            point.current = null;
+            hold(event.currentTarget.contains(document.activeElement));
+          }}
+          onFocus={() => hold(true)}
+          onBlur={(event) => {
+            hold(point.current !== null || event.currentTarget.contains(event.relatedTarget as Node | null));
+          }}
         >
           {items.map((item) => (
             <Toast key={item.id} item={item} held={held} onClose={() => dismiss(item.id)} />

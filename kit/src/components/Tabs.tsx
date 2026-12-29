@@ -1,4 +1,4 @@
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../lib/cx';
 import { rovingKey } from '../lib/roving';
 import { useControllable } from '../lib/useControllable';
@@ -38,6 +38,10 @@ export function Tabs<T extends string = string>({ items, value, defaultValue, on
   const list = useRef<HTMLDivElement>(null);
   const { rect, ready } = usePill(list, '[aria-selected=true]');
   const id = useId();
+  // The first view appears in place; the fade and slide start only when the tab moves.
+  const [start] = useState(current);
+  const [moved, setMoved] = useState(false);
+  if (!moved && current !== start) setMoved(true);
   const at = items.findIndex((item) => item.value === current);
   const shown = items[at];
   // Tab reaches the current tab, or the first usable one when none is current.
@@ -84,7 +88,7 @@ export function Tabs<T extends string = string>({ items, value, defaultValue, on
       {items
         .filter((item) => item.content !== undefined && (keepMounted || item === shown))
         .map((item) => (
-          <div className="ui-tabs-panel" role="tabpanel" id={`${id}-panel-${item.value}`} aria-labelledby={`${id}-tab-${item.value}`} tabIndex={0} hidden={item !== shown} key={item.value}>
+          <div className="ui-tabs-panel" role="tabpanel" id={`${id}-panel-${item.value}`} aria-labelledby={`${id}-tab-${item.value}`} tabIndex={0} hidden={item !== shown} data-ready={moved ? '' : undefined} key={item.value}>
             {item.content}
           </div>
         ))}

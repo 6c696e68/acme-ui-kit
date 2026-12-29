@@ -159,7 +159,8 @@
   filter: var(--button-filter-active);
 }
 
-.ui-button:is(:disabled, [aria-disabled=true]) {
+/* A busy button works, it is not disabled, so its spinner keeps the full contrast. */
+.ui-button:is(:disabled, [aria-disabled=true]):where(:disabled, :not([aria-busy=true])) {
   opacity: var(--ui-disabled-opacity);
   cursor: not-allowed;
   transform: none;
@@ -169,6 +170,17 @@
 
 .ui-button[aria-busy=true] {
   cursor: progress;
+}
+
+/* Keep the content in place (and in the accessible name) while the spinner overlays it out of the flow. */
+.ui-button[aria-busy=true] > :not(.ui-spinner) {
+  opacity: 0;
+}
+
+.ui-button[aria-busy=true] > .ui-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 
 .ui-button:is([data-variant=glass], [data-variant=light]):focus-visible {

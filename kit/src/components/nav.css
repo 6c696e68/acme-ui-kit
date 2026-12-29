@@ -180,6 +180,9 @@
 .ui-tabs-panel {
   min-width: 0;
   padding-top: 18px;
+}
+
+.ui-tabs-panel[data-ready] {
   animation: ui-tab-in var(--duration-220) var(--ease-out);
 }
 
@@ -635,7 +638,7 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
     transition: none;
   }
 
-  .ui-tabs-panel {
+  .ui-tabs-panel[data-ready] {
     animation: none;
   }
 }

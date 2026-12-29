@@ -80,6 +80,23 @@ describe('Tabs', () => {
     expect(grid.getAttribute('aria-selected')).toBe('true');
   });
 
+  it('fades a panel only after the first tab change', () => {
+    render(
+      <Tabs
+        label="Order"
+        items={[
+          { value: 'items', label: 'Items', content: 'Three items' },
+          { value: 'history', label: 'History', content: 'Paid today' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('tabpanel').hasAttribute('data-ready')).toBe(false);
+    fireEvent.click(screen.getByRole('tab', { name: 'History' }));
+    expect(screen.getByRole('tabpanel').getAttribute('data-ready')).toBe('');
+    fireEvent.click(screen.getByRole('tab', { name: 'Items' }));
+    expect(screen.getByRole('tabpanel').getAttribute('data-ready')).toBe('');
+  });
+
   it('reveals the focused tab even when a controlled value does not change', () => {
     render(
       <Tabs

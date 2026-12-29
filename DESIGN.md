@@ -365,6 +365,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Focus trên phần có nền đậm (mục sidebar đang mở, viên tab, nút phân đoạn và ngày đang chọn): vòng nằm lùi vào 4px, dùng màu chữ của chính nền đó (`--ui-on-*`), vì vòng màu nhấn chìm vào nền. Ô chỉ đọc để phẳng, khi focus vẫn đậm một nấc như ô thường.
 - Khung app: đầu sidebar cao đúng bằng top bar; logo, nhãn nhóm và icon mục cùng một trục 18px; mép top bar trùng mép nội dung trang; dòng tiêu đề trang cao tối thiểu 36px để có nút hay không thì chữ vẫn ở một chỗ.
 - Sidebar trên màn hẹp là ngăn kéo trái: cùng chất kính, bo 20px, cách mép 8px, giữ focus và khoá cuộn trang; đổi địa chỉ là đóng.
+- Lớp phủ sau ngăn kéo trái đóng trong 200ms và vẫn nhận chạm tới khi mờ hết. Không dùng `pointer-events: none` lúc đóng: chạm đúp vào nền sẽ bấm trúng thứ nằm bên dưới. Khi giảm chuyển động, độ trễ của transition cũng về 0, không chỉ thời lượng, nên lớp phủ hết chặn ngay khi đã trong suốt; chạm đúp khi đó lọt xuống nội dung bên dưới, giống Dialog và Drawer vốn biến mất ngay khi đóng. Lúc đó ngăn kéo đang mở cũng bỏ hẳn transition: chỉ .01ms là đủ để trình duyệt còn coi nó đang ẩn và không nhận focus.
 - Nhãn nhóm của sidebar, menu và bảng tìm lệnh là một kiểu: 11px, semibold, màu chữ phụ, không viết hoa.
 - Nội dung trong thẻ thụt vào 20px ở mọi cỡ màn hình: tiêu đề, dòng danh sách, ô ngoài của bảng, tổng tiền và ô số liệu cùng một mép.
 - Vùng chạm tối thiểu 24px, mục sidebar 40px; phần tử nhỏ hơn mở rộng vùng bấm bằng lớp giả hoặc chiều cao tối thiểu, hình vẽ giữ nguyên (riêng sao đánh giá cỡ nhỏ và nút tăng giảm số giãn ra 8px khi chạm).
@@ -375,7 +376,11 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Ô icon tối và ô nhấn là kính màu; ô mềm, ô theo trạng thái, dấu timeline và hốc icon dùng viền wash của tag.
 - Thanh thông báo dùng đúng công thức banner; thanh cookie và chú giải biểu đồ nổi như menu; menu site trên màn hẹp là kính đặc vì header phía trên đã làm mờ nền.
 - Trạng thái lặp một dạng duy nhất: hover của dòng và nút nhỏ là `--ui-hover` cộng `--ui-glass-shade-wash`; dòng đang chọn là `--ui-accent-soft` cộng `--ui-glass-shade-soft`; mục đang mở của sidebar, viên tab, trang và link site là kính `--ui-strong`.
+- Phần chỉ mục đang chọn (viên tab, vạch tab, nút phân đoạn, mục sidebar) và nội dung của tab lần đầu hiện ngay tại chỗ, từ lần đổi đầu tiên mới chuyển động; đánh dấu bằng `data-ready`.
 - Mọi thanh ray (progress, slider, stepper, ring, cột xếp hạng) nằm trên `--ui-track`.
+- Thanh và vòng tiến độ đi tới số mới trong 200ms để hình không trễ so với số. Thanh chưa biết tiến độ chạy bằng `transform`, không bằng `left`, để trang không phải tính lại bố cục mỗi khung hình.
+- Nút đang chờ (`loading`) giữ nguyên bề rộng: icon và nhãn vẫn chiếm chỗ với `opacity: 0`, spinner nằm giữa nút và ra ngoài dòng chảy, nên nút bên cạnh không dịch và tên cho trình đọc màn hình không đổi. Trước đây spinner chèn thêm 23px (16px và khe 7px) vào nút không có icon. Nút đang chờ giữ nguyên màu: `--ui-disabled-opacity` chỉ dành cho phần bị vô hiệu, vì mờ đi thì spinner trên nút nhấn chỉ còn 1.92:1, dưới mức 3:1 đã dùng cho nét biểu đồ; giữ màu thì được 5.06:1.
+- Quá `max` toast thì cái cũ nhất nhường chỗ, trừ khi con trỏ hoặc focus đang ở trên chồng toast: nút Undo không biến mất dưới con trỏ. Rời ra thì mới cắt bớt.
 - Nút nhỏ đóng, xoá hay mũi tên là `IconButton` size sm, không tự vẽ nút; nút nằm trong ô nhập hay tag giữ nhỏ và tròn.
 - Lớp CSS bắt đầu bằng `ui-`, không trùng với lớp của trang.
 - `node tools/check-tokens.mjs` kiểm cả trang và kit.

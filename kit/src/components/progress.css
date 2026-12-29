@@ -59,18 +59,20 @@
   --_tone: var(--_fill);
   border-radius: inherit;
   background: var(--ui-tone-rod);
-  transition: width var(--duration-1100) var(--ease-out);
+  transition: width var(--duration-200) var(--ease-out);
 }
 
 .ui-progress-rail[data-indeterminate] .ui-progress-fill {
   position: absolute;
+  left: 0;
   width: 40%;
   animation: ui-progress-slide var(--duration-1800) var(--ease-in-out) infinite;
 }
 
+/* The fill is 40% wide: translating it -100% to 250% is the same path as left -40% to 100%. */
 @keyframes ui-progress-slide {
-  from { left: -40%; }
-  to { left: 100%; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

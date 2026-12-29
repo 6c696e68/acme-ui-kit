@@ -112,7 +112,7 @@ export function FormsButtons() {
 <Button href="#/" disabled>Disabled link</Button>`}
         >
           <Button variant="primary" loading={saving} onClick={save}>
-            {saving ? 'Saving' : 'Save changes'}
+            Save changes
           </Button>
           <Button loading>Loading</Button>
           <Button disabled>Disabled</Button>

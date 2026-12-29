@@ -332,8 +332,8 @@
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity var(--duration-300),
-      visibility 0s var(--duration-300);
+      opacity var(--duration-200),
+      visibility 0s var(--duration-200);
   }
 
   .ui-shell[data-sidebar-open] .ui-shell-scrim {
@@ -356,6 +356,14 @@
 
   .ui-shell-content {
     padding: 16px 16px 48px;
+  }
+}
+
+/* The global .01ms transition still leaves the open sidebar hidden to focus for a frame; none keeps focus inside. */
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .ui-shell[data-sidebar-open] .ui-sidebar,
+  .ui-shell[data-sidebar-open] .ui-sidebar * {
+    transition: none !important;
   }
 }
 

@@ -157,7 +157,7 @@ type Shared = {
   icon?: IconName;
   /** Icon after the label. */
   iconEnd?: IconName;
-  /** Shows a spinner, sets aria-busy and ignores presses. */
+  /** Shows a spinner in place of the content, sets aria-busy, keeps the width and ignores presses. */
   loading?: boolean;
   /** Takes the whole width of its container. */
   block?: boolean;
@@ -1974,7 +1974,7 @@ export type ToastOptions = {
   duration?: number;
 };
 
-export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way. */ max?: number };
+export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way, but not while the pointer or the focus is on the toasts. */ max?: number };
 ```
 
 ## Tooltip

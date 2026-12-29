@@ -188,7 +188,7 @@
 .ui-ring-fill {
   stroke: var(--_fill);
   stroke-linecap: round;
-  transition: stroke-dasharray var(--duration-1100) var(--ease-out);
+  transition: stroke-dasharray var(--duration-200) var(--ease-out);
 }
 
 .ui-ring-text {

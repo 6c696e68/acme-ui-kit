@@ -176,6 +176,7 @@ table {
     animation-duration: var(--duration-none) !important;
     animation-iteration-count: 1 !important;
     transition-duration: var(--duration-none) !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 

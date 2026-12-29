@@ -14,7 +14,7 @@ type Shared = {
   icon?: IconName;
   /** Icon after the label. */
   iconEnd?: IconName;
-  /** Shows a spinner, sets aria-busy and ignores presses. */
+  /** Shows a spinner in place of the content, sets aria-busy, keeps the width and ignores presses. */
   loading?: boolean;
   /** Takes the whole width of its container. */
   block?: boolean;
@@ -39,9 +39,10 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   const inert = disabled || loading;
   const content = (
     <>
-      {loading ? <Spinner size={size === 'sm' ? 'sm' : 'md'} /> : icon ? <Icon name={icon} /> : null}
+      {icon ? <Icon name={icon} /> : null}
       {children !== undefined && children !== null && children !== false ? <span className="ui-button-label">{children}</span> : null}
-      {iconEnd && !loading ? <Icon name={iconEnd} /> : null}
+      {iconEnd ? <Icon name={iconEnd} /> : null}
+      {loading ? <Spinner size={size === 'sm' ? 'sm' : 'md'} /> : null}
     </>
   );
   const shared = {

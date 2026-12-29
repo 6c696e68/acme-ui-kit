@@ -79,7 +79,7 @@ export function Dialogs() {
         </Example>
       </Section>
 
-      <Section title="Toasts" note="A toast leaves after five seconds and waits while the pointer or the focus is on it. At most three show at once.">
+      <Section title="Toasts" note="A toast leaves after five seconds and waits while the pointer or the focus is on it. At most three show at once, but none is pushed out while the pointer or the focus is on them.">
         <Example code={`const { toast } = useToast();
 toast({ title: 'Order archived', action: { label: 'Undo', onClick: undo } });`}>
           <Button onClick={() => toast({ title: 'Changes saved', tone: 'positive' })}>Saved</Button>

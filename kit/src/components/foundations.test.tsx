@@ -134,6 +134,26 @@ describe('Button', () => {
     expect(button.getAttribute('aria-busy')).toBe('true');
   });
 
+  it('keeps icon, label and iconEnd in place while loading', () => {
+    const { container, rerender } = render(
+      <Button icon="plus" iconEnd="arrow-right" loading>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.querySelector('.ui-button-label')?.textContent).toBe('Save');
+    expect(button.querySelectorAll('.ui-icon')).toHaveLength(2);
+    expect(button.querySelectorAll('.ui-spinner')).toHaveLength(1);
+
+    rerender(
+      <Button icon="plus" iconEnd="arrow-right">
+        Save
+      </Button>,
+    );
+    expect(container.querySelectorAll('.ui-spinner')).toHaveLength(0);
+    expect(container.querySelectorAll('.ui-icon')).toHaveLength(2);
+  });
+
   it('reports a press when it is enabled', () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Save</Button>);
