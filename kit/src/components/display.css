@@ -5,11 +5,11 @@
 .ui-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: calc(5 * var(--ui-unit));
   min-width: 0;
   max-width: 100%;
   min-height: 1.375rem;
-  padding: 0 8px;
+  padding: 0 calc(8 * var(--ui-unit));
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--ui-neutral-soft);
@@ -36,8 +36,8 @@
 
 .ui-badge-dot {
   flex: none;
-  width: 6px;
-  height: 6px;
+  width: calc(6 * var(--ui-unit));
+  height: calc(6 * var(--ui-unit));
   border-radius: var(--radius-round);
   background: currentColor;
 }
@@ -98,7 +98,7 @@
   place-items: center;
   min-width: 1.125rem;
   min-height: 1.125rem;
-  padding: 0 5px;
+  padding: 0 calc(5 * var(--ui-unit));
   border-radius: var(--radius-pill);
   background: var(--ui-neutral-soft);
   color: var(--ui-text);
@@ -207,9 +207,9 @@
   position: absolute;
   right: -1px;
   bottom: -1px;
-  width: max(8px, calc(var(--_size) * .26));
-  height: max(8px, calc(var(--_size) * .26));
-  border: 2px solid var(--ui-surface);
+  width: max(8 * var(--ui-unit), calc(var(--_size) * .26));
+  height: max(8 * var(--ui-unit), calc(var(--_size) * .26));
+  border: calc(2 * var(--ui-unit)) solid var(--ui-surface);
   border-radius: var(--radius-round);
   background: var(--ui-text-soft);
 }
@@ -232,7 +232,7 @@
 }
 
 .ui-avatar-group .ui-avatar {
-  outline: 2px solid var(--ui-surface);
+  outline: calc(2 * var(--ui-unit)) solid var(--ui-surface);
 }
 
 .ui-avatar-group .ui-avatar + .ui-avatar {
@@ -251,14 +251,14 @@
 .ui-card-head {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 18px 20px 0;
+  gap: calc(12 * var(--ui-unit));
+  padding: calc(18 * var(--ui-unit)) calc(20 * var(--ui-unit)) 0;
 }
 
 /* With no body under it, the head closes the card itself. */
 .ui-card-head:last-child,
 .ui-card-head:has(+ .ui-card-foot) {
-  padding-bottom: 18px;
+  padding-bottom: calc(18 * var(--ui-unit));
 }
 
 .ui-card-heading {
@@ -278,7 +278,7 @@
 }
 
 .ui-card-description {
-  margin: 2px 0 0;
+  margin: calc(2 * var(--ui-unit)) 0 0;
   color: var(--ui-text-muted);
   font-size: var(--font-size-13);
   line-height: 1.45;
@@ -289,21 +289,21 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
 }
 
 .ui-card-body {
   flex: 1;
   min-width: 0;
-  padding: 16px 20px 20px;
+  padding: calc(16 * var(--ui-unit)) calc(20 * var(--ui-unit)) calc(20 * var(--ui-unit));
 }
 
 .ui-card-body:first-child {
-  padding-top: 20px;
+  padding-top: calc(20 * var(--ui-unit));
 }
 
 .ui-card-body[data-flush] {
-  padding: 12px 0 0;
+  padding: calc(12 * var(--ui-unit)) 0 0;
 }
 
 .ui-card-body[data-flush]:first-child {
@@ -314,8 +314,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: calc(10 * var(--ui-unit));
+  padding: calc(12 * var(--ui-unit)) calc(20 * var(--ui-unit));
   border-top: 1px solid var(--ui-line);
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
@@ -327,14 +327,14 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px 20px;
+  padding: calc(16 * var(--ui-unit)) calc(20 * var(--ui-unit));
 }
 
 .ui-stat-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   color: var(--ui-text-muted);
 }
 
@@ -354,7 +354,7 @@
 
 .ui-stat-value {
   overflow: hidden;
-  margin-top: 6px;
+  margin-top: calc(6 * var(--ui-unit));
   color: var(--ui-text);
   font-size: var(--font-size-28);
   font-weight: var(--font-weight-semibold);
@@ -368,8 +368,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 8px;
-  margin-top: 6px;
+  gap: calc(2 * var(--ui-unit)) calc(8 * var(--ui-unit));
+  margin-top: calc(6 * var(--ui-unit));
   font-size: var(--font-size-12);
 }
 
@@ -380,13 +380,13 @@
 /* At the foot of the tile, so charts in one row share a line however long the notes are. */
 .ui-stat-chart {
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: calc(12 * var(--ui-unit));
 }
 
 .ui-delta {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-semibold);
@@ -419,9 +419,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   min-height: 3.25rem;
-  padding: 8px 0;
+  padding: calc(8 * var(--ui-unit)) 0;
   isolation: isolate;
 }
 
@@ -429,17 +429,17 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 -8px;
+  inset: 0 calc(-8 * var(--ui-unit));
   border-radius: var(--radius-8);
   pointer-events: none;
 }
 
 .ui-list[data-inset] > .ui-list-row {
-  padding-inline: 20px;
+  padding-inline: calc(20 * var(--ui-unit));
 }
 
 .ui-list[data-inset] > .ui-list-row::before {
-  inset: 2px 8px;
+  inset: calc(2 * var(--ui-unit)) calc(8 * var(--ui-unit));
 }
 
 .ui-list[data-divided] > .ui-list-row + .ui-list-row {
@@ -451,7 +451,7 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
 }
 
 .ui-list-trailing {
@@ -512,7 +512,7 @@
 .ui-list-row[data-interactive]:has(.ui-list-title:focus-visible) {
   border-radius: var(--radius-8);
   outline: var(--ui-focus-width) solid var(--ui-focus);
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--ui-focus-width));
 }
 
 .ui-list-row[data-interactive] :is(.ui-list-leading, .ui-list-trailing) {
@@ -561,9 +561,9 @@
 
 .ui-facts-item {
   display: grid;
-  grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
-  gap: 12px;
-  padding: 10px 0;
+  grid-template-columns: minmax(calc(96 * var(--ui-unit)), 38%) minmax(0, 1fr);
+  gap: calc(12 * var(--ui-unit));
+  padding: calc(10 * var(--ui-unit)) 0;
 }
 
 .ui-facts-item + .ui-facts-item {
@@ -582,13 +582,13 @@
 }
 
 .ui-facts[data-layout=stacked] {
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(calc(160 * var(--ui-unit)), 1fr));
+  gap: calc(16 * var(--ui-unit)) calc(20 * var(--ui-unit));
 }
 
 .ui-facts[data-layout=stacked] .ui-facts-item {
   grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   padding: 0;
   border: 0;
 }

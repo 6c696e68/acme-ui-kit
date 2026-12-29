@@ -3,7 +3,7 @@
 .ui-upload {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   width: 100%;
   min-width: 0;
 }
@@ -12,8 +12,8 @@
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: 24px 20px;
+  gap: calc(4 * var(--ui-unit));
+  padding: calc(24 * var(--ui-unit)) calc(20 * var(--ui-unit));
   border-radius: var(--radius-20);
   text-align: center;
   transition: background-color var(--duration-150);
@@ -40,7 +40,7 @@
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  margin-bottom: 4px;
+  margin-bottom: calc(4 * var(--ui-unit));
   border-radius: var(--radius-10);
   background: var(--ui-neutral-soft);
   color: var(--ui-text);
@@ -59,8 +59,8 @@
 
 .ui-dropzone-button {
   min-height: var(--ui-control-small);
-  margin-top: 8px;
-  padding: 0 13px;
+  margin-top: calc(8 * var(--ui-unit));
+  padding: 0 calc(13 * var(--ui-unit));
   border-radius: var(--radius-pill);
   color: var(--ui-text);
   font-size: var(--font-size-12);
@@ -94,7 +94,7 @@
 .ui-upload-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: calc(6 * var(--ui-unit));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -103,9 +103,9 @@
 .ui-upload-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-width: 0;
-  padding: 8px 8px 8px 10px;
+  padding: calc(8 * var(--ui-unit)) calc(8 * var(--ui-unit)) calc(8 * var(--ui-unit)) calc(10 * var(--ui-unit));
   border-radius: var(--radius-20);
 }
 
@@ -135,7 +135,7 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -158,5 +158,5 @@
 }
 
 .ui-upload-text .ui-progress {
-  margin-top: 4px;
+  margin-top: calc(4 * var(--ui-unit));
 }

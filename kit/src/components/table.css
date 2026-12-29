@@ -13,7 +13,7 @@
 }
 
 .ui-table-scroll:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--ui-focus-width));
 }
 
 .ui-table {
@@ -28,18 +28,18 @@
   height: 3rem;
   max-width: 20rem;
   overflow: hidden;
-  padding: 6px 12px;
+  padding: calc(6 * var(--ui-unit)) calc(12 * var(--ui-unit));
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ui-table :is(th, td):first-child {
-  padding-inline-start: 20px;
+  padding-inline-start: calc(20 * var(--ui-unit));
 }
 
 .ui-table :is(th, td):last-child {
-  padding-inline-end: 20px;
+  padding-inline-end: calc(20 * var(--ui-unit));
 }
 
 .ui-table :is(th, td)[data-align=end] {
@@ -94,10 +94,10 @@
 .ui-table-sort {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   min-height: 1.625rem;
-  margin-inline: -6px;
-  padding: 0 6px;
+  margin-inline: calc(-6 * var(--ui-unit));
+  padding: 0 calc(6 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-6);
   background: none;
@@ -138,8 +138,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 8px 20px;
+  gap: calc(8 * var(--ui-unit));
+  padding: calc(8 * var(--ui-unit)) calc(20 * var(--ui-unit));
   border-bottom: 1px solid var(--ui-line);
   background: var(--ui-box);
 }
@@ -155,8 +155,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  padding: 10px 20px;
+  gap: calc(8 * var(--ui-unit)) calc(16 * var(--ui-unit));
+  padding: calc(10 * var(--ui-unit)) calc(20 * var(--ui-unit));
   border-top: 1px solid var(--ui-line);
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
@@ -170,7 +170,7 @@
 .ui-table-size {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
 }
 
 .ui-table-size .ui-input {
@@ -184,7 +184,7 @@
 
   /* The outer cells keep their 20px: the card title and the table foot stand on that line. */
   .ui-table :is(th, td) {
-    padding-inline: 8px;
+    padding-inline: calc(8 * var(--ui-unit));
   }
 }
 

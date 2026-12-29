@@ -10,8 +10,8 @@
   z-index: var(--layer-overlay);
   /* Not the room right of its left edge: at the edge of the screen a panel that grows would widen in steps. */
   width: max-content;
-  max-width: calc(100vw - 16px);
-  max-height: calc(100dvh - 16px);
+  max-width: calc(100vw - 16 * var(--ui-unit));
+  max-height: calc(100dvh - 16 * var(--ui-unit));
   overflow: auto;
   border-radius: var(--radius-14);
   color: var(--ui-text);
@@ -42,8 +42,8 @@
 
 .ui-popover {
   width: max-content;
-  min-width: 180px;
-  padding: 14px;
+  min-width: calc(180 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit));
   font-size: var(--font-size-14);
   line-height: 1.5;
 }
@@ -55,17 +55,17 @@
 /* ===== Menu ===== */
 
 .ui-menu {
-  min-width: 190px;
-  padding: 5px;
+  min-width: calc(190 * var(--ui-unit));
+  padding: calc(5 * var(--ui-unit));
 }
 
 .ui-menu-item {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: calc(9 * var(--ui-unit));
   width: 100%;
   min-height: 2rem;
-  padding: 5px 9px;
+  padding: calc(5 * var(--ui-unit)) calc(9 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-9);
   background: none;
@@ -120,7 +120,7 @@
 
 .ui-menu-item-end {
   flex: none;
-  margin-inline-start: 12px;
+  margin-inline-start: calc(12 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-regular);
@@ -140,12 +140,12 @@
 
 .ui-menu-separator {
   height: 1px;
-  margin: 5px 9px;
+  margin: calc(5 * var(--ui-unit)) calc(9 * var(--ui-unit));
   background: var(--ui-line);
 }
 
 .ui-menu-label {
-  padding: 7px 9px 4px;
+  padding: calc(7 * var(--ui-unit)) calc(9 * var(--ui-unit)) calc(4 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-semibold);
@@ -166,8 +166,8 @@
   --_edge: var(--ui-tone-edge);
   z-index: var(--layer-tooltip);
   width: max-content;
-  max-width: min(16.25rem, calc(100vw - 16px));
-  padding: 5px 9px;
+  max-width: min(16.25rem, calc(100vw - 16 * var(--ui-unit)));
+  padding: calc(5 * var(--ui-unit)) calc(9 * var(--ui-unit));
   border-radius: var(--radius-8);
   background: var(--ui-glass-depth);
   background-color: var(--_tone);

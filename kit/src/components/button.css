@@ -6,12 +6,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: calc(7 * var(--ui-unit));
   flex: none;
   min-width: min-content;
   max-width: 100%;
   min-height: var(--_height);
-  padding: 4px 16px; /* the 4px show on a label of two lines only */
+  padding: calc(4 * var(--ui-unit)) calc(16 * var(--ui-unit)); /* the 4px show on a label of two lines only */
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--ui-button);
@@ -48,8 +48,8 @@
 
 .ui-button[data-size=sm] {
   --_height: var(--ui-control-small);
-  gap: 5px;
-  padding: 4px 13px;
+  gap: calc(5 * var(--ui-unit));
+  padding: calc(4 * var(--ui-unit)) calc(13 * var(--ui-unit));
   font-size: var(--font-size-12);
 }
 
@@ -60,7 +60,7 @@
 
 .ui-button[data-size=lg] {
   --_height: var(--ui-control-large);
-  padding: 4px 18px;
+  padding: calc(4 * var(--ui-unit)) calc(18 * var(--ui-unit));
   font-size: var(--font-size-16);
 }
 
@@ -148,7 +148,7 @@
 
   /* The large button lifts, like the download buttons. */
   .ui-button[data-size=lg]:where(:not(:disabled, [aria-disabled=true])):hover {
-    transform: translateY(-2px);
+    transform: translateY(calc(-2 * var(--ui-unit)));
   }
 
   .ui-button[data-size=lg]:where([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):where(:not(:disabled, [aria-disabled=true])):hover {
@@ -211,7 +211,7 @@
 .ui-button-group {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0;
   max-width: 100%;
 }
@@ -219,11 +219,11 @@
 .ui-button-group[data-attached] {
   flex-wrap: nowrap;
   gap: 1px;
-  max-width: calc(100% + 8px);
+  max-width: calc(100% + 8 * var(--ui-unit));
   /* It scrolls sideways when it does not fit; the room around it keeps focus rings and shadows whole. */
   /* More below, where a large filled button casts its shadow when it lifts. */
-  margin: -4px -4px -10px;
-  padding: 4px 4px 10px;
+  margin: calc(-4 * var(--ui-unit)) calc(-4 * var(--ui-unit)) calc(-10 * var(--ui-unit));
+  padding: calc(4 * var(--ui-unit)) calc(4 * var(--ui-unit)) calc(10 * var(--ui-unit));
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;

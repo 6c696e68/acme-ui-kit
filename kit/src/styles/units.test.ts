@@ -228,6 +228,21 @@ describe('units', () => {
     expect(problems).toEqual([]);
   });
 
+  it('writes padding, margin and gap in --ui-unit, so they grow with the text on very large screens', () => {
+    // Hairlines up to 1.5px stay in px, and so do the floors inside max(2.5rem, 40px) and max(16px, …).
+    const problems: string[] = [];
+    for (const [path, source] of cssFiles) {
+      if (path === 'kit/src/styles/glass.css') continue;
+      const text = blankComments(source);
+      for (const match of text.matchAll(/(?<![\w-])((?:padding|margin|gap|row-gap|column-gap)(?:-[a-z-]+)?)\s*:\s*([^;{}]+)/g)) {
+        const value = (match[2] ?? '').replace(/max\(\s*[\d.]+rem\s*,\s*[\d.]+px\s*\)|max\(\s*16px\s*,/g, '');
+        const raw = [...value.matchAll(/(\d*\.?\d+)px\b/gi)].find((length) => Number(length[1]) > 1.5);
+        if (raw) problems.push(`${path}:${lineAt(text, match.index)} ${match[1]} has ${raw[0]}; write it as calc(${raw[1]} * var(--ui-unit))`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('matches the Shell and DatePicker queries in their style sheets', () => {
     const problems: string[] = [];
     const conditions = (path: string): string[] => {

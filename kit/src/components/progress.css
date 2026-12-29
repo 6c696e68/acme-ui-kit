@@ -3,7 +3,7 @@
 .ui-progress {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: calc(6 * var(--ui-unit));
   width: 100%;
   min-width: 0;
   --_fill: var(--ui-accent);
@@ -18,7 +18,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   font-size: var(--font-size-14);
 }
 
@@ -38,19 +38,19 @@
 
 .ui-progress-rail {
   position: relative;
-  height: 6px;
+  height: calc(6 * var(--ui-unit));
   overflow: hidden;
   border-radius: var(--radius-3);
   background: var(--ui-track);
 }
 
 .ui-progress[data-size=sm] .ui-progress-rail {
-  height: 4px;
+  height: calc(4 * var(--ui-unit));
   border-radius: var(--radius-2);
 }
 
 .ui-progress[data-size=lg] .ui-progress-rail {
-  height: 10px;
+  height: calc(10 * var(--ui-unit));
   border-radius: var(--radius-5);
 }
 

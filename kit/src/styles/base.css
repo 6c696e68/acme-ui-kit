@@ -92,7 +92,7 @@ table {
 
 :focus-visible {
   outline: var(--ui-focus-width) solid var(--ui-focus);
-  outline-offset: 2px;
+  outline-offset: calc(2 * var(--ui-unit));
 }
 
 ::selection {

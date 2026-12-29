@@ -151,7 +151,7 @@
   .ui-link:where(:not([data-underline]))::before {
     content: "";
     position: absolute;
-    inset: -5px 0;
+    inset: calc(-5 * var(--ui-unit)) 0;
   }
 }
 
@@ -234,7 +234,7 @@ a:not([class]):not([aria-disabled=true]):active {
 .ui-divider-label {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
 }
@@ -373,7 +373,7 @@ a:not([class]):not([aria-disabled=true]):active {
   place-items: center;
   min-width: 1.25rem;
   min-height: 1.25rem;
-  padding: 0 5px;
+  padding: 0 calc(5 * var(--ui-unit));
   border-radius: var(--radius-5);
   background: var(--ui-neutral-soft);
   color: var(--ui-text);
@@ -390,7 +390,7 @@ a:not([class]):not([aria-disabled=true]):active {
   flex: none;
   width: 1rem;
   height: 1rem;
-  border: 2px solid currentColor;
+  border: calc(2 * var(--ui-unit)) solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-round);
   animation: ui-spin var(--ui-spinner-duration) linear infinite;
@@ -405,7 +405,7 @@ a:not([class]):not([aria-disabled=true]):active {
 .ui-spinner[data-size=lg] {
   width: 1.75rem;
   height: 1.75rem;
-  border-width: 3px;
+  border-width: calc(3 * var(--ui-unit));
 }
 
 @keyframes ui-spin {

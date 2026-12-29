@@ -2,14 +2,14 @@
 
 .doc-page {
   display: grid;
-  gap: 44px;
+  gap: calc(44 * var(--ui-unit));
   max-width: var(--ui-content-width);
   margin-inline: auto;
 }
 
 .doc-head {
   display: grid;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
 }
 
 .doc-lead {
@@ -21,13 +21,13 @@
 
 .doc-section {
   display: grid;
-  gap: 14px;
+  gap: calc(14 * var(--ui-unit));
   min-width: 0;
 }
 
 .doc-section-head {
   display: grid;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
 }
 
 .doc-note {
@@ -48,9 +48,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   min-height: 2.5rem;
-  padding: 4px 6px 4px 16px;
+  padding: calc(4 * var(--ui-unit)) calc(6 * var(--ui-unit)) calc(4 * var(--ui-unit)) calc(16 * var(--ui-unit));
   border-bottom: 1px solid var(--ui-line);
 }
 
@@ -67,9 +67,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   min-width: 0;
-  padding: 24px;
+  padding: calc(24 * var(--ui-unit));
 }
 
 .doc-preview[data-layout=column] {
@@ -97,7 +97,7 @@
 .doc-code {
   position: relative;
   margin: 0;
-  padding: 14px 16px;
+  padding: calc(14 * var(--ui-unit)) calc(16 * var(--ui-unit));
   border-top: 1px solid var(--ui-line);
   background: var(--ui-box);
   color: var(--ui-text);
@@ -111,30 +111,30 @@
 
 .doc-code-copy {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: calc(8 * var(--ui-unit));
+  right: calc(8 * var(--ui-unit));
 }
 
 /* ----- Foundations ----- */
 
 .doc-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(168 * var(--ui-unit), 100%), 1fr));
+  gap: calc(10 * var(--ui-unit));
 }
 
 .doc-swatch {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0;
-  padding: 8px;
+  padding: calc(8 * var(--ui-unit));
   border-radius: var(--radius-12);
   background: var(--ui-surface);
 }
 
 .doc-swatch-chip {
-  height: 56px;
+  height: calc(56 * var(--ui-unit));
   border-radius: var(--radius-8);
 }
 
@@ -155,7 +155,7 @@
 
 .doc-scale {
   display: grid;
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -163,9 +163,9 @@
   display: grid;
   grid-template-columns: 9.375rem minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  gap: calc(16 * var(--ui-unit));
   min-height: 2.25rem;
-  padding: 4px 0;
+  padding: calc(4 * var(--ui-unit)) 0;
   border-bottom: 1px solid var(--ui-line);
 }
 
@@ -187,8 +187,8 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-shape {
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: calc(56 * var(--ui-unit));
+  height: calc(56 * var(--ui-unit));
   border-radius: var(--_radius);
   background: var(--ui-accent-soft);
   border: 1px solid var(--ui-accent);
@@ -196,14 +196,14 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-shapes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 14px 8px;
+  grid-template-columns: repeat(auto-fill, minmax(calc(84 * var(--ui-unit)), 1fr));
+  gap: calc(14 * var(--ui-unit)) calc(8 * var(--ui-unit));
 }
 
 .doc-shapes figure {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: calc(6 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -211,7 +211,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   display: grid;
   place-items: center;
   min-height: 5.25rem;
-  padding: 12px;
+  padding: calc(12 * var(--ui-unit));
   border-radius: var(--radius-12);
   background: var(--ui-raised);
   font-size: var(--font-size-12);
@@ -220,38 +220,38 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-motion-track {
   position: relative;
-  height: 28px;
+  height: calc(28 * var(--ui-unit));
   border-radius: var(--radius-pill);
   background: var(--ui-field);
 }
 
 .doc-motion-ball {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 20px;
-  height: 20px;
+  top: calc(4 * var(--ui-unit));
+  left: calc(4 * var(--ui-unit));
+  width: calc(20 * var(--ui-unit));
+  height: calc(20 * var(--ui-unit));
   border-radius: var(--radius-round);
   background: var(--ui-strong);
   transition-property: left;
 }
 
 .doc-motion[data-run] .doc-motion-ball {
-  left: calc(100% - 24px);
+  left: calc(100% - 24 * var(--ui-unit));
 }
 
 .doc-icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(calc(96 * var(--ui-unit)), 1fr));
+  gap: calc(8 * var(--ui-unit));
 }
 
 .doc-icon {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0;
-  padding: 14px 6px 10px;
+  padding: calc(14 * var(--ui-unit)) calc(6 * var(--ui-unit)) calc(10 * var(--ui-unit));
   border-radius: var(--radius-12);
   background: var(--ui-surface);
   color: var(--ui-text);
@@ -289,8 +289,8 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 28px;
+  gap: calc(10 * var(--ui-unit));
+  padding: calc(28 * var(--ui-unit));
 }
 
 .doc-backdrop-row[data-center] {
@@ -298,12 +298,12 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 }
 
 .doc-backdrop-row[data-roomy] {
-  gap: 12px;
-  padding: 24px;
+  gap: calc(12 * var(--ui-unit));
+  padding: calc(24 * var(--ui-unit));
 }
 
 .doc-fill {
-  flex: 1 1 200px;
+  flex: 1 1 calc(200 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -332,11 +332,11 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 }
 
 .doc-hero {
-  padding: clamp(24px, 5vw, 48px);
+  padding: clamp(24 * var(--ui-unit), 5vw, 48 * var(--ui-unit));
 }
 
 .doc-indent {
-  padding-inline-start: 28px;
+  padding-inline-start: calc(28 * var(--ui-unit));
 }
 
 .ui-choice-group.doc-stretch {
@@ -344,11 +344,11 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 }
 
 .doc-settings {
-  padding: 6px 16px;
+  padding: calc(6 * var(--ui-unit)) calc(16 * var(--ui-unit));
 }
 
 .doc-settings-row {
-  padding-block: 12px;
+  padding-block: calc(12 * var(--ui-unit));
 }
 
 .doc-settings-row + .doc-settings-row {
@@ -357,7 +357,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-popover-form {
   display: grid;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   width: 16.25rem;
   max-width: 100%;
 }
@@ -379,7 +379,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 .doc-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -406,15 +406,15 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 .doc-accents {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(6 * var(--ui-unit));
 }
 
 .doc-accent {
-  width: 18px;
-  height: 18px;
+  width: calc(18 * var(--ui-unit));
+  height: calc(18 * var(--ui-unit));
   border-radius: var(--radius-round);
   background: var(--ui-accent);
-  border: 2px solid var(--ui-surface);
+  border: calc(2 * var(--ui-unit)) solid var(--ui-surface);
   box-shadow: var(--doc-accent-ring);
   cursor: pointer;
   transition: transform var(--duration-200) var(--ease-back);
@@ -438,7 +438,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
   display: flex;
   align-items: center;
   height: var(--_doc-bar-height);
-  padding-inline: 16px;
+  padding-inline: calc(16 * var(--ui-unit));
   background: var(--ui-page);
   border-bottom: 1px solid var(--ui-line);
 }
@@ -454,21 +454,21 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 }
 
 .doc-fullscreen .ui-inbox {
-  height: calc(100dvh - var(--header-height) - var(--_doc-bar-height));
+  height: calc(100dvh - var(--header-height) - var(--_doc-bar-height) - var(--ui-safe-block));
 }
 
 .doc-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(250 * var(--ui-unit), 100%), 1fr));
+  gap: calc(12 * var(--ui-unit));
 }
 
 .doc-card {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-width: 0;
-  padding: 16px;
+  padding: calc(16 * var(--ui-unit));
   border-radius: var(--radius-16);
   background: var(--ui-surface);
   color: inherit;
@@ -478,7 +478,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 @media (hover: hover) {
   .doc-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(calc(-2 * var(--ui-unit)));
     box-shadow: var(--ui-shadow-card);
   }
 }
@@ -496,16 +496,16 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 @media (max-width: 40em) {
   .doc-page {
-    gap: 32px;
+    gap: calc(32 * var(--ui-unit));
   }
 
   .doc-preview {
-    padding: 16px;
+    padding: calc(16 * var(--ui-unit));
   }
 
   .doc-scale-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: calc(4 * var(--ui-unit));
   }
 
   .doc-accents {
@@ -517,7 +517,7 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 .doc-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: calc(16 * var(--ui-unit));
   width: 100%;
   max-width: 26.25rem;
 }
@@ -528,14 +528,14 @@ button.doc-token:not(:disabled, [aria-disabled=true]):active {
 
 .doc-forms {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300 * var(--ui-unit), 100%), 1fr));
+  gap: calc(16 * var(--ui-unit));
   align-items: start;
 }
 
 .doc-filter {
-  flex: 0 1 200px;
-  min-width: 150px;
+  flex: 0 1 calc(200 * var(--ui-unit));
+  min-width: calc(150 * var(--ui-unit));
 }
 
 /* On a touch screen the example frame cannot widen past the page; a column preview keeps the code inside it. */

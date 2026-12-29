@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
+  gap: calc(16 * var(--ui-unit));
 }
 
 @media (min-width: 75em) {
@@ -18,11 +18,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
 }
 
 .ui-filters > .ui-input {
-  flex: 1 1 240px;
+  flex: 1 1 calc(240 * var(--ui-unit));
   max-width: 22.5rem;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .ui-amount {
-  min-width: 68px;
+  min-width: calc(68 * var(--ui-unit));
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -47,20 +47,20 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
 }
 
 .ui-sums {
   display: grid;
-  gap: 6px;
-  padding: 14px 20px;
+  gap: calc(6 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit)) calc(20 * var(--ui-unit));
   font-variant-numeric: tabular-nums;
 }
 
 .ui-sums > div {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: calc(16 * var(--ui-unit));
 }
 
 .ui-sums dt {
@@ -68,7 +68,7 @@
 }
 
 .ui-sums > div:last-child {
-  padding-top: 8px;
+  padding-top: calc(8 * var(--ui-unit));
   border-top: 1px solid var(--ui-line);
   font-weight: var(--font-weight-semibold);
 }
@@ -80,7 +80,7 @@
 .ui-person {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-width: 0;
 }
 

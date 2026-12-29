@@ -5,11 +5,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: calc(5 * var(--ui-unit));
   max-width: 100%;
   min-width: 0;
   height: 1.5rem;
-  padding: 0 8px;
+  padding: 0 calc(8 * var(--ui-unit));
   border-radius: var(--radius-7);
   background: var(--ui-neutral-soft);
   box-shadow: var(--ui-glass-shade-wash);
@@ -21,9 +21,9 @@
 }
 
 .ui-tag[data-size=sm] {
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   height: 1.25rem;
-  padding: 0 6px;
+  padding: 0 calc(6 * var(--ui-unit));
   border-radius: var(--radius-6);
 }
 
@@ -71,7 +71,7 @@
   place-items: center;
   width: 1rem;
   height: 1rem;
-  margin-inline-end: -4px;
+  margin-inline-end: calc(-4 * var(--ui-unit));
   padding: 0;
   border: 0;
   border-radius: var(--radius-round);
@@ -85,7 +85,7 @@
 .ui-tag-remove::before {
   content: "";
   position: absolute;
-  inset: -6px -4px;
+  inset: calc(-6 * var(--ui-unit)) calc(-4 * var(--ui-unit));
 }
 
 .ui-tag-remove .ui-icon {

@@ -3,7 +3,7 @@
 .ui-calendar {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: calc(20 * var(--ui-unit));
   width: max-content;
   max-width: 100%;
   color: var(--ui-text);
@@ -13,14 +13,14 @@
 .ui-calendar-month {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: calc(6 * var(--ui-unit));
 }
 
 .ui-calendar-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   min-height: 2rem;
 }
 
@@ -44,7 +44,7 @@ span.ui-calendar-nav {
 .ui-calendar-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   /* Keeps the band behind the ends of a range inside the grid. */
   isolation: isolate;
 }
@@ -115,11 +115,11 @@ span.ui-calendar-nav {
 .ui-calendar-day[data-today]::after {
   content: "";
   position: absolute;
-  bottom: 4px;
+  bottom: calc(4 * var(--ui-unit));
   left: 50%;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
+  width: calc(4 * var(--ui-unit));
+  height: calc(4 * var(--ui-unit));
+  margin-left: calc(-2 * var(--ui-unit));
   border-radius: var(--radius-round);
   background: currentColor;
 }
@@ -180,13 +180,13 @@ span.ui-calendar-nav {
 }
 
 .ui-calendar-day:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--ui-focus-width));
 }
 
 /* On the accent fill a ring in the accent is lost. */
 .ui-calendar-day[aria-selected=true]:focus-visible {
   outline-color: var(--ui-on-accent);
-  outline-offset: -4px;
+  outline-offset: calc(-2 * var(--ui-focus-width));
 }
 
 /* ===== Pickers ===== */
@@ -199,8 +199,8 @@ span.ui-calendar-nav {
 .ui-date-panel {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px;
+  gap: calc(12 * var(--ui-unit));
+  padding: calc(12 * var(--ui-unit));
   border-radius: var(--radius-16);
 }
 
@@ -211,9 +211,9 @@ span.ui-calendar-nav {
 .ui-date-presets {
   display: grid;
   flex: none;
-  gap: 2px;
-  min-width: 124px;
-  padding-inline-end: 12px;
+  gap: calc(2 * var(--ui-unit));
+  min-width: calc(124 * var(--ui-unit));
+  padding-inline-end: calc(12 * var(--ui-unit));
   border-inline-end: 1px solid var(--ui-line);
   align-self: stretch;
   align-content: start;
@@ -221,7 +221,7 @@ span.ui-calendar-nav {
 
 .ui-date-preset {
   min-height: 2rem;
-  padding: 5px 10px;
+  padding: calc(5 * var(--ui-unit)) calc(10 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-8);
   background: none;
@@ -301,7 +301,7 @@ span.ui-calendar-nav {
     display: flex;
     flex-wrap: wrap;
     min-width: 0;
-    padding: 0 0 10px;
+    padding: 0 0 calc(10 * var(--ui-unit));
     border-inline-end: 0;
     border-bottom: 1px solid var(--ui-line);
   }

@@ -18,7 +18,7 @@
 .ui-shell-content {
   flex: 1;
   min-width: 0;
-  padding: 24px calc(28px + var(--ui-safe-inline)) calc(56px + var(--ui-safe-block)) 28px;
+  padding: calc(24 * var(--ui-unit)) calc(28 * var(--ui-unit) + var(--ui-safe-inline)) calc(56 * var(--ui-unit) + var(--ui-safe-block)) calc(28 * var(--ui-unit));
 }
 
 .ui-shell-content[data-flush] {
@@ -27,7 +27,7 @@
 
 /* Without a top bar the page itself touches the top of the screen. */
 .ui-shell-content:first-child {
-  padding-top: calc(24px + var(--ui-safe-block));
+  padding-top: calc(24 * var(--ui-unit) + var(--ui-safe-block));
 }
 
 .ui-shell-content[data-flush]:first-child {
@@ -57,7 +57,7 @@
 .ui-sidebar-header,
 .ui-sidebar-footer {
   flex: none;
-  padding: 12px 18px;
+  padding: calc(12 * var(--ui-unit)) calc(18 * var(--ui-unit));
 }
 
 /* As high as the top bar beside it; the brand stands on the axis of the item icons. */
@@ -76,7 +76,7 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  padding: 4px 8px 16px;
+  padding: calc(4 * var(--ui-unit)) calc(8 * var(--ui-unit)) calc(16 * var(--ui-unit));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -90,7 +90,7 @@
   --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: 0;
-  inset-inline: 8px;
+  inset-inline: calc(8 * var(--ui-unit));
   top: 0;
   border-radius: var(--radius-8);
   background: var(--_tone);
@@ -106,11 +106,11 @@
 }
 
 .ui-sidebar-group {
-  margin-top: 6px;
+  margin-top: calc(6 * var(--ui-unit));
 }
 
 .ui-sidebar-group-label {
-  padding: 9px 10px 3px;
+  padding: calc(9 * var(--ui-unit)) calc(10 * var(--ui-unit)) calc(3 * var(--ui-unit));
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-semibold);
   color: var(--ui-text-muted);
@@ -121,10 +121,10 @@
   z-index: var(--layer-content);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: calc(9 * var(--ui-unit));
   width: 100%;
   min-height: 2rem;
-  padding: 5px 10px;
+  padding: calc(5 * var(--ui-unit)) calc(10 * var(--ui-unit));
   border-radius: var(--radius-8);
   color: var(--ui-text);
   font-size: var(--font-size-14);
@@ -184,13 +184,13 @@
 }
 
 .ui-sidebar-item:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--ui-focus-width));
 }
 
 /* On the pill the accent can be as dark, or as light, as the pill itself. */
 .ui-sidebar-item[aria-current=page]:focus-visible {
   outline-color: var(--ui-on-strong);
-  outline-offset: -4px;
+  outline-offset: calc(-2 * var(--ui-focus-width));
 }
 
 /* On a touch screen the items are as tall as a finger needs. */
@@ -216,9 +216,9 @@
   z-index: var(--layer-header);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-height: var(--header-height);
-  padding: var(--ui-safe-block) calc(28px + var(--ui-safe-inline)) 0 28px;
+  padding: var(--ui-safe-block) calc(28 * var(--ui-unit) + var(--ui-safe-inline)) 0 calc(28 * var(--ui-unit));
   background: var(--ui-glass-fill);
   border-bottom: 1px solid var(--ui-line);
   -webkit-backdrop-filter: var(--ui-glass-blur);
@@ -237,7 +237,7 @@
 .ui-topbar-end {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -265,8 +265,8 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 20px;
-  margin-bottom: 20px;
+  gap: calc(12 * var(--ui-unit)) calc(20 * var(--ui-unit));
+  margin-bottom: calc(20 * var(--ui-unit));
 }
 
 /* The gap of the stack already separates the header from what follows. */
@@ -277,7 +277,7 @@
 .ui-page-header-text {
   display: grid;
   min-width: 0;
-  flex: 1 1 280px;
+  flex: 1 1 calc(280 * var(--ui-unit));
 }
 
 /* One line is as high as a button, so the title sits at one height with and without actions. */
@@ -299,7 +299,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0; /* a wide field in here shrinks to the page instead of pushing it sideways */
 }
 
@@ -313,8 +313,8 @@
   .ui-sidebar {
     position: fixed;
     z-index: var(--layer-overlay);
-    inset-block: calc(8px + var(--ui-safe-block));
-    inset-inline-start: calc(8px + var(--ui-safe-inline));
+    inset-block: calc(8 * var(--ui-unit) + var(--ui-safe-block));
+    inset-inline-start: calc(8 * var(--ui-unit) + var(--ui-safe-inline));
     width: min(var(--ui-sidebar-width), 86vw);
     height: auto;
     overflow: hidden;
@@ -324,7 +324,7 @@
     background: var(--ui-glass-sheen);
     background-color: var(--ui-raised);
     box-shadow: var(--ui-shadow-modal);
-    transform: translateX(calc(-100% - 32px - var(--ui-safe-inline)));
+    transform: translateX(calc(-100% - 32 * var(--ui-unit) - var(--ui-safe-inline)));
     visibility: hidden;
     transition:
       transform var(--duration-350) var(--ease-out),
@@ -374,17 +374,17 @@
   }
 
   .ui-topbar {
-    padding-inline: calc(16px + var(--ui-safe-inline));
+    padding-inline: calc(16 * var(--ui-unit) + var(--ui-safe-inline));
   }
 
   /* The glyph, not the empty button around it, stands on the edge of the page. */
   .ui-topbar-menu {
     display: inline-flex;
-    margin-inline-start: -9px;
+    margin-inline-start: calc(-9 * var(--ui-unit));
   }
 
   .ui-shell-content {
-    padding: 16px calc(16px + var(--ui-safe-inline)) calc(48px + var(--ui-safe-block));
+    padding: calc(16 * var(--ui-unit)) calc(16 * var(--ui-unit) + var(--ui-safe-inline)) calc(48 * var(--ui-unit) + var(--ui-safe-block));
   }
 
   /* No sidebar beside it here: a flush page touches both sides. */
@@ -393,7 +393,7 @@
   }
 
   .ui-shell-content:first-child {
-    padding-top: calc(16px + var(--ui-safe-block));
+    padding-top: calc(16 * var(--ui-unit) + var(--ui-safe-block));
   }
 
   .ui-shell-content[data-flush]:first-child {

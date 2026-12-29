@@ -14,17 +14,17 @@
 
 .ui-native-select .ui-input-control {
   height: 100%;
-  padding-inline: 14px calc(1rem + 20px);
+  padding-inline: calc(14 * var(--ui-unit)) calc(1rem + 20 * var(--ui-unit));
   border-radius: inherit;
   cursor: pointer;
 }
 
 .ui-native-select[data-size=sm] .ui-input-control {
-  padding-inline: 11px calc(1rem + 14px);
+  padding-inline: calc(11 * var(--ui-unit)) calc(1rem + 14 * var(--ui-unit));
 }
 
 .ui-native-select[data-size=lg] .ui-input-control {
-  padding-inline: 18px calc(1rem + 26px);
+  padding-inline: calc(18 * var(--ui-unit)) calc(1rem + 26 * var(--ui-unit));
 }
 
 .ui-native-select .ui-input-control[data-empty] {
@@ -33,16 +33,16 @@
 
 .ui-native-select > .ui-icon {
   position: absolute;
-  inset-inline-end: 14px;
+  inset-inline-end: calc(14 * var(--ui-unit));
   pointer-events: none;
 }
 
 .ui-native-select[data-size=sm] > .ui-icon {
-  inset-inline-end: 11px;
+  inset-inline-end: calc(11 * var(--ui-unit));
 }
 
 .ui-native-select[data-size=lg] > .ui-icon {
-  inset-inline-end: 18px;
+  inset-inline-end: calc(18 * var(--ui-unit));
 }
 
 /* ===== Select button ===== */
@@ -74,7 +74,7 @@
   place-items: center;
   min-width: 1.25rem;
   height: 1.25rem;
-  padding: 0 6px;
+  padding: 0 calc(6 * var(--ui-unit));
   border-radius: var(--radius-pill);
   background: var(--ui-accent-soft);
   color: var(--ui-accent-text);
@@ -94,24 +94,24 @@
 /* ===== Option list ===== */
 
 .ui-listbox-panel {
-  min-width: 160px;
+  min-width: calc(160 * var(--ui-unit));
 }
 
 .ui-listbox {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1px;
-  max-height: min(296px, 50vh);
-  padding: 5px;
+  max-height: min(296 * var(--ui-unit), 50vh);
+  padding: calc(5 * var(--ui-unit));
   overflow-y: auto;
 }
 
 .ui-option {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: calc(9 * var(--ui-unit));
   min-height: 2rem;
-  padding: 5px 9px;
+  padding: calc(5 * var(--ui-unit)) calc(9 * var(--ui-unit));
   border-radius: var(--radius-9);
   color: var(--ui-text);
   font-size: var(--font-size-14);
@@ -178,8 +178,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 9px;
+  gap: calc(8 * var(--ui-unit));
+  padding: calc(14 * var(--ui-unit)) calc(9 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-13);
   text-align: center;
@@ -196,24 +196,24 @@
 
 .ui-tags {
   flex-wrap: wrap;
-  gap: 5px;
+  gap: calc(5 * var(--ui-unit));
   height: auto;
   min-height: var(--ui-control-medium);
-  padding-block: 5px;
-  padding-inline: 6px 11px;
+  padding-block: calc(5 * var(--ui-unit));
+  padding-inline: calc(6 * var(--ui-unit)) calc(11 * var(--ui-unit));
   border-radius: var(--radius-20);
 }
 
 .ui-tags .ui-input-control {
-  flex: 1 1 80px;
+  flex: 1 1 calc(80 * var(--ui-unit));
   width: auto;
   height: 1.5rem;
-  padding-inline-start: 5px;
+  padding-inline-start: calc(5 * var(--ui-unit));
 }
 
 /* With no tag before it, the text starts where it does in other fields. */
 .ui-tags .ui-input-control:first-child {
-  padding-inline-start: 8px;
+  padding-inline-start: calc(8 * var(--ui-unit));
 }
 
 /* The field is faded as a whole; its tags must not fade a second time. */
@@ -232,6 +232,6 @@
 }
 
 @keyframes ui-tags-refuse {
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(3px); }
+  25% { transform: translateX(calc(-4 * var(--ui-unit))); }
+  75% { transform: translateX(calc(3 * var(--ui-unit))); }
 }

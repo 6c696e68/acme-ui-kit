@@ -5,7 +5,7 @@
 .ui-slider {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: calc(14 * var(--ui-unit));
   width: 100%;
   min-width: 0;
 }
@@ -19,7 +19,7 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: calc((1.75rem - 6px) / 2) 0.625rem;
+  padding: calc((1.75rem - 6 * var(--ui-unit)) / 2) 0.625rem;
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -30,7 +30,7 @@
 
 .ui-slider-rail {
   position: relative;
-  height: 6px;
+  height: calc(6 * var(--ui-unit));
   border-radius: var(--radius-3);
   background: var(--ui-track);
 }
@@ -47,8 +47,8 @@
 .ui-slider-tick {
   position: absolute;
   top: 50%;
-  width: 2px;
-  height: 2px;
+  width: calc(2 * var(--ui-unit));
+  height: calc(2 * var(--ui-unit));
   margin: -1px 0 0 -1px;
   border-radius: var(--radius-round);
   background: var(--ui-surface);
@@ -73,7 +73,7 @@
 .ui-slider-thumb::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: calc(-8 * var(--ui-unit));
 }
 
 @media (hover: hover) {
@@ -89,13 +89,13 @@
 
 .ui-slider-thumb:focus-visible {
   outline: var(--ui-focus-width) solid var(--ui-focus);
-  outline-offset: 2px;
+  outline-offset: calc(2 * var(--ui-unit));
 }
 
 .ui-slider-marks {
   position: relative;
   height: 1.125rem;
-  margin-top: 8px;
+  margin-top: calc(8 * var(--ui-unit));
 }
 
 .ui-slider-mark {
@@ -129,7 +129,7 @@
 .ui-rating {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   color: var(--ui-track);
 }
 
@@ -190,13 +190,13 @@ button.ui-rating-star:not(:disabled):active {
 /* Small stars to be tapped: a 24px target each. A target reaches 3px past its star, so the 8px gap leaves 2px between two. */
 @media (pointer: coarse) {
   .ui-rating[data-size=sm][role=radiogroup] {
-    gap: 8px;
+    gap: calc(8 * var(--ui-unit));
   }
 
   .ui-rating[data-size=sm] button.ui-rating-star::before {
     content: "";
     position: absolute;
-    inset: -3px;
+    inset: calc(-3 * var(--ui-unit));
   }
 }
 
@@ -215,7 +215,7 @@ button.ui-rating-star:not(:disabled):active {
 .ui-otp {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   max-width: 100%;
 }
 
@@ -260,8 +260,8 @@ button.ui-rating-star:not(:disabled):active {
 
 .ui-otp-gap {
   flex: none;
-  width: 10px;
-  height: 2px;
+  width: calc(10 * var(--ui-unit));
+  height: calc(2 * var(--ui-unit));
   border-radius: var(--radius-1);
   background: var(--ui-line-strong);
 }
@@ -271,7 +271,7 @@ button.ui-rating-star:not(:disabled):active {
 .ui-swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
 }
 
 .ui-swatch {
@@ -308,7 +308,7 @@ button.ui-rating-star:not(:disabled):active {
   .ui-swatches[data-size=sm] .ui-swatch::before {
     content: "";
     position: absolute;
-    inset: -2px;
+    inset: calc(-2 * var(--ui-unit));
   }
 }
 
@@ -328,8 +328,8 @@ button.ui-rating-star:not(:disabled):active {
 }
 
 .ui-swatch[aria-checked=true] {
-  outline: 2px solid var(--ui-text);
-  outline-offset: 2px;
+  outline: calc(2 * var(--ui-unit)) solid var(--ui-text);
+  outline-offset: calc(2 * var(--ui-unit));
 }
 
 .ui-swatch[aria-checked=true] .ui-icon {
@@ -338,7 +338,7 @@ button.ui-rating-star:not(:disabled):active {
 
 .ui-swatch:focus-visible {
   outline: var(--ui-focus-width) solid var(--ui-focus);
-  outline-offset: 2px;
+  outline-offset: calc(2 * var(--ui-unit));
 }
 
 @media (hover: hover) {

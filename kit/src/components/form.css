@@ -3,7 +3,7 @@
 .ui-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: calc(16 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -14,14 +14,14 @@
 .ui-repeater {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   justify-items: start;
 }
 
 .ui-repeater-row {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   width: 100%;
   min-width: 0;
 }
@@ -34,19 +34,19 @@
 .ui-strength {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-height: 1.125rem;
 }
 
 .ui-strength-bars {
   display: flex;
   flex: 1;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
 }
 
 .ui-strength-bars i {
   flex: 1;
-  height: 4px;
+  height: calc(4 * var(--ui-unit));
   border-radius: var(--radius-2);
   background: var(--ui-track);
   transition: background-color var(--duration-200);
@@ -59,7 +59,7 @@
 .ui-strength-bars i[data-on] { background: var(--ui-tone-rod); }
 
 .ui-strength-word {
-  min-width: 84px;
+  min-width: calc(84 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-12);
   text-align: end;

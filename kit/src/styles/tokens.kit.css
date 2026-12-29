@@ -294,15 +294,15 @@ html[data-scale=large] {
   --ui-tracking-wide: .09em;           /* eyebrows */
 
   /* App shell */
-  --header-height: max(52px, calc(var(--ui-control-medium) + 8px));   /* the bar grows with the controls in it */
+  --header-height: max(calc(52 * var(--ui-unit)), calc(var(--ui-control-medium) + 8 * var(--ui-unit)));   /* the bar grows with the controls in it */
   --ui-sidebar-width: 15.5rem;
   --ui-content-width: 70rem;                    /* widest a page of text and cards grows */
 
   /* What is not sized in rem. K6 changes these on very large screens and TVs. */
   --ui-unit: 1px;                      /* a px length that grows with the text: calc(16 * var(--ui-unit)) */
   --ui-focus-width: 2px;               /* outline of the focused element */
-  --ui-safe-inline: 0px;                    /* room kept free at the left and right edges of the screen */
-  --ui-safe-block: 0px;                    /* the same at the top and bottom */
+  --ui-safe-inline: 0px;               /* room kept free at the left and right edges of the screen */
+  --ui-safe-block: 0px;                /* the same at the top and bottom */
 
   /* Chart series, in this order: neighbours stay apart for colour-blind readers. Checked on --ui-surface in both themes. */
   --ui-chart-1: light-dark(#257de0, #338ced);
@@ -430,5 +430,5 @@ html[data-screen=tv] {
   --ui-focus-width: calc(3 * var(--ui-unit));
   --ui-safe-inline: 5vw;
   --ui-safe-block: 5vh;
-  --header-height: calc(max(52px, calc(var(--ui-control-medium) + 8px)) + var(--ui-safe-block));
+  --header-height: calc(max(52 * var(--ui-unit), var(--ui-control-medium) + 8 * var(--ui-unit)) + var(--ui-safe-block));
 }

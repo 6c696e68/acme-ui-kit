@@ -14,7 +14,7 @@
 .ui-tabs-list {
   position: relative;
   display: flex;
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
   max-width: 100%;
   overflow-x: auto;
   isolation: isolate;
@@ -29,9 +29,9 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 7px;
+  gap: calc(7 * var(--ui-unit));
   height: var(--ui-control-medium);
-  padding: 0 14px;
+  padding: 0 calc(14 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
@@ -75,7 +75,7 @@
 }
 
 .ui-tab:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--ui-focus-width));
 }
 
 .ui-tab .ui-icon {
@@ -85,7 +85,7 @@
 
 .ui-tab-count {
   min-width: 1.125rem;
-  padding: 1px 6px;
+  padding: 1px calc(6 * var(--ui-unit));
   border-radius: var(--radius-pill);
   background: var(--ui-neutral-soft);
   font-size: var(--font-size-12);
@@ -99,7 +99,7 @@
   --_edge: var(--ui-tone-edge);
   position: absolute;
   z-index: -1;
-  top: 4px;
+  top: calc(4 * var(--ui-unit));
   left: 0;
   height: var(--ui-control-medium);
   border-radius: var(--radius-pill);
@@ -122,14 +122,14 @@
 /* On the pill the accent can be as dark, or as light, as the pill itself. */
 .ui-tabs[data-variant=pill] .ui-tab[aria-selected=true]:focus-visible {
   outline-color: var(--ui-on-strong);
-  outline-offset: -4px;
+  outline-offset: calc(-2 * var(--ui-focus-width));
 }
 
 .ui-tabs-line {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 2px;
+  height: calc(2 * var(--ui-unit));
   border-radius: var(--radius-1);
   background: var(--ui-text);
 }
@@ -139,7 +139,7 @@
 }
 
 .ui-tabs[data-variant=line] .ui-tabs-list {
-  gap: 20px;
+  gap: calc(20 * var(--ui-unit));
 }
 
 .ui-tabs[data-variant=line] .ui-tabs-bar {
@@ -148,26 +148,26 @@
 
 .ui-tabs[data-variant=box] .ui-tabs-list,
 .ui-tabs[data-variant=pill] .ui-tabs-list {
-  margin-block: -4px;
-  padding-block: 4px;
+  margin-block: calc(-4 * var(--ui-unit));
+  padding-block: calc(4 * var(--ui-unit));
 }
 
 .ui-tabs[data-variant=line] .ui-tab {
   height: 2.625rem;
-  padding: 0 2px;
+  padding: 0 calc(2 * var(--ui-unit));
   border-radius: var(--radius-4);
 }
 
 .ui-tabs[data-variant=box] > .ui-tabs-bar {
   width: fit-content;
   max-width: 100%;
-  padding: 3px;
+  padding: calc(3 * var(--ui-unit));
   border-radius: var(--radius-pill);
 }
 
 .ui-tabs[data-variant=box] .ui-tab {
   height: 1.875rem;
-  padding: 0 14px;
+  padding: 0 calc(14 * var(--ui-unit));
   border-radius: var(--radius-pill);
 }
 
@@ -178,7 +178,7 @@
 
 .ui-tabs-panel {
   min-width: 0;
-  padding-top: 18px;
+  padding-top: calc(18 * var(--ui-unit));
 }
 
 .ui-tabs-panel[data-ready] {
@@ -201,7 +201,7 @@
 
 .ui-accordion[data-variant=card] {
   display: grid;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
 }
 
 .ui-accordion[data-variant=card] .ui-accordion-item {
@@ -217,10 +217,10 @@
 .ui-accordion-button {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   width: 100%;
   min-height: 3.25rem;
-  padding: 12px 8px;
+  padding: calc(12 * var(--ui-unit)) calc(8 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-8);
   background: none;
@@ -233,7 +233,7 @@
 }
 
 .ui-accordion[data-variant=card] .ui-accordion-button {
-  padding-inline: 16px;
+  padding-inline: calc(16 * var(--ui-unit));
   border-radius: var(--radius-14);
 }
 
@@ -301,14 +301,14 @@
 
 .ui-accordion-content {
   max-width: 72ch;
-  padding: 0 8px 18px;
+  padding: 0 calc(8 * var(--ui-unit)) calc(18 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   line-height: 1.6;
 }
 
 .ui-accordion[data-variant=card] .ui-accordion-content {
-  padding-inline: 16px;
+  padding-inline: calc(16 * var(--ui-unit));
 }
 
 /* ===== Breadcrumb ===== */
@@ -318,10 +318,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   min-width: 0;
   margin: 0;
-  margin-inline-start: -4px;
+  margin-inline-start: calc(-4 * var(--ui-unit));
   padding: 0;
   list-style: none;
 }
@@ -329,7 +329,7 @@
 .ui-crumbs li {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
   min-width: 0;
   max-width: 100%;
 }
@@ -344,7 +344,7 @@
 .ui-crumb {
   max-width: 15rem;
   overflow: hidden;
-  padding: 3px 4px;
+  padding: calc(3 * var(--ui-unit)) calc(4 * var(--ui-unit));
   border-radius: var(--radius-5);
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
@@ -380,7 +380,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
+  gap: calc(2 * var(--ui-unit));
 }
 
 .ui-page {
@@ -389,7 +389,7 @@
   place-items: center;
   min-width: 2rem;
   min-height: 2rem;
-  padding: 0 8px;
+  padding: 0 calc(8 * var(--ui-unit));
   border: 0;
   border-radius: var(--radius-9);
   background: none;
@@ -441,7 +441,7 @@
 }
 
 .ui-pages-note {
-  padding: 0 8px;
+  padding: 0 calc(8 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
   font-variant-numeric: tabular-nums;
@@ -451,7 +451,7 @@
 
 .ui-steps {
   display: flex;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -462,7 +462,7 @@
   position: relative;
   display: flex;
   flex: 1;
-  gap: 10px;
+  gap: calc(10 * var(--ui-unit));
   min-width: 0;
 }
 
@@ -555,7 +555,7 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 }
 
 .ui-steps[data-orientation=vertical] .ui-step {
-  padding-bottom: 22px;
+  padding-bottom: calc(22 * var(--ui-unit));
 }
 
 .ui-steps[data-orientation=vertical] .ui-step:last-child {
@@ -566,10 +566,10 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 .ui-steps[data-orientation=vertical] .ui-step:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: calc(1.625rem + 4px);
-  bottom: 4px;
+  top: calc(1.625rem + 4 * var(--ui-unit));
+  bottom: calc(4 * var(--ui-unit));
   inset-inline-start: calc(0.8125rem - 1px);
-  width: 2px;
+  width: calc(2 * var(--ui-unit));
   border-radius: var(--radius-1);
   background: var(--ui-line-strong);
 }
@@ -580,14 +580,14 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 
 .ui-stepper {
   display: grid;
-  gap: 8px;
+  gap: calc(8 * var(--ui-unit));
   min-width: 0;
 }
 
 .ui-stepper-text {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: calc(12 * var(--ui-unit));
   color: var(--ui-text-muted);
   font-size: var(--font-size-14);
 }
@@ -603,12 +603,12 @@ button.ui-step-label:not(:disabled, [aria-disabled=true]):active {
 
 .ui-stepper-bar {
   display: flex;
-  gap: 4px;
+  gap: calc(4 * var(--ui-unit));
 }
 
 .ui-stepper-bar i {
   flex: 1;
-  height: 4px;
+  height: calc(4 * var(--ui-unit));
   border-radius: var(--radius-2);
   background: var(--ui-track);
   transition: background-color var(--duration-300);
