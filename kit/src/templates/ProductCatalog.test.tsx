@@ -115,8 +115,14 @@ describe('ProductCatalog', () => {
     expect(titles()).toEqual(['Matcha', 'Cup']);
   });
 
-  it.each([1.5, -1, Number.MAX_SAFE_INTEGER + 1])('does not edit a product with a stock of %s', (stock) => {
+  it.each([1.5, -1, Number.MAX_SAFE_INTEGER + 1])('does not edit a product with a stock of %s, and says why on its card', (stock) => {
     const { onSave } = show({ products: [{ ...tea, stock }, cup] });
+    const why = screen.getByText(/is not a valid count/);
+    expect(why.textContent).toBe(`Stock reads ${stock}, which is not a valid count. Correct the count to edit this product.`);
+    expect(actions().getAttribute('aria-describedby')).toBe(why.id);
+    expect(actions('Cup').hasAttribute('aria-describedby')).toBe(false);
+    expect(screen.getByText('Check stock')).toBeTruthy();
+    expect(screen.getAllByRole('meter')).toHaveLength(1);
     fireEvent.click(actions());
     const item = () => screen.getByRole('menuitem', { name: 'Edit' });
     expect(item().getAttribute('aria-disabled')).toBe('true');

@@ -180,7 +180,8 @@ const SEPARATORS = /[,;\n\t]+/;
 
 /**
  * A field that collects short values as tags. Enter or a comma adds what was typed, Backspace in the empty
- * field removes the last tag, and pasted text is split at commas, semicolons and line breaks.
+ * field removes the last tag, and pasted text is split at commas, semicolons and line breaks. The remove button
+ * of a tag leaves with it and hands its focus to the field.
  */
 export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function TagInput(
   { value, defaultValue, onChange, validate, max, placeholder = 'Add a tag', onReject, invalid, disabled, id, className, ...rest },
@@ -219,6 +220,13 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     return true;
   };
 
+  const remove = (tag: string) => {
+    // Only a focus that is here moves: a tap that leaves it elsewhere must not open the keyboard of a phone.
+    if (input.current?.parentElement?.contains(document.activeElement)) input.current.focus();
+    setTags(tags.filter((entry) => entry !== tag));
+    setProblem('');
+  };
+
   const handleKey = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter' || event.key === ',') {
       if (text.trim() === '') {
@@ -254,7 +262,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
       }}
     >
       {tags.map((tag) => (
-        <Tag key={tag} disabled={field.disabled} onRemove={() => setTags(tags.filter((entry) => entry !== tag))}>
+        <Tag key={tag} disabled={field.disabled} onRemove={() => remove(tag)}>
           {tag}
         </Tag>
       ))}

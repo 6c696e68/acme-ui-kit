@@ -13,6 +13,22 @@ Khi chạy, kit chỉ cần `react` và `react-dom`.
 - [Component và trang mẫu](https://6c696e68.github.io/acme-ui-kit/)
 - [Landing page](https://6c696e68.github.io/acme-ui-kit/landing/)
 
+## Trang mẫu
+
+Mỗi trang mẫu là một màn hoàn chỉnh; dữ liệu bên trong là dữ liệu mẫu.
+
+| Nhóm | Các màn |
+| --- | --- |
+| Website | Trang giới thiệu, bảng giá, blog, ra mắt sản phẩm, app điện thoại, trang cho lập trình viên, giới thiệu công ty |
+| Tiệm trà | Cửa hàng, sản phẩm, giỏ hàng, buổi nếm trà, mua sỉ, trợ giúp, tìm quà |
+| Tài khoản | Đăng nhập, đăng ký, quên mật khẩu, mật khẩu mới, mã xác nhận, cài đặt |
+| Quản trị | Tổng quan, đơn hàng, chi tiết đơn, báo cáo, thành viên |
+| Xưởng hàng | Bộ sưu tập, kiểm kho, lấy hàng, nhận hàng trả, giá sỉ, voucher, lịch sử thay đổi, sản phẩm, khách hàng, hoá đơn, theo dõi hệ thống |
+| Web app | Bắt đầu sử dụng, hộp thư, lịch, bảng công việc, tệp, thông báo |
+| Trang lỗi | Không tìm thấy, không có quyền, lỗi máy chủ, bảo trì |
+
+Tên component và cách đưa dữ liệu vào ở [Page templates](docs/templates.md).
+
 ## Chạy thử
 
 Cần Node.js từ 22.22.2 (dòng 22), từ 24.15 (dòng 24), hoặc từ 26.

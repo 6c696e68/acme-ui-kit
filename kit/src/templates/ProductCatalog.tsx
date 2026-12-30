@@ -64,7 +64,6 @@ export function ProductCatalog({ products, onSave, loading, error, onRetry }: Pr
   const returnTo = useRef<string | null>(null);
   const alive = useRef(true);
   const search = useRef<HTMLInputElement>(null);
-  const tagField = useRef<HTMLInputElement>(null);
   const uid = useId();
   const { toast, dismiss } = useToast();
   const ready = !loading && !error;
@@ -272,18 +271,20 @@ export function ProductCatalog({ products, onSave, loading, error, onRetry }: Pr
       ) : (
         <Grid min={256} className="ui-catalog">
           {found.map((product) => {
+            const counted = isCounted(product);
             const action = (
-              <MenuItem icon="edit" disabled={pending || !isCounted(product)} onSelect={() => edit(product)}>
+              <MenuItem icon="edit" disabled={pending || !counted} onSelect={() => edit(product)}>
                 Edit
               </MenuItem>
             );
             const low = isLow(product);
+            const whyId = `${uid}-${product.id}-why`;
             return (
               <ContextMenu key={product.id} label={`Actions for ${product.name}`} items={action}>
                 <Card
                   title={product.name}
                   action={
-                    <Menu placement="bottom-end" trigger={<IconButton id={`${uid}-${product.id}`} icon="more" label={`Actions for ${product.name}`} size="sm" variant="ghost" />}>
+                    <Menu placement="bottom-end" trigger={<IconButton id={`${uid}-${product.id}`} icon="more" label={`Actions for ${product.name}`} aria-describedby={counted ? undefined : whyId} size="sm" variant="ghost" />}>
                       {action}
                     </Menu>
                   }
@@ -296,7 +297,11 @@ export function ProductCatalog({ products, onSave, loading, error, onRetry }: Pr
                       <Text as="span" size="heading" weight="semibold">
                         {formatCurrency(product.price)}
                       </Text>
-                      {low ? (
+                      {!counted ? (
+                        <Badge tone="warning" icon="alert">
+                          Check stock
+                        </Badge>
+                      ) : low ? (
                         <Badge tone="warning" icon="alert">
                           Low stock
                         </Badge>
@@ -313,8 +318,14 @@ export function ProductCatalog({ products, onSave, loading, error, onRetry }: Pr
                         </Badge>
                       ))}
                     </div>
-                    {/* The bar warns about too little, not about too much. */}
-                    <Meter label="Stock" value={product.stock} max={FULL} warnAt={low ? 0 : 2} dangerAt={2} note={`${product.stock} ${product.stock === 1 ? 'unit' : 'units'}`} />
+                    {counted ? (
+                      // The bar warns about too little, not about too much.
+                      <Meter label="Stock" value={product.stock} max={FULL} warnAt={low ? 0 : 2} dangerAt={2} note={`${product.stock} ${product.stock === 1 ? 'unit' : 'units'}`} />
+                    ) : (
+                      <Text id={whyId} size="small" tone="muted">
+                        Stock reads {product.stock}, which is not a valid count. Correct the count to edit this product.
+                      </Text>
+                    )}
                   </div>
                 </Card>
               </ContextMenu>
@@ -344,14 +355,9 @@ export function ProductCatalog({ products, onSave, loading, error, onRetry }: Pr
             </Field>
             <Field label="Tags" error={draft.errors.tags} hint="Press Enter to add a tag.">
               <TagInput
-                ref={tagField}
                 value={draft.tags}
                 disabled={pending}
-                onChange={(tags) => {
-                  // The remove button leaves with its tag.
-                  if (tags.length < draft.tags.length) tagField.current?.focus();
-                  setDraft((current) => current && { ...current, tags, errors: { ...current.errors, tags: undefined }, refused: false });
-                }}
+                onChange={(tags) => setDraft((current) => current && { ...current, tags, errors: { ...current.errors, tags: undefined }, refused: false })}
                 onReject={() => setDraft((current) => current && { ...current, errors: { ...current.errors, tags: 'Tag already added.' } })}
               />
             </Field>

@@ -194,6 +194,26 @@ describe('TagInput', () => {
     expect(onChange).toHaveBeenLastCalledWith(['b']);
   });
 
+  it('hands the focus of a removed tag to the field, and leaves a focus elsewhere alone', () => {
+    const { input } = setup({ defaultValue: ['a', 'b'] });
+    const button = screen.getByRole('button', { name: 'Remove a' });
+    button.focus();
+    fireEvent.click(button);
+    expect(document.activeElement).toBe(input);
+    input.blur();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove b' }));
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('forgets a refusal once a tag is removed with its button', () => {
+    const { input } = setup({ defaultValue: ['a'] });
+    fireEvent.change(input, { target: { value: 'a' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(screen.getByRole('status').textContent).toContain('already in the list');
+    fireEvent.click(screen.getByRole('button', { name: 'Remove a' }));
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
   it('refuses a duplicate and a value that fails the rule, and says why', () => {
     const { onChange, onReject, input } = setup({ defaultValue: ['Design'], validate: (tag) => (tag.length <= 8 ? true : 'longer than 8 letters') });
     fireEvent.change(input, { target: { value: 'design' } });

@@ -545,7 +545,7 @@ Source: [`kit/src/components/Combobox.tsx`](../../kit/src/components/Combobox.ts
 | Component | What it is |
 | --- | --- |
 | `Combobox` | A text field that filters a list of options. ArrowDown opens the list, Enter takes the active option, Escape closes it and puts back the last choice. |
-| `TagInput` | A field that collects short values as tags. Enter or a comma adds what was typed, Backspace in the empty field removes the last tag, and pasted text is split at commas, semicolons and line breaks. |
+| `TagInput` | A field that collects short values as tags. Enter or a comma adds what was typed, Backspace in the empty field removes the last tag, and pasted text is split at commas, semicolons and line breaks. The remove button of a tag leaves with it and hands its focus to the field. |
 
 ```ts
 export type ComboboxProps = Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'type' | 'end' | 'role'> & {
