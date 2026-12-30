@@ -126,8 +126,12 @@
     background-color: var(--ui-glass-tint-hover);
   }
 
-  .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):where(:not(:disabled, [aria-disabled=true])):hover {
+  .ui-button:is([data-variant=primary], [data-variant=strong], [data-variant=danger]):where(:not(:disabled, [aria-disabled=true])):hover {
     filter: var(--ui-button-filter-hover);
+  }
+
+  .ui-button[data-variant=light]:where(:not(:disabled, [aria-disabled=true])):hover {
+    filter: var(--button-filter-hover);
   }
 
   .ui-button:is([data-variant=outline], [data-variant=ghost]):where(:not(:disabled, [aria-disabled=true])):hover {
@@ -144,15 +148,6 @@
 
   .ui-button[data-variant=glass]:where(:not(:disabled, [aria-disabled=true])):hover {
     background: var(--frost-fill-hover);
-  }
-
-  /* The large button lifts, like the download buttons. */
-  .ui-button[data-size=lg]:where(:not(:disabled, [aria-disabled=true])):hover {
-    transform: translateY(calc(-2 * var(--ui-unit)));
-  }
-
-  .ui-button[data-size=lg]:where([data-variant=primary], [data-variant=strong], [data-variant=danger], [data-variant=light]):where(:not(:disabled, [aria-disabled=true])):hover {
-    box-shadow: var(--ui-tone-shade), var(--ui-glass-cast-lift);
   }
 }
 
@@ -221,9 +216,8 @@
   gap: 1px;
   max-width: calc(100% + 8 * var(--ui-unit));
   /* It scrolls sideways when it does not fit; the room around it keeps focus rings and shadows whole. */
-  /* More below, where a large filled button casts its shadow when it lifts. */
-  margin: calc(-4 * var(--ui-unit)) calc(-4 * var(--ui-unit)) calc(-10 * var(--ui-unit));
-  padding: calc(4 * var(--ui-unit)) calc(4 * var(--ui-unit)) calc(10 * var(--ui-unit));
+  margin: calc(-4 * var(--ui-unit));
+  padding: calc(4 * var(--ui-unit));
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;

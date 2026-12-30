@@ -15,7 +15,7 @@ export function FormsButtons() {
   return (
     <DocPage
       title="Buttons"
-      lead="One button component with nine looks and three heights. The large one is the download button of the landing page: 44 px tall, a full pill, and it lifts when the pointer is over it."
+      lead="One button component with nine looks and three heights. The large one is the download button of the landing page: 44 px tall and a full pill. Under the pointer a button changes its colour and stays in place."
     >
       <Section title="Variants" note="Primary is the one action a screen is for. Strong is its monochrome twin. Everything else is secondary, outline or ghost.">
         <Example

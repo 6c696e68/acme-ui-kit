@@ -23,7 +23,7 @@ npm run check
 - Units: type, controls, tags, rows, day cells, icons beside text and max-widths of text panels use `rem`; widths in `@media` use `em` and in `@container` use `rem`. `px` stays for borders, hairlines (the grid and crosshair of a chart too), shadows, blur, radii and the glass material; no `px` `line-height`. The focus outline and the marks of a chart follow `--ui-unit`.
 - Spacing: `padding: calc(12 * var(--ui-unit))`, not `padding: 12px`. `--ui-unit` is 1px and grows on very large screens and TVs; other fixed lengths that should grow with the text use it too.
 - Touch: `--ui-control-*` rises to 32/40/48px and text inputs keep at least 16px on coarse pointers; `kit/src/styles/units.test.ts` guards these unit rules.
-- Token names are written out: `--button-shadow-hover`, not `--btn-sh`.
+- Token names are written out: `--button-filter-hover`, not `--btn-fh`.
 - No run-time dependency besides `react` and `react-dom`.
 - Money is an integer in the smallest unit.
 - A small close, remove or arrow button is an `IconButton` with `size="sm"`, never a button of its own.

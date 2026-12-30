@@ -8,7 +8,7 @@ Trang có hai sản phẩm, đổi bằng tab: Acme ở `/` và Relay ở `/rela
 
 - Mục tiêu: bám sát phong cách của trang tham chiếu, rồi cải thiện những chỗ chưa tốt.
 - Số đo lấy từ DOM của trang gốc đang chạy (vị trí, kích thước, cỡ chữ, màu), không ước lượng bằng mắt.
-- Giữ nguyên bảng màu, cỡ chữ, hiệu ứng của trang gốc, kể cả những chỗ tương phản thấp và nút nhấc lên khi rê chuột. Ngoại lệ: phụ đề Acme (`.sub p`) dùng trắng đặc, riêng chương Private ở chế độ sáng dùng `--color-ink`; tỉ lệ tương phản tại điểm mẫu, sáng trước→sau: Fast 2.95→3.96, Secure 5.27→8.01, Powerful 3.89→5.59, Private 1.99→6.06 (chỗ tối nhất của dòng) và khoảng 7.2 tại điểm mẫu, Cloud 3.10→4.15, Creative 2.85→3.78; đêm Private 3.58→4.91. Fast, Cloud, Creative vẫn dưới 4.5:1 ở chế độ sáng vì chủ trang giữ nguyên nền chương.
+- Giữ nguyên bảng màu, cỡ chữ, hiệu ứng của trang gốc, kể cả những chỗ tương phản thấp. Ngoại lệ: nút tải và nút trong cửa sổ Relay không nhấc lên khi rê chuột như trang gốc, chỉ đổi màu (chủ trang yêu cầu); phụ đề Acme (`.sub p`) dùng trắng đặc, riêng chương Private ở chế độ sáng dùng `--color-ink`; tỉ lệ tương phản tại điểm mẫu, sáng trước→sau: Fast 2.95→3.96, Secure 5.27→8.01, Powerful 3.89→5.59, Private 1.99→6.06 (chỗ tối nhất của dòng) và khoảng 7.2 tại điểm mẫu, Cloud 3.10→4.15, Creative 2.85→3.78; đêm Private 3.58→4.91. Fast, Cloud, Creative vẫn dưới 4.5:1 ở chế độ sáng vì chủ trang giữ nguyên nền chương.
 - Không dùng tên, logo, ảnh, sticker, hoạ tiết hình nền, nội dung tin nhắn của trang gốc: thương hiệu mẫu là "Acme" và "Relay", tin nhắn tự viết, icon và hoạ tiết tự vẽ.
 - Copy tiếng Anh, theo cấu trúc câu chữ của trang gốc.
 - Mọi link `href="#"` là chỗ giữ chỗ.
@@ -398,6 +398,7 @@ Trang chỉ được vẽ một lần, ở đúng trạng thái thật; không c
 - Thẻ (Surface thường, gói giá, thẻ bài viết, trích dẫn, khối mã, thẻ accordion, thẻ kanban) giữ nền phẳng để chữ dễ đọc, chỉ viền là kính: vòng `--ui-glass-edge` vẽ qua `::after`, nên lớp phủ bên trong nằm dưới viền; gói featured sáng lên như thẻ đang chọn.
 - Ô icon tối và ô nhấn là kính màu; ô mềm, ô theo trạng thái, dấu timeline và hốc icon dùng viền wash của tag.
 - Thanh thông báo dùng đúng công thức banner; thanh cookie và chú giải biểu đồ nổi như menu; menu site trên màn hẹp là kính đặc vì header phía trên đã làm mờ nền.
+- Nút đứng yên khi rê chuột, mọi cỡ và mọi kiểu: chỉ màu đổi, không thêm bóng nhấc; nút ghost có thêm `--ui-glass-shade-wash` bên trong. Nhấc lên 2px như trang gốc đã bỏ vì chủ trang không thích, và vì vùng nhận chuột trượt theo nút nên chuột ở mép dưới làm nút nhấp nhô. Nút trắng không sáng thêm được nên tối đi một nấc (`--button-filter-hover`), nút màu sáng lên (`--ui-button-filter-hover`), nút kính dùng `--frost-fill-hover`. Lúc bấm vẫn thu nhỏ (`--ui-press-scale`).
 - Trạng thái lặp một dạng duy nhất: hover của dòng và nút nhỏ là `--ui-hover` cộng `--ui-glass-shade-wash`; dòng đang chọn là `--ui-accent-soft` cộng `--ui-glass-shade-soft`; mục đang mở của sidebar, viên tab, trang và link site là kính `--ui-strong`.
 - Phần chỉ mục đang chọn (viên tab, vạch tab, nút phân đoạn, mục sidebar) và nội dung của tab lần đầu hiện ngay tại chỗ, từ lần đổi đầu tiên mới chuyển động; đánh dấu bằng `data-ready`.
 - Mọi thanh ray (progress, slider, stepper, ring, cột xếp hạng) nằm trên `--ui-track`.

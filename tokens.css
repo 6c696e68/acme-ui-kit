@@ -642,7 +642,7 @@
   --tooltip-radius: 7px;
 
   /* Download buttons */
-  --button-shadow-hover: 0 10px 26px -8px #0d1b2a59;
+  --button-filter-hover: brightness(.97);    /* a white button: it cannot get lighter, so it goes a step darker */
   --button-filter-active: brightness(.96);
 
   /* App window frame */

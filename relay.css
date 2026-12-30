@@ -1153,7 +1153,7 @@
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
-  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-300), filter var(--duration-200);
+  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), filter var(--duration-200);
 }
 
 .dt-btn .ic {
@@ -1180,12 +1180,10 @@
 
 @media (hover: hover) {
   .dt-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--button-shadow-hover);
+    filter: var(--button-filter-hover);
   }
 
   .dt-secondary:hover {
-    transform: translateY(-2px);
     background: var(--about-button-fill-hover);
   }
 }

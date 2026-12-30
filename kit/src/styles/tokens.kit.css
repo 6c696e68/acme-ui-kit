@@ -263,7 +263,6 @@ html[data-scale=large] {
   --ui-glass-edge-wash: linear-gradient(180deg, light-dark(color-mix(in srgb, currentColor 13%, transparent), color-mix(in srgb, currentColor 32%, transparent)), light-dark(color-mix(in srgb, currentColor 26%, transparent), color-mix(in srgb, currentColor 15%, transparent)));   /* a tag: the same edge in the colour of its text */
   --ui-glass-shade-wash: inset 0 -3px 5px -2px color-mix(in srgb, currentColor 12%, transparent);
   --ui-glass-shade-panel: inset 0 2px 4px -1px light-dark(#ffffff99, color-mix(in srgb, currentColor 26%, transparent)), inset 0 -3px 5px -2px color-mix(in srgb, currentColor 18%, transparent);   /* an alert: the shade of the soft button in the colour of its icon */
-  --ui-glass-cast-lift: 0 4px 9px -4px #0d1b2a66;                                        /* a large button that lifts under the pointer */
   --ui-track-hover: color-mix(in srgb, var(--ui-text) 16%, var(--ui-track));             /* a box or switch that is off, under the pointer */
   --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 78%, transparent);               /* bars that blur what scrolls under them */
 }

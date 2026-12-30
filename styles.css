@@ -1086,7 +1086,7 @@ ul {
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   text-decoration: none;
-  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), box-shadow var(--duration-200), filter var(--duration-200);
+  transition: transform var(--duration-200) var(--ease-out), background-color var(--duration-200), filter var(--duration-200);
 }
 
 .download-buttons .ic {
@@ -1098,7 +1098,7 @@ ul {
 .get {
   background: var(--page-text);
   color: var(--page-text-inverse);
-  transition: transform var(--duration-350) var(--ease-spring), box-shadow var(--duration-300), filter var(--duration-200);
+  transition: transform var(--duration-350) var(--ease-spring), filter var(--duration-200);
 }
 
 .download-store,
@@ -1149,12 +1149,8 @@ ul {
 }
 
 @media (hover: hover) {
-  .download-buttons > a:hover {
-    transform: translateY(-2px);
-  }
-
   .get:hover {
-    box-shadow: var(--button-shadow-hover);
+    filter: var(--button-filter-hover);
   }
 
   .download-store:hover,
