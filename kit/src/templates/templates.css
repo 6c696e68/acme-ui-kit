@@ -216,14 +216,6 @@
   text-wrap: balance;
 }
 
-.ui-has {
-  color: var(--ui-text-muted);
-}
-
-.ui-has[data-has] {
-  color: var(--ui-positive-text);
-}
-
 .ui-blog-topics {
   display: flex;
   justify-content: center;
@@ -264,48 +256,4 @@
 .ui-article-cover .ui-icon {
   width: calc(64 * var(--ui-unit));
   height: calc(64 * var(--ui-unit));
-}
-
-/* Text somebody wrote: plain elements, no classes. */
-.ui-prose {
-  width: 100%;
-  font-size: var(--font-size-17);
-  line-height: 1.65;
-}
-
-.ui-prose > * + * {
-  margin-top: 1em;
-}
-
-.ui-prose h2 {
-  margin-top: 1.8em;
-  font-size: var(--font-size-20);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.3;
-}
-
-.ui-prose :is(ul, ol) {
-  padding-inline-start: 1.4em;
-}
-
-.ui-prose ul {
-  list-style: disc;
-}
-
-.ui-prose ol {
-  list-style: decimal;
-}
-
-.ui-prose li + li {
-  margin-top: 0.4em;
-}
-
-.ui-prose blockquote {
-  padding-inline-start: calc(18 * var(--ui-unit));
-  border-inline-start: calc(3 * var(--ui-unit)) solid var(--ui-accent);
-  color: var(--ui-text-muted);
-}
-
-.ui-prose a {
-  color: var(--ui-accent-text);
 }

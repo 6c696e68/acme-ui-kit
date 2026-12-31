@@ -3,6 +3,7 @@ import { Avatar } from '../components/Avatar';
 import { Badge } from '../components/Badge';
 import { Icon } from '../components/Icon';
 import { Link, Text } from '../components/Primitives';
+import { Prose } from '../components/Prose';
 import { Segmented } from '../components/Segmented';
 import { Backdrop } from '../components/site/Backdrop';
 import { Band } from '../components/site/Band';
@@ -73,7 +74,7 @@ export function BlogPost({ post, more, links, children }: { post: Post; /** What
           <Backdrop tint={post.tint} rounded className="ui-article-cover" aria-hidden="true">
             <Icon name={post.icon} />
           </Backdrop>
-          <div className="ui-prose">{children}</div>
+          <Prose>{children}</Prose>
         </article>
       </Band>
       {more.length > 0 ? (

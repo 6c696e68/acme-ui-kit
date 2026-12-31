@@ -1,9 +1,9 @@
 import { Button } from '../components/Button';
-import { DataTable } from '../components/DataTable';
-import { Icon } from '../components/Icon';
-import { Text, VisuallyHidden } from '../components/Primitives';
+import { Card } from '../components/Card';
+import { Text } from '../components/Primitives';
 import { Band } from '../components/site/Band';
 import { CtaBand, Faq } from '../components/site/Closing';
+import { ComparisonTable } from '../components/site/Comparison';
 import { PricingTable, type PricePlan } from '../components/site/Pricing';
 import { SiteFrame, SiteHead, type SiteLinks } from './SiteFrame';
 
@@ -14,16 +14,6 @@ export type PricingPageProps = {
   comparison: Array<{ id: string; what: string; values: Array<string | boolean> }>;
   questions: Array<{ question: string; answer: string }>;
 };
-
-const show = (value: string | boolean | undefined) =>
-  typeof value === 'string' ? (
-    value
-  ) : (
-    <span className="ui-has" data-has={value ? '' : undefined}>
-      <Icon name={value ? 'check' : 'minus'} />
-      <VisuallyHidden>{value ? 'Yes' : 'No'}</VisuallyHidden>
-    </span>
-  );
 
 export function PricingPage({ links, plans, comparison, questions }: PricingPageProps) {
   return (
@@ -48,9 +38,13 @@ export function PricingPage({ links, plans, comparison, questions }: PricingPage
           }))}
         />
       </Band>
-      <Band tone="box" title="Side by side">
-        <DataTable label="What the plans have" rows={comparison} rowKey={(row) => row.id} columns={[{ key: 'what', header: 'What' }, ...plans.map((plan, index) => ({ key: plan.name, header: plan.name, render: (row: PricingPageProps['comparison'][number]) => show(row.values[index]) }))]} />
-      </Band>
+      {comparison.length > 0 ? (
+        <Band tone="box" title="Side by side">
+          <Card flush>
+            <ComparisonTable label="What the plans have" plans={plans.map(({ name, featured }) => ({ name, featured }))} groups={[{ rows: comparison }]} />
+          </Card>
+        </Band>
+      ) : null}
       <Band title="Good questions">
         <Faq items={questions} />
       </Band>
