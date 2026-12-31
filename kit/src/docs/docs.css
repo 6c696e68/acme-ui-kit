@@ -42,6 +42,23 @@
   border-radius: var(--radius-16);
   background: var(--ui-surface);
   overflow: hidden;
+  isolation: isolate; /* keep each example's header layer inside its own frame */
+}
+
+/* An open SiteHeader menu hangs below its header: let it out of the frame and lift the example over the ones after it, under the documentation bars (--layer-header). */
+.doc-example:has(.ui-site-header[data-open]) {
+  overflow: visible;
+  z-index: var(--layer-chrome);
+}
+
+.doc-example:has(.ui-site-header[data-open]) > :first-child {
+  border-start-start-radius: var(--radius-16);
+  border-start-end-radius: var(--radius-16);
+}
+
+.doc-example:has(.ui-site-header[data-open]) > :last-child {
+  border-end-start-radius: var(--radius-16);
+  border-end-end-radius: var(--radius-16);
 }
 
 .doc-example-bar {

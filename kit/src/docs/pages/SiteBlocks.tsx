@@ -10,7 +10,7 @@ import { Hero } from '../../components/site/Hero';
 import { PricingTable } from '../../components/site/Pricing';
 import { LogoCloud, StatsBand, Testimonials } from '../../components/site/Proof';
 import { SiteFooter } from '../../components/site/SiteFooter';
-import { SiteHeader } from '../../components/site/SiteHeader';
+import { SiteHeader, type SiteLink } from '../../components/site/SiteHeader';
 import { useToast } from '../../components/Toast';
 import { customers, features, figures, plans, posts, questions, quotes, steps } from '../../demo/site';
 import { DocPage, Example, Section } from '../Demo';
@@ -18,6 +18,66 @@ import { routeHref } from '../router';
 
 const HERE = routeHref('/site/blocks');
 const LINKS = ['Product', 'Pricing', 'Blog'].map((label, index) => ({ label, href: HERE, current: index === 0 }));
+const MENU_LINKS: SiteLink[] = [
+  {
+    label: 'Product',
+    href: HERE,
+    current: true,
+    menu: [
+      {
+        title: 'Product',
+        links: [
+          { label: 'Inbox', href: HERE, note: 'Every message in one place', icon: 'chat', current: true },
+          { label: 'Quiet hours', href: HERE, note: 'It knows when not to ring', icon: 'clock' },
+        ],
+      },
+      {
+        title: 'More',
+        links: [
+          { label: 'Guides', href: HERE, note: 'Set up in five minutes', icon: 'doc' },
+          { label: 'Teams', href: HERE, note: 'Share with the people you work with', icon: 'users' },
+        ],
+      },
+    ],
+    foot: { label: 'See all features', href: HERE },
+  },
+  {
+    label: 'Pricing',
+    href: HERE,
+    menu: [
+      {
+        title: 'Plans',
+        links: [
+          { label: 'Home', href: HERE, note: 'Free for five people' },
+          { label: 'Studio', href: HERE, note: 'One price for the whole team' },
+        ],
+      },
+    ],
+    foot: { label: 'Compare plans', href: HERE },
+  },
+  { label: 'Blog', href: HERE },
+];
+const MENU_CODE = `<SiteHeader
+  brand={brand}
+  links={[
+    {
+      label: 'Product',
+      href: '#',
+      current: true,
+      menu: [
+        { title: 'Product', links: [{ label: 'Inbox', href: '#', note: 'Every message in one place', icon: 'chat', current: true }] },
+        { title: 'More', links: [{ label: 'Guides', href: '#', note: 'Set up in five minutes', icon: 'doc' }] },
+      ],
+      foot: { label: 'See all features', href: '#' },
+    },
+    {
+      label: 'Pricing',
+      href: '#',
+      menu: [{ title: 'Plans', links: [{ label: 'Home', href: '#', note: 'Free for five people' }] }],
+    },
+    { label: 'Blog', href: '#' },
+  ]}
+/>`;
 const brand = (
   <>
     <Tile icon="mark" tone="accent" />
@@ -36,6 +96,9 @@ export function SiteBlocks() {
             Quiet hours are here
           </AnnouncementBar>
           <SiteHeader brand={brand} links={LINKS} actions={<Button variant="primary">Start free</Button>} />
+        </Example>
+        <Example title="SiteHeader with menus" layout="block" flush code={MENU_CODE}>
+          <SiteHeader brand={brand} links={MENU_LINKS} />
         </Example>
         <Example title="Hero" layout="block" flush code={'<Hero title="…" note="…" actions={<Button size="lg" variant="light">Start free</Button>} media={<Product />} />'}>
           <Hero

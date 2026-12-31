@@ -1,0 +1,173 @@
+/* The large menu of SiteHeader: a floating panel on a wide screen, and a disclosure inside the mobile menu. */
+
+.ui-site-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--ui-unit));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.ui-site-link-arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: currentColor;
+  transition: transform var(--duration-150) var(--ease-out);
+}
+
+.ui-site-link-button[aria-expanded=true] > .ui-site-link-arrow {
+  transform: rotate(180deg);
+}
+
+/* ----- Wide panel ----- */
+
+.ui-site-panel {
+  min-width: 18rem;
+  max-width: calc(100vw - 16 * var(--ui-unit));
+  padding: calc(8 * var(--ui-unit));
+  border-radius: var(--radius-16);
+  font-size: var(--font-size-14);
+  line-height: 1.4;
+}
+
+.ui-site-panel-groups {
+  display: grid;
+  grid-template-columns: repeat(var(--_columns, 1), minmax(min(11rem, 100%), 1fr));
+  gap: calc(10 * var(--ui-unit)) calc(20 * var(--ui-unit));
+}
+
+.ui-site-panel-group {
+  display: grid;
+  align-content: start;
+  gap: calc(2 * var(--ui-unit));
+  min-width: 0;
+}
+
+.ui-site-panel-title {
+  padding: calc(6 * var(--ui-unit)) calc(10 * var(--ui-unit)) calc(2 * var(--ui-unit));
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-site-panel-list {
+  display: grid;
+  gap: calc(2 * var(--ui-unit));
+}
+
+.ui-site-panel-link,
+.ui-site-panel-foot {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--ui-unit));
+  padding: calc(8 * var(--ui-unit)) calc(10 * var(--ui-unit));
+  border-radius: var(--radius-9);
+  color: var(--ui-text);
+  text-decoration: none;
+}
+
+.ui-site-panel-icon,
+.ui-site-disclosure-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ui-text-muted);
+}
+
+.ui-site-panel-text {
+  display: grid;
+  gap: calc(1 * var(--ui-unit));
+  min-width: 0;
+}
+
+.ui-site-panel-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-site-panel-note {
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  line-height: 1.35;
+}
+
+.ui-site-panel-foot-wrap {
+  margin-top: calc(6 * var(--ui-unit));
+}
+
+.ui-site-panel-foot {
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-site-panel-link[aria-current=page],
+.ui-site-panel-foot[aria-current=page] {
+  background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
+  color: var(--ui-accent-text);
+}
+
+.ui-site-panel-link[aria-current=page] .ui-site-panel-icon,
+.ui-site-panel-link[aria-current=page] .ui-site-panel-note,
+.ui-site-panel-foot[aria-current=page] .ui-site-panel-icon,
+.ui-site-panel-foot[aria-current=page] .ui-site-panel-note {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .ui-site-panel-link:not([aria-current=page]):hover,
+  .ui-site-panel-foot:not([aria-current=page]):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+  }
+}
+
+.ui-site-panel-link:not([aria-current=page]):active,
+.ui-site-panel-foot:not([aria-current=page]):active {
+  background: var(--ui-pressed);
+}
+
+/* ----- Narrow disclosure ----- */
+
+.ui-site-disclosure-panel {
+  display: grid;
+  gap: calc(6 * var(--ui-unit));
+  padding: calc(2 * var(--ui-unit)) 0 calc(8 * var(--ui-unit)) calc(12 * var(--ui-unit));
+}
+
+.ui-site-menu .ui-site-disclosure-list {
+  display: grid;
+  gap: calc(2 * var(--ui-unit));
+}
+
+.ui-site-disclosure-title {
+  padding: calc(6 * var(--ui-unit)) calc(12 * var(--ui-unit)) calc(2 * var(--ui-unit));
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-site-disclosure-button {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.ui-site-menu .ui-site-disclosure-link {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--ui-unit));
+  padding-block: calc(8 * var(--ui-unit));
+}
+
+.ui-site-disclosure-link[aria-current=page] .ui-site-panel-note,
+.ui-site-disclosure-link[aria-current=page] .ui-site-disclosure-icon {
+  color: inherit;
+}
+
+.ui-site-disclosure-foot {
+  font-weight: var(--font-weight-medium);
+}
