@@ -1,0 +1,220 @@
+/* Prose, quote, highlight, read more, table of contents. */
+
+/* ===== Prose ===== */
+
+/* Text somebody wrote: plain elements, no classes. */
+.ui-prose {
+  width: 100%;
+  font-size: var(--font-size-17);
+  line-height: 1.65;
+}
+
+.ui-prose[data-size=sm] {
+  font-size: var(--font-size-15);
+  line-height: 1.55;
+}
+
+.ui-prose > * + * {
+  margin-top: 1em;
+}
+
+.ui-prose h2 {
+  margin-top: 1.8em;
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.ui-prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.ui-prose ul {
+  list-style: disc;
+}
+
+.ui-prose ol {
+  list-style: decimal;
+}
+
+.ui-prose li + li {
+  margin-top: 0.4em;
+}
+
+.ui-prose blockquote {
+  padding-inline-start: calc(18 * var(--ui-unit));
+  border-inline-start: calc(3 * var(--ui-unit)) solid var(--ui-accent);
+  color: var(--ui-text-muted);
+}
+
+.ui-prose a {
+  color: var(--ui-accent-text);
+}
+
+/* ===== Quote ===== */
+
+.ui-quote {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--ui-unit));
+  padding: calc(20 * var(--ui-unit));
+}
+
+.ui-quote .ui-quote-text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ui-text);
+  font-size: var(--font-size-17);
+  line-height: 1.55;
+}
+
+.ui-quote-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(2 * var(--ui-unit)) calc(8 * var(--ui-unit));
+  color: var(--ui-text-muted);
+  font-size: var(--font-size-13);
+  line-height: 1.4;
+}
+
+.ui-quote-name {
+  color: var(--ui-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ui-quote-source {
+  font-style: normal;
+}
+
+.ui-quote-link {
+  border-radius: var(--radius-4);
+  color: var(--ui-accent-text);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .ui-quote-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.ui-quote-link:active {
+  opacity: var(--ui-press-opacity);
+}
+
+.ui-quote-link:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: calc(2 * var(--ui-unit));
+}
+
+/* ===== Highlight ===== */
+
+.ui-highlight {
+  overflow-wrap: anywhere;
+}
+
+.ui-highlight-mark {
+  border-radius: var(--radius-4);
+  background: var(--ui-warning-soft);
+  color: var(--ui-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ===== Read more ===== */
+
+.ui-read-more {
+  display: grid;
+  justify-items: start;
+  gap: calc(6 * var(--ui-unit));
+  min-width: 0;
+}
+
+.ui-read-more-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-read-more:not([data-open]) .ui-read-more-content,
+.ui-read-more[data-measuring] .ui-read-more-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--_line-clamp);
+  line-clamp: var(--_line-clamp);
+  overflow: hidden;
+}
+
+.ui-read-more-toggle {
+  justify-self: start;
+}
+
+/* ===== Table of contents ===== */
+
+.ui-toc {
+  min-width: 0;
+  font-size: var(--font-size-13);
+  line-height: 1.4;
+}
+
+.ui-toc-list {
+  display: grid;
+  gap: calc(2 * var(--ui-unit));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-toc-link {
+  display: block;
+  padding: calc(5 * var(--ui-unit)) calc(10 * var(--ui-unit));
+  border-radius: var(--radius-7);
+  color: var(--ui-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-150), background-color var(--duration-150);
+}
+
+.ui-toc-item[data-level="3"] .ui-toc-link {
+  padding-inline-start: calc(22 * var(--ui-unit));
+}
+
+.ui-toc-item[data-level="4"] .ui-toc-link {
+  padding-inline-start: calc(34 * var(--ui-unit));
+}
+
+.ui-toc-item[data-level="5"] .ui-toc-link,
+.ui-toc-item[data-level="6"] .ui-toc-link {
+  padding-inline-start: calc(46 * var(--ui-unit));
+}
+
+@media (hover: hover) {
+  .ui-toc-link:not([aria-current]):hover {
+    background: var(--ui-hover);
+    box-shadow: var(--ui-glass-shade-wash);
+    color: var(--ui-text);
+  }
+}
+
+.ui-toc-link:not([aria-current]):active {
+  background: var(--ui-pressed);
+}
+
+.ui-toc-link[aria-current=location] {
+  background: var(--ui-accent-soft);
+  box-shadow: var(--ui-glass-shade-soft);
+  color: var(--ui-accent-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.ui-toc-link:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: calc(-1 * var(--ui-focus-width));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toc-link {
+    transition: none;
+  }
+}
