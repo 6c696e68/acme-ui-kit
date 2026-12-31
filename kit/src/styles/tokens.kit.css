@@ -329,6 +329,10 @@ html[data-scale=large] {
   /* Buttons */
   --ui-button-filter-hover: brightness(1.08);
   --ui-spinner-duration: .7s;
+
+  /* Marquee */
+  --ui-marquee-duration-normal: 24s;
+  --ui-marquee-duration-slow: 48s;
 }
 
 /* ===== K5. Coloured glass ===== */
