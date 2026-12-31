@@ -34,6 +34,8 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `Card`: A bordered area with a head, content and a foot; each part is optional.
   - `Delta`: A change against an earlier period: an arrow, the size, and a colour for better or worse.
   - `StatTile`: One figure with its name and how it changed.
+- `components/Carousel.tsx`
+  - `Carousel`: A row of slides that scrolls natively with scroll-snap.
 - `components/Charts.tsx`
   - `LineChart`: Change over time, for up to about four series.
   - `BarChart`: Amounts side by side, or stacked where the parts add up to a whole.
@@ -90,9 +92,18 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `components/Form.tsx`
   - `Form`: A form with the state of `useForm`.
   - `Repeater`: A set of fields that can be added again and again: variants, phone numbers, guests.
+- `components/Gallery.tsx`
+  - `Gallery`: A grid of picture buttons.
+  - `Lightbox`: A picture viewer over the page.
+- `components/Highlight.tsx`
+  - `Highlight`: Text with every match of a search marked, keeping the original spelling and accents.
+- `components/HoverCard.tsx`
+  - `HoverCard`: A small rich panel that opens after the pointer rests on its trigger or on keyboard focus.
 - `components/Icon.tsx`
   - `Icon`: One drawing from icons.ts.
 - `components/icons.ts`: `icons`, `iconNames`
+- `components/InlineEdit.tsx`
+  - `InlineEdit`: Text that turns into a field in place.
 - `components/Input.tsx`
   - `Input`: A one-line text field.
   - `PasswordInput`: A password field with a button that shows what was typed.
@@ -108,10 +119,14 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `List`: Rows of things: people, files, settings.
   - `ListRow`: One row.
   - `DescriptionList`: Facts about one thing: a term and its value.
+- `components/Marquee.tsx`
+  - `Marquee`: A row that moves sideways without a jump.
 - `components/MaskedInput.tsx`
   - `MaskedInput`: Digits written in groups while they are typed: a card number, a date, an account.
   - `MoneyInput`: An amount of money.
   - `PasswordStrength`: How strong a password is, while it is being chosen.
+- `components/Media.tsx`
+  - `Media`: A picture in a frame that keeps its shape while it loads, with a skeleton until it arrives and an icon with the alt text when it is missing or fails.
 - `components/Menu.tsx`
   - `Menu`: A list of actions behind a button.
   - `MenuItem`: One action of a menu.
@@ -145,8 +160,15 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `Link`: A text link in the accent colour.
 - `components/Progress.tsx`
   - `Progress`: How far a task has come.
+- `components/Prose.tsx`
+  - `Prose`: Text somebody wrote: headings, paragraphs, lists, quotes and links, with the type of a reading column.
+  - `Quote`: A quotation in a figure, with its source underneath.
 - `components/Rating.tsx`
   - `Rating`: Stars to rate with, or to show a rating.
+- `components/ReadMore.tsx`
+  - `ReadMore`: Long text that shows a few lines and opens in place when it is cut.
+- `components/ScrollArea.tsx`
+  - `ScrollArea`: A scrolling box that fades the side where there is more content, and becomes a focusable labelled region only while it actually overflows.
 - `components/Segmented.tsx`
   - `Segmented`: A few options in one bar, one of them chosen; a thumb slides to the chosen one.
 - `components/Select.tsx`
@@ -170,11 +192,18 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `Slider`: One value on a rail.
   - `RangeSlider`: A range on a rail: two thumbs that cannot cross.
   - `snap`: The nearest step to `raw` inside the range.
+- `components/SplitButton.tsx`
+  - `SplitButton`: A main button joined to a chevron that opens a menu of related actions.
+- `components/Splitter.tsx`
+  - `Splitter`: Two panes with a draggable separator between them.
 - `components/Steps.tsx`
   - `Steps`: The parts of a longer task, which are done and which comes next.
   - `Stepper`: The same in one line, for phones and narrow forms: "Step 2 of 4" over a bar in parts.
 - `components/Table.tsx`
   - `Table`: The look of a table around your own rows.
+- `components/TableOfContents.tsx`
+  - `TableOfContents`: Links to the headings of the page, marking the one being read.
+  - `pickCurrentId`: Which heading is being read, from the headings that exist and their last measurement.
 - `components/Tabs.tsx`
   - `Tabs`: Views of the same thing, one at a time.
 - `components/Tag.tsx`
@@ -191,8 +220,16 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `components/Toast.tsx`
   - `ToastProvider`: Holds the short messages that confirm what someone just did.
   - `useToast`
+- `components/Toggle.tsx`
+  - `Toggle`: A button that stays pressed or lifts again.
+  - `ToggleGroup`: A set of toggles where any number can be pressed.
+- `components/Toolbar.tsx`
+  - `Toolbar`: A bar of actions with one roving Tab stop over its controls; a text field inside keeps its own Tab stop and its keys.
+  - `ToolbarSeparator`: A vertical hairline between groups of toolbar controls.
 - `components/Tooltip.tsx`
   - `Tooltip`: A short text that explains a control, shown on hover and on keyboard focus.
+- `components/Tour.tsx`
+  - `Tour`: A short guided tour: a floating panel beside the target of the current step, with the rest of the page dimmed around a lit opening over that target.
 - `components/Tree.tsx`
   - `Tree`: Things inside things.
 - `components/WaveBars.tsx`
@@ -208,21 +245,36 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
 - `components/site/Bars.tsx`
   - `AnnouncementBar`: One line of news over the head of the site.
   - `CookieBar`: Asks before anything is stored.
+- `components/site/Bento.tsx`
+  - `BentoTile`: One tile of a BentoGrid, sized by columns and rows.
+  - `BentoGrid`: A mosaic of tiles in three columns, folding to two and then one as its own width narrows.
 - `components/site/Blog.tsx`
   - `BlogCard`: One article in a list.
 - `components/site/Closing.tsx`
   - `Faq`: Questions people ask before they start.
   - `CtaBand`: The last word of a page: the promise again, and the button.
   - `Newsletter`: One field and one button.
+- `components/site/Comparison.tsx`
+  - `ComparisonTable`: Plans side by side, with the first column held in view while the table scrolls sideways.
+- `components/site/Contact.tsx`
+  - `ContactBlock`: Ways to reach the team, beside a form when one is given.
+- `components/site/Countdown.tsx`
+  - `Countdown`: A countdown to an instant, worked out from the clock at each tick.
+- `components/site/DeviceFrame.tsx`
+  - `DeviceFrame`: A screen held in the frame of a phone, a tablet or a browser window; the frame itself is decoration.
 - `components/site/Features.tsx`
   - `FeatureGrid`: Short reasons side by side, as many in a row as fit.
   - `FeatureSplit`: One feature told in full: the text on one side, the thing itself on the other.
   - `StepsBlock`: What happens first, second and third.
 - `components/site/Hero.tsx`
   - `Hero`: The first thing a visitor sees: one promise, one main button, the product.
+- `components/site/Price.tsx`
+  - `Price`: A price in integer minor units, with an optional old price, unit and "From" mark.
 - `components/site/Pricing.tsx`
   - `PricingTable`: The plans side by side, with a switch between paying by the month and by the year.
   - `bestSaving`: The most a year saves over twelve single months, in whole percent.
+- `components/site/ProductCard.tsx`
+  - `ProductCard`: One product in a grid: art, name, rating, note and price row.
 - `components/site/Proof.tsx`
   - `LogoCloud`: Who uses it already.
   - `StatsBand`: Three or four figures that say how big or how good it is.
@@ -231,6 +283,9 @@ Props of each entry: `docs/api/<group>.md`, or the source file named here.
   - `SiteFooter`
 - `components/site/SiteHeader.tsx`
   - `SiteHeader`: The head of a website.
+  - `SITE_WIDE_QUERY`: Below this width SiteHeader swaps its inline links for the mobile menu.
+- `components/site/Team.tsx`
+  - `TeamGrid`: The people of a team as a list of cards, as many in a row as fit.
 
 ## Page templates
 

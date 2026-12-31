@@ -16,10 +16,11 @@ At run time the kit needs only `react` and `react-dom`.
 
 | Part | Contents |
 | --- | --- |
-| Controls | Buttons, text fields, money and masked fields, one-time code, select, combobox, tags, checkbox, radio, switch, choice cards, sliders, date and range pickers, file upload |
+| Controls | Buttons, text fields, money and masked fields, one-time code, select, combobox, tags, checkbox, radio, switch, toggle, toggle group, toolbar, split button, inline editing, choice cards, sliders, date and range pickers, file upload |
 | Data | Table with sorting, selection and pages, charts, cards, lists, board, month, timeline, tree, chat, comments |
-| Overlays | Dialog, confirm, drawer, sheet, menu, popover, tooltip, command palette, toast |
-| Website blocks | Header, hero, features, proof, prices, questions, newsletter, footer |
+| Overlays | Dialog, confirm, drawer, sheet, menu, popover, tooltip, hover card, tour, command palette, toast, plus the split pane and the scroll area |
+| Media and reading | Image frames with ratio and fallback, carousel, gallery with lightbox, marquee, prose, quote, highlight, read more, table of contents |
+| Website blocks | Header with a large menu, hero, features, bento grid, comparison table, team grid, contact, device frames, proof, prices, product cards, countdown, questions, newsletter, footer |
 | Page templates | Landing, pricing, blog, sign in and register, dashboard, orders, reports, people, inbox, calendar, board, files, settings, error pages, shop floor work (stock, picking, returns, prices, invoices), a tea shop with basket and booking, product, developer and company pages |
 | Foundations | Design tokens, light and dark themes, ten accents or your own colour, three sizes, a TV mode, icons, hooks for forms, focus and position |
 

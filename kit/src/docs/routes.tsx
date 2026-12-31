@@ -2,11 +2,14 @@ import type { ReactNode } from 'react';
 import type { IconName } from '../components/Icon';
 import { DataBasics } from './pages/DataBasics';
 import { DataCharts } from './pages/DataCharts';
+import { DataMedia } from './pages/DataMedia';
+import { DataReading } from './pages/DataReading';
 import { DataRich } from './pages/DataRich';
 import { DataTables } from './pages/DataTables';
 import { Dialogs } from './pages/Dialogs';
 import { Feedback } from './pages/Feedback';
 import { Foundations } from './pages/Foundations';
+import { FormsActions } from './pages/FormsActions';
 import { FormsButtons } from './pages/FormsButtons';
 import { FormsChoices } from './pages/FormsChoices';
 import { FormsInputs } from './pages/FormsInputs';
@@ -16,7 +19,10 @@ import { FormsMore } from './pages/FormsMore';
 import { FormsSelects } from './pages/FormsSelects';
 import { Navigation } from './pages/Navigation';
 import { Overlays } from './pages/Overlays';
+import { Panels } from './pages/Panels';
 import { SiteBlocks } from './pages/SiteBlocks';
+import { SiteMore } from './pages/SiteMore';
+import { SiteShop } from './pages/SiteShop';
 import { DashboardDemo, OrderDemo, OrdersDemo, PeopleDemo, ReportsDemo } from './pages/TemplatesAdmin';
 import { BoardDemo, CalendarDemo, FilesDemo, InboxDemo, NotificationsDemo, StartDemo } from './pages/TemplatesApp';
 import { ArticleDemo, BlogDemo, LandingDemo, PricingDemo } from './pages/TemplatesSite';
@@ -51,6 +57,7 @@ export const routeGroups: RouteGroup[] = [
       { path: '/forms/selects', title: 'Selects', note: 'Select, native select, combobox, tag input.', icon: 'list', element: <FormsSelects /> },
       { path: '/forms/more', title: 'Sliders and codes', note: 'Slider, range, rating, one-time code, colour swatches.', icon: 'gauge', element: <FormsMore /> },
       { path: '/forms/dates', title: 'Dates and files', note: 'Calendar, date and range pickers, time, file upload.', icon: 'calendar', element: <FormsDates /> },
+      { path: '/forms/actions', title: 'Toolbars and toggles', note: 'Toolbar, split button, toggles, inline edit.', icon: 'tool', element: <FormsActions /> },
     ],
   },
   {
@@ -60,6 +67,8 @@ export const routeGroups: RouteGroup[] = [
       { path: '/data/tables', title: 'Tables', note: 'Sorting, selection, pages, loading, empty, error.', icon: 'grid', element: <DataTables /> },
       { path: '/data/charts', title: 'Charts', note: 'Line, bar, donut, ranking, sparkline.', icon: 'chart', element: <DataCharts /> },
       { path: '/data/rich', title: 'Boards and conversations', note: 'Board, month, timeline, tree, code, terminal, chat, comments.', icon: 'board', element: <DataRich /> },
+      { path: '/data/media', title: 'Pictures', note: 'Carousel, gallery, media, marquee, logo cloud.', icon: 'image', element: <DataMedia /> },
+      { path: '/data/reading', title: 'Reading', note: 'Prose, quotations, search marks, shortened text, outline.', icon: 'bookmark', element: <DataReading /> },
       { path: '/feedback', title: 'Feedback', note: 'Alert, banner, progress, meter, skeleton, empty state.', icon: 'bell', element: <Feedback /> },
     ],
   },
@@ -68,6 +77,7 @@ export const routeGroups: RouteGroup[] = [
     routes: [
       { path: '/overlays', title: 'Popovers and menus', note: 'Popover, menu, context menu, tooltip.', icon: 'layers', element: <Overlays /> },
       { path: '/overlays/dialogs', title: 'Dialogs and toasts', note: 'Dialog, confirm, drawer, sheet, command palette, toast.', icon: 'window', element: <Dialogs /> },
+      { path: '/overlays/guides', title: 'Panels and guides', note: 'Hover card, scroll area, splitter, tour.', icon: 'sidebar', element: <Panels /> },
     ],
   },
   {
@@ -78,6 +88,8 @@ export const routeGroups: RouteGroup[] = [
     title: 'Website',
     routes: [
       { path: '/site/blocks', title: 'Blocks', note: 'Head, hero, features, proof, prices, questions, foot.', icon: 'apps', element: <SiteBlocks /> },
+      { path: '/site/shop', title: 'Shop blocks', note: 'Prices, product cards, countdowns.', icon: 'box', element: <SiteShop /> },
+      { path: '/site/more', title: 'More blocks', note: 'Bento grid, comparison, contact, device frame, team.', icon: 'grid', element: <SiteMore /> },
       { path: '/templates/landing', title: 'Landing page', note: 'A whole start page made of the blocks.', icon: 'home', element: <LandingDemo />, fullscreen: true },
       { path: '/templates/pricing', title: 'Pricing page', note: 'Plans, comparison, questions.', icon: 'tag', element: <PricingDemo />, fullscreen: true },
       { path: '/templates/blog', title: 'Blog', note: 'Articles by topic.', icon: 'doc', element: <BlogDemo />, fullscreen: true },

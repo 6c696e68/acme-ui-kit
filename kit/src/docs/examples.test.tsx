@@ -94,8 +94,8 @@ function narrow() {
 }
 
 describe('the list of example screens', () => {
-  it('holds 64 routes, 47 of them full screen, the 22 examples as described', () => {
-    expect(routes).toHaveLength(64);
+  it('holds 70 routes, 47 of them full screen, the 22 examples as described', () => {
+    expect(routes).toHaveLength(70);
     expect(routes.filter((route) => route.fullscreen)).toHaveLength(47);
     expect(exampleNav.map(({ group, path, page, title, icon, note }) => [group, path, page, title, icon, note])).toEqual(SCREENS);
     for (const [group, path, , title, icon, note] of SCREENS) {

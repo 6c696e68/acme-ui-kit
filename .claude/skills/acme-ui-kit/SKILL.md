@@ -64,4 +64,10 @@ cd kit && npm run docs && npm run check
 | A hand-made modal, dropdown or tooltip | `Dialog`, `Menu`, `Select`, `Tooltip`: they handle focus, Escape and position |
 | `price * 100` or a float in state | `MoneyInput`, which gives integer cents |
 | An error text under a field by hand | `error` on `Field` |
+| A price line drawn by hand, with an old price | `Price`, which takes integer cents and strikes the old price only when it is higher |
+| A hand-made toolbar of buttons | `Toolbar`: one Tab stop, arrows and Home/End move between its controls |
+| Long text of an article styled by hand | `Prose`, with `ReadMore` for text that collapses to a few lines |
+| A row of cards you swipe yourself | `Carousel`, which snaps and announces "2 of 6" |
+| A phone or browser frame drawn in CSS | `DeviceFrame` |
+| A large menu of links under a header item | `menu` on a `SiteLink` of `SiteHeader`, not a new component |
 | Fetching inside a template copy | Fetch in the page above it and pass props |

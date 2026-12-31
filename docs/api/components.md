@@ -4,7 +4,7 @@
 
 Everything here is imported from the kit's entry, `kit/src/index.ts`. Types are quoted from the source.
 
-[Accordion](#accordion) · [Alert](#alert) · [AppearancePanel](#appearancepanel) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Calendar](#calendar) · [CalendarMonth](#calendarmonth) · [Card](#card) · [Charts](#charts) · [Choice](#choice) · [Code](#code) · [ColorSwatches](#colorswatches) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Dialog](#dialog) · [EmptyState](#emptystate) · [Field](#field) · [FileUpload](#fileupload) · [Form](#form) · [Icon](#icon) · [icons](#icons) · [Input](#input) · [Kanban](#kanban) · [List](#list) · [MaskedInput](#maskedinput) · [Menu](#menu) · [Meter](#meter) · [OtpInput](#otpinput) · [Pagination](#pagination) · [Popover](#popover) · [Portal](#portal) · [Primitives](#primitives) · [Progress](#progress) · [Rating](#rating) · [Segmented](#segmented) · [Select](#select) · [Shell](#shell) · [Skeleton](#skeleton) · [Slider](#slider) · [Steps](#steps) · [Table](#table) · [Tabs](#tabs) · [Tag](#tag) · [Theme](#theme) · [Thread](#thread) · [Timeline](#timeline) · [Toast](#toast) · [Tooltip](#tooltip) · [Tree](#tree) · [WaveBars](#wavebars)
+[Accordion](#accordion) · [Alert](#alert) · [AppearancePanel](#appearancepanel) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Calendar](#calendar) · [CalendarMonth](#calendarmonth) · [Card](#card) · [Carousel](#carousel) · [Charts](#charts) · [Choice](#choice) · [Code](#code) · [ColorSwatches](#colorswatches) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Dialog](#dialog) · [EmptyState](#emptystate) · [Field](#field) · [FileUpload](#fileupload) · [Form](#form) · [Gallery](#gallery) · [Highlight](#highlight) · [HoverCard](#hovercard) · [Icon](#icon) · [icons](#icons) · [InlineEdit](#inlineedit) · [Input](#input) · [Kanban](#kanban) · [List](#list) · [Marquee](#marquee) · [MaskedInput](#maskedinput) · [Media](#media) · [Menu](#menu) · [Meter](#meter) · [OtpInput](#otpinput) · [Pagination](#pagination) · [Popover](#popover) · [Portal](#portal) · [Primitives](#primitives) · [Progress](#progress) · [Prose](#prose) · [Rating](#rating) · [ReadMore](#readmore) · [ScrollArea](#scrollarea) · [Segmented](#segmented) · [Select](#select) · [Shell](#shell) · [Skeleton](#skeleton) · [Slider](#slider) · [SplitButton](#splitbutton) · [Splitter](#splitter) · [Steps](#steps) · [Table](#table) · [TableOfContents](#tableofcontents) · [Tabs](#tabs) · [Tag](#tag) · [Theme](#theme) · [Thread](#thread) · [Timeline](#timeline) · [Toast](#toast) · [Toggle](#toggle) · [Toolbar](#toolbar) · [Tooltip](#tooltip) · [Tour](#tour) · [Tree](#tree) · [WaveBars](#wavebars)
 
 ## Accordion
 
@@ -321,6 +321,32 @@ export type StatTileProps = {
   icon?: IconName;
   /** A small chart under the figure. */
   children?: ReactNode;
+  className?: string;
+};
+```
+
+## Carousel
+
+Source: [`kit/src/components/Carousel.tsx`](../../kit/src/components/Carousel.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Carousel` | A row of slides that scrolls natively with scroll-snap. Buttons move one slide at a time and stop at the ends; the current position is read from the scroll offset and announced in a polite live region. |
+
+```ts
+export type CarouselProps = {
+  /** Accessible name of the carousel. */
+  label: string;
+  /** One slide per child. */
+  children: ReactNode;
+  /** Width of one slide: a number grows with the text on very large screens, a string is CSS. */
+  itemWidth?: number | string;
+  /** The slide in view, when the parent owns it. */
+  index?: number;
+  /** The first slide when the carousel keeps its own position. */
+  defaultIndex?: number;
+  /** Called with the new slide index when a button or a scroll changes it. */
+  onIndexChange?: (index: number) => void;
   className?: string;
 };
 ```
@@ -973,6 +999,110 @@ export type RepeaterProps<Item> = {
 };
 ```
 
+## Gallery
+
+Source: [`kit/src/components/Gallery.tsx`](../../kit/src/components/Gallery.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Gallery` | A grid of picture buttons. A button opens the lightbox at its picture and gets the focus back when it closes. |
+| `Lightbox` | A picture viewer over the page. ArrowLeft and ArrowRight move one picture and stop at the ends. |
+
+```ts
+export type GalleryItem = {
+  id: string;
+  /** Address of the picture. Leave it out when `art` draws the picture. */
+  src?: string;
+  /** Text alternative of the picture. */
+  alt: string;
+  /** Text under the picture in the gallery and the lightbox. */
+  caption?: ReactNode;
+  /** Art drawn in place of a picture. */
+  art?: ReactNode;
+};
+
+export type GalleryProps = {
+  /** Accessible name of the gallery. */
+  label: string;
+  /** The pictures in the grid, in order. */
+  items: GalleryItem[];
+  /** Smallest width of one tile: a number grows with the text on very large screens, a string is CSS. */
+  min?: number | string;
+  className?: string;
+};
+
+export type LightboxProps = {
+  /** Whether the viewer is shown. */
+  open: boolean;
+  /** Escape, a press on the scrim, the close button, or a request to close. */
+  onClose: () => void;
+  /** The pictures shown, in order. */
+  items: GalleryItem[];
+  /** Index of the picture, when the parent owns it. */
+  index?: number;
+  /** First picture when the lightbox keeps its own index. */
+  defaultIndex?: number;
+  /** Called with the new index when an arrow key or a button moves to another picture. */
+  onIndexChange?: (index: number) => void;
+  className?: string;
+};
+```
+
+## Highlight
+
+Source: [`kit/src/components/Highlight.tsx`](../../kit/src/components/Highlight.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Highlight` | Text with every match of a search marked, keeping the original spelling and accents. |
+
+```ts
+export type HighlightProps = {
+  /** The text to show, unchanged. */
+  text: string;
+  /** One or more words to mark, without regard to case or accents. */
+  query: string;
+  className?: string;
+};
+```
+
+## HoverCard
+
+Source: [`kit/src/components/HoverCard.tsx`](../../kit/src/components/HoverCard.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `HoverCard` | A small rich panel that opens after the pointer rests on its trigger or on keyboard focus. It stays open while the pointer is inside it, so the pointer can cross the gap from the trigger. A touch tap leaves the trigger alone. |
+
+```ts
+type HoverTargetProps = {
+  ref?: Ref<HTMLElement>;
+  onPointerEnter?: (event: PointerEvent<HTMLElement>) => void;
+  onPointerLeave?: (event: PointerEvent<HTMLElement>) => void;
+  onPointerDown?: (event: PointerEvent<HTMLElement>) => void;
+  onFocus?: (event: FocusEvent<HTMLElement>) => void;
+  onBlur?: (event: FocusEvent<HTMLElement>) => void;
+  'aria-haspopup'?: string;
+  'aria-expanded'?: boolean;
+  'aria-controls'?: string;
+};
+
+export type HoverCardProps = {
+  /** The element whose hover or keyboard focus opens the card; it must pass its ref to a DOM element. */
+  trigger: ReactElement<HoverTargetProps & Record<string, unknown>>;
+  children: ReactNode;
+  /** The accessible name of the card. */
+  label: string;
+  placement?: Placement;
+  /** How long the mouse rests on the trigger before the card opens, in ms. Keyboard focus opens it at once. */
+  delay?: number;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+};
+```
+
 ## Icon
 
 Source: [`kit/src/components/Icon.tsx`](../../kit/src/components/Icon.tsx)
@@ -1007,6 +1137,30 @@ export const iconNames = Object.keys(icons) as IconName[]
 
 ```ts
 export type IconName = keyof typeof icons;
+```
+
+## InlineEdit
+
+Source: [`kit/src/components/InlineEdit.tsx`](../../kit/src/components/InlineEdit.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `InlineEdit` | Text that turns into a field in place. Enter saves, Escape puts the old text back, a message returned by `onSave` (or a rejected promise) shows as the error under the open field, and the focus returns to the text button once the field closes. A second Enter while saving is ignored. |
+
+```ts
+export type InlineEditProps = {
+  /** The saved text, when the parent owns it. */
+  value?: string;
+  /** The starting text when the parent does not own it. */
+  defaultValue?: string;
+  /** Called with the next text. Return a message, or a promise of one, to keep the field open and show it as the error. */
+  onSave?: (next: string) => void | string | Promise<void | string>;
+  /** The accessible name of the field and its text button. */
+  label: string;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
+};
 ```
 
 ## Input
@@ -1156,6 +1310,31 @@ export type DescriptionListProps = {
 };
 ```
 
+## Marquee
+
+Source: [`kit/src/components/Marquee.tsx`](../../kit/src/components/Marquee.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Marquee` | A row that moves sideways without a jump. A second copy, aria-hidden and inert, keeps the loop full. It stops under the pointer, while focus is inside, and through the always visible pause button. With reduced motion it is a still wrapped row without a button. |
+
+```ts
+export type MarqueeProps = {
+  /** Accessible name of the moving row. */
+  label: string;
+  children: ReactNode;
+  /** How fast the row moves. */
+  speed?: 'slow' | 'normal';
+  /** Whether the row is paused, when the parent owns it. */
+  paused?: boolean;
+  /** Whether the row starts paused. */
+  defaultPaused?: boolean;
+  /** Called with the new paused state when the button toggles it. */
+  onPausedChange?: (paused: boolean) => void;
+  className?: string;
+};
+```
+
 ## MaskedInput
 
 Source: [`kit/src/components/MaskedInput.tsx`](../../kit/src/components/MaskedInput.tsx)
@@ -1185,6 +1364,40 @@ export type MoneyInputProps = Omit<InputProps, 'type' | 'value' | 'defaultValue'
   sign?: string;
   /** Takes amounts below zero. */
   negative?: boolean;
+};
+```
+
+## Media
+
+Source: [`kit/src/components/Media.tsx`](../../kit/src/components/Media.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Media` | A picture in a frame that keeps its shape while it loads, with a skeleton until it arrives and an icon with the alt text when it is missing or fails. `children` draws your own art in the frame instead. |
+
+```ts
+export type MediaRatio = '1:1' | '4:3' | '3:2' | '16:9' | '3:4';
+
+export type MediaFit = 'cover' | 'contain';
+
+export type MediaProps = {
+  /** Address of the picture. Leave it out to show `icon`, or pass `children` to draw your own art. */
+  src?: string;
+  /** Text alternative for the picture, and the visible label with the icon when there is no picture. */
+  alt: string;
+  /** Shape of the frame. */
+  ratio?: MediaRatio;
+  /** How the picture fills the frame. */
+  fit?: MediaFit;
+  /** Icon shown when the picture is missing or fails to load. */
+  icon?: IconName;
+  /** Text under the frame. A caption makes the root a figure. */
+  caption?: ReactNode;
+  /** Art drawn in place of a picture: a Backdrop, a Tile or an inline SVG. */
+  children?: ReactNode;
+  /** Draw the parts as spans, for a button or a link. */
+  inline?: boolean;
+  className?: string;
 };
 ```
 
@@ -1522,6 +1735,41 @@ export type ProgressProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 };
 ```
 
+## Prose
+
+Source: [`kit/src/components/Prose.tsx`](../../kit/src/components/Prose.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Prose` | Text somebody wrote: headings, paragraphs, lists, quotes and links, with the type of a reading column. |
+| `Quote` | A quotation in a figure, with its source underneath. |
+
+```ts
+export type ProseProps = {
+  /** Paragraphs, headings, lists and quotes to set as reading text. */
+  children: ReactNode;
+  /** `md` for an article, `sm` for a note or a caption paragraph. */
+  size?: 'md' | 'sm';
+  /** The element that wraps the text. */
+  as?: ElementType;
+  className?: string;
+};
+
+export type QuoteProps = {
+  /** The words being quoted. */
+  children: ReactNode;
+  /** The person who said it. */
+  by?: ReactNode;
+  /** What the person does, or where they said it. */
+  role?: ReactNode;
+  /** The place it was published. */
+  source?: ReactNode;
+  /** A link for `by` or `source`; it needs one of them to show. */
+  href?: string;
+  className?: string;
+};
+```
+
 ## Rating
 
 Source: [`kit/src/components/Rating.tsx`](../../kit/src/components/Rating.tsx)
@@ -1543,6 +1791,54 @@ export type RatingProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'def
   readOnly?: boolean;
   disabled?: boolean;
   size?: 'sm' | 'md' | 'lg';
+};
+```
+
+## ReadMore
+
+Source: [`kit/src/components/ReadMore.tsx`](../../kit/src/components/ReadMore.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ReadMore` | Long text that shows a few lines and opens in place when it is cut. |
+
+```ts
+export type ReadMoreProps = {
+  /** How many lines show while closed. */
+  lines: number;
+  /** The text that may be cut. */
+  children: ReactNode;
+  /** The label of the button that opens the text. */
+  moreLabel?: string;
+  /** The label of the button that closes it again. */
+  lessLabel?: string;
+  /** Open on first render. */
+  defaultOpen?: boolean;
+  /** Whether it is open, when the parent owns it. */
+  open?: boolean;
+  /** Called with the new open state when the button is pressed. */
+  onChange?: (open: boolean) => void;
+  className?: string;
+};
+```
+
+## ScrollArea
+
+Source: [`kit/src/components/ScrollArea.tsx`](../../kit/src/components/ScrollArea.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `ScrollArea` | A scrolling box that fades the side where there is more content, and becomes a focusable labelled region only while it actually overflows. |
+
+```ts
+export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  /** The accessible name of the region, used only while the content overflows. */
+  label: string;
+  /** The direction the content scrolls in. */
+  axis?: 'x' | 'y';
+  /** The greatest height before the content scrolls; a number grows with --ui-unit, a string is taken as written. */
+  maxHeight?: number | string;
+  children?: ReactNode;
 };
 ```
 
@@ -1780,6 +2076,62 @@ export type RangeSliderProps = Shared & {
 };
 ```
 
+## SplitButton
+
+Source: [`kit/src/components/SplitButton.tsx`](../../kit/src/components/SplitButton.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `SplitButton` | A main button joined to a chevron that opens a menu of related actions. |
+
+```ts
+export type SplitButtonProps = {
+  /** The label of the main action. */
+  children: ReactNode;
+  onClick?: () => void;
+  /** MenuItem, MenuSeparator and MenuLabel elements behind the chevron. */
+  items: ReactNode;
+  /** The accessible name of the menu trigger and of its list. */
+  menuLabel: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  icon?: IconName;
+  disabled?: boolean;
+  loading?: boolean;
+  className?: string;
+};
+```
+
+## Splitter
+
+Source: [`kit/src/components/Splitter.tsx`](../../kit/src/components/Splitter.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Splitter` | Two panes with a draggable separator between them. The separator takes arrows by two, Home and End for the limits, and a double click for the default. Below 40rem of its own width the panes stack and the separator hides. |
+
+```ts
+export type SplitterOrientation = 'horizontal' | 'vertical';
+
+export type SplitterProps = {
+  /** The accessible name of the splitter and its separator. */
+  label: string;
+  /** The first pane: on the start side when the panes sit side by side. */
+  start: ReactNode;
+  /** The second pane: on the end side when the panes sit side by side. */
+  end: ReactNode;
+  /** Which way the panes sit: horizontal side by side (default), vertical stacked. The separator takes the opposing ARIA orientation. */
+  orientation?: SplitterOrientation;
+  value?: number;
+  defaultValue?: number;
+  /** Called with the new percentage while dragging and when a key or double click changes it. */
+  onChange?: (value: number) => void;
+  min?: number;
+  max?: number;
+  className?: string;
+};
+```
+
 ## Steps
 
 Source: [`kit/src/components/Steps.tsx`](../../kit/src/components/Steps.tsx)
@@ -1820,6 +2172,37 @@ export type TableProps = {
   label: string;
   /** `thead` and `tbody`, written by hand. A cell with `data-align="end"` lines its figures up at the end. */
   children: ReactNode;
+  className?: string;
+};
+```
+
+## TableOfContents
+
+Source: [`kit/src/components/TableOfContents.tsx`](../../kit/src/components/TableOfContents.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `TableOfContents` | Links to the headings of the page, marking the one being read. |
+
+```ts
+export function pickCurrentId(ids: readonly string[], observations: readonly TocObservation[]): string | null
+```
+
+Which heading is being read, from the headings that exist and their last measurement.
+
+```ts
+export type TocItem = { id: string; text: string; level: number };
+
+/** Whether one heading counted as reached when last measured. */
+export type TocObservation = { id: string; intersecting: boolean };
+
+export type TableOfContentsProps = {
+  /** The headings of the page, in the order they appear. */
+  items: TocItem[];
+  /** The accessible name of the navigation. */
+  label?: string;
+  /** Called with the id of a pressed link, for an app that keeps its routes in the hash. */
+  onNavigate?: (id: string) => void;
   className?: string;
 };
 ```
@@ -1994,6 +2377,76 @@ export type ToastOptions = {
 export type ToastProviderProps = { children: ReactNode; /** The most toasts at once; the oldest makes way, but not while the pointer or the focus is on the toasts. */ max?: number };
 ```
 
+## Toggle
+
+Source: [`kit/src/components/Toggle.tsx`](../../kit/src/components/Toggle.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Toggle` | A button that stays pressed or lifts again. It wears `aria-pressed`, takes its pressed fill from the soft Button, and works controlled or on its own. |
+| `ToggleGroup` | A set of toggles where any number can be pressed. It is a group, with one Tab stop and Left, Right, Home and End moving between the enabled toggles; disabled ones are skipped. |
+
+```ts
+export type ToggleProps = {
+  /** Whether the toggle is pressed, when the parent owns it. */
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onChange?: (pressed: boolean) => void;
+  icon?: IconName;
+  /** The visible label. Leave it out with `icon` for an icon-only toggle and give `label` instead. */
+  children?: ReactNode;
+  /** The accessible name and hover title of an icon-only toggle. */
+  label?: string;
+  size?: ButtonSize;
+  disabled?: boolean;
+  /** Tab stop of the toggle inside a roving group; usually left to the group. */
+  tabIndex?: number;
+  className?: string;
+};
+
+export type ToggleGroupItem<T extends string = string> = {
+  value: T;
+  label: string;
+  icon?: IconName;
+  /** Shows only the icon; `label` stays its accessible name. */
+  iconOnly?: boolean;
+  disabled?: boolean;
+};
+
+export type ToggleGroupProps<T extends string = string> = {
+  /** The accessible name of the group. */
+  label: string;
+  items: Array<ToggleGroupItem<T>>;
+  value?: T[];
+  defaultValue?: T[];
+  onChange?: (value: T[]) => void;
+  size?: ButtonSize;
+  className?: string;
+};
+```
+
+## Toolbar
+
+Source: [`kit/src/components/Toolbar.tsx`](../../kit/src/components/Toolbar.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Toolbar` | A bar of actions with one roving Tab stop over its controls; a text field inside keeps its own Tab stop and its keys. Left, Right, Home and End move over the enabled controls, found in the DOM when a key is pressed so any kit control can sit in the bar, including the items of a nested roving group. |
+| `ToolbarSeparator` | A vertical hairline between groups of toolbar controls. |
+
+```ts
+export function ToolbarSeparator({ className }: { className?: string })
+```
+
+```ts
+export type ToolbarProps = {
+  /** The accessible name of the toolbar. */
+  label: string;
+  children: ReactNode;
+  className?: string;
+};
+```
+
 ## Tooltip
 
 Source: [`kit/src/components/Tooltip.tsx`](../../kit/src/components/Tooltip.tsx)
@@ -2022,6 +2475,41 @@ export type TooltipProps = {
   delay?: number;
   /** The element the tooltip describes; it must pass its ref to a DOM element. */
   children: ReactElement<TargetProps & Record<string, unknown>>;
+};
+```
+
+## Tour
+
+Source: [`kit/src/components/Tour.tsx`](../../kit/src/components/Tour.tsx)
+
+| Component | What it is |
+| --- | --- |
+| `Tour` | A short guided tour: a floating panel beside the target of the current step, with the rest of the page dimmed around a lit opening over that target. Missing targets are passed over; an empty tour closes at once. |
+
+```ts
+export type TourTarget = string | RefObject<HTMLElement | null>;
+
+export type TourStep = {
+  /** A selector or a ref to the element this step points at. A step whose target is not on the page is passed over. */
+  target: TourTarget;
+  title: string;
+  text: string;
+  placement?: Placement;
+};
+
+export type TourCloseReason = 'done' | 'skip';
+
+export type TourProps = {
+  steps: TourStep[];
+  /** Whether the tour is showing. */
+  open: boolean;
+  /** Called with `done` after the last step, or with `skip` from Skip, Escape or a press outside. */
+  onClose: (reason: TourCloseReason) => void;
+  /** The current step, for controlled use. */
+  index?: number;
+  defaultIndex?: number;
+  onIndexChange?: (index: number) => void;
+  className?: string;
 };
 ```
 
