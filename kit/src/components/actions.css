@@ -1,0 +1,99 @@
+/* Toggles, toolbars, split buttons and inline edit. Every button inside them is the kit's Button or IconButton,
+   so the glass, focus and reduced-motion end state are those of the kit. */
+
+/* ===== Toggles ===== */
+
+/* The pressed fill comes from the soft Button variant: --ui-accent-soft with --ui-glass-shade-soft. */
+.ui-toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--ui-unit));
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ===== Toolbar ===== */
+
+.ui-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(6 * var(--ui-unit));
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-toolbar-separator {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: calc(3 * var(--ui-unit));
+  background: var(--ui-line-strong);
+}
+
+/* ===== Split button ===== */
+
+.ui-split-button > .ui-button:first-child {
+  flex: 0 1 auto;
+}
+
+/* ===== Inline edit ===== */
+
+/* The text button and the field share the same height, line height and text start, so swapping them moves nothing. */
+.ui-inline-edit {
+  --_inline-height: var(--ui-control-medium);
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-inline-edit-text {
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  height: var(--_inline-height);
+  min-height: var(--_inline-height);
+  padding-block: 0;
+  padding-inline-start: calc(14 * var(--ui-unit));
+  font-size: var(--font-size-14);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.ui-inline-edit-text .ui-button-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.ui-inline-edit-text[data-empty] {
+  color: var(--ui-text-muted);
+}
+
+.ui-inline-edit-field {
+  display: grid;
+  gap: calc(4 * var(--ui-unit));
+  min-width: 0;
+}
+
+/* The edit icon of the text button keeps the same room while editing, so the text starts on the same column. */
+.ui-inline-edit-field .ui-input {
+  height: var(--_inline-height);
+  padding-inline-start: calc(21 * var(--ui-unit) + 1rem);
+}
+
+.ui-inline-edit-field .ui-input-control {
+  line-height: 1.4;
+}
+
+.ui-inline-edit-error {
+  margin: 0;
+  color: var(--ui-danger-text);
+  font-size: var(--font-size-12);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
